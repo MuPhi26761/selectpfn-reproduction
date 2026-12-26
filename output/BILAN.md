@@ -61,7 +61,7 @@ Le tableau 7 compare les probabilités d’inclusion à une référence calculé
 
 ## Budget et reprise
 
-Le suivi de Colab recense 10 sessions libérées et estime la consommation cumulée à **58,58 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 83,42 unités au dernier [relevé](verification/a100/allowance.json).
+Le suivi de Colab recense 11 sessions libérées et estime la consommation cumulée à **58,69 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 83,31 unités au dernier [relevé](verification/a100/allowance.json).
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.

@@ -283,8 +283,10 @@ def build():
 {online("Neural evaluations", m["observed"], m["planned"], f"{m['complete']} of {m['jobs']} jobs complete")}
 {online("Comparison records", c["observed"], c["planned"], f"{c['complete']} of {c['jobs']} jobs complete")}</div>"""
     parts = [head]
-    if (proof / "budget_usage.json").is_file():
-        account = read(proof / "budget_usage.json")
+    # This dashboard travels with the repository. The account ledger stays local.
+    allowance = proof / "a100/allowance.json"
+    if allowance.is_file():
+        account = read(allowance)
         stamp = escape(account["through"][:16].replace("T", " "))
         active = (
             "A runtime was still connected."
@@ -292,27 +294,17 @@ def build():
             else "All recorded runtimes had ended."
         )
         message = (
-            f"The resource panel reported no available units after a previous reading of "
-            f"{account['last_positive_display']} units. That discontinuity is unexplained. "
-            "Further paid work is on hold. Colab reported no active session."
+            "The last account reading could not be reconciled. Further paid work is on hold."
             if account.get("unreconciled_display")
-            else f"The displayed balance fell by {account['display_change']:.2f} units. "
-            f"Using the larger figure leaves {account['remaining_before_reserve']:.2f} of the {account['cap']:g} authorized units, "
-            f"including a reserve of {account['reserve']:g}. {active}"
+            else f"The conservative estimate leaves {account['remaining_before_reserve']:.2f} of the "
+            f"{account['cap']:g} authorized units. After a reserve of {account['reserve']:g}, "
+            f"{account['available_after_reserve']:.2f} units remain available. {active}"
         )
-        if account.get("balance_adjustment") and not account.get("unreconciled_display"):
-            message = (
-                f"The display changed between disconnected sessions. Excluding the recorded balance "
-                f"adjustment, the cumulative decrease was {account['display_change']:.2f} units. "
-                f"The larger of the time estimate and the adjusted decrease leaves "
-                f"{account['remaining_before_reserve']:.2f} units under the original limit of "
-                f"{account['cap']:g}, including the reserve of {account['reserve']:g}. {active}"
-            )
         parts.append(
             f'<p class="hint"><strong>Colab through {stamp} UTC</strong><br>'
             f"Recorded connection times imply {account['connected_time_units']:.2f} compute units. "
             f"{message} "
-            '<a href="../verification/budget_usage.json">Recorded estimate</a></p>'
+            '<a href="../verification/a100/allowance.json">Recorded estimate</a></p>'
         )
     if "shared_numerics" in info:
         shared = info["shared_numerics"]
@@ -534,7 +526,7 @@ def build():
 <output id="projection" aria-live="polite"></output>
 <p class="note">Use a recent speed for this model and device. Larger tables later in training can slow the run. The estimate excludes setup, checkpoint transfers and evaluation.</p>
 <p class="note">Training stops between updates. Leave time for the final case and your download. Disconnect and delete your Colab runtime once the snapshot has been verified.</p></div>
-<footer><a href="../../METHODOLOGY.md">Methods</a> · <a href="../verification/REPRODUCTION.md">Audit</a> · <a href="../verification/colab_usage.csv">Colab sessions</a> · <a href="report/summary.json">Counts by status</a></footer>
+<footer><a href="../../METHODOLOGY.md">Methods</a> · <a href="../verification/REPRODUCTION.md">Audit</a> · <a href="../verification/colab_estimates.csv">Colab cost estimates</a> · <a href="report/summary.json">Counts by status</a></footer>
 </main>"""
     )
     parts.append("<script>" + JS + "</script></body></html>")

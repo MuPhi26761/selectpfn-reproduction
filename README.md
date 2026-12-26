@@ -15,7 +15,9 @@ gh release download checkpoint-48067 --pattern 'SelectPFN-records.zip*' --dir ou
 (cd output && shasum -a 256 -c SelectPFN-records.zip.sha256)
 ```
 
-Pour tester la vitesse sur GPU, le [carnet A100](output/colab/a100/SelectPFN_A100.ipynb) utilise [la sauvegarde de départ](output/colab/a100/SelectPFN-A100-48067.zip). Il est désactivé à l’ouverture. Les sources, les rapports et les deux kits de reprise sont versionnés. Les historiques de compte Colab, les anciennes sauvegardes, les environnements locaux et les répertoires de travail restent en dehors de Git.
+Pour tester la vitesse sur GPU, le [carnet A100](output/colab/a100/SelectPFN_A100.ipynb) utilise [la sauvegarde de départ](output/colab/a100/SelectPFN-A100-48067.zip). Il est désactivé à l’ouverture. Le [kit GP](output/colab/compact/SelectPFN-GP-compact-4738.zip) reprend l’expérience distincte sur les processus gaussiens à 4 738 étapes.
+
+Le dépôt contient ces deux kits, les sources, les carnets et les rapports. Le brouillon privé `checkpoint-48067` fournit les mesures et leur empreinte. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
 
 ## Project guide
 
@@ -322,7 +324,7 @@ In a working tree containing the original fits, `python -m scripts.refresh my-sn
 
 The [public release search](output/verification/public_search_20261223.json) records the names and counts returned by the checked repositories. These searches can miss unindexed artifacts or software published under a different name.
 
-The optional `scripts.runtime_budget` module estimates how many minutes remain in a user-defined allocation. Enter the fresh Colab balance, cap and desired reserve in compute units. For example, `python -m scripts.runtime_budget --balance 153 --cap 150 --reserve 6` uses the recorded session history and most recent rate. It takes the larger of the observed balance decrease and the time-based estimate. The calculation runs offline and cannot shut down a runtime.
+The [session calculator](output/budget/index.html#plan) works with a clean clone. The optional `scripts.runtime_budget` module also reconciles local session logs, which are excluded from Git. Where those logs are available, enter the fresh Colab balance, cap and desired reserve in compute units. For example, `python -m scripts.runtime_budget --balance 153 --cap 150 --reserve 6` uses the recorded session history and most recent rate. It takes the larger of the observed balance decrease and the time-based estimate. The calculation runs offline and cannot shut down a runtime.
 
 ## Replay the released measurements offline
 

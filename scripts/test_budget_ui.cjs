@@ -98,6 +98,9 @@ edit("model","large");
 assert.match(projection(),/3,740 of 6,000/);
 edit("rate","0");
 assert.equal(projection(),"");
+const summaryLink = document.querySelector('a[href="../verification/a100/allowance.json"]');
+assert.ok(summaryLink, "Expected a portable estimate");
+assert.ok(!document.querySelector('a[href$="/budget_usage.json"],a[href$="/colab_usage.csv"]'));
 for(const a of document.querySelectorAll("a")){
   const target=path.resolve(root,a.getAttribute("href"));
   assert.ok(target.startsWith(process.cwd()+path.sep)&&fs.existsSync(target),target);

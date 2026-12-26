@@ -269,6 +269,7 @@ def report(output):
             "reserve",
             "released_sessions",
             "active_at_observation",
+            "unreconciled_display",
             "connected_time_units",
             "remaining_before_reserve",
             "available_after_reserve",

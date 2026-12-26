@@ -45,7 +45,7 @@ The script `scripts/held_invariance.py` examines saved model parameters. It chan
 
 Take a fair sign X and a unit-variance Gaussian response with mean X. The prior has two functions, zero and cX, with mass ω on cX. Let L = log(1/ω). For 0 < c < 2 the reduction in squared error over the null is λ = 1 − (1 − c)². With n observations the log likelihood ratio is exactly Gaussian with mean nλ/2 and variance nc². A posterior probability greater than one half requires the log likelihood ratio to exceed log((1 − ω)/ω).
 
-The continuous 50% point is therefore 2 log((1 − ω)/ω) / λ. The first integer sample size is its ceiling. The script checks the detection probability at both neighboring integers for six log masses at each of c = 1, 0.5 and 1.75. The limiting slope is 2/λ. This finite prior illustrates the constant in the detection result. For the actual 304-structure example see [the toy experiment](results/numerics/toy_summary.json) and the [published-figure refit](reference/figure6_refit.json). Its finite grid does not establish an asymptotic limit.
+The continuous 50% point is therefore 2 log((1 − ω)/ω) / λ. The first integer sample size is its ceiling. The script checks the detection probability at both neighboring integers for six log masses at each of c = 1, 0.5 and 1.75. The limiting slope is 2/λ. This finite prior illustrates the constant in the detection result. For the actual 304-structure example see [the independent reconstruction of Figure 6](output/report/figures/figure-6.svg) and the [published-figure refit](reference/figure6_refit.json). Its finite grid does not establish an asymptotic limit.
 
 ## 5. Average loss and a fixed truth
 

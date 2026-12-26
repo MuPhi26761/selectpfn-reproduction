@@ -34,7 +34,7 @@ details{margin:20px 0}summary{cursor:pointer;font-weight:650}summary+div{margin-
 <main><div class="grid"><div class="card"><h3>Training schedules</h3><b>5 / 17</b><progress value="5" max="17" aria-label="Training schedules"></progress><span>30,373 verified updates out of 52,000</span></div>
 <div class="card"><h3>Neural evaluations</h3><b>17,058 / 28,936</b><progress value="17058" max="28936" aria-label="Neural evaluations"></progress><span>23 of 44 jobs complete</span></div>
 <div class="card"><h3>Comparison records</h3><b>18,834 / 18,906</b><progress value="18834" max="18906" aria-label="Comparison records"></progress><span>41 of 42 jobs complete</span></div></div>
-<p class="hint"><strong>Colab through 2026-12-26 14:57 UTC</strong><br>Recorded connection times imply 58.58 compute units. The display changed between disconnected sessions. Excluding the recorded balance adjustment, the cumulative decrease was 56.41 units. The larger of the time estimate and the adjusted decrease leaves 91.42 units under the original limit of 150, including the reserve of 8. All recorded runtimes had ended. <a href="../verification/budget_usage.json">Recorded estimate</a></p>
+<p class="hint"><strong>Colab through 2026-12-26 15:23 UTC</strong><br>Recorded connection times imply 58.69 compute units. The conservative estimate leaves 91.31 of the 150 authorized units. After a reserve of 8, 83.31 units remain available. All recorded runtimes had ended. <a href="../verification/a100/allowance.json">Recorded estimate</a></p>
 <p>The adapted tables also reuse 116,168 records from 4 unchanged numerical studies. These are the full toy problem, Gaussian moments, prior audit and public matrix checks. They are counted once in the original-scale inventory and excluded from the reduced job totals.</p>
 <h2>What changed in the estimates</h2>
 <p>Each change is the adapted estimate minus the published point estimate. The table links to the <a href="report/comparison.csv">full numerical comparison</a>. The two columns differ in training budget and sample size.</p>
@@ -161,7 +161,7 @@ details{margin:20px 0}summary{cursor:pointer;font-weight:650}summary+div{margin-
 <output id="projection" aria-live="polite"></output>
 <p class="note">Use a recent speed for this model and device. Larger tables later in training can slow the run. The estimate excludes setup, checkpoint transfers and evaluation.</p>
 <p class="note">Training stops between updates. Leave time for the final case and your download. Disconnect and delete your Colab runtime once the snapshot has been verified.</p></div>
-<footer><a href="../../METHODOLOGY.md">Methods</a> · <a href="../verification/REPRODUCTION.md">Audit</a> · <a href="../verification/colab_usage.csv">Colab sessions</a> · <a href="report/summary.json">Counts by status</a></footer>
+<footer><a href="../../METHODOLOGY.md">Methods</a> · <a href="../verification/REPRODUCTION.md">Audit</a> · <a href="../verification/colab_estimates.csv">Colab cost estimates</a> · <a href="report/summary.json">Counts by status</a></footer>
 </main>
 <script>
 const el = id => document.getElementById(id);
