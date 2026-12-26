@@ -1,4 +1,4 @@
-"""Recalculate speed and selection from the individual A100 measurements."""
+"""Recalculate speed and selection from the individual GPU measurements."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import numpy as np
 
 from scripts import a100_benchmark as bench
 from scripts import a100_run as run
+from scripts.colab_segment import memory_gates
 from selectpfn import train
 from selectpfn.prior import batch_spec
 
@@ -67,12 +68,17 @@ def proof(artifact, kit, local):
     report = json.loads(artifact.read_text())
     if report["config"] != train.config("main-0") or report["verified_source_checkpoint"] != run.SOURCE:
         raise ValueError("Unverified source or configuration")
+    target = bench.accelerator(report["gpu"]["name"])
+    if kit.name not in (f"SelectPFN-{target}-48067.zip", "SelectPFN-GPU-48067.zip"):
+        raise ValueError("Unexpected GPU kit")
+    bench.require_gpu(target, report["gpu"])
+    gates = memory_gates(128, 6, report["gpu"]["memory_gb"])
     if (
         report["base_step"] != 48067
-        or "A100" not in report["gpu"]["name"]
-        or report["gpu"]["precision"] != "bf16"
+        or report["gpu"]["precision"] != ("fp16" if target == "T4" else "bf16")
+        or report["checkpoint_gates"] != list(gates)
     ):
-        raise ValueError("Unexpected starting step, GPU or precision")
+        raise ValueError("Unexpected starting step, precision or activation policy")
     with zipfile.ZipFile(kit) as z:
         for k, v in (("a100_benchmark.py", "source_sha256"), ("selectpfn/train.py", "train_sha256")):
             if hashlib.sha256(z.read(k)).hexdigest() != report[v]:
@@ -97,6 +103,10 @@ def proof(artifact, kit, local):
         raise ValueError("Missing reference repeatability results")
     rows = []
     for name, record in report["variants"].items():
+        if (target != "A100" or "activation_limits" in record) and record.get("activation_limits") != list(
+            bench.activation_limits(name, gates, target)
+        ):
+            raise ValueError("Mismatched variant activation policy")
         if "error" in record or "timing" not in record:
             rows.append(
                 dict(option=name, status="incomplete", error=record.get("error", "missing observations"))
@@ -109,7 +119,7 @@ def proof(artifact, kit, local):
             or len(check["checks"]) != len(expected_probes)
             or len(record["isolated"]) != len(expected_probes)
             or {r["step"] for r in record["isolated"]} != expected_probes
-            or record["micro_cells"] != bench.micro_limit(name)
+            or record["micro_cells"] != bench.micro_limit(name, target)
         ):
             raise ValueError("Inconsistent numerical comparison")
         timing = record["records"]
@@ -257,14 +267,17 @@ def end_to_end(validation, measurement):
 def process(directory, kit, paired, expected, flow=None, fsha=None):
     match_sha(paired, expected)
     results = proof(paired, kit, json.loads((directory.parent / "a100-local-inputs.json").read_text()))
+    gpu = bench.accelerator(results["gpu"]["name"])
+    probe = f"SelectPFN-{gpu}-paired-48067.json"
+    final = f"SelectPFN-{gpu}-validation-48067.json"
     if flow is not None:
         match_sha(flow, fsha)
         results["flow"] = end_to_end(flow, paired)
-    elif (directory / run.FINAL).exists():
-        results["flow"] = end_to_end(directory / run.FINAL, paired)
-    save_evidence(paired, expected, run.PROBE, directory)
+    elif (directory / final).exists():
+        results["flow"] = end_to_end(directory / final, paired)
+    save_evidence(paired, expected, probe, directory)
     if flow is not None:
-        save_evidence(flow, fsha, run.FINAL, directory)
+        save_evidence(flow, fsha, final, directory)
     bench.write_json(directory / "audit.json", results)
     for name, rows in [
         ("measures", results["rows"]),

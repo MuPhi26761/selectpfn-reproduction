@@ -14,6 +14,7 @@ BASE = Path(__file__).resolve().parents[1]
 PROOF = "2018f6dcc9c4385232259ea1ac0d8a002523bb08bb6f4cb13c1897c431ef486f"
 CHECK = "dc2669a6be721216af723500e1999a83ef663fd9993111ef51fb705988a54393"
 KIT = "SelectPFN-A100-48067.zip"
+FROZEN = "387b3252b18205690d3ba37c3f797ceb0317b4b50af13dc0c329117d3e608272"
 
 
 def digest(b):
@@ -29,7 +30,15 @@ def build(dest):
         raise ValueError("Unexpected notebook sources")
     with zipfile.ZipFile(io.BytesIO(original)) as z:
         data = {s: z.read(s) for s in z.namelist() if s.startswith("selectpfn/") and s.endswith(".py")}
-    for f in ("a100_benchmark", "a100_run", "a100_session", "check_colab", "colab_segment", "restore_host"):
+    # The three A100-only scripts are fixed at the original release. Their
+    # maintained successors power scripts.build_gpu, including FP16 on T4.
+    frozen = host / "a100" / KIT
+    if digest(frozen.read_bytes()) != FROZEN:
+        raise ValueError("Mismatched A100 reference kit")
+    with zipfile.ZipFile(frozen) as previous:
+        for name in ("a100_benchmark.py", "a100_run.py", "a100_session.py"):
+            data[name] = previous.read(name)
+    for f in ("check_colab", "colab_segment", "restore_host"):
         data[f + ".py"] = (BASE / "scripts" / (f + ".py")).read_bytes()
     source = host / "main-0-paper-48067.zip"
     if source.is_file():

@@ -1,4 +1,4 @@
-"""Offline rebundling and fresh-VM restoration of a tested A100 training session.
+"""Offline rebundling and fresh-VM restoration of a tested GPU training session.
 
 The original benchmark kit and two authenticated measurements stay immutable.
 This tool only works from a verified export, not an interrupted console display.
@@ -36,6 +36,20 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def device(gpu):
+    if "A100" in gpu["name"]:
+        return "A100"  # Original immutable kit predates accelerator().
+    if __package__:
+        from scripts.a100_benchmark import accelerator
+    else:
+        from a100_benchmark import accelerator
+    return accelerator(gpu["name"])
+
+
+def filenames(target):
+    return tuple(s.replace("A100", target) for s in (PROBE, FINAL))
+
+
 def same_file(path, data):
     if path.exists():
         if path.is_symlink() or path.read_bytes() != data:
@@ -66,12 +80,13 @@ def verify_history(old, new, choice, gpu):
         return
     if not steps or steps[0] != START + 1 or steps != sorted(set(steps)) or steps[-1] > new["last"]["step"]:
         raise ValueError("Missing or repeated continuation")
+    target = device(gpu) if "precision" in gpu else "A100"
     expected = dict(
-        precision="bf16",
+        precision="fp16" if target == "T4" else "bf16",
         device="cuda",
         hardware=gpu["name"],
         library="torch " + gpu["torch"],
-        micro_cells=micro_limit(choice["variant"]),
+        micro_cells=micro_limit(choice["variant"], target),
         benchmark_option=choice["variant"],
         paired_source=ORIGINAL,
         loader_workers=choice["workers"],
@@ -80,7 +95,7 @@ def verify_history(old, new, choice, gpu):
     )
     for h in additional:
         if not all(h.get(k) == v for k, v in expected.items()):
-            raise ValueError("Production settings differ from the A100 validation")
+            raise ValueError("Production settings differ from the GPU validation")
 
 
 def verify_prefix(old_bytes, new_bytes, step):
@@ -107,12 +122,17 @@ def checked(step, output=DEFAULT):
     from scripts import a100_audit, check_colab
 
     root, evidence = output / "colab", output / "verification"
-    kit = root / "a100" / KIT
     location = evidence / "a100"
     audit = read(location / "audit.json")
-    probe, final = (location / name for name in (PROBE, FINAL))
+    target = device(audit["gpu"])
+    kit = root / target.lower() / KIT.replace("A100", target)
+    if target != "A100":
+        generic = root / "gpu" / KIT.replace("A100", "GPU")
+        if generic.is_file() and sha(generic.read_bytes()) == audit["kit_sha256"]:
+            kit = generic
+    probe, final = (location / name for name in filenames(target))
     if "flow" not in audit:
-        raise ValueError("Complete the A100 stream comparison first")
+        raise ValueError("Complete the GPU stream comparison first")
     for path, digest in (
         (kit, audit["kit_sha256"]),
         (probe, audit["benchmark_sha256"]),
@@ -144,6 +164,7 @@ def checked(step, output=DEFAULT):
             step=step,
             checkpoint=new["checkpoint_sha256"],
             source=new["archive_sha256"],
+            target=target,
             gpu=audit["gpu"],
             capacity=audit["flow"]["capacity"],
             selected=choice,
@@ -153,8 +174,9 @@ def checked(step, output=DEFAULT):
     )
 
 
-def limits(rate, allowance):
-    if not (math.isfinite(rate) and 9.59 <= rate and 0 < allowance <= 76):
+def limits(rate, allowance, target="A100"):
+    floor = {"A100": 9.59, "G4": 1.32, "T4": 1.32, "L4": 2.73}.get(target, math.inf)
+    if not (math.isfinite(rate) and floor <= rate <= 30 and 0 < allowance <= 76):
         raise ValueError("Confirm the live GPU rate and available budget for the new allocation")
 
 
@@ -166,8 +188,8 @@ def make(step, dest, output=DEFAULT):
         files = {name: z.read(name) for name in z.namelist() if name.endswith(".py")}
     files.update(
         {
-            PROBE: probe.read_bytes(),
-            FINAL: final.read_bytes(),
+            probe.name: probe.read_bytes(),
+            final.name: final.read_bytes(),
             "continuation.zip": segment.read_bytes(),
             "a100_recovery.py": Path(__file__).read_bytes(),
             "recovery.json": json.dumps(metadata, indent=2, sort_keys=True).encode(),
@@ -185,21 +207,22 @@ def make(step, dest, output=DEFAULT):
             )
     digest = sha(packed.getvalue())
     dest.mkdir(exist_ok=True, parents=True)
-    stem = dest / f"SelectPFN-A100-reprise-{step}.zip"
+    target = device(metadata["gpu"])
+    stem = dest / f"SelectPFN-{target}-reprise-{step}.zip"
     same_file(stem, packed.getvalue())
     same_file(stem.with_suffix(".zip.sha256"), f"{digest}  {stem.name}\n".encode())
-    code = launcher(stem.name, digest, step)
+    code = launcher(stem.name, digest, step, target)
     same_file(stem.with_suffix(".py"), code.encode())
     print(stem, digest, stem.stat().st_size)
     return stem
 
 
-def launcher(filename, digest, step):
-    code = f'''#@title SelectPFN · reprise A100 validée · renseigner le tarif et le crédit restants
+def launcher(filename, digest, step, target="A100"):
+    code = f'''#@title SelectPFN · reprise {target} validée · renseigner le tarif et le crédit restants
 a100_mode = "idle" #@param {{type:"string"}}
 a100_minutes = 0 #@param {{type:"integer"}}
 a100_step = {step} #@param {{type:"integer"}}
-a100_rate = 9.59 #@param {{type:"number"}}
+a100_rate = {9.59 if target == "A100" else 0.0} #@param {{type:"number"}}
 a100_allowance = 0.0 #@param {{type:"number"}}
 if a100_mode != "idle":
     import hashlib, zipfile, runpy
@@ -225,6 +248,8 @@ if a100_mode != "idle":
     runpy.run_path(str(a100_dir / "a100_recovery.py"))["dispatch"](
         a100_dir, a100_mode, a100_minutes, a100_step, a100_files.download, a100_rate, a100_allowance)
 '''
+    if target != "A100":
+        code = code.replace("a100_", "gpu_").replace("gpu_recovery.py", "a100_recovery.py")
     compile(code, "recovery_cell.py", "exec")
     return code
 
@@ -233,7 +258,14 @@ def dispatch(root, action, minutes, step, send, rate, allowance):
     """In Colab only. Restoration never runs a training step."""
     import runpy
 
-    limits(rate, allowance)
+    cfg = root / "recovery.json"
+    if not cfg.is_file():
+        raise ValueError("Recovery metadata missing")
+    # The extracted recovery module is loaded via run_path in the notebook,
+    # so its sibling modules are not on sys.path until the subprocess starts.
+    metadata = read(cfg)
+    target = metadata.get("target", "A100")
+    limits(rate, allowance, target)
     if action == "restore":
         if minutes or step != read(root / "recovery.json")["step"]:
             raise ValueError("Restore at the exported step and zero minutes")
@@ -263,9 +295,12 @@ def dispatch(root, action, minutes, step, send, rate, allowance):
         return
     if action not in ("status", "export", "train"):
         raise ValueError("Available actions are restore, status, train and export")
-    runpy.run_path(str(root / "a100_session.py"))["execute"](
-        root, action, minutes, step, send, rate, allowance
-    )
+    execute = runpy.run_path(str(root / "a100_session.py"))["execute"]
+    args = (root, action, minutes, step, send, rate, allowance)
+    if target == "A100":
+        execute(*args)
+    else:
+        execute(*args, target)
 
 
 def restore_vm(root, rate, allowance):
@@ -273,16 +308,19 @@ def restore_vm(root, rate, allowance):
     from colab_segment import available_cpus
     from restore_host import restore
 
-    limits(rate, allowance)
+    cfg = read(root / "recovery.json")
+    target = device(cfg["gpu"])
+    if cfg.get("target", "A100") != target:
+        raise ValueError("Recovery GPU mismatch")
+    limits(rate, allowance, target)
     parent = root.parent
-    meter = parent / METER
+    meter = parent / METER.replace("A100", target)
     if meter.exists() or (parent / "SelectPFN-runs" / REL).exists():
         raise FileExistsError("This restoration requires a fresh session")
     start = time.monotonic()
-    cfg = read(root / "recovery.json")
-    if cuda_info() != cfg["gpu"] or available_cpus() != cfg["capacity"] or "A100" not in cfg["gpu"]["name"]:
+    if cuda_info() != cfg["gpu"] or available_cpus() != cfg["capacity"]:
         raise RuntimeError("GPU, software, or CPU allocation differs from the validated VM")
-    for name, key in ((PROBE, "paired"), (FINAL, "validation")):
+    for name, key in zip(filenames(target), ("paired", "validation"), strict=True):
         data = (root / name).read_bytes()
         if sha(data) != cfg[key]:
             raise ValueError("Benchmark evidence mismatch")

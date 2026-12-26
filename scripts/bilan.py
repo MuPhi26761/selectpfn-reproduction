@@ -122,9 +122,11 @@ def build(out):
         guide.extend(
             [
                 "",
-                "Le [suivi A100](verification/a100/README.md) sépare les essais de vitesse et "
-                "l’entraînement du modèle principal. Le [carnet A100](colab/a100/SelectPFN_A100.ipynb) "
-                "reprend les lots d’origine à 48 067 étapes avec le [kit vérifié](colab/a100/SelectPFN-A100-48067.zip).",
+                "Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de "
+                "l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) "
+                "reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. "
+                "La commande `python -m scripts.build_gpu` reconstruit son kit à partir du "
+                "[point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).",
             ]
         )
     transfer = proof / "continuation-transfer.json"

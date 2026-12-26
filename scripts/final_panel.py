@@ -182,7 +182,7 @@ def main():
         from scripts.a100_recovery import checked
 
         if checked(FINAL)[-1]["checkpoint"] != identity["checkpoint_sha256"]:
-            raise ValueError("A100 validation and checkpoint disagree")
+            raise ValueError("GPU validation and checkpoint disagree")
     if args.extend is not None:
         deadline = time.monotonic() + 60 * args.extend
         for study in ORDER:

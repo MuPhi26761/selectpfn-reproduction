@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = "f691e3e87416f8e3d0850644160401a565b7f481a47b3a99a59ed30f9947f04f"
 FIRST = "c402aaf45091d53350d4e77916cf72364f541df9b6da4ffb1feb583a72d83add"
+REFERENCE_KIT = "f6cea8ff9562a636ddc5579b2acf36470b6b2a018c6dcc0d66c592f919206054"
 REL = "compact/checkpoints/gp/"
 TASKS = 49592
 CELLS = 75790993
@@ -41,13 +42,24 @@ def keep(file, data):
             f.write(data)
 
 
-def budget(minutes, rate, ceiling, elapsed):
+def gpu_family(name):
+    if "RTX PRO 6000" in name.upper():
+        return "G4"
+    if "A100" in name:
+        return "A100"
+    for gpu in ("L4", "T4"):
+        if gpu in name.split():
+            return gpu
+    raise ValueError("Unvalidated GPU")
+
+
+def budget(minutes, rate, ceiling, elapsed, gpu="A100"):
     """Keep a buffer for both transfer and verification on a non-automated Colab VM."""
     if not (
         isinstance(minutes, int)
         and 1 <= minutes <= 55
         and math.isfinite(rate)
-        and rate >= 9.59
+        and {"A100": 9.59, "L4": 2.73, "T4": 1.32, "G4": 1.32}.get(gpu, math.inf) <= rate <= 30
         and 0 < ceiling <= 35
         and math.isfinite(elapsed)
         and elapsed >= 0
@@ -62,6 +74,18 @@ def budget(minutes, rate, ceiling, elapsed):
 def build(snapshot, expected, dest, source=ROOT / "SelectPFN_Budget.ipynb"):
     from scripts.check_studies import restore
 
+    if (
+        not snapshot.exists()
+        and expected == FIRST
+        and snapshot == ROOT / "output/colab/SelectPFN-compact-gp-4738.zip"
+    ):
+        original = ROOT / "output/colab/compact/SelectPFN-GP-compact-4738.zip"
+        if digest(original.read_bytes()) != REFERENCE_KIT:
+            raise ValueError("Unverified compact GP release")
+        with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(original) as archive:
+            base = Path(tmp) / "base.zip"
+            base.write_bytes(archive.read("base.zip"))
+            return build(base, expected, dest, source)
     raw = snapshot.read_bytes()
     notebook = source.read_bytes()
     if digest(raw) != expected or digest(notebook) != SRC:
@@ -106,16 +130,44 @@ def build(snapshot, expected, dest, source=ROOT / "SelectPFN_Budget.ipynb"):
     keep(kit.with_suffix(".zip.sha256"), f"{sha}  {kit.name}\n".encode())
     launcher = cell(kit.name, sha, step)
     keep(kit.with_suffix(".py"), launcher.encode())
+    keep(kit.with_suffix(".ipynb"), notebook_for_gpu(launcher, step, kit.name))
     print(kit, kit.stat().st_size, sha)
     return kit
 
 
+def notebook_for_gpu(launcher, step, name):
+    import nbformat
+
+    book = nbformat.v4.new_notebook(
+        metadata={
+            "accelerator": "GPU",
+            "colab": {"gpuType": "L4"},
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+        }
+    )
+    book.cells = [
+        nbformat.v4.new_markdown_cell(f"""# SelectPFN et processus gaussiens
+
+Cette étude de sensibilité conserve les deux phases du calendrier, avec 16 000 cellules visées par mise à jour. Elle est indépendante du modèle principal.
+
+1. Vérifier le GPU attribué et le tarif réel. Charger `{name}` dans le stockage de la session. Fixer le tarif et une enveloppe prudente après prise en compte de la connexion et des unités déjà utilisées.
+2. Lancer `restore` à l’étape {step} avec 0 minute. Vérifier la sauvegarde avant de lancer `train` pour 1 à 55 minutes. Le programme s’arrête à 25 000 puis à 100 000 étapes.
+3. Contrôler le fichier et son empreinte après chaque segment. Conserver l’export à 25 000. Saisir la nouvelle étape avant de relancer. Les modes `status` et `export` permettent de vérifier ou récupérer le dernier état.
+4. Après la dernière vérification, revenir en mode `idle`, mettre la durée et l’enveloppe à zéro, puis libérer la session."""),
+        nbformat.v4.new_code_cell(launcher, metadata={"cellView": "form"}),
+    ]
+    book.cells[0]["id"] = "gp-intro"
+    book.cells[1]["id"] = "gp-run"
+    nbformat.validate(book)
+    return (nbformat.writes(book) + "\n").encode()
+
+
 def cell(filename, sha, step):
-    text = f'''#@title SelectPFN · GP compact sur A100 · 25 000 et 100 000 étapes
+    text = f'''#@title SelectPFN · GP compact sur GPU · 25 000 et 100 000 étapes
 gp_mode = "idle" #@param {{type:"string"}}
 gp_step = {step} #@param {{type:"integer"}}
 gp_minutes = 0 #@param {{type:"integer"}}
-gp_rate = 9.59 #@param {{type:"number"}}
+gp_rate = 0.0 #@param {{type:"number"}}
 gp_allowance = 0.0 #@param {{type:"number"}}
 if gp_mode != "idle":
     import hashlib, zipfile, runpy
@@ -240,14 +292,18 @@ def execute(root, action, step, minutes, rate, allowance, send):
 
     if action not in ("restore", "status", "train", "export"):
         raise ValueError("Choose restore, status, train or export")
-    if not torch.cuda.is_available() or "A100" not in torch.cuda.get_device_name(0):
-        raise RuntimeError("Verified A100 required")
+    if not torch.cuda.is_available():
+        raise RuntimeError("Verified GPU required")
+    gpu = gpu_family(torch.cuda.get_device_name(0))
+    precision = "fp16" if gpu == "T4" else "bf16"
+    if precision == "bf16" and torch.cuda.get_device_capability(0)[0] < 8:
+        raise RuntimeError("BF16 unavailable")
     meter = root.parent / "SelectPFN-compact-gp-start.json"
     about = json.loads((root / "lineage.json").read_text())
     if action == "restore":
         if minutes or meter.exists() or step != about["step"]:
             raise ValueError("Use a new work area at the declared step with zero training minutes")
-        budget(1, rate, allowance, 0)
+        budget(1, rate, allowance, 0, gpu)
         start = time.monotonic()
         env = prepare(root)
         stats, folder = state(root)
@@ -257,7 +313,13 @@ def execute(root, action, step, minutes, rate, allowance, send):
             meter,
             json.dumps(
                 dict(
-                    root=root.name, start=start, rate=rate, allowance=allowance, project=env["PROJECT"].name
+                    root=root.name,
+                    start=start,
+                    rate=rate,
+                    allowance=allowance,
+                    project=env["PROJECT"].name,
+                    gpu=gpu,
+                    precision=precision,
                 )
             ).encode(),
         )
@@ -273,15 +335,17 @@ def execute(root, action, step, minutes, rate, allowance, send):
     if watch["root"] != root.name or watch["rate"] != rate or allowance > watch["allowance"]:
         raise ValueError("Session parameters changed")
     elapsed = time.monotonic() - watch["start"]
-    left = budget(minutes, rate, allowance, elapsed)
+    if (watch["gpu"], watch["precision"]) != (gpu, precision):
+        raise ValueError("GPU changed within the session")
+    left = budget(minutes, rate, allowance, elapsed, gpu)
     if not stats["step"] == step or step >= 100000:
         raise ValueError("Confirm a verified step before running another segment")
-    main_meter = root.parent / "SelectPFN-A100-start.json"
+    main_meter = root.parent / f"SelectPFN-{gpu}-start.json"
     if main_meter.is_file():
         m = json.loads(main_meter.read_text())
         dt = time.monotonic() - m["start"]
         if m["rate"] != rate or dt < 0 or (minutes + 6) * 60 + dt > m["allowance"] * 3600 / rate:
-            raise ValueError("Not enough time left in the original A100 allocation")
+            raise ValueError("Not enough time left in the original GPU allocation")
     project = root / "workspace" / watch["project"]
     env = dict(
         os.environ,
@@ -305,7 +369,7 @@ def execute(root, action, step, minutes, rate, allowance, send):
         "--device",
         "cuda",
         "--precision",
-        "bf16",
+        precision,
         "--workers",
         "4",
         "--cells",
@@ -344,6 +408,6 @@ if __name__ == "__main__":
         "--snapshot", type=Path, default=ROOT / "output/colab/SelectPFN-compact-gp-4738.zip"
     )
     parser.add_argument("--expected", default=FIRST)
-    parser.add_argument("--dest", type=Path, default=ROOT / "output/colab/compact")
+    parser.add_argument("--dest", type=Path, default=ROOT / "output/colab/compact-gpu")
     opts = parser.parse_args()
     build(opts.snapshot, opts.expected, opts.dest)

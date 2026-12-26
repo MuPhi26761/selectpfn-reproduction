@@ -11,6 +11,7 @@ from scripts import a100_audit, a100_benchmark, a100_recovery
 
 NAMES = {
     "auto": "PyTorch automatique",
+    "cache": "Conservation de davantage d’activations",
     "flash": "FlashAttention sans masque",
     "efficient_short": "Attention économe si longueur ≤ 64",
     "native_ln": "LayerNorm sans promotion automatique",
@@ -20,8 +21,9 @@ NAMES = {
 }
 
 
-def name(code):
-    return " + ".join(NAMES[key] for key in code.split("+"))
+def name(code, device="A100"):
+    label = " + ".join(NAMES[key] for key in code.split("+"))
+    return label.replace("520 000", "225 000") if device == "T4" else label
 
 
 def num(x, d=0):
@@ -56,9 +58,12 @@ def pool(trials, selection):
 def render(evidence, inputs, budget, schedule, completed):
     sections = []
     add = sections.append
-    add("# SelectPFN sur A100")
+    target = a100_recovery.device(evidence["gpu"]) if evidence else "GPU"
+    probe, validation = a100_recovery.filenames(target)
+    precision = "FP16 avec ajustement de l’échelle des gradients" if target == "T4" else "BF16"
+    add(f"# SelectPFN sur {target}")
     if not evidence:
-        add("**Mesures A100 en attente.** Aucune accélération n’est encore établie pour cette reprise.")
+        add("**Mesures GPU en attente.** Aucune accélération n’est encore établie pour cette reprise.")
     elif "flow" not in evidence:
         add(
             "**Comparaison des opérations terminée.** La validation avec le chargement des données reste à faire."
@@ -76,13 +81,13 @@ def render(evidence, inputs, budget, schedule, completed):
                 "**Réglage de référence conservé.** Aucune autre configuration testée n’a rempli tous les critères de vitesse et de fidélité de bout en bout."
             )
         add(
-            f"Le réglage retenu pour le modèle principal associe « {name(pick['variant'])} » à {pick['workers']} processus de chargement "
+            f"Le réglage retenu pour le modèle principal associe « {name(pick['variant'], target)} » à {pick['workers']} processus de chargement "
             f"et jusqu’à {pick['prefetch']} lots préparés à l’avance par processus."
         )
     add("## Protocole et mesures de contrôle")
     add(
         "Le modèle principal repart de la sauvegarde vérifiée à 48 067 étapes, avec l’état d’AdamW et sa courbe de taux d’apprentissage. "
-        "La référence emploie PyTorch, la précision mixte BF16, AdamW fusionné, cinq processus et deux lots anticipés par processus. "
+        f"La référence emploie PyTorch, la précision mixte {precision}, AdamW fusionné, cinq processus et deux lots anticipés par processus. "
         "Le modèle a six couches et une largeur de 128. Il vise 350 000 cellules par mise à jour, avec le tirage des tables en ligne, "
         "le sous-échantillonnage du modèle et l’écrêtage du gradient à 1. "
         "La limite de découpage en micro-lots change uniquement la répartition du calcul d’une mise à jour. "
@@ -101,13 +106,19 @@ def render(evidence, inputs, budget, schedule, completed):
         "Seuils sur les différences absolues des pertes de sélection et de prédiction ≤ 0,001 et 0,005. "
         "Écarts relatifs maximaux de 2,5 % sur les gradients et 5 % sur la mise à jour, sans changement de masque."
     )
-    add(
-        "Au plafond de 380 000 cellules, le découpage en plusieurs micro-lots concerne "
-        "[983 des 31 933 mises à jour restantes](partitions.json), soit 3,08 %. Avant les essais, "
-        "le choix des lots a été ajusté sur les seules dimensions pour inclure un tel découpage "
-        "sur 36 lots chronométrés et deux sur quatre cas de grande dimension. Ces quelques cas "
-        "permettent de vérifier le code mais limitent la précision du gain attribuable au seul découpage."
-    )
+    if target == "T4":
+        add(
+            "La limite de référence sur T4 est de 147 000 cellules par micro-lot. "
+            "La variante élargie en vise 225 000. La mise à jour d’AdamW intervient après l’accumulation de tous les gradients du lot."
+        )
+    else:
+        add(
+            "Au plafond de 380 000 cellules, le découpage en plusieurs micro-lots concerne "
+            "[983 des 31 933 mises à jour restantes](partitions.json), soit 3,08 %. Avant les essais, "
+            "le choix des lots a été ajusté sur les seules dimensions pour inclure un tel découpage "
+            "sur 36 lots chronométrés et deux sur quatre cas de grande dimension. Ces quelques cas "
+            "permettent de vérifier le code mais limitent la précision du gain attribuable au seul découpage."
+        )
     if evidence:
         gpu = evidence["gpu"]
         repeat = evidence["reference_repeat"]
@@ -130,7 +141,7 @@ def render(evidence, inputs, budget, schedule, completed):
             "|---|---:|---:|---:|---:|---:|---|",
         ]
         for r in evidence["rows"]:
-            label = name(r["option"])
+            label = name(r["option"], target)
             if r["status"] != "checked":
                 table.append(f"| {label} | — | — | — | — | — | Essai incomplet |")
                 continue
@@ -143,7 +154,7 @@ def render(evidence, inputs, budget, schedule, completed):
             "¹ Nombre maximal de décisions différentes pour un même lot par rapport à la référence. "
             "La sélection exige aussi un gain global d’au moins 3 %, un gain sur chacun des passages, "
             "aucune baisse en troisième phase, au plus 5 % de baisse en deuxième phase et un pic inférieur à 90 % de la mémoire du GPU. "
-            f"La variante retenue pour la validation est « {name(evidence['candidate'])} »."
+            f"La variante retenue pour la validation est « {name(evidence['candidate'], target)} »."
         )
         if "flow" in evidence:
             add("## Entraînement avec le chargement des données")
@@ -165,7 +176,7 @@ def render(evidence, inputs, budget, schedule, completed):
             for condition in choices:
                 selection = dict(zip(keys, condition, strict=True))
                 stats = pool(flow["trials"], selection)
-                label = name(selection["variant"])
+                label = name(selection["variant"], target)
                 if all(pick[k] == v for k, v in selection.items()):
                     label = f"**{label}**"
                 table.append(
@@ -211,12 +222,12 @@ def render(evidence, inputs, budget, schedule, completed):
             [
                 "[Temps et écarts](measures.csv)",
                 "[Analyse](audit.json)",
-                f"[Mesures brutes]({a100_recovery.PROBE})",
+                f"[Mesures brutes]({probe})",
             ]
         )
         if "flow" in evidence:
             links.extend(
-                ["[Validation des réglages](pipeline.csv)", f"[Journaux des essais]({a100_recovery.FINAL})"]
+                ["[Validation des réglages](pipeline.csv)", f"[Journaux des essais]({validation})"]
             )
     add(" · ".join(links))
     return "\n\n".join(sections) + "\n"
@@ -231,10 +242,11 @@ def report(output):
     checked = None
     if (dest / "audit.json").exists():
         checked = read(dest / "audit.json")
-        pair = dest / a100_recovery.PROBE
+        probe, final = a100_recovery.filenames(a100_recovery.device(checked["gpu"]))
+        pair = dest / probe
         a100_audit.match_sha(pair, checked["benchmark_sha256"])
         if "flow" in checked:
-            valid = dest / a100_recovery.FINAL
+            valid = dest / final
             a100_audit.match_sha(valid, checked["flow"]["validation_sha256"])
             if a100_audit.end_to_end(valid, pair) != checked["flow"]:
                 raise ValueError("Validation differs")
@@ -252,7 +264,7 @@ def report(output):
         raise ValueError("Schedule not verified")
     if completed["last"]["step"] > 48067:
         if not checked or "flow" not in checked:
-            raise ValueError("No A100 validation for the new work")
+            raise ValueError("No GPU validation for the new work")
         a100_recovery.verify_history(
             read(root / "colab-main-0-paper-48067.json"),
             completed,

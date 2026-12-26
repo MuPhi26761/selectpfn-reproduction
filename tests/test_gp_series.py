@@ -107,3 +107,21 @@ def test_avoid_installing_without_new_data(tmp_path):
     with pytest.raises(ValueError, match="No new export"):
         verify([], tmp_path / "absent")
     assert not (tmp_path / "absent").exists()
+
+
+@pytest.mark.parametrize(
+    "name,precision",
+    [("NVIDIA L4", "bf16"), ("Tesla T4", "fp16"), ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "bf16")],
+)
+def test_alternative_gpu_continuity(name, precision):
+    before = snap(24980)
+    after = snap(25000, before)
+    step = after["runs"]["gp"]["states"]["latest.pt"]["history"][-1]
+    step.update(hardware=name, precision=precision)
+    x = log(24980)
+    y = x + log(24981, 25000)
+    proof = check_change(before, after, x, y)
+    assert (proof["hardware"], proof["precision"]) == (name, precision)
+    step["precision"] = "fp32"
+    with pytest.raises(ValueError):
+        check_change(before, after, x, y)

@@ -34,7 +34,18 @@ STRESS = (53936, 58838, 53915, 59281)
 SPLIT = 380_000
 UNSPLIT = 520_000
 REFERENCE = "auto"
+T4_CANDIDATES = ("auto", "cache", "efficient_short", "native_ln", "wide", "no_slice")
 CANDIDATES = ("auto", "flash", "efficient_short", "native_ln", "wide", "no_slice", "compiled_mlp")
+L4_CANDIDATES = (
+    "auto",
+    "cache",
+    "flash",
+    "efficient_short",
+    "native_ln",
+    "wide",
+    "no_slice",
+    "compiled_mlp",
+)
 THRESHOLDS = dict(selection=0.001, prediction=0.005, rel_grad=0.025, rel_update=0.05, mask_changes=0)
 ORIGINAL_SDPA = F.scaled_dot_product_attention
 COMPILED = None
@@ -54,7 +65,7 @@ def write_json(path, value):
 def as_variant(name):
     flags = frozenset(name.split("+"))
     if (
-        not flags.issubset(CANDIDATES)
+        not flags.issubset(L4_CANDIDATES)
         or len(flags) != len(name.split("+"))
         or {"flash", "efficient_short"} <= flags
     ):
@@ -62,8 +73,42 @@ def as_variant(name):
     return flags
 
 
-def micro_limit(name):
+def micro_limit(name, target="A100"):
+    if target == "T4":
+        return 225000 if "wide" in as_variant(name) else 147000
     return UNSPLIT if "wide" in as_variant(name) else SPLIT
+
+
+def activation_limits(name, gates, target="A100"):
+    """Keep most selection activations on L4. Very large tables still recompute blocks."""
+    checkpoint, offload = gates
+    if "cache" in as_variant(name):
+        checkpoint = min(offload, max(checkpoint, 226000 if target == "T4" else 388000))
+    return checkpoint, offload
+
+
+def accelerator(name):
+    if "RTX PRO 6000" in name.upper():
+        return "G4"
+    for gpu in ("A100", "L4", "T4"):
+        if gpu in name.split() or (gpu == "A100" and "A100-" in name):
+            return gpu
+    raise RuntimeError(f"Unvalidated GPU: {name}")
+
+
+def require_gpu(target, info):
+    if accelerator(info["name"]) != target:
+        raise RuntimeError(f"Expected {target}, got {info['name']}")
+    if target == "T4":
+        if info["capability"] != [7, 5] or info["memory_gb"] < 14:
+            raise RuntimeError("Unexpected T4 device or memory capacity")
+        return
+    if info["capability"][0] < 8:
+        raise RuntimeError(f"Expected {target} with native BF16")
+    if target == "G4" and (info["capability"][0] < 10 or info["memory_gb"] < 20):
+        raise RuntimeError("Unexpected G4 device or memory capacity")
+    if target == "L4" and (info["capability"] != [8, 9] or info["memory_gb"] < 22):
+        raise RuntimeError("Unexpected L4 device or memory capacity")
 
 
 def _mlp_fn(x, w, b, a, ab, z, zb):
@@ -181,10 +226,12 @@ def one_update(net, opt, scaler, dev, cfg, case, variant, capture=False):
         return torch.from_numpy(value).to(dev, non_blocking=True)
 
     dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
+    if scaler.is_enabled():
+        dtype = torch.float16
     lr = train.schedule(cfg, step)
     for group in opt.param_groups:
         group["lr"] = lr
-    num = min(b, max(1, micro_limit(variant) // (rows * p)))
+    num = min(b, max(1, micro_limit(variant, net.benchmark_gpu) // (rows * p)))
     tape = []
     old = train.sample_torch
     if capture:
@@ -225,7 +272,9 @@ def one_update(net, opt, scaler, dev, cfg, case, variant, capture=False):
     data = torch.cat([p.detach().flatten() for p in net.parameters()])
     if not torch.isfinite(grads).all() or not torch.isfinite(data).all():
         raise ValueError("Nonfinite weights or gradients")
-    return record, (torch.cat(tape).cpu(), grads.cpu(), data.cpu())
+    # A loss-scale retry reuses the same tasks. Only the successful attempt
+    # contributes to the optimizer and its last b masks enter the comparison.
+    return record, (torch.cat(tape)[-b:].cpu(), grads.cpu(), data.cpu())
 
 
 def compare(test, ref):
@@ -258,9 +307,13 @@ def summary(diffs):
 
 def make_components(state, dev, name, gates):
     net = configure(train.init_net(state["config"]), name).to(dev)
-    net.checkpoint_cells, net.offload_cells = gates
+    target = accelerator(torch.cuda.get_device_name(dev)) if dev.type == "cuda" else "cpu"
+    net.benchmark_gpu = target
+    net.checkpoint_cells, net.offload_cells = activation_limits(name, gates, target)
     opt = train.create_optimizer(net, dev)
-    scaler = torch.amp.GradScaler(dev.type, enabled=False)
+    scaler = torch.amp.GradScaler(dev.type, enabled=target == "T4")
+    if scaler.is_enabled():
+        scaler.load_state_dict(state["scaler"])
     return net, opt, scaler
 
 
@@ -278,6 +331,8 @@ def isolated_checks(state, dev, name, gates, cases):
     with attention(name) as ops:
         for case in cases:
             reset(state, net, opt)
+            if scaler.is_enabled():
+                scaler.load_state_dict(state["scaler"])
             row, (mask, grad, weight) = one_update(net, opt, scaler, dev, state["config"], case, name, True)
             out.append((row, (mask, grad, weight - initial)))
     return out, dict(ops)
@@ -328,8 +383,9 @@ def measured(state, dev, name, gates, panel, round_id, deadline):
 
 
 def cuda_info():
+    name = torch.cuda.get_device_name(0)
     return dict(
-        name=torch.cuda.get_device_name(0),
+        name=name,
         capability=list(torch.cuda.get_device_capability(0)),
         memory_gb=torch.cuda.get_device_properties(0).total_memory / 1e9,
         torch=str(torch.__version__),
@@ -337,7 +393,7 @@ def cuda_info():
         flash_enabled=torch.backends.cuda.flash_sdp_enabled(),
         efficient_enabled=torch.backends.cuda.mem_efficient_sdp_enabled(),
         cudnn_enabled=torch.backends.cuda.cudnn_sdp_enabled(),
-        precision="bf16",
+        precision="fp16" if accelerator(name) == "T4" else "bf16",
         tf32=torch.backends.cuda.matmul.allow_tf32,
     )
 
@@ -383,6 +439,7 @@ def run_trials(state, dev, gates, info, target, seconds=850, workers=5, verify_c
     begin = time.monotonic()
     deadline = begin + seconds
     cfg = state["config"]
+    device = "cpu" if verify_cpu else accelerator(info["name"])
     if verify_cpu:
         ids = [0, 1, 2, 3]
         samples = [0, 1, 2]
@@ -393,7 +450,9 @@ def run_trials(state, dev, gates, info, target, seconds=850, workers=5, verify_c
         ids = list(PHASE2 + PHASE3 + STRESS)
         samples = list(PHASE2 + PHASE3)
         probes = [48067, 48072, 48073, 53337, 53341, 53342, 69504, 69506, *STRESS]
-        candidates = list(CANDIDATES)
+        candidates = list(
+            T4_CANDIDATES if device == "T4" else L4_CANDIDATES if info["memory_gb"] < 37 else CANDIDATES
+        )
     print(
         "Preparing",
         len(ids),
@@ -434,7 +493,10 @@ def run_trials(state, dev, gates, info, target, seconds=850, workers=5, verify_c
 
     def check(name, reference):
         started = time.monotonic()
-        item = report["variants"][name] = dict(micro_cells=micro_limit(name))
+        item = report["variants"][name] = dict(
+            micro_cells=micro_limit(name, device),
+            activation_limits=list(activation_limits(name, gates, device)),
+        )
         try:
             clean_cuda(dev)
             trials, counts = isolated_checks(state, dev, name, gates, probe_cases)
@@ -565,13 +627,12 @@ def main():
     args = parser.parse_args()
     if file_sha(args.checkpoint) != args.expected or not args.report.name.endswith(".json"):
         raise ValueError("Verify benchmark inputs")
-    if not (60 <= args.seconds <= 900 and 0 <= args.workers <= 10):
+    if not (60 <= args.seconds <= 2220 and 0 <= args.workers <= 10):
         raise ValueError("Invalid time limit or worker count")
     from colab_segment import memory_gates
 
     info = cuda_info()
-    if "A100" not in info["name"] or info["capability"][0] < 8:
-        raise RuntimeError("The requested A100 was not assigned")
+    require_gpu(os.getenv("SELECTPFN_GPU", "A100"), info)
     print(info, flush=True)
     state = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     gates = memory_gates(128, 6, info["memory_gb"])

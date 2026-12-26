@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 from scripts.check_studies import checksum, restore
-from scripts.gp_colab_bridge import CELLS, FIRST, REL, ROOT, TASKS, keep
+from scripts.gp_colab_bridge import CELLS, FIRST, REL, ROOT, TASKS, gpu_family, keep
 
 KIT = ROOT / "output/colab/compact/SelectPFN-GP-compact-4738.zip"
 SOURCE = "f6cea8ff9562a636ddc5579b2acf36470b6b2a018c6dcc0d66c592f919206054"
@@ -66,8 +66,11 @@ def check_change(previous, current, old_log, new_log):
     if len(after) != len(before) + 1 or after[:-1] != before:
         raise ValueError("Expected one uninterrupted Colab segment per export")
     extra = after[-1]
-    expected = dict(device="cuda", precision="bf16", first_step=start + 1, micro_cells=30000)
-    if "A100" not in extra["hardware"] or any(extra.get(k) != v for k, v in expected.items()):
+    gpu = gpu_family(extra["hardware"])
+    expected = dict(
+        device="cuda", precision="fp16" if gpu == "T4" else "bf16", first_step=start + 1, micro_cells=30000
+    )
+    if any(extra.get(k) != v for k, v in expected.items()):
         raise ValueError("Different GPU, precision, starting step or microbatch")
     suffix = [json.loads(line)["step"] for line in new_log[len(old_log) :].splitlines()]
     steps = {start + 1, stop, *range(100 * (start // 100 + 1), stop, 100)}

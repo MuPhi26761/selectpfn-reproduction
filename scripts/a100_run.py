@@ -1,4 +1,4 @@
-"""A100 production gate and disposable end-to-end comparison. All filenames are local."""
+"""Colab production gate and disposable end-to-end comparison. All filenames are local."""
 
 from __future__ import annotations
 
@@ -30,9 +30,10 @@ SOURCE = "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e"
 ARCHIVE = "dc2669a6be721216af723500e1999a83ef663fd9993111ef51fb705988a54393"
 START = 48067
 REL = Path("paper/checkpoints/main-0")
-PROBE = "SelectPFN-A100-paired-48067.json"
-FINAL = "SelectPFN-A100-validation-48067.json"
-TRACE = "SelectPFN-A100-flow-48067.json"
+GPU = os.environ.get("SELECTPFN_GPU", "A100")
+PROBE = f"SelectPFN-{GPU}-paired-48067.json"
+FINAL = f"SelectPFN-{GPU}-validation-48067.json"
+TRACE = f"SelectPFN-{GPU}-flow-48067.json"
 
 
 def read(p):
@@ -113,7 +114,7 @@ def prefetched_batches(cfg, start, end, workers):
 
 @contextlib.contextmanager
 def training_mode(variant, folder, info, workers, production, prefetch=2):
-    gates = colab_segment.memory_gates(128, 6, info["memory_gb"])
+    gates = bench.activation_limits(variant, colab_segment.memory_gates(128, 6, info["memory_gb"]), GPU)
     orig = {
         k: getattr(train, k) for k in ("init_net", "record", "batches", "update_batch", "write_checkpoint")
     }
@@ -153,9 +154,9 @@ def segment(folder, variant, workers, minutes, stop_at, production, info, prefet
             cfg,
             folder,
             device="cuda",
-            precision="bf16",
+            precision=info["precision"],
             workers=workers,
-            micro_cells=bench.micro_limit(variant),
+            micro_cells=bench.micro_limit(variant, GPU),
             checkpoint_cells=gates[0],
             save_every=250,
             log_every=50 if production else 8,
@@ -172,7 +173,7 @@ def trial(work, variant, workers, info, stop_at, prefetch):
         bench.clean_cuda(torch.device("cuda"))
         torch.cuda.reset_peak_memory_stats()
         begin = time.monotonic()
-        segment(folder, variant, workers, 4, stop_at, False, info, prefetch)
+        segment(folder, variant, workers, 6, stop_at, False, info, prefetch)
         seconds = time.monotonic() - begin
         log = [json.loads(x) for x in (folder / "training.jsonl").read_text().splitlines()]
         prof = [json.loads(x) for x in (folder / "performance.jsonl").read_text().splitlines()]
@@ -208,6 +209,8 @@ def choose_flow(trials):
     base = grouped[("auto", 5, 2)]
     if len(base) != 2:
         raise ValueError("Need two independent control trials")
+    if not all(t["pass"] for t in base):
+        raise ValueError("Control failed validation or exceeded the memory limit")
     accepted = []
     for key, results in grouped.items():
         if len(results) != len(base) or not all(v["pass"] for v in results):
@@ -318,8 +321,7 @@ def main():
         archive(a.work, a.out)
         return
     info = bench.cuda_info()
-    if "A100" not in info["name"]:
-        raise RuntimeError("A100 required")
+    bench.require_gpu(GPU, info)
     if a.mode == "flow":
         flow(a.work, a.out, info)
         return
