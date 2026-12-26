@@ -377,6 +377,22 @@ The [tree query check](output/verification/tree_queries.json) repeats small BART
 
 For a matched reanalysis of the GP baselines, `python scripts/gp_controls.py` reads the case-level GP files, independently verifies all seven non-neural Table 7 estimates from the primary comparison and writes [paired uncertainty intervals](output/verification/gp_controls.csv). The optional `python scripts/gp_ard_sensitivity.py` and `python scripts/dart_sensitivity.py` repeat the fits under alternative optimization and tree-count settings. They retain the same 2,000 GP problems and separate their outputs under `results/sensitivity`.
 
+## Evaluate the original batch schedule
+
+In a working directory with the downloaded training states, `python -m scripts.final_panel --step 48067` verifies the nine intermediate evaluations without running inference. The 4,998 initial records include 720 main cases. The 7,200-case main grid incorporates these 720 cases, so this snapshot has 11,478 model evaluations. The same dataset can occur in several studies.
+
+The final evaluation requires the verified A100 trials and the original 80,000-update checkpoint. After importing that checkpoint, keep the same MLX BF16 evaluator, 64 prediction draws, packing and case identifiers as the previous checkpoints. The following commands apply only to the local experiment directory with its data and weights.
+
+```bash
+python -m scripts.fast_eval --checkpoint runs/colab/main-0-paper-80000/paper/checkpoints/main-0/latest.pt \
+  --root runs/trajectory/step-80000/results --study recommended --panel balanced \
+  --precision bf16 --device mlx --packed --draws 64 --max-cells 60000 --minutes 125
+python -m scripts.final_panel --extend 90
+python -m scripts.final_panel --freeze
+```
+
+Repeat time-limited commands as needed. Extension starts with the main grid and preserves each original observation. Freezing requires all 7,200 main cases and the initial panel for the other eight studies. A partially extended study contributes only its complete initial panel until all additional replicates are present. The command prints the local study identifier for `scripts.refresh --export`. Intermediate training states and the reduced-batch continuation cannot populate this report.
+
 ## Transfer several models to Colab
 
 For the additional mixed-batch main run, use [SelectPFN_Continue.ipynb](output/colab/SelectPFN_Continue.ipynb). Preview the schedule on CPU. To start at the exact 48,067-update state, use `output/colab/recover-main-0-paper-48067.zip` and leave the digest field blank. Its expected hash is embedded in the notebook. To restore a newer segment instead, supply `output/checkpoints/SelectPFN-continuation.zip` with the SHA-256 from the [transfer log](output/verification/continuation-transfer.json). Do not spend units when a balance or rate is unavailable. The elapsed-time check includes the current kernel’s elapsed setup time and the number of minutes already connected before running its first cell. Retain complete exports and verify their digests before disconnecting. This model is deliberately incompatible with the ordinary `paper`, `compact` and `budget` profiles.
