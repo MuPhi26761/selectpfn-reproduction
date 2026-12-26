@@ -1,0 +1,262 @@
+{
+  "role": "Finite examples for the mathematical arguments, excluded from the experimental comparison.",
+  "finite": {
+    "observed_datasets": 1536,
+    "latent_states": 16,
+    "restricted_predictions": 69632,
+    "conditional_error": 5.551115123125783e-17,
+    "posterior_mixture_error": 1.6653345369377348e-16,
+    "selection_log_loss": 0.6356531488959204,
+    "entropy_floor": 0.5359609235086946,
+    "expected_kl": 0.09969222538722827,
+    "log_loss_identity_residual": 2.4980018054066022e-15,
+    "bayes_risk": 0.270624,
+    "forecast_risk": 0.4028746666666666,
+    "regret": 0.1322506666666666,
+    "regret_identity_residual": 2.7755575615628914e-17,
+    "twice_margin_restricted_mae": 0.17544048939433976,
+    "twice_mae": 0.36696699975539027,
+    "sqrt_twice_kl": 0.44652486019756676,
+    "disagreement_probability": 0.4136676666666659
+  },
+  "interleaving": {
+    "permutations": 720,
+    "pair_swaps": 8,
+    "checked": 5760,
+    "exact": 5760,
+    "conditional_sign_experiments": {
+      "0.1": {
+        "fdr": 0.06252974201044054,
+        "power": 0.1875,
+        "sign_vectors": 1024
+      },
+      "0.2": {
+        "fdr": 0.15925700704175208,
+        "power": 0.7151692708333333,
+        "sign_vectors": 1024
+      }
+    }
+  },
+  "detection": [
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 4.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 7.963029106348227,
+      "first_integer_crossing": 8,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 8.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 15.999328962183846,
+      "first_integer_crossing": 16,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 16.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 31.999999774929638,
+      "first_integer_crossing": 32,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 32.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 63.99999999999997,
+      "first_integer_crossing": 64,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 64.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 128.0,
+      "first_integer_crossing": 128,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 1.0,
+      "log_inverse_mass": 128.0,
+      "efficiency": 1.0,
+      "continuous_crossing": 256.0,
+      "first_integer_crossing": 256,
+      "integer_ratio": 2.0,
+      "limiting_ratio": 2.0
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 4.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 10.617372141797636,
+      "first_integer_crossing": 11,
+      "integer_ratio": 2.75,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 8.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 21.332438616245128,
+      "first_integer_crossing": 22,
+      "integer_ratio": 2.75,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 16.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 42.66666636657285,
+      "first_integer_crossing": 43,
+      "integer_ratio": 2.6875,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 32.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 85.3333333333333,
+      "first_integer_crossing": 86,
+      "integer_ratio": 2.6875,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 64.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 170.66666666666666,
+      "first_integer_crossing": 171,
+      "integer_ratio": 2.671875,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 0.5,
+      "log_inverse_mass": 128.0,
+      "efficiency": 0.75,
+      "continuous_crossing": 341.3333333333333,
+      "first_integer_crossing": 342,
+      "integer_ratio": 2.671875,
+      "limiting_ratio": 2.6666666666666665
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 4.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 18.201209385938803,
+      "first_integer_crossing": 19,
+      "integer_ratio": 4.75,
+      "limiting_ratio": 4.571428571428571
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 8.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 36.569894770705936,
+      "first_integer_crossing": 37,
+      "integer_ratio": 4.625,
+      "limiting_ratio": 4.571428571428571
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 16.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 73.1428566284106,
+      "first_integer_crossing": 74,
+      "integer_ratio": 4.625,
+      "limiting_ratio": 4.571428571428571
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 32.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 146.28571428571422,
+      "first_integer_crossing": 147,
+      "integer_ratio": 4.59375,
+      "limiting_ratio": 4.571428571428571
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 64.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 292.57142857142856,
+      "first_integer_crossing": 293,
+      "integer_ratio": 4.578125,
+      "limiting_ratio": 4.571428571428571
+    },
+    {
+      "slope": 1.75,
+      "log_inverse_mass": 128.0,
+      "efficiency": 0.4375,
+      "continuous_crossing": 585.1428571428571,
+      "first_integer_crossing": 586,
+      "integer_ratio": 4.578125,
+      "limiting_ratio": 4.571428571428571
+    }
+  ],
+  "nontransfer": [
+    {
+      "n": 25,
+      "radius": 0.3588245155988203,
+      "prior_disagreement": 0.08703986907760361,
+      "fixed_truth_disagreement": 0.9272063939363671,
+      "average_kl": 0.1979207379568693,
+      "upper_bound": 0.2004167050342435
+    },
+    {
+      "n": 100,
+      "radius": 0.21459660262893474,
+      "prior_disagreement": 0.05191915946221307,
+      "fixed_truth_disagreement": 0.9681243106931972,
+      "average_kl": 0.11954828261844003,
+      "upper_bound": 0.11954828261847258
+    },
+    {
+      "n": 400,
+      "radius": 0.12238734153404082,
+      "prior_disagreement": 0.029613814357006524,
+      "fixed_truth_disagreement": 0.9856247375753564,
+      "average_kl": 0.06818832748513624,
+      "upper_bound": 0.06818832748513627
+    },
+    {
+      "n": 1600,
+      "radius": 0.06790507578703098,
+      "prior_disagreement": 0.016431025098068763,
+      "fixed_truth_disagreement": 0.9933964592043101,
+      "average_kl": 0.03783383345342409,
+      "upper_bound": 0.037833833453424164
+    },
+    {
+      "n": 6400,
+      "radius": 0.037005179682519956,
+      "prior_disagreement": 0.008954169485283353,
+      "fixed_truth_disagreement": 0.9969277449010432,
+      "average_kl": 0.020617737176955524,
+      "upper_bound": 0.020617737176955617
+    },
+    {
+      "n": 25600,
+      "radius": 0.01991225638432628,
+      "prior_disagreement": 0.004818183077230392,
+      "fixed_truth_disagreement": 0.9985572596623031,
+      "average_kl": 0.011094276528946866,
+      "upper_bound": 0.011094276528946881
+    },
+    {
+      "n": 102400,
+      "radius": 0.010614260193206925,
+      "prior_disagreement": 0.0025683402281095336,
+      "fixed_truth_disagreement": 0.9993176221794282,
+      "average_kl": 0.005913821922981858,
+      "upper_bound": 0.00591382192298194
+    }
+  ]
+}

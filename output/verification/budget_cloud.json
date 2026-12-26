@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "84cdc7f6d1e00bb8f33362c45b23ede78a10e26a594ea4d5c87935c79617c708",
+  "model": "f56fb85d60afda807ce44bd5896824ab10773a8ea60a3b68741d142f683efc25",
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "train_precision": "fp16",
+  "precision": "fp32",
+  "last": {
+    "step": 4000,
+    "tasks": 24332,
+    "cells": 110467899,
+    "seconds": 499.9144702559988,
+    "selection_bce": 0.1770213395357132,
+    "prediction_nll": 1.2059372663497925,
+    "lr": 4.81713537558992e-11,
+    "seconds_per_step": 0.12497861756399971
+  },
+  "results": {
+    "results/calibration/main-0.jsonl": "8316169df008b26008ad690c8a5a94cd47b21c7257e02c852159d15e001de3f8",
+    "results/calibration/main-0.meta.json": "2deca2768cba9de452b45125724c5d115464c6cad7fdbbd151400fd3e65a1bc6",
+    "results/known/main-0.jsonl": "6dc40afcc276d194855d34c6dfaeaff80bd4f92e16066a14022dfb84f0f1ae19",
+    "results/known/main-0.meta.json": "079133eeae2d7bbbd84b6509be326bb5c3625a3704a299b839c468cbc0163f5f",
+    "results/low/main-0.jsonl": "88efe8ef7915872afb0c040bf35e574193c22e61b2dc25b0a8f1b0200c6d93d7",
+    "results/low/main-0.meta.json": "e91ff79ae801c03b9f67db704930223ead64e90e971a33fb9383109235d07b1b",
+    "results/main/main-0.jsonl": "acf860996fd478f661d89657dd864bc4c10fdcced372652fbaa49a26ff0f7bf9",
+    "results/main/main-0.meta.json": "56d87db72652f9925b97c3add8737e555e1ad8d3fb93fed01eedb96057754087",
+    "results/prediction/main-0.jsonl": "f55f2901ed24b13c36b726f3e2b0ebba40c24d7a55ac88ec2d497142b0f64e93",
+    "results/prediction/main-0.meta.json": "5417f9af2bcda49e824313685db0405a2f4563206e6601b11b36d2a2ce8837d8",
+    "results/response/main-0.jsonl": "eb6e1758c6ac50a2eca6f0b41a4122c0a0f00ce16e1af87e7d0fe3143b2ada41",
+    "results/response/main-0.meta.json": "6320ba21fe487d5d6743963ce4c3b787f5ae75b03bc57b4ffa9247cd0b00af06",
+    "results/support/main-0.jsonl": "53b0385e572cf62ca67fd7660f71beaeb26d66dfa2c1a393e185aa90868881f6",
+    "results/support/main-0.meta.json": "ed8aa1dcb8d60c47fbe7e52aee0257adc69d41a2e47c1189a8115a646c656f9c",
+    "results/support_predict/main-0.jsonl": "18cee1556504efe820af42719889b8895faa2fc5dd0d94be53ee45a84b084227",
+    "results/support_predict/main-0.meta.json": "65d3379ebbce691616691b434172b850cbff4441a9445ccecb2670a755333dff",
+    "results/sweep/main-0.jsonl": "7a8ca13d08672c9728df7903f2084558b60fe04c09334c895b64123a1b42a25c",
+    "results/sweep/main-0.meta.json": "d8286a7cbdf49995cc8ceeaa76eb9000ae2353bfccdfda46c88ca49d236a0f56"
+  },
+  "training_sha256": "bba3e0be0d47e7ad167b90ff8acbf45c2725d663af1cab7183b966771a652ea6"
+}

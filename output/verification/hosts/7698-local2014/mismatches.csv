@@ -1,0 +1,3 @@
+study,method,case,issue,local,colab,test_local,test_colab
+knockoff,rf,knockoff/L20/300/200/0.5/5/3/exact,fingerprint,fe3257be8dcc7130f2f2514e,b6f699473cf153388124d8b6,,
+knockoff,rf,knockoff/L20/300/200/0.5/5/3/second,fingerprint,fe3257be8dcc7130f2f2514e,b6f699473cf153388124d8b6,,

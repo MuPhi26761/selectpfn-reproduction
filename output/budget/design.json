@@ -1,0 +1,27 @@
+{
+  "profiles": {
+    "paper": {
+      "updates": 1040000,
+      "tasks": 148241791,
+      "cells": 364069905677
+    },
+    "budget": {
+      "updates": 52000,
+      "tasks": 346651,
+      "cells": 1377802804
+    },
+    "short": {
+      "updates": 52000,
+      "tasks": 129620,
+      "cells": 310487761
+    }
+  },
+  "evaluation_jobs": 44,
+  "cases": {
+    "core": 7020,
+    "balanced": 28936,
+    "paper": 226760
+  },
+  "counting": "Model evaluation records, with repeated settings across models. Controls are separate. Predictions use 64 subset draws.",
+  "cells": "A single task can exceed its target. Totals use the exact step-indexed shape stream, with both knockoff columns."
+}

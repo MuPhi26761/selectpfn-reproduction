@@ -1,0 +1,54 @@
+[
+  {
+    "method": "lasso",
+    "construction": "exact",
+    "key": "knockoff/A/300/100/0.5/1/161/exact",
+    "active": 5,
+    "threshold": 0.044881813274129025,
+    "selected": 10,
+    "true_discoveries": 3,
+    "false_discoveries": 7,
+    "negative_tail": 0,
+    "fdp": 0.7,
+    "power": 0.6
+  },
+  {
+    "method": "lasso",
+    "construction": "second",
+    "key": "knockoff/A/300/200/0.5/1/38/second",
+    "active": 5,
+    "threshold": 1.2383609005203706,
+    "selected": 10,
+    "true_discoveries": 4,
+    "false_discoveries": 6,
+    "negative_tail": 0,
+    "fdp": 0.6,
+    "power": 0.8
+  },
+  {
+    "method": "rf",
+    "construction": "exact",
+    "key": "knockoff/B/300/100/0.5/1/197/exact",
+    "active": 5,
+    "threshold": 0.007262156269697603,
+    "selected": 10,
+    "true_discoveries": 4,
+    "false_discoveries": 6,
+    "negative_tail": 0,
+    "fdp": 0.6,
+    "power": 0.8
+  },
+  {
+    "method": "rf",
+    "construction": "second",
+    "key": "knockoff/A/300/100/0.5/1/119/second",
+    "active": 5,
+    "threshold": 0.004422912918472449,
+    "selected": 10,
+    "true_discoveries": 4,
+    "false_discoveries": 6,
+    "negative_tail": 0,
+    "fdp": 0.6,
+    "power": 0.8
+  }
+]

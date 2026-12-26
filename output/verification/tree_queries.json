@@ -1,0 +1,86 @@
+[
+  {
+    "method": "bart",
+    "p": 20,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "13387357860955679484",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  },
+  {
+    "method": "dart",
+    "p": 20,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "18052655131149740512",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  },
+  {
+    "method": "bart",
+    "p": 100,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "775800514114900258",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  },
+  {
+    "method": "dart",
+    "p": 100,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "17410833687026608104",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  },
+  {
+    "method": "bart",
+    "p": 500,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "10494327487185663677",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  },
+  {
+    "method": "dart",
+    "p": 500,
+    "queries": [
+      0,
+      8
+    ],
+    "seed": "6122506732267463477",
+    "equal_fields": [
+      "ranking",
+      "selected",
+      "posterior_usage"
+    ]
+  }
+]

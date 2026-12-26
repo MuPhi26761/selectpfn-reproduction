@@ -1,0 +1,58 @@
+{
+  "sha256": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+  "step": 36662,
+  "checked_report": true,
+  "summary": {
+    "group": "all",
+    "datasets": 350,
+    "held_out": 83800,
+    "selected": 1.7514285714285713,
+    "nulls": 0.05714285714285714,
+    "null_share": 0.035,
+    "pooled_share": 0.03262642740619902,
+    "total_selected": 613,
+    "total_nulls": 20,
+    "no_selection": 86,
+    "any_null": 17,
+    "tab_ratio": 1.2410521509364507,
+    "mpm_ratio": 1.29696965301994,
+    "bma_better": 60,
+    "averaged_better": 273,
+    "bma": 0.6820501888249999,
+    "tab": 0.6285293604663836,
+    "mpm": 0.7125890956072775
+  },
+  "intervals": {
+    "null_share": {
+      "estimate": 0.035,
+      "lo": 0.017857142857142856,
+      "hi": 0.053815476190476164
+    },
+    "tab_ratio": {
+      "estimate": 1.2410521509364507,
+      "lo": 1.1964934349514318,
+      "hi": 1.287125130637657
+    },
+    "mpm_ratio": {
+      "estimate": 1.29696965301994,
+      "lo": 1.2491440159621954,
+      "hi": 1.3473640747059639
+    },
+    "bma_mpm": {
+      "estimate": 0.9568860366522164,
+      "lo": 0.947146425353618,
+      "hi": 0.9659759658926169
+    }
+  },
+  "permuted_columns": 36314,
+  "draws": 22400,
+  "training_matches": 350,
+  "model_test_matches": 350,
+  "reference_test_matches": 232,
+  "original_missing": 118,
+  "reference_retested": 118,
+  "reference_exact": 118,
+  "max_absolute_difference": 0.0,
+  "tecator_log_fraction": 0.6770341351577939,
+  "tecator_excluded_ratio": 1.0847745187776494
+}

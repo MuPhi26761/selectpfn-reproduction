@@ -1,0 +1,136 @@
+{
+  "excluded": 22,
+  "explained": 22,
+  "distinct": [
+    {
+      "key": "knockoff/L20/300/200/0.5/5/3",
+      "split": "train",
+      "seed": "13876690933314092174",
+      "local": "fe3257be8dcc7130f2f2514e",
+      "remote": "b6f699473cf153388124d8b6",
+      "entries": 60320,
+      "largest_rounded_change": 1.000000082740371e-10,
+      "changes": [
+        {
+          "distance": 0.0,
+          "field": "y",
+          "position": [
+            139
+          ],
+          "offset": 60139,
+          "before": 3.5618954618,
+          "after": 3.5618954617
+        }
+      ]
+    },
+    {
+      "key": "simulation/A/100/200/0.5/1/23",
+      "split": "train",
+      "seed": "7318868584862278727",
+      "local": "f0fb55595618c4fb52583f8f",
+      "remote": "22e87a5706328d7cd2342d0b",
+      "entries": 20105,
+      "largest_rounded_change": 1.000017846308765e-10,
+      "changes": [
+        {
+          "distance": 3.0517578125e-15,
+          "field": "y",
+          "position": [
+            27
+          ],
+          "offset": 20027,
+          "before": 19.0127345375,
+          "after": 19.0127345376
+        }
+      ]
+    },
+    {
+      "key": "simulation/A/100/500/0.5/5/27",
+      "split": "train",
+      "seed": "182785361850115322",
+      "local": "121e8e19f6c0cdd17e49a8aa",
+      "remote": "72dc445deb14c117f99b18de",
+      "entries": 50105,
+      "largest_rounded_change": 1.000000082740371e-10,
+      "changes": [
+        {
+          "distance": 0.0,
+          "field": "X",
+          "position": [
+            94,
+            293
+          ],
+          "offset": 47293,
+          "before": 0.9400082116,
+          "after": 0.9400082115
+        }
+      ]
+    },
+    {
+      "key": "simulation/A/300/200/0/1/15",
+      "split": "train",
+      "seed": "11670898674145553201",
+      "local": "3e54f1e89fa39032b6147d34",
+      "remote": "a1fdf3c8bfb55f9bf069a77d",
+      "entries": 60305,
+      "largest_rounded_change": 9.999999439624929e-11,
+      "changes": [
+        {
+          "distance": 2.384185791015625e-17,
+          "field": "X",
+          "position": [
+            160,
+            163
+          ],
+          "offset": 32163,
+          "before": 0.1042274966,
+          "after": 0.1042274965
+        }
+      ]
+    },
+    {
+      "key": "simulation/A/300/200/0/5/11",
+      "split": "train",
+      "seed": "16119495935200484654",
+      "local": "0d9d59c17cddb5b552d9c211",
+      "remote": "b322f42c69083e9916f94209",
+      "entries": 60305,
+      "largest_rounded_change": 9.99982319171977e-11,
+      "changes": [
+        {
+          "distance": 9.1552734375e-15,
+          "field": "y",
+          "position": [
+            28
+          ],
+          "offset": 60028,
+          "before": 20.2538724165,
+          "after": 20.2538724164
+        }
+      ]
+    },
+    {
+      "key": "simulation/A/300/200/0/5/16",
+      "split": "train",
+      "seed": "4356524190006905508",
+      "local": "54adbfcc956f88d980dc9770",
+      "remote": "4a31d6d256233023d17d8aa4",
+      "entries": 60305,
+      "largest_rounded_change": 9.999999786569624e-11,
+      "changes": [
+        {
+          "distance": 5.960464477539063e-18,
+          "field": "X",
+          "position": [
+            168,
+            191
+          ],
+          "offset": 33791,
+          "before": 0.0178995595,
+          "after": 0.0178995594
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

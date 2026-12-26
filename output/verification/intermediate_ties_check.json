@@ -1,0 +1,6 @@
+{
+  "examples": 917,
+  "consistent_orderings": 9370,
+  "bins_checked": 12671,
+  "max_absolute_error": 0.0
+}

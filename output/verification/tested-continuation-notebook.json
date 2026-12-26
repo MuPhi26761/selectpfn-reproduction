@@ -1,0 +1,14 @@
+{
+  "sha256": "13e7c730d249ac67c91e761d73e899602f72a442cc43c6e267f3e021eb932167",
+  "payload_sha256": "051b19d77551b5437443b2cc2a01ee3ae124b2692ed8f64054b84d9c4587d007",
+  "kit_sha256": "09847c4664c13fd6f0fb9691955c23ea605372d90cd5d15b95046fdbb65436cd",
+  "device": "local CPU",
+  "sha_after_first": "bdc332a65aff38ca7958e2137027dc825d83fdc7d38bf262d8d3ac7554e7145b",
+  "sha_after_second": "02aeb5bcf8658c3b3fb8ec4a9ec4516431b572c462fd7421d5afecf2a2ff4f44",
+  "first_step": 48068,
+  "second_step": 48069,
+  "preview": true,
+  "allowance_checks": 3,
+  "optimizer_continuation": true,
+  "updates_discarded": true
+}

@@ -1,0 +1,210 @@
+{
+  "counters": {
+    "paired_training_checks": 57082,
+    "selections_recomputed": 43111,
+    "legacy_individual_flags_recovered": 1728,
+    "grids_audited": 34,
+    "complete_grids": 18,
+    "records": 209521,
+    "verified_training_rounding": 1,
+    "legacy_test_fingerprints_absent": 10888,
+    "test_fingerprints_present": 248,
+    "thresholds_recomputed": 18864
+  },
+  "unique_benchmark_datasets": 21099,
+  "files": [
+    {
+      "file": "main/dc.jsonl",
+      "records": 7200,
+      "sha256": "ffecc0e908ecc127b7af4d6ec8f1a5ad8f68d35e3720cde17024c2bc20306aa9"
+    },
+    {
+      "file": "main/enet.jsonl",
+      "records": 3843,
+      "sha256": "6150147aa68c5675e9bcfca331d7231b63cc997117829673aa89474233bff129"
+    },
+    {
+      "file": "main/group.jsonl",
+      "records": 7200,
+      "sha256": "b1ff2fdef39d3a531a2d71306986e7727746f057485d5f70298d5e145a6775b1"
+    },
+    {
+      "file": "main/hsic.jsonl",
+      "records": 7200,
+      "sha256": "ccc95783411fd0dbae79d91ce4d215572d93be5f050433174708fc6d5f8ebf58"
+    },
+    {
+      "file": "main/lasso.jsonl",
+      "records": 3843,
+      "sha256": "0f9e8485ee39800e489e47a1427f14004d03a81af769ad2671f7ec18490115da"
+    },
+    {
+      "file": "main/mcp.jsonl",
+      "records": 3843,
+      "sha256": "4de97fa94f82cc69f85859440bdde0281446b32c7e11ea431bcdc2c491790485"
+    },
+    {
+      "file": "main/scad.jsonl",
+      "records": 3843,
+      "sha256": "79b89c4b8b2a6502bd96fb1d340823be236de25dbbf0ed8374419952c330f621"
+    },
+    {
+      "file": "main/sparse.jsonl",
+      "records": 2876,
+      "sha256": "6407de374c516c9f9b1067773bc82bfae1abb0a2c09531df0ab9fff5b30c9416"
+    },
+    {
+      "file": "low/bart.jsonl",
+      "records": 1807,
+      "sha256": "a4251398e3823f8046b814482ce056a45b65940269f13ba50b70be0c3a17d5f9"
+    },
+    {
+      "file": "low/dart.jsonl",
+      "records": 1807,
+      "sha256": "f8e1aaeabc3dfc29f7d9a5b86b7fee21ae99e3bc8a0f84977c062e69297f4b5e"
+    },
+    {
+      "file": "low/group.jsonl",
+      "records": 2400,
+      "sha256": "08609e0ab7d15f4c1967db5257d7cb3cf2880b5a5af3a35cad50031a566a5a3b"
+    },
+    {
+      "file": "low/lasso.jsonl",
+      "records": 2400,
+      "sha256": "367b6fdf248e97473a860267a4178287457ecb31a0aa93ae0a5acf86e0c57fd5"
+    },
+    {
+      "file": "low/linear.jsonl",
+      "records": 1675,
+      "sha256": "2839777e34ac98af9b1ccb8ea87b7e719c2b70b9d3489ff53d3271d0d82676b8"
+    },
+    {
+      "file": "low/sparse.jsonl",
+      "records": 2400,
+      "sha256": "414b19c1cbbd5d3e5c41bac037a404dd862f1f56b2857ef4e40f62a8d13e41b1"
+    },
+    {
+      "file": "support/ols.jsonl",
+      "records": 9720,
+      "sha256": "184644297239289e5120a4adcc6bc66b067bb7b4cc216fb06cc741b7feec4727"
+    },
+    {
+      "file": "response/bart.jsonl",
+      "records": 350,
+      "sha256": "e6dac9d6cfbba29eb4b155ceaa8ec8c2751c73fe17e23b30d039fe1ab7b85252"
+    },
+    {
+      "file": "response/dart.jsonl",
+      "records": 350,
+      "sha256": "9bf74659f549acceb4042ea5557fff023fe69eac75c3da619a825989ff714571"
+    },
+    {
+      "file": "response/group.jsonl",
+      "records": 350,
+      "sha256": "6a0aa6a7fa9f1b59077fe532debf3a451b82f5af7fcf1f1384936c0542b6e188"
+    },
+    {
+      "file": "response/lassonet.jsonl",
+      "records": 248,
+      "sha256": "4d8f6dec156485d938b46053d0f6f80feee111e1c778bba637e71029e05f08de"
+    },
+    {
+      "file": "response/tab_all.jsonl",
+      "records": 118,
+      "sha256": "a564163e22f3676759e25508e9683b4fd3eef9c6dc29f37d6de5d31aa30fcd4c"
+    },
+    {
+      "file": "known/group.jsonl",
+      "records": 1400,
+      "sha256": "2005f23febb1769c22134e5315e74cb06fcba788636f13501c2c21067cc9468a"
+    },
+    {
+      "file": "known/hsic.jsonl",
+      "records": 1400,
+      "sha256": "2625e13dd49b6fc64d0b06b43011487847f9f11d22858544114c0be15530f8dd"
+    },
+    {
+      "file": "known/lasso.jsonl",
+      "records": 1238,
+      "sha256": "23d302f0c72a02296d50012b4c0596e9df2bacb98ade62319f58c1bafe091b9e"
+    },
+    {
+      "file": "known/scad.jsonl",
+      "records": 1238,
+      "sha256": "7527b03225b63d815c6494652367c9208a1770364d770e4e8989c7350bc308e6"
+    },
+    {
+      "file": "knockoff/lasso.jsonl",
+      "records": 8698,
+      "sha256": "8608bef30feb298c4260f4ee00e20d4e58df1011a7e5b51f1c7903932401f289"
+    },
+    {
+      "file": "knockoff/rf.jsonl",
+      "records": 734,
+      "sha256": "7030d1712bfa1200888c8b72d587e2f22d574fe0f8fc0ef7e15a579e5feb3825"
+    },
+    {
+      "file": "numerics/audit.jsonl",
+      "records": 114000,
+      "sha256": "777e513ade877bfde36fac5faaf7cf667ee31064b26183407e24ae99bee394be"
+    },
+    {
+      "file": "numerics/dart.jsonl",
+      "records": 1415,
+      "sha256": "ce3ee57f9059a09d5f76861f0618882cb0e588779c9d8e4b27c2ef0fa86d78c5"
+    },
+    {
+      "file": "numerics/gp.jsonl",
+      "records": 1757,
+      "sha256": "a7777b2c9b3c739af450bd69f251a3bb37e382a92199bd799ed559d279de5609"
+    },
+    {
+      "file": "numerics/gpard.jsonl",
+      "records": 2000,
+      "sha256": "3e844ef04721dbf0b71d547fbc78659381dbd3d1cc77b04876708f2e228179c9"
+    },
+    {
+      "file": "numerics/meta.jsonl",
+      "records": 10000,
+      "sha256": "68d6bf82f89cdda569b33802318200333c48957ba3681461c1f26af6b3a19693"
+    },
+    {
+      "file": "numerics/moments.jsonl",
+      "records": 64,
+      "sha256": "f8f72d912bf3a3e9e14a24e60d8b3600ec437e08bd7acb2bf6d5ef17d327e01f"
+    },
+    {
+      "file": "numerics/openml.jsonl",
+      "records": 4,
+      "sha256": "2dd4eb58a3a8db50d7c95724008ee9670612573c28331f9f883b84a88ab34581"
+    },
+    {
+      "file": "numerics/toy.jsonl",
+      "records": 2100,
+      "sha256": "092b608a9fa6dc2c7255be487e31751aaf71b85570942ebfae50e24c3d6f8eab"
+    }
+  ],
+  "rounding_witnesses": [
+    {
+      "key": "simulation/A/300/20/0.5/1/24",
+      "split": "train",
+      "seed": "1532524965271245488",
+      "local": "244215f7adbe9cbf5c04e6da",
+      "remote": "f43fea5a2ba39f582e1c4198",
+      "entries": 6305,
+      "largest_rounded_change": 1.000017846308765e-10,
+      "changes": [
+        {
+          "distance": 0.0,
+          "field": "y",
+          "position": [
+            92
+          ],
+          "offset": 6092,
+          "before": 21.2703709938,
+          "after": 21.2703709937
+        }
+      ]
+    }
+  ]
+}

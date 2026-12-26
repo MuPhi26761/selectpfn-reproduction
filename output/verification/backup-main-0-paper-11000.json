@@ -1,0 +1,31 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "step": 11000,
+  "tasks": 1945889,
+  "cells": 3849829088,
+  "lr": 0.00028948637799011744,
+  "train_seconds": 4595.241546665,
+  "checkpoint_sha256": "2917bd38c0c73df0d0cfd58dda3ebf26b5e251aff4b07522c169b54ef932dd73",
+  "last_logged_step": 11000,
+  "earlier_segments_verified": [
+    744,
+    1889,
+    7698
+  ],
+  "manifest": {
+    "version": 1,
+    "profile": "paper",
+    "run": "main-0",
+    "step": 11000,
+    "cells": 3849829088,
+    "tasks": 1945889,
+    "sha256": {
+      "config.json": "3c6f0f032f92e3faefcd73008d0312d4ee6edf4e1ebf7139e25a284774c1bf31",
+      "latest.pt": "2917bd38c0c73df0d0cfd58dda3ebf26b5e251aff4b07522c169b54ef932dd73",
+      "training.jsonl": "94cfb8c8e35481b74b7a9f7d142b632d8660afb40884dd43b01ac2bef7ed7e10"
+    }
+  },
+  "archive_sha256": "6a2b50e06a4c25d183936dbf6d8819ddf3b8a34a56708269aff57b58c91ec9eb",
+  "note": "Intermediate copy taken during training. Log ends at the last real entry at or before the snapshot."
+}

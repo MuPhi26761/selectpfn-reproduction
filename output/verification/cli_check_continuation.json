@@ -1,0 +1,120 @@
+{
+  "environment": "Local CPU. No Google account or remote runtime used for this transfer test.",
+  "preparation": {
+    "notebook": "91a607a8777d1d955e3555230c6c2aada2f6d4ace0d24cc66b59c24b63d2eb57",
+    "project": "7d12704e2f151a5a5c593e2fce8f31ccc80b61846a4f649c9e9cfe0cc815fec7",
+    "input": "SelectPFN-studies-check-20261218-183406.zip",
+    "sha256": "5ef56e8b8bad87b39f884560310053ad1388119f8934afa5fd937efc2452580b",
+    "format": "studies",
+    "settings": {
+      "profile": "check",
+      "stage": "pipeline",
+      "models": "main-0,gp",
+      "session_minutes": 6,
+      "workers": 0,
+      "cpu_controls": "",
+      "dry_run": false,
+      "automatic_gpu_memory": true,
+      "training_microbatch_cells": 380000,
+      "fast_draws": true,
+      "max_prediction_cells": 320000,
+      "save_to_drive": false,
+      "download_snapshot": true
+    },
+    "programs": {
+      "restore.py": "2ade6897dffc5e9feaa510a1cdb043acb11181ad1541f1ceb5d5e61296286496",
+      "run.py": "2d5e5fa8790ef7b1d976b4ddd152bf42176325f406cb27fda0cf9ab40498fcae",
+      "export.py": "98dbe564b29ab3092778f9368530ce9219f06867b52c8289cda3e283208e8ddf"
+    }
+  },
+  "export_sha256": "dce088598f2c35e9ef89f7b4493e2a4e627157a5038904995330018c2f0aa709",
+  "files_recovered_identically": 17,
+  "files_added": 9,
+  "original_control_records": 0,
+  "controls": {
+    "records": 0
+  },
+  "evaluations": {
+    "selections_recomputed": 16,
+    "rankings_recomputed": 14,
+    "grids_audited": 10,
+    "complete_grids": 0,
+    "records": 20,
+    "paired_training_checks": 6,
+    "test_fingerprints_present": 6
+  },
+  "runs": {
+    "gp": {
+      "name": "gp",
+      "profile": "check",
+      "steps": 12,
+      "last": {
+        "step": 12,
+        "tasks": 15,
+        "cells": 27676,
+        "seconds": 3.8971342500008177,
+        "selection_bce": 0.6999295949935913,
+        "prediction_nll": 1.995985746383667,
+        "lr": 6.0760539578253945e-06,
+        "seconds_per_step": 0.32476118750006816
+      },
+      "complete": true,
+      "states": {
+        "model-12.pt": {
+          "sha256": "c864336bd8edac124fded5a2e9072a76b00335d39b13ba3ef9f1d8485b1dfc3b",
+          "step": 12,
+          "model": "eb52c23a82b7c8c696100c3dbafa1efc7ab6d12355929390a89a01a19de0285a",
+          "optimizer_verified": false,
+          "train_seconds": 3.8971342500008177,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 380000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "main-0": {
+      "name": "main-0",
+      "profile": "check",
+      "steps": 12,
+      "last": {
+        "step": 12,
+        "tasks": 24,
+        "cells": 17091,
+        "seconds": 0.6071897919755429,
+        "selection_bce": 0.6795547008514404,
+        "prediction_nll": 2.2208733558654785,
+        "lr": 6.0760539578253945e-06,
+        "seconds_per_step": 0.050599149331295244
+      },
+      "complete": true,
+      "states": {
+        "model-12.pt": {
+          "sha256": "45520fa170b945537e08551277288b64a43b0cc5960b215b2f3872a299253300",
+          "step": 12,
+          "model": "04bee4da10668b9c0df7cf5530eed6e6fd98b4116f6cbcf9a24cf395f2ac5cfa",
+          "optimizer_verified": false,
+          "train_seconds": 0.6071897919755429,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 60000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  }
+}

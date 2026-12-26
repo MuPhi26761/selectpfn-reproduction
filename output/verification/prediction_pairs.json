@@ -1,0 +1,28 @@
+{
+  "scope": "First replicate of each setting. Excluded from full-schedule comparisons.",
+  "step": 36662,
+  "model": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+  "settings": 144,
+  "repeats": 1,
+  "required_repeats": 50,
+  "held_out_rows": 36864,
+  "verified_pips": 36000,
+  "draws": 9216,
+  "unique_subsets": 6442,
+  "ensemble": 8,
+  "overall": {
+    "field": "all",
+    "group": "all",
+    "settings": 144,
+    "test_rows": 36864,
+    "bma_tab": 0.9713097265684384,
+    "oracle_tab_s0": 0.979315306198392,
+    "mpm_oracle": 1.0894533824105332,
+    "bma_oracle": 1.0802943497098594,
+    "crps": 1.24501821792776,
+    "unique": 44.736111111111114,
+    "smaller": 89,
+    "above_105": 13,
+    "largest": 1.107144827709753
+  }
+}

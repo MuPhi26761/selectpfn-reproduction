@@ -1,0 +1,11 @@
+{
+  "source": "45520fa170b945537e08551277288b64a43b0cc5960b215b2f3872a299253300",
+  "cell_sha256": "5a6709930f0564b9509de88f4d304ce35de5bc8c3a0496382da0e5450a67e825",
+  "device": "cpu",
+  "profile": "check",
+  "isolated": true,
+  "rejected_unverified": true,
+  "training_unchanged": true,
+  "files": 9,
+  "repeated_records_identical": true
+}

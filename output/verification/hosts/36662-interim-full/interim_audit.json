@@ -1,0 +1,34 @@
+{
+  "counters": {
+    "selections_recomputed": 14000,
+    "rankings_recomputed": 14000,
+    "grids_audited": 4,
+    "complete_grids": 4,
+    "records": 14000,
+    "paired_training_checks": 200
+  },
+  "unique_benchmark_datasets": 13800,
+  "files": [
+    {
+      "file": "main/main-0.jsonl",
+      "records": 7200,
+      "sha256": "a7d6d0344ed4742b6a287fb5031a30d4e7cd5a792f0b91378a004b7bde763ca3"
+    },
+    {
+      "file": "low/main-0.jsonl",
+      "records": 2400,
+      "sha256": "62ffda207c7efd607b9ede512a0ce9528c337abbd97a0cfbfb7480b3900ecc11"
+    },
+    {
+      "file": "sweep/main-0.jsonl",
+      "records": 3000,
+      "sha256": "b32cf8c53a2f8083a78265de10315b9fc351e7e326ce0a0c26fba5408009471c"
+    },
+    {
+      "file": "known/main-0.jsonl",
+      "records": 1400,
+      "sha256": "7a99435ff8cf21981f7282542dd21abbad9a18991c8f6cb8ff42c2a081edac56"
+    }
+  ],
+  "rounding_witnesses": []
+}

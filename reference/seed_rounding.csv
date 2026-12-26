@@ -1,0 +1,6 @@
+field,reported_mean,reported_sd,naive_sd,denominator,feasible,method
+auprc,0.750,0.003,0.0036055512754639926,,True,interior rounding grid
+C,0.597,0.010,0.010408329997330672,,True,interior rounding grid
+exact,0.185,0.007,0.006506407098647717,7200,True,integer counts
+exact_C800,0.202,0.037,0.03650114153466071,540,True,integer counts
+ece,0.001,0.000,0.00011547005383792514,,True,interior rounding grid

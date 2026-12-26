@@ -1,0 +1,105 @@
+{
+  "profile": "paper",
+  "runs": {
+    "main-0": {
+      "name": "main-0",
+      "profile": "paper",
+      "steps": 80000,
+      "last": {
+        "step": 36672,
+        "tasks": 5814177,
+        "cells": 12836552357,
+        "seconds": 14168.560204091995,
+        "selection_bce": 0.17094296627669792,
+        "prediction_nll": 0.8460918366909027,
+        "lr": 0.0001747051023375673,
+        "seconds_per_step": 7.4482464208995225
+      },
+      "complete": false,
+      "states": {
+        "latest.pt": {
+          "sha256": "1bdc3a100598e8479c159ce0acc8bcb117c8ac45b962ec9490b95bde5564629b",
+          "step": 36672,
+          "model": "cc7666a03748231520b4d6069f140582d5870141569cc51ec9acfff37e89998a",
+          "optimizer_verified": true,
+          "train_seconds": 14168.560204091995,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 375000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 745,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1890,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 7699,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 21544,
+              "micro_cells": 380000
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 36663,
+              "micro_cells": 64000,
+              "checkpoint_cells": 95000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "b78215b7cd183f37b33f7e309fe8a21de9f752b671e4db6b14d8720a0755e38f",
+  "files": {
+    "paper/checkpoints/main-0/config.json": "3c6f0f032f92e3faefcd73008d0312d4ee6edf4e1ebf7139e25a284774c1bf31",
+    "paper/checkpoints/main-0/latest.pt": "1bdc3a100598e8479c159ce0acc8bcb117c8ac45b962ec9490b95bde5564629b",
+    "paper/checkpoints/main-0/training.jsonl": "a52087f624c3021edce3222a577a59bb21087ebfd02aa28552730f04e95fd561"
+  },
+  "archive": "SelectPFN-metal-recovery.zip"
+}

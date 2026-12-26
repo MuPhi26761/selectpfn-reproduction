@@ -1,0 +1,44 @@
+{
+  "counters": {
+    "selections_recomputed": 12000,
+    "rankings_recomputed": 12000,
+    "paired_training_checks": 9000,
+    "grids_audited": 6,
+    "complete_grids": 6,
+    "records": 16000
+  },
+  "unique_benchmark_datasets": 3000,
+  "files": [
+    {
+      "file": "sweep/omega-00-0.jsonl",
+      "records": 3000,
+      "sha256": "ddd2e3475144173b4fc365522f726ca31200fae10782f9884dbfc95430edb17a"
+    },
+    {
+      "file": "sweep/omega-01-0.jsonl",
+      "records": 3000,
+      "sha256": "2b988caba0b05d89cbd079777af3699a8d478d90e168d505af24417b02312850"
+    },
+    {
+      "file": "sweep/omega-30-0.jsonl",
+      "records": 3000,
+      "sha256": "ea36d697679765d1e6ef42565118a2b79fec5377db158d35544545f397baba28"
+    },
+    {
+      "file": "sweep/omega-30-1.jsonl",
+      "records": 3000,
+      "sha256": "910cd9df2d364e17a23aeabebe9e98032f5dbf67a5f7de2f4c5cabb7f5c414a3"
+    },
+    {
+      "file": "gp/gp-100k.jsonl",
+      "records": 2000,
+      "sha256": "2fed8dcbd2891dc0307700e32dbcce744d103d7831386d8983db5335009c995a"
+    },
+    {
+      "file": "gp/gp-25k.jsonl",
+      "records": 2000,
+      "sha256": "422ccc79eb7132c602399f0a2b5e5f526109ab02f4851ede8bddbf68aaecf701"
+    }
+  ],
+  "rounding_witnesses": []
+}

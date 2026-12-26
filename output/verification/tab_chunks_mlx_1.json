@@ -1,0 +1,94 @@
+[
+  {
+    "key": "topo_2_1/Y/300/189/-1/0/0",
+    "method_seed": 142683733,
+    "training": "42996a6f2631561927b4c287",
+    "held": "4290b374fb2c305b0ebbe9ae",
+    "training_rows": 300,
+    "query_rows": 256,
+    "p": 354,
+    "device": "mlx",
+    "models": 1,
+    "comparisons": [
+      {
+        "cache": false,
+        "limit": 60000,
+        "fit_seconds": 0.6242972919717431,
+        "predict_seconds": 6.151466250186786,
+        "total_seconds": 6.775763542158529,
+        "max_abs": 0.0,
+        "rmse": 0.4538634674783258,
+        "rmse_change": 0.0,
+        "close": true
+      },
+      {
+        "cache": false,
+        "limit": 200000,
+        "fit_seconds": 0.6765034159179777,
+        "predict_seconds": 2.3253079170826823,
+        "total_seconds": 3.00181133300066,
+        "max_abs": 0.0,
+        "rmse": 0.4538634674783258,
+        "rmse_change": 0.0,
+        "close": true
+      },
+      {
+        "cache": true,
+        "limit": 60000,
+        "fit_seconds": 1.3452000839170069,
+        "predict_seconds": 1.309400666039437,
+        "total_seconds": 2.654600749956444,
+        "max_abs": 0.0,
+        "rmse": 0.4538634674783258,
+        "rmse_change": 0.0,
+        "close": true
+      }
+    ]
+  },
+  {
+    "key": "simulation/A/100/500/0/1/0",
+    "method_seed": 429992297,
+    "training": "024e924d24fb0f7b35f60063",
+    "held": "82c1f69c58ea519a7c652839",
+    "training_rows": 100,
+    "query_rows": 256,
+    "p": 500,
+    "device": "mlx",
+    "models": 1,
+    "comparisons": [
+      {
+        "cache": false,
+        "limit": 60000,
+        "fit_seconds": 0.758715458214283,
+        "predict_seconds": 3.452926999889314,
+        "total_seconds": 4.211642458103597,
+        "max_abs": 0.0,
+        "rmse": 6.629105646645113,
+        "rmse_change": 0.0,
+        "close": true
+      },
+      {
+        "cache": false,
+        "limit": 200000,
+        "fit_seconds": 0.7240035000722855,
+        "predict_seconds": 1.7567694999743253,
+        "total_seconds": 2.480773000046611,
+        "max_abs": 0.0,
+        "rmse": 6.629105646645113,
+        "rmse_change": 0.0,
+        "close": true
+      },
+      {
+        "cache": true,
+        "limit": 60000,
+        "fit_seconds": 1.01846033311449,
+        "predict_seconds": 1.5107124168425798,
+        "total_seconds": 2.5291727499570698,
+        "max_abs": 0.0,
+        "rmse": 6.629105646645113,
+        "rmse_change": 0.0,
+        "close": true
+      }
+    ]
+  }
+]

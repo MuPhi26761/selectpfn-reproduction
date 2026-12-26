@@ -1,0 +1,117 @@
+{
+  "profile": "check",
+  "runs": {
+    "main-0": {
+      "name": "main-0",
+      "profile": "check",
+      "steps": 12,
+      "last": {
+        "step": 12,
+        "tasks": 24,
+        "cells": 17091,
+        "seconds": 0.6071897919755429,
+        "selection_bce": 0.6795547008514404,
+        "prediction_nll": 2.2208733558654785,
+        "lr": 6.0760539578253945e-06,
+        "seconds_per_step": 0.050599149331295244
+      },
+      "complete": true,
+      "states": {
+        "model-12.pt": {
+          "sha256": "45520fa170b945537e08551277288b64a43b0cc5960b215b2f3872a299253300",
+          "step": 12,
+          "model": "04bee4da10668b9c0df7cf5530eed6e6fd98b4116f6cbcf9a24cf395f2ac5cfa",
+          "optimizer_verified": false,
+          "train_seconds": 0.6071897919755429,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 60000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "selections_recomputed": 12,
+      "rankings_recomputed": 12,
+      "grids_audited": 7,
+      "complete_grids": 0,
+      "records": 14,
+      "paired_training_checks": 6,
+      "test_fingerprints_present": 4
+    },
+    "unique_benchmark_datasets": 6,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 2,
+        "sha256": "a3862e00765bf802b6c95f81131c7b69c4406cca53652564cd6bcb39a60ae4f7"
+      },
+      {
+        "file": "low/main-0.jsonl",
+        "records": 2,
+        "sha256": "503a73351598c0360d3a7c314e45f2c86318d16dbda23e80fb16e28bb01cc7b8"
+      },
+      {
+        "file": "prediction/main-0.jsonl",
+        "records": 2,
+        "sha256": "869362b920e2d07e42dd6e1b05a01d37d29925691167b6c5f1b3ddaa29d86f22"
+      },
+      {
+        "file": "support/main-0.jsonl",
+        "records": 2,
+        "sha256": "59e290601d0f9bede22cffc4084307f042fd06d7f00b31f24d400c654d1102f2"
+      },
+      {
+        "file": "support_predict/main-0.jsonl",
+        "records": 2,
+        "sha256": "96c34fecc1369c7baeb46037b9598d80a9510a1a09b60fd5ba564fa69cf922ad"
+      },
+      {
+        "file": "sweep/main-0.jsonl",
+        "records": 2,
+        "sha256": "ea2f475733f9068a0150747b987a7b0cdb6c18377c056f496809c23f2525ab56"
+      },
+      {
+        "file": "calibration/main-0.jsonl",
+        "records": 2,
+        "sha256": "fd3e117c6025b609613547de115b7bc89a09d93aa4d066f41c70b972532f8745"
+      }
+    ]
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "5ef56e8b8bad87b39f884560310053ad1388119f8934afa5fd937efc2452580b",
+  "files": {
+    "check/checkpoints/main-0/config.json": "4105e65c6b15baf703bd5c5e266a77f0d1c4862bf158c4bc8ee050f6d6a7760c",
+    "check/checkpoints/main-0/model-12.pt": "45520fa170b945537e08551277288b64a43b0cc5960b215b2f3872a299253300",
+    "check/checkpoints/main-0/training.jsonl": "b6ece0d9709297591ce0a5070eca82907078512c2ff6384145802cbe5df0e513",
+    "check/results/calibration/main-0.jsonl": "fd3e117c6025b609613547de115b7bc89a09d93aa4d066f41c70b972532f8745",
+    "check/results/calibration/main-0.meta.json": "a62c67563a9e4983e7dd3df01051001d3e17e7e5353c78b8b9af5c9473d53531",
+    "check/results/low/main-0.jsonl": "503a73351598c0360d3a7c314e45f2c86318d16dbda23e80fb16e28bb01cc7b8",
+    "check/results/low/main-0.meta.json": "d13c84bae41c0152b0954fdd3030c927126f54f259aface0f0f048583f7762f0",
+    "check/results/main/main-0.jsonl": "a3862e00765bf802b6c95f81131c7b69c4406cca53652564cd6bcb39a60ae4f7",
+    "check/results/main/main-0.meta.json": "b1d52ed049cf4a15cb65f74f88150b3fc2f03c359f3aac9ae3934a6af8c8f935",
+    "check/results/prediction/main-0.jsonl": "869362b920e2d07e42dd6e1b05a01d37d29925691167b6c5f1b3ddaa29d86f22",
+    "check/results/prediction/main-0.meta.json": "2a72baa4700de7f6bf306de58b43053a26c1ad521fc31e0f7ea1a29899399ccd",
+    "check/results/support/main-0.jsonl": "59e290601d0f9bede22cffc4084307f042fd06d7f00b31f24d400c654d1102f2",
+    "check/results/support/main-0.meta.json": "2f4c1e82ad36d0268d1e291b49440522dc51701889724c80430c1ac455b178ba",
+    "check/results/support_predict/main-0.jsonl": "96c34fecc1369c7baeb46037b9598d80a9510a1a09b60fd5ba564fa69cf922ad",
+    "check/results/support_predict/main-0.meta.json": "0ded445634832ba988f7228176e3c83d0a6d6947b6879106a4a6ed5f5b340534",
+    "check/results/sweep/main-0.jsonl": "ea2f475733f9068a0150747b987a7b0cdb6c18377c056f496809c23f2525ab56",
+    "check/results/sweep/main-0.meta.json": "53fbeba3a14dd2d5e290ffacf9e14a1b80abf826817cb5153fe02eff250fc294"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "query": "SelectPFN",
+  "scope": "Public listings and matching records at the time of retrieval. No author run artifacts located in these sources.",
+  "checks": [
+    {
+      "url": "https://arxiv.org/abs/2610.21950",
+      "checked_utc": "2026-12-26T03:01:52+00:00",
+      "sha256": "608719e7d07c3e928c50e48772507361f9253291a874bd3911f402b485d8dc91",
+      "versions": [
+        "v1"
+      ]
+    },
+    {
+      "url": "https://api.github.com/users/r08in/repos?per_page=100",
+      "checked_utc": "2026-12-26T03:01:53+00:00",
+      "sha256": "7d90e7336e4f0ac094c06dedc7cdac59f1d76db6b8642369f181c70580d64330",
+      "listed_repositories": [
+        "GCRNN",
+        "PAWLS",
+        "PAWPH"
+      ]
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=SelectPFN",
+      "checked_utc": "2026-12-26T03:01:53+00:00",
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+      "matches": 0
+    },
+    {
+      "url": "https://huggingface.co/api/models?search=SelectPFN",
+      "checked_utc": "2026-12-26T03:01:53+00:00",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": 0
+    },
+    {
+      "url": "https://huggingface.co/api/datasets?search=SelectPFN",
+      "checked_utc": "2026-12-26T03:01:53+00:00",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "matches": 0
+    },
+    {
+      "url": "https://zenodo.org/api/records?q=SelectPFN&size=10",
+      "checked_utc": "2026-12-26T03:01:53+00:00",
+      "sha256": "eb9c5a36952858075645c17c415d753be2b7432f0e9074e84f87239c95cf3236",
+      "matches": 0
+    }
+  ]
+}

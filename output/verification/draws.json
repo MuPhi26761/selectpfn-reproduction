@@ -1,0 +1,20 @@
+{
+  "native": true,
+  "thresholds": 2618,
+  "identical_draws": 92160,
+  "identical_rng_state": true,
+  "timings": [
+    {
+      "n": 32,
+      "numpy_median": 0.002340562525205314,
+      "fast_median": 0.0019669169560074806,
+      "multiple": 1.1899650964198676
+    },
+    {
+      "n": 256,
+      "numpy_median": 0.016970458556897938,
+      "fast_median": 0.003995792008936405,
+      "multiple": 4.247082560589813
+    }
+  ]
+}

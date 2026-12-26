@@ -1,0 +1,275 @@
+{
+  "model": {
+    "jobs": 44,
+    "complete": 23,
+    "observed": 17058,
+    "planned": 28936,
+    "original": 226760
+  },
+  "control": {
+    "jobs": 42,
+    "complete": 41,
+    "observed": 18834,
+    "planned": 18906,
+    "original": 167570
+  },
+  "panel": "balanced",
+  "shared_numerics": {
+    "toy": {
+      "records": 2100,
+      "sha256": "092b608a9fa6dc2c7255be487e31751aaf71b85570942ebfae50e24c3d6f8eab"
+    },
+    "moments": {
+      "records": 64,
+      "sha256": "f8f72d912bf3a3e9e14a24e60d8b3600ec437e08bd7acb2bf6d5ef17d327e01f"
+    },
+    "audit": {
+      "records": 114000,
+      "sha256": "777e513ade877bfde36fac5faaf7cf667ee31064b26183407e24ae99bee394be"
+    },
+    "openml": {
+      "records": 4,
+      "sha256": "2dd4eb58a3a8db50d7c95724008ee9670612573c28331f9f883b84a88ab34581"
+    }
+  },
+  "draws": 2000,
+  "settings": "Cases selected before scoring. All planned repetitions retained within each completed cell.",
+  "inference": "Bootstrap whole cases within each reported group. Pair by case before resampling. Intervals are descriptive and exclude training-seed uncertainty.",
+  "seed_selection": {
+    "datasets": 720,
+    "agree": 329,
+    "all_empty": 102,
+    "any_exact": 12,
+    "all_exact": 4
+  },
+  "colab": {
+    "export_sha256": "84cdc7f6d1e00bb8f33362c45b23ede78a10e26a594ea4d5c87935c79617c708",
+    "hardware": "Tesla T4",
+    "training_precision": "fp16",
+    "inference_precision": "fp32",
+    "training_seconds": 499.9144702559988,
+    "updates": 4000,
+    "tasks": 24332,
+    "cells": 110467899,
+    "cloud_model": "f56fb85d60afda807ce44bd5896824ab10773a8ea60a3b68741d142f683efc25",
+    "windows": [
+      {
+        "first": 1,
+        "last": 1000,
+        "tasks": 7821,
+        "cells": 16737503,
+        "seconds": 101.04654415899859
+      },
+      {
+        "first": 1001,
+        "last": 2000,
+        "tasks": 6600,
+        "cells": 23334686,
+        "seconds": 113.7536471070016
+      },
+      {
+        "first": 2001,
+        "last": 3000,
+        "tasks": 5168,
+        "cells": 29237866,
+        "seconds": 125.66260717799923
+      },
+      {
+        "first": 3001,
+        "last": 4000,
+        "tasks": 4743,
+        "cells": 41157844,
+        "seconds": 159.4516718119994
+      }
+    ],
+    "studies": {
+      "main": {
+        "matched": 720,
+        "evidence": "data fingerprints",
+        "rounding_checks": [],
+        "outcome": "auprc",
+        "local": 0.6103882546039503,
+        "colab": 0.6149209389876978,
+        "probabilities": 180000,
+        "mean_probability_change": 0.00396233404751741,
+        "unchanged_selection": 542
+      },
+      "low": {
+        "matched": 240,
+        "evidence": "data fingerprints",
+        "rounding_checks": [],
+        "outcome": "auprc",
+        "local": 0.8258814702636379,
+        "colab": 0.823082996988344,
+        "probabilities": 4800,
+        "mean_probability_change": 0.021843733908802582,
+        "unchanged_selection": 175
+      },
+      "support": {
+        "matched": 1620,
+        "evidence": "data fingerprints",
+        "rounding_checks": [
+          {
+            "key": "simulation/D/800/50/0/1/2",
+            "split": "train",
+            "seed": "17269498977804032442",
+            "local": "eeda8363734f15e0ddb6df40",
+            "remote": "f3fedc0f9ff5b06f1e26a5ad",
+            "entries": 40808,
+            "largest_rounded_change": 1.000000013351432e-10,
+            "changes": [
+              {
+                "distance": 1.7881393432617187e-17,
+                "field": "y",
+                "position": [
+                  250
+                ],
+                "offset": 40250,
+                "before": 0.0390135441,
+                "after": 0.039013544
+              }
+            ]
+          }
+        ],
+        "outcome": "exact",
+        "local": 0.06481481481481481,
+        "colab": 0.06728395061728396,
+        "probabilities": 405000,
+        "mean_probability_change": 0.0036428498691521705,
+        "unchanged_selection": 1180
+      },
+      "sweep": {
+        "matched": 600,
+        "evidence": "data fingerprints",
+        "rounding_checks": [],
+        "outcome": "auprc",
+        "local": 0.6305714166045169,
+        "colab": 0.6260455689328036,
+        "probabilities": 30000,
+        "mean_probability_change": 0.010978771416823536,
+        "unchanged_selection": 515
+      },
+      "calibration": {
+        "matched": 1000,
+        "evidence": "task ID and metadata",
+        "rounding_checks": [],
+        "outcome": "ece",
+        "local": 0.003656871320653827,
+        "colab": 0.003931751147994509,
+        "probabilities": 101025,
+        "mean_probability_change": 0.004423721598804841,
+        "unchanged_selection": 881
+      },
+      "known": {
+        "matched": 280,
+        "evidence": "data fingerprints",
+        "rounding_checks": [],
+        "outcome": "auprc",
+        "local": 0.3687248730492972,
+        "colab": 0.3689048901768272,
+        "probabilities": 29059,
+        "mean_probability_change": 0.010097954155075967,
+        "unchanged_selection": 187
+      },
+      "response": {
+        "matched": 70,
+        "evidence": "data fingerprints",
+        "rounding_checks": [],
+        "outcome": "rmse",
+        "local": 0.6438236358397817,
+        "colab": 0.6508166097862709,
+        "probabilities": 14522,
+        "mean_probability_change": 0.0077264251635581,
+        "unchanged_selection": 39
+      },
+      "prediction": {
+        "matched": 144,
+        "evidence": "data fingerprints",
+        "rounding_checks": [
+          {
+            "key": "simulation/A/100/500/0.5/1/0",
+            "split": "test",
+            "seed": "13008736842727112605",
+            "local": "a3a104955b58f68a8dd41301",
+            "remote": "088ae0e4a7513befec055390",
+            "entries": 128256,
+            "largest_rounded_change": 1.000000082740371e-10,
+            "changes": [
+              {
+                "distance": 0.0,
+                "field": "test",
+                "position": [
+                  11,
+                  414
+                ],
+                "offset": 5914,
+                "before": 0.2299446316,
+                "after": 0.2299446315
+              }
+            ]
+          }
+        ],
+        "outcome": "bma_rmse",
+        "local": 2.0243537438583883,
+        "colab": 2.0254554423809434,
+        "probabilities": 36000,
+        "mean_probability_change": 0.004014991386177523,
+        "unchanged_selection": 111
+      },
+      "support_predict": {
+        "matched": 324,
+        "evidence": "data fingerprints",
+        "rounding_checks": [
+          {
+            "key": "simulation/A/100/500/0.5/1/0",
+            "split": "test",
+            "seed": "13008736842727112605",
+            "local": "a3a104955b58f68a8dd41301",
+            "remote": "088ae0e4a7513befec055390",
+            "entries": 128256,
+            "largest_rounded_change": 1.000000082740371e-10,
+            "changes": [
+              {
+                "distance": 0.0,
+                "field": "test",
+                "position": [
+                  11,
+                  414
+                ],
+                "offset": 5914,
+                "before": 0.2299446316,
+                "after": 0.2299446315
+              }
+            ]
+          }
+        ],
+        "outcome": "ratio_noise",
+        "local": 1.4986244326769749,
+        "colab": 1.5034703090256543,
+        "probabilities": 81000,
+        "mean_probability_change": 0.003649741060120617,
+        "unchanged_selection": 235
+      }
+    },
+    "calibration_metadata": {
+      "exact": 613,
+      "snr_differences": 387,
+      "max_absolute_snr_delta": 1.0658141036401503e-14,
+      "max_log_snr_delta": 4.440892098500626e-16,
+      "limit_log_snr": 9.730053728671265e-16,
+      "exact_subset_ece": [
+        0.002628438871145955,
+        0.0027486329937469103
+      ],
+      "numeric_task_order_ece": [
+        0.003637074240723117,
+        0.003931751147994509
+      ]
+    },
+    "local_model": "f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4",
+    "total": 4998
+  },
+  "seed_metrics": 5,
+  "estimates": 305,
+  "contrasts": 791
+}

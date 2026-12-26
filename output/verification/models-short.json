@@ -1,0 +1,423 @@
+{
+  "profile": "short",
+  "runs": {
+    "gp": {
+      "name": "gp",
+      "profile": "short",
+      "steps": 5000,
+      "last": {
+        "step": 5000,
+        "tasks": 13377,
+        "cells": 20283344,
+        "seconds": 4018.914492166834,
+        "selection_bce": 0.6308106553554534,
+        "prediction_nll": 1.4257667446136475,
+        "lr": 5.480829543547116e-11,
+        "seconds_per_step": 0.6257755840980428
+      },
+      "complete": true,
+      "states": {
+        "model-1250.pt": {
+          "sha256": "f4f97afd4fe1db68a80e3ed451d0e2e8cb265e9e3c86a12e41725a1b3a8ae138",
+          "step": 1250,
+          "model": "745cc623d983e7e65d8bf822ea60fed8cb662c2b12f5d563ff1b11f02c632c6d",
+          "optimizer_verified": false,
+          "train_seconds": 310.44766404200345,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 101,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        },
+        "model-5000.pt": {
+          "sha256": "0f3a80175aae2d493f7a33efdeb5aa76a5e578d7b5aeed919358e36dd9369f08",
+          "step": 5000,
+          "model": "e5f74ea542c5582ef4c460529a905751f0bf909d38521b3b7b656eb7bcc3e4a2",
+          "optimizer_verified": false,
+          "train_seconds": 4018.914492166834,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 101,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1292,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1421,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1564,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1716,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 3125,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 3126,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 4246,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 4674,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "omega-00-0": {
+      "name": "omega-00-0",
+      "profile": "short",
+      "steps": 2000,
+      "last": {
+        "step": 2000,
+        "tasks": 5058,
+        "cells": 12414192,
+        "seconds": 3877.165456124814,
+        "selection_bce": 0.3756321668624878,
+        "prediction_nll": 1.3216464519500732,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 2.1842658656803593
+      },
+      "complete": true,
+      "states": {
+        "model-2000.pt": {
+          "sha256": "34ac136cd7c13372a9c1b95a92f0067fced14afac1d0d8a1ae5c716d1f1b4900",
+          "step": 2000,
+          "model": "9209e413d0e6f2e7fc20df4177135e1b5e637b072695ad4d1741c57fe463bbbc",
+          "optimizer_verified": false,
+          "train_seconds": 3877.165456124814,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 26,
+              "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 76,
+              "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1156,
+              "micro_cells": 30000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "omega-01-0": {
+      "name": "omega-01-0",
+      "profile": "short",
+      "steps": 2000,
+      "last": {
+        "step": 2000,
+        "tasks": 5058,
+        "cells": 12414192,
+        "seconds": 11413.750912624993,
+        "selection_bce": 0.3744671642780304,
+        "prediction_nll": 1.3362644910812378,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 5.706875456312496
+      },
+      "complete": true,
+      "states": {
+        "model-2000.pt": {
+          "sha256": "c8f55f0721283561211861705609db219b28b046a9e0ac0903af01586b06d049",
+          "step": 2000,
+          "model": "ef2ff949dfff6963328f696654ba45e60e4bb0d9e11b8e5e36c9919196fc44a7",
+          "optimizer_verified": false,
+          "train_seconds": 11413.750912624993,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 30000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "omega-01-1": {
+      "name": "omega-01-1",
+      "profile": "short",
+      "steps": 2000,
+      "last": {
+        "step": 2000,
+        "tasks": 5043,
+        "cells": 11963064,
+        "seconds": 8620.178313625001,
+        "selection_bce": 0.4192020893096924,
+        "prediction_nll": 1.3760631084442139,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 1.9307909360395545
+      },
+      "complete": true,
+      "states": {
+        "model-2000.pt": {
+          "sha256": "7609b4024752d22d44decdec76289e5cdeb23adc28ba4d48594590723636cf39",
+          "step": 2000,
+          "model": "4602b361fe031312df95823013a352634698114aaaf088c2ee3a2780db0e51f4",
+          "optimizer_verified": false,
+          "train_seconds": 8620.178313625001,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 560,
+              "micro_cells": 30000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "omega-30-0": {
+      "name": "omega-30-0",
+      "profile": "short",
+      "steps": 2000,
+      "last": {
+        "step": 2000,
+        "tasks": 5058,
+        "cells": 12414192,
+        "seconds": 3786.9516054578125,
+        "selection_bce": 0.37157973647117615,
+        "prediction_nll": 1.378391981124878,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 1.8934758027289063
+      },
+      "complete": true,
+      "states": {
+        "model-2000.pt": {
+          "sha256": "fc8bf4f8488462e2245ef035544816348a8763ec8d0987ca4a3c5ca6185eea33",
+          "step": 2000,
+          "model": "059d036571120c528dac810e38666b2aea427237244db4c1cd227c59573b96f0",
+          "optimizer_verified": false,
+          "train_seconds": 3786.9516054578125,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 30000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "omega-30-1": {
+      "name": "omega-30-1",
+      "profile": "short",
+      "steps": 2000,
+      "last": {
+        "step": 2000,
+        "tasks": 5043,
+        "cells": 11963064,
+        "seconds": 3408.1275532920845,
+        "selection_bce": 0.4197324812412262,
+        "prediction_nll": 1.4177825450897217,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 1.7040637766460422
+      },
+      "complete": true,
+      "states": {
+        "model-2000.pt": {
+          "sha256": "ff8f19cf397513c6bb34de4df027d49ad6aa749fe3a83a3860042914ae0a016f",
+          "step": 2000,
+          "model": "65d534f3a9469473b7895f5f71a6a0eeaaba34b20618276a2d02b981dc9004e9",
+          "optimizer_verified": false,
+          "train_seconds": 3408.1275532920845,
+          "history": [
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1,
+              "micro_cells": 30000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "e95d47770fa287fed20f0f3aa983131dd4ae1a7f31e936608e69cfb72cc8932a",
+  "files": {
+    "short/checkpoints/gp/config.json": "2dce5c3494ce6aa0cf3a170a5d8c7dde52d536c9eb16b9081762094f34b07e97",
+    "short/checkpoints/gp/model-1250.pt": "f4f97afd4fe1db68a80e3ed451d0e2e8cb265e9e3c86a12e41725a1b3a8ae138",
+    "short/checkpoints/gp/model-5000.pt": "0f3a80175aae2d493f7a33efdeb5aa76a5e578d7b5aeed919358e36dd9369f08",
+    "short/checkpoints/gp/training.jsonl": "82df82b3cb99dc68455fb61c18ee22cb187e2639420e9339886dc87c69dd7b4c",
+    "short/checkpoints/omega-00-0/config.json": "9d8f17d7b55cdaa9a243e18e228a997ef3844eb37032689179510605ac88ae3b",
+    "short/checkpoints/omega-00-0/model-2000.pt": "34ac136cd7c13372a9c1b95a92f0067fced14afac1d0d8a1ae5c716d1f1b4900",
+    "short/checkpoints/omega-00-0/training.jsonl": "2cbc38647c5a09e006cf6acec1ccc268c7aa565bbd0acba190a1c572a3662491",
+    "short/checkpoints/omega-01-0/config.json": "df5250badeba676a6dacfe3c50c6b6e29f2fab52f77c9f1200d71286ea271502",
+    "short/checkpoints/omega-01-0/model-2000.pt": "c8f55f0721283561211861705609db219b28b046a9e0ac0903af01586b06d049",
+    "short/checkpoints/omega-01-0/training.jsonl": "2f9e0457df9dfdad172812dd96990c3f4eeb8643f1ca53b262b4645f911e8611",
+    "short/checkpoints/omega-01-1/config.json": "125ca71757927b3c0de359dcc27b17de4b434ab66c5119c49bff86d9fbc748e5",
+    "short/checkpoints/omega-01-1/model-2000.pt": "7609b4024752d22d44decdec76289e5cdeb23adc28ba4d48594590723636cf39",
+    "short/checkpoints/omega-01-1/training.jsonl": "cf6267560a19f0a72124fa01f753952519745d424d15392818db5a35324a0152",
+    "short/checkpoints/omega-30-0/config.json": "e930a5423677ec6f679576d2d49f5c167a1d3545e37c3cbda7c4e776dff548d5",
+    "short/checkpoints/omega-30-0/model-2000.pt": "fc8bf4f8488462e2245ef035544816348a8763ec8d0987ca4a3c5ca6185eea33",
+    "short/checkpoints/omega-30-0/training.jsonl": "27d48e596fcd17a425ceba1f8a885a0825d76fc43ad8364c898bed7958afb547",
+    "short/checkpoints/omega-30-1/config.json": "8570e7e3bf5198ab83ace65a2b68bc58bbfe7ae7c7a8e28efda9d98a6042d9ec",
+    "short/checkpoints/omega-30-1/model-2000.pt": "ff8f19cf397513c6bb34de4df027d49ad6aa749fe3a83a3860042914ae0a016f",
+    "short/checkpoints/omega-30-1/training.jsonl": "341ca61c3811d5a59b0ddf2cf2204c3988122648ce2f1a4b7816396bea76c35e"
+  },
+  "archive": "SelectPFN-short.zip"
+}

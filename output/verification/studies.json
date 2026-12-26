@@ -1,0 +1,45 @@
+{
+  "studies_sha256": "a1d5747828c218a722390ecd3e7cd5f80eec90fd46face00f554e9b848f29a09",
+  "settings": {
+    "profile": "check",
+    "stage": "pipeline",
+    "models": "main-0",
+    "studies": "main,low,support,sweep,calibration,prediction,support_predict",
+    "eval_precision": "fp32",
+    "workers": 0,
+    "session_minutes": 5
+  },
+  "preview_train": 17,
+  "preview_eval": 18,
+  "clean_restore": true,
+  "unchanged": true,
+  "passes": 2,
+  "snapshot_contents": {
+    "check/checkpoints/main-0/config.json": "4105e65c6b15baf703bd5c5e266a77f0d1c4862bf158c4bc8ee050f6d6a7760c",
+    "check/checkpoints/main-0/model-12.pt": "b7fe834855acb4782803dee5715026dd47a4c642f95b254fbb31e1b4820d9a12",
+    "check/checkpoints/main-0/training.jsonl": "8da2763d9ef64313ca121e400e60136fb66d9f20218cf791a266420a0ff99427",
+    "check/results/calibration/main-0.jsonl": "fd3e117c6025b609613547de115b7bc89a09d93aa4d066f41c70b972532f8745",
+    "check/results/calibration/main-0.meta.json": "a62c67563a9e4983e7dd3df01051001d3e17e7e5353c78b8b9af5c9473d53531",
+    "check/results/low/main-0.jsonl": "3adff5d6168b58a69d0eca8cc74a58b3a4cd323be436c467894d5151787bba47",
+    "check/results/low/main-0.meta.json": "d13c84bae41c0152b0954fdd3030c927126f54f259aface0f0f048583f7762f0",
+    "check/results/main/main-0.jsonl": "9ee4e1f7386c29af8be6db7157248a25e1a3aa2ae32acbd0af592c6e83431953",
+    "check/results/main/main-0.meta.json": "b1d52ed049cf4a15cb65f74f88150b3fc2f03c359f3aac9ae3934a6af8c8f935",
+    "check/results/prediction/main-0.jsonl": "b2e8db74953fb8f17bf1bfbcc249e527b6b831cab8633bdc708206fd51449e6b",
+    "check/results/prediction/main-0.meta.json": "2a72baa4700de7f6bf306de58b43053a26c1ad521fc31e0f7ea1a29899399ccd",
+    "check/results/support/main-0.jsonl": "abb590d3fe71f9d8795f43a26a0536a48d0b2c3f7ff7ffb9f7890da664a43c58",
+    "check/results/support/main-0.meta.json": "2f4c1e82ad36d0268d1e291b49440522dc51701889724c80430c1ac455b178ba",
+    "check/results/support_predict/main-0.jsonl": "2262924158310dac9cbef14e1feb49506c2852021b87da9d8e1dd9a91bd7a7f7",
+    "check/results/support_predict/main-0.meta.json": "0ded445634832ba988f7228176e3c83d0a6d6947b6879106a4a6ed5f5b340534",
+    "check/results/sweep/main-0.jsonl": "4c2d733542f1fb2c927c533597864ad1d6837302f388fe5747ab5decd3b9b15a",
+    "check/results/sweep/main-0.meta.json": "53fbeba3a14dd2d5e290ffacf9e14a1b80abf826817cb5153fe02eff250fc294"
+  },
+  "counters": {
+    "selections_recomputed": 12,
+    "rankings_recomputed": 12,
+    "grids_audited": 7,
+    "complete_grids": 0,
+    "records": 14,
+    "paired_training_checks": 6,
+    "test_fingerprints_present": 4
+  }
+}

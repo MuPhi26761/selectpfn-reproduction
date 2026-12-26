@@ -1,0 +1,50 @@
+{
+  "profile": "compact",
+  "bundle_sha256": "92923a1bcd3943058e29cb60db651ef9af2b5c260f3ae704b392960d66a0cd1c",
+  "step_before": 8100,
+  "step_after": 8101,
+  "history": [
+    {
+      "device": "mlx",
+      "hardware": "Apple M5 Pro",
+      "library": "mlx 0.32.5",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 40000
+    },
+    {
+      "device": "mlx",
+      "hardware": "Apple M5 Pro",
+      "library": "mlx 0.32.5",
+      "precision": "bf16",
+      "first_step": 175,
+      "micro_cells": 40000
+    },
+    {
+      "device": "mlx",
+      "hardware": "Apple M5 Pro",
+      "library": "mlx 0.32.5",
+      "precision": "bf16",
+      "first_step": 1163,
+      "micro_cells": 40000
+    },
+    {
+      "device": "mlx",
+      "hardware": "Apple M5 Pro",
+      "library": "mlx 0.32.5",
+      "precision": "bf16",
+      "first_step": 2501,
+      "micro_cells": 40000
+    },
+    {
+      "device": "cpu",
+      "hardware": "arm64",
+      "library": "torch 2.9.0",
+      "precision": "fp32",
+      "first_step": 8101,
+      "micro_cells": 4000
+    }
+  ],
+  "previous": "9ea8b2868dfe4bb48e80d3f79a211d8cb054ad18cc7eedc1801bf2308b0b46fd",
+  "resumed": "626f9a38555f5a4a1b36e56ee60355210e7e9845122b5953ecbecbc8d455dc60"
+}

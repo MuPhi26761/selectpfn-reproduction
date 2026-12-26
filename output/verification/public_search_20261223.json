@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-23T10:42:39.435659+00:00",
+  "query": "SelectPFN",
+  "user": "r08in",
+  "checks": {
+    "models": {
+      "results": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "search_link": "https://huggingface.co/models?search=SelectPFN"
+    },
+    "datasets": {
+      "results": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "search_link": "https://huggingface.co/datasets?search=SelectPFN"
+    },
+    "user": {
+      "results": [
+        "r08in/GCRNN",
+        "r08in/PAWLS",
+        "r08in/PAWPH"
+      ],
+      "sha256": "7d90e7336e4f0ac094c06dedc7cdac59f1d76db6b8642369f181c70580d64330",
+      "search_link": "https://github.com/r08in?tab=repositories"
+    },
+    "github": {
+      "results": 0,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+      "search_link": "https://github.com/search?q=SelectPFN&type=repositories"
+    },
+    "zenodo": {
+      "results": 0,
+      "sha256": "eb9c5a36952858075645c17c415d753be2b7432f0e9074e84f87239c95cf3236",
+      "search_link": "https://zenodo.org/search?q=SelectPFN"
+    }
+  },
+  "paper": "https://arxiv.org/abs/2610.21950v1",
+  "source": "https://arxiv.org/src/2610.21950v1"
+}

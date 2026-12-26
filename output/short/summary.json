@@ -1,0 +1,132 @@
+{
+  "entries": 1465,
+  "rounding_witnesses": 0,
+  "statuses": {
+    "missing": 870,
+    "match": 86,
+    "different": 430,
+    "partial": 28,
+    "reduced": 51
+  },
+  "bootstrap": 2000,
+  "bins": 10,
+  "counts": {
+    "missing": 65,
+    "match": 38,
+    "partial": 3,
+    "different": 26
+  },
+  "metrics": {
+    "missing": 805,
+    "different": 404,
+    "match": 48,
+    "partial": 25,
+    "reduced": 51
+  },
+  "by_table": {
+    "1": {
+      "missing": 36,
+      "match": 24,
+      "different": 125,
+      "partial": 19
+    },
+    "2": {
+      "missing": 84
+    },
+    "3": {
+      "missing": 28,
+      "match": 10,
+      "different": 74,
+      "partial": 8
+    },
+    "4": {
+      "missing": 24
+    },
+    "5": {
+      "missing": 14
+    },
+    "6": {
+      "reduced": 25,
+      "missing": 73
+    },
+    "7": {
+      "reduced": 26,
+      "missing": 13,
+      "different": 7
+    },
+    "8": {
+      "missing": 10
+    },
+    "9": {
+      "missing": 18
+    },
+    "10": {
+      "missing": 28,
+      "different": 31,
+      "match": 25
+    },
+    "11": {
+      "missing": 25
+    },
+    "12": {
+      "missing": 22,
+      "match": 10,
+      "different": 64
+    },
+    "13": {
+      "missing": 18,
+      "match": 6,
+      "different": 48
+    },
+    "14": {},
+    "15": {
+      "missing": 162
+    },
+    "16": {
+      "missing": 35,
+      "different": 39,
+      "match": 9,
+      "partial": 1
+    },
+    "17": {
+      "different": 26,
+      "missing": 52
+    },
+    "18": {
+      "missing": 108
+    },
+    "19": {
+      "missing": 72,
+      "different": 16,
+      "match": 2
+    },
+    "20": {
+      "missing": 48
+    }
+  },
+  "prose": {
+    "reduced": 27,
+    "missing": 77,
+    "different": 38,
+    "hardware": 1,
+    "match": 9,
+    "partial": 4
+  },
+  "figures": {
+    "missing": 92,
+    "partial": 1,
+    "complete": 27,
+    "reduced": 70
+  },
+  "experiments": {
+    "grids": 90,
+    "grids_by_status": {
+      "missing": 37,
+      "reduced": 7,
+      "complete": 42,
+      "partial": 4
+    },
+    "required_records": 510498,
+    "remaining_at_paper_scale": 237144
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "21a0a139b52360f27e12dc6425c58a111dbd760e1263bf9a48c77d41c748f1a5",
+  "files": 3,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 744,
+    "tasks": 131898,
+    "cells": 260379733,
+    "seconds": 721.6185558980001,
+    "selection_bce": 0.3222454786300659,
+    "prediction_nll": 1.1981170177459717,
+    "lr": 0.00013949999999999998,
+    "seconds_per_step": 0.969917413841398
+  },
+  "log_records": 16,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "280bd7b218908121f3ef7380def5e78e012f7909ab1dff624b9b1a5e30410018",
+  "schedule_verified": true,
+  "bundle_sha256": "c7169f89b768c20f730024cfad7201d6c3655e3ddf100b8e094c2d62cc8efe6f"
+}

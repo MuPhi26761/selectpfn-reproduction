@@ -1,0 +1,29 @@
+{
+  "counters": {
+    "selections_recomputed": 6000,
+    "rankings_recomputed": 6000,
+    "paired_training_checks": 3000,
+    "grids_audited": 3,
+    "complete_grids": 3,
+    "records": 8000
+  },
+  "unique_benchmark_datasets": 3000,
+  "files": [
+    {
+      "file": "sweep/omega-00-0.jsonl",
+      "records": 3000,
+      "sha256": "ddd2e3475144173b4fc365522f726ca31200fae10782f9884dbfc95430edb17a"
+    },
+    {
+      "file": "sweep/omega-30-0.jsonl",
+      "records": 3000,
+      "sha256": "ea36d697679765d1e6ef42565118a2b79fec5377db158d35544545f397baba28"
+    },
+    {
+      "file": "gp/gp-25k.jsonl",
+      "records": 2000,
+      "sha256": "422ccc79eb7132c602399f0a2b5e5f526109ab02f4851ede8bddbf68aaecf701"
+    }
+  ],
+  "rounding_witnesses": []
+}

@@ -1,0 +1,37 @@
+{
+  "published_counts": [
+    77089,
+    620794,
+    187803,
+    174621
+  ],
+  "published_shares": [
+    0.07270441485343396,
+    0.5854851472262279,
+    0.1771213431581608,
+    0.16468909476217736
+  ],
+  "conditional_trials": 1048576,
+  "analytic_order": 32,
+  "order_16_to_32_max_change": 1.1084466677857563e-12,
+  "betabinom_max_gap": 5.493522303723353e-13,
+  "fixed_odds_expected_pair_empty": 0.04907918245499747,
+  "observed_filter": {
+    "tasks_with_freezing": 258,
+    "frozen": 1734,
+    "crossed": {
+      "0": {
+        "tasks": 0,
+        "pairs": 0
+      },
+      "3": {
+        "tasks": 0,
+        "pairs": 0
+      },
+      "10": {
+        "tasks": 15,
+        "pairs": 1461
+      }
+    }
+  }
+}

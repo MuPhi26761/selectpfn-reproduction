@@ -1,0 +1,87 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "6b2af01684bd915f352b4ee8b00bc6cca11767c91ec7f9b94283496b31f4f7e1",
+  "files": 9,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 1889,
+    "tasks": 330366,
+    "cells": 661073421,
+    "seconds": 1141.649180843,
+    "selection_bce": 0.2298949658870697,
+    "prediction_nll": 1.0499062538146973,
+    "lr": 0.0002999900112984112,
+    "seconds_per_step": 0.3668389737510917
+  },
+  "log_records": 29,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 745,
+      "micro_cells": 380000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "31608ae599469e5769fdd8177bddae9f2ab62f54e418dfb2b7f83b983299b550",
+  "schedule_verified": true,
+  "records": {
+    "counters": {
+      "test_fingerprints_present": 60,
+      "selections_recomputed": 60,
+      "grids_audited": 2,
+      "complete_grids": 0,
+      "records": 163,
+      "thresholds_recomputed": 206,
+      "paired_training_checks": 51
+    },
+    "unique_benchmark_datasets": 112,
+    "files": [
+      {
+        "file": "response/lassonet.jsonl",
+        "records": 60,
+        "sha256": "f5fa18a5c344dc1e8dcdbbeb4cb835dd7a96d66dd750930bb4a397c0587ab4ee"
+      },
+      {
+        "file": "knockoff/rf.jsonl",
+        "records": 103,
+        "sha256": "ddae5dd8ee2c57495d5eee312f130c3a8b5c70404cf1848599f0e82f9426b34d"
+      }
+    ]
+  },
+  "bundle_sha256": "e0e110657725a723b9e8f13659a049aadb985db6faf2f8f933cad5a5afc569b2"
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Paired response-network sensitivity for the intermediate checkpoint only",
+  "model": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+  "step": 36662,
+  "cases": 124,
+  "fits": 8060,
+  "same_draw_probability_checks": 21386,
+  "changed_on_same_draw": 0,
+  "max_standardized_noise_difference": 2.220446049250313e-15,
+  "sha256": "fe8380019b71016cb4d886445b1e2cba3286ad01ad86303255b15920438ad725"
+}

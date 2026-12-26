@@ -1,0 +1,115 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "48df5cf445c8b034cba2968d005737b9e30caa8ad2a3b059ca40ff0fac1b0ec5",
+  "files": 16,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 7698,
+    "tasks": 1353234,
+    "cells": 2694449317,
+    "seconds": 3293.7997830120003,
+    "selection_bce": 0.17123228311538696,
+    "prediction_nll": 0.956276535987854,
+    "lr": 0.0002955454898529287,
+    "seconds_per_step": 0.37048555726786025
+  },
+  "log_records": 89,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 745,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1890,
+      "micro_cells": 380000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "4af7f699278b64d0764a65488ea02e6448257fa562ea736c26235df4fe1ca679",
+  "schedule_verified": true,
+  "records": {
+    "counters": {
+      "selections_recomputed": 5124,
+      "grids_audited": 6,
+      "complete_grids": 1,
+      "records": 5732,
+      "test_fingerprints_present": 248,
+      "paired_training_checks": 1404,
+      "thresholds_recomputed": 666
+    },
+    "unique_benchmark_datasets": 4053,
+    "files": [
+      {
+        "file": "low/lasso.jsonl",
+        "records": 2400,
+        "sha256": "367b6fdf248e97473a860267a4178287457ecb31a0aa93ae0a5acf86e0c57fd5"
+      },
+      {
+        "file": "response/lassonet.jsonl",
+        "records": 248,
+        "sha256": "4d8f6dec156485d938b46053d0f6f80feee111e1c778bba637e71029e05f08de"
+      },
+      {
+        "file": "known/lasso.jsonl",
+        "records": 1238,
+        "sha256": "23d302f0c72a02296d50012b4c0596e9df2bacb98ade62319f58c1bafe091b9e"
+      },
+      {
+        "file": "known/scad.jsonl",
+        "records": 1238,
+        "sha256": "7527b03225b63d815c6494652367c9208a1770364d770e4e8989c7350bc308e6"
+      },
+      {
+        "file": "knockoff/rf.jsonl",
+        "records": 333,
+        "sha256": "b074a7aba36de1bd4b24cc020ab658e85dd6aa07bdf9e104f53cf089e79a87c5"
+      },
+      {
+        "file": "numerics/gp.jsonl",
+        "records": 275,
+        "sha256": "6046e3ecd59ba6be1070fa28698542336db467a317735d51f8cd34cd6d3bd118"
+      }
+    ]
+  },
+  "bundle_sha256": "486b9da9766254c81d2fe089992f78fe239fb7da2f0535c7ef017e9ac1b0d09b"
+}

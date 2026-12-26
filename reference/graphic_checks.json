@@ -1,0 +1,24 @@
+{
+  "source": "Derived from published figures only",
+  "n_powers": 6,
+  "max_power_roundoff": 3.168237117101569e-08,
+  "pooled_thresholds": [
+    "outside grid",
+    "outside grid",
+    "outside grid",
+    575.6976682101473,
+    328.96388109401136
+  ],
+  "aggregate_increases": true,
+  "ordered_products": 14,
+  "total_products": 20,
+  "adjacent_decreases": 6,
+  "largest_reversal": 0.004999999999999999,
+  "residual_rates_200_20": [
+    0.035,
+    0.0425,
+    0.08,
+    0.3225,
+    0.515
+  ]
+}

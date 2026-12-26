@@ -1,0 +1,7 @@
+study,method,planned,repeated,identical,completed,content_sha256
+main,bart,951,14,14,False,5daef5d4e2c68c6fea09328d052c6793b326ec9df85868fe7f88834b5a4e9d64
+main,dart,951,14,14,False,93be3a8ba088146286a7aa5d51ea0bc99c99918a37013b24f8f579de843f9d02
+low,bart,2400,0,0,False,
+low,dart,2400,0,0,False,
+known,bart,1400,0,0,False,
+known,dart,1400,0,0,False,

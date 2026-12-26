@@ -1,0 +1,526 @@
+{
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "inputs": {
+    "48068": {
+      "sha256": "fcca1cb368d8ae16082a872f5ef09cfd26e21c557fa4416ea711d637f8da1266",
+      "dimensions": [
+        242,
+        161,
+        9
+      ],
+      "context": 133,
+      "cells": 350658,
+      "positives": 561,
+      "forced": 607,
+      "sampled": 67
+    },
+    "48069": {
+      "sha256": "0e2266cf2589fb557ccede626bbd9a30a916c7a6e0081f9c72e0492a28d497cd",
+      "dimensions": [
+        192,
+        203,
+        9
+      ],
+      "context": 119,
+      "cells": 350784,
+      "positives": 409,
+      "forced": 449,
+      "sampled": 49
+    },
+    "48070": {
+      "sha256": "c009705615bbfdabb39976677a615da4a85967f3faf3220e2fad13f6aa42f75b",
+      "dimensions": [
+        40,
+        103,
+        86
+      ],
+      "context": 63,
+      "cells": 354320,
+      "positives": 202,
+      "forced": 204,
+      "sampled": 11
+    },
+    "48071": {
+      "sha256": "4b0b43bc1472566e266b4c4ec2896009f61d953ef1605753adbe4a16a851ceb8",
+      "dimensions": [
+        18,
+        833,
+        24
+      ],
+      "context": 485,
+      "cells": 359856,
+      "positives": 56,
+      "forced": 55,
+      "sampled": 4
+    },
+    "48072": {
+      "sha256": "4ef751d669aa188e2b7a6ada8a82fa0cd8a968da6e267638786c51d64e5c1e59",
+      "dimensions": [
+        57,
+        610,
+        10
+      ],
+      "context": 321,
+      "cells": 347700,
+      "positives": 129,
+      "forced": 137,
+      "sampled": 22
+    },
+    "48073": {
+      "sha256": "6f95504fa64383156bc948293358c565e8247e1e0dff70807588f7c84d2566a4",
+      "dimensions": [
+        3,
+        739,
+        154
+      ],
+      "context": 472,
+      "cells": 341418,
+      "positives": 6,
+      "forced": 8,
+      "sampled": 2
+    },
+    "48074": {
+      "sha256": "35cdfff834dcff29f6bbed06d1aea3f59fc49e6aa2bf4525e137f2e66e96b828",
+      "dimensions": [
+        192,
+        364,
+        5
+      ],
+      "context": 313,
+      "cells": 349440,
+      "positives": 331,
+      "forced": 393,
+      "sampled": 55
+    },
+    "48075": {
+      "sha256": "2fa2f70031e08b8918c3af8be6df7010f480c8b14cde497a76fb1d2bcda2ffb6",
+      "dimensions": [
+        26,
+        131,
+        102
+      ],
+      "context": 68,
+      "cells": 347412,
+      "positives": 133,
+      "forced": 134,
+      "sampled": 7
+    },
+    "48076": {
+      "sha256": "9899c43f20bf6d93096c6739975483d0a0e597a97d81ff8782d1539dfc0524a9",
+      "dimensions": [
+        60,
+        326,
+        18
+      ],
+      "context": 180,
+      "cells": 352080,
+      "positives": 186,
+      "forced": 219,
+      "sampled": 14
+    },
+    "48077": {
+      "sha256": "67a3c85759e5078e93cec2c14e17218a38bc613808cb12cb4aec17074c761e6e",
+      "dimensions": [
+        180,
+        81,
+        24
+      ],
+      "context": 45,
+      "cells": 349920,
+      "positives": 648,
+      "forced": 683,
+      "sampled": 52
+    },
+    "48078": {
+      "sha256": "935fc7aa8a37069906a286e12b4343698414f5a3775d8b768a7ba52b485c32a4",
+      "dimensions": [
+        490,
+        55,
+        13
+      ],
+      "context": 42,
+      "cells": 350350,
+      "positives": 1274,
+      "forced": 1385,
+      "sampled": 146
+    },
+    "48079": {
+      "sha256": "d7358c32dfd73a4eca64cc60bdedd96d4aa19b8a43f0b590798e5c16e6b66c36",
+      "dimensions": [
+        12,
+        446,
+        65
+      ],
+      "context": 399,
+      "cells": 347880,
+      "positives": 63,
+      "forced": 68,
+      "sampled": 3
+    },
+    "53335": {
+      "sha256": "20a1b0f3621b57e81c5ec451f26b0ed49174edfaeffb9a51538464e8107bb7e8",
+      "dimensions": [
+        133,
+        69,
+        38
+      ],
+      "context": 53,
+      "cells": 348726,
+      "positives": 557,
+      "forced": 573,
+      "sampled": 39
+    },
+    "53336": {
+      "sha256": "a819364eb60010dcdceffa3af83bfc3835b8ba80c324d686899777c26758156c",
+      "dimensions": [
+        191,
+        122,
+        15
+      ],
+      "context": 109,
+      "cells": 349530,
+      "positives": 530,
+      "forced": 576,
+      "sampled": 63
+    },
+    "53337": {
+      "sha256": "52980045cc67db197f1305088cb99871ebd83b13572fedc2afac715bf0cccdb5",
+      "dimensions": [
+        148,
+        55,
+        43
+      ],
+      "context": 41,
+      "cells": 350020,
+      "positives": 718,
+      "forced": 741,
+      "sampled": 44
+    },
+    "53338": {
+      "sha256": "064e3200b08b11d0446db56cf565b51d625bcd703b7cc2cb647debe3a4a3cfc3",
+      "dimensions": [
+        25,
+        819,
+        17
+      ],
+      "context": 706,
+      "cells": 348075,
+      "positives": 65,
+      "forced": 72,
+      "sampled": 6
+    },
+    "53339": {
+      "sha256": "1231408a38eece31f408e8c52305417268b681423c0751a4349d144c0ef398bb",
+      "dimensions": [
+        659,
+        59,
+        9
+      ],
+      "context": 48,
+      "cells": 349929,
+      "positives": 1438,
+      "forced": 1559,
+      "sampled": 217
+    },
+    "53340": {
+      "sha256": "2e8bc5c0ac8035a1b9edacf25a5e1619ee7798b0fe9d3889d12a64bd0a59589b",
+      "dimensions": [
+        29,
+        88,
+        136
+      ],
+      "context": 71,
+      "cells": 347072,
+      "positives": 146,
+      "forced": 143,
+      "sampled": 8
+    },
+    "53341": {
+      "sha256": "02a985f7252b025bd388748b34da31644570819f347072a9e5aa39d180baae1a",
+      "dimensions": [
+        34,
+        63,
+        162
+      ],
+      "context": 42,
+      "cells": 347004,
+      "positives": 181,
+      "forced": 190,
+      "sampled": 11
+    },
+    "53342": {
+      "sha256": "da6d4f96ecef2ca968cea7e16c5166e57d921a28996348e47d71edf782ab3afe",
+      "dimensions": [
+        32,
+        52,
+        212
+      ],
+      "context": 35,
+      "cells": 352768,
+      "positives": 206,
+      "forced": 212,
+      "sampled": 12
+    },
+    "53343": {
+      "sha256": "d6a76069effef3eeb3cc0464344de71fde6ab31369cbddb878f7093b3588c797",
+      "dimensions": [
+        1,
+        994,
+        302
+      ],
+      "context": 819,
+      "cells": 300188,
+      "positives": 1,
+      "forced": 1,
+      "sampled": 0
+    },
+    "53344": {
+      "sha256": "b8061a040d9a48b9bad9134e48de5e4f6a0c7768c02727245b1ce329fa51cee1",
+      "dimensions": [
+        9,
+        803,
+        48
+      ],
+      "context": 459,
+      "cells": 346896,
+      "positives": 26,
+      "forced": 28,
+      "sampled": 2
+    },
+    "53345": {
+      "sha256": "e19640ed7a1867e0551d274de3252ce64f4bd9a0894eb94a401b168977e1bcbb",
+      "dimensions": [
+        43,
+        279,
+        29
+      ],
+      "context": 209,
+      "cells": 347913,
+      "positives": 157,
+      "forced": 166,
+      "sampled": 21
+    },
+    "53346": {
+      "sha256": "1310eea8148db8a4a09a223e61a633739000fe892b3ebcf9ac21fb7628c40b04",
+      "dimensions": [
+        264,
+        51,
+        26
+      ],
+      "context": 26,
+      "cells": 350064,
+      "positives": 961,
+      "forced": 1029,
+      "sampled": 80
+    },
+    "69501": {
+      "sha256": "8ca2fdfe754ee1f7c3170cf24d6d6feec287c5592ed80d75873d08419c6ed5b9",
+      "dimensions": [
+        19,
+        59,
+        305
+      ],
+      "context": 30,
+      "cells": 341905,
+      "positives": 136,
+      "forced": 139,
+      "sampled": 7
+    },
+    "69502": {
+      "sha256": "060b9571c2bc7b60f1f87f7fac93eb00ddc3394bdb22ba927320a8d19e7c8392",
+      "dimensions": [
+        8,
+        637,
+        68
+      ],
+      "context": 551,
+      "cells": 346528,
+      "positives": 35,
+      "forced": 36,
+      "sampled": 3
+    },
+    "69503": {
+      "sha256": "1cca42225fc7e3bfb04eb47b23341a1ea4d1ef8f554df7f1e834a8b7b5ea52e5",
+      "dimensions": [
+        118,
+        371,
+        8
+      ],
+      "context": 258,
+      "cells": 350224,
+      "positives": 244,
+      "forced": 270,
+      "sampled": 28
+    },
+    "69504": {
+      "sha256": "fb518919b0e956365916c4dffedc9a0b241dc271e3e05d9a9f0c522233a08596",
+      "dimensions": [
+        3,
+        265,
+        380
+      ],
+      "context": 164,
+      "cells": 302100,
+      "positives": 3,
+      "forced": 3,
+      "sampled": 2
+    },
+    "69505": {
+      "sha256": "b34814b4a4d1bae86e0bd455f1738a75878f0036606fc81ab9b7a4c9f9dc27ac",
+      "dimensions": [
+        39,
+        423,
+        21
+      ],
+      "context": 256,
+      "cells": 346437,
+      "positives": 156,
+      "forced": 167,
+      "sampled": 11
+    },
+    "69506": {
+      "sha256": "2ba5a5b63d95ecca741c3075e884f3620d2c16b3531eaf054da6d80688cb4f96",
+      "dimensions": [
+        9,
+        130,
+        284
+      ],
+      "context": 71,
+      "cells": 332280,
+      "positives": 75,
+      "forced": 75,
+      "sampled": 3
+    },
+    "69507": {
+      "sha256": "6cda893e56ad5273d409f09e95aebde89db29ac17474264d0158712f39af5239",
+      "dimensions": [
+        18,
+        170,
+        112
+      ],
+      "context": 139,
+      "cells": 342720,
+      "positives": 83,
+      "forced": 86,
+      "sampled": 6
+    },
+    "69508": {
+      "sha256": "3692a4aa203ae683a803c22f9fdc7af4bf7cf5b6e514ba542b4d4346974a213b",
+      "dimensions": [
+        5,
+        323,
+        232
+      ],
+      "context": 280,
+      "cells": 374680,
+      "positives": 56,
+      "forced": 58,
+      "sampled": 1
+    },
+    "69509": {
+      "sha256": "0fbff6ad1ff1adce421a1a19a677e78b3e20e23db566153e3b7131d678f75e5a",
+      "dimensions": [
+        118,
+        186,
+        16
+      ],
+      "context": 118,
+      "cells": 351168,
+      "positives": 380,
+      "forced": 410,
+      "sampled": 27
+    },
+    "69510": {
+      "sha256": "760b0973298a6bf202ca2f079c79b35fa6298fb5810e6d9ca0691145ab7f023f",
+      "dimensions": [
+        16,
+        458,
+        48
+      ],
+      "context": 372,
+      "cells": 351744,
+      "positives": 91,
+      "forced": 88,
+      "sampled": 6
+    },
+    "69511": {
+      "sha256": "db7531169c7729a667f3280287c897639409cb85f857a5e2c4113faf5f8037be",
+      "dimensions": [
+        93,
+        472,
+        8
+      ],
+      "context": 241,
+      "cells": 351168,
+      "positives": 190,
+      "forced": 214,
+      "sampled": 36
+    },
+    "69549": {
+      "sha256": "e46819636db7f70dd85326f6815514efcfefad8513736f56a8f502dc5956ec68",
+      "dimensions": [
+        4,
+        762,
+        125
+      ],
+      "context": 619,
+      "cells": 381000,
+      "positives": 57,
+      "forced": 53,
+      "sampled": 0
+    },
+    "53937": {
+      "sha256": "25d14077df6ab19433874fb4a9719340cd21a304adcc91585ce5a3440f3a2d5c",
+      "dimensions": [
+        3,
+        849,
+        150
+      ],
+      "context": 443,
+      "cells": 382050,
+      "positives": 13,
+      "forced": 13,
+      "sampled": 0
+    },
+    "58839": {
+      "sha256": "8d6f49cab12b6543ca699eeb4f6f2e626b649239ed76d63f2419a765c9b7232a",
+      "dimensions": [
+        1,
+        676,
+        487
+      ],
+      "context": 577,
+      "cells": 329212,
+      "positives": 1,
+      "forced": 1,
+      "sampled": 1
+    },
+    "53916": {
+      "sha256": "d45e5551c6e35c68e775d8ae1c5e6ee679b83c40641f068b54c54c6a46bcda24",
+      "dimensions": [
+        146,
+        478,
+        5
+      ],
+      "context": 375,
+      "cells": 348940,
+      "positives": 236,
+      "forced": 261,
+      "sampled": 50
+    },
+    "59282": {
+      "sha256": "0b8e72701b369b18789a971f7c84107d4caff31195b86e0fdbf39a1c5756e8a2",
+      "dimensions": [
+        2,
+        698,
+        330
+      ],
+      "context": 612,
+      "cells": 460680,
+      "positives": 4,
+      "forced": 4,
+      "sampled": 0
+    }
+  }
+}

@@ -1,0 +1,127 @@
+table,row,metric,statistic,source,derived,printed,check
+16,A,main-0,estimate,Figure 1,0.8899223410859715,0.89,consistent
+16,A,main-0,lo,Figure 1,0.881521915052095,0.88,consistent
+16,A,main-0,hi,Figure 1,0.8980848571492163,0.90,consistent
+16,B,main-0,estimate,Figure 1,0.8381740053213178,0.84,consistent
+16,B,main-0,lo,Figure 1,0.8283657832305236,0.83,consistent
+16,B,main-0,hi,Figure 1,0.8478696469446287,0.85,consistent
+16,C,main-0,estimate,Figure 1,0.6088085356306375,0.61,consistent
+16,C,main-0,lo,Figure 1,0.596946800435023,0.60,consistent
+16,C,main-0,hi,Figure 1,0.6211135699223022,0.62,consistent
+16,D,main-0,estimate,Figure 1,0.6774404301308548,0.68,consistent
+16,D,main-0,lo,Figure 1,0.6675089313477395,0.67,consistent
+16,D,main-0,hi,Figure 1,0.6868656409383204,0.69,consistent
+16,A,large,estimate,Figure 1,0.8922907445674523,0.89,consistent
+16,A,large,lo,Figure 1,0.8839166809463069,0.88,consistent
+16,A,large,hi,Figure 1,0.9004518560759203,0.90,consistent
+16,B,large,estimate,Figure 1,0.8496977290077944,0.85,consistent
+16,B,large,lo,Figure 1,0.8403857469238629,0.84,consistent
+16,B,large,hi,Figure 1,0.8595756386240463,0.86,consistent
+16,C,large,estimate,Figure 1,0.6533424298062946,0.65,consistent
+16,C,large,lo,Figure 1,0.6412281448575684,0.64,consistent
+16,C,large,hi,Figure 1,0.6659427987504216,0.67,consistent
+16,D,large,estimate,Figure 1,0.6867332346399511,0.69,consistent
+16,D,large,lo,Figure 1,0.676849274633892,0.68,consistent
+16,D,large,hi,Figure 1,0.6966184371367741,0.70,consistent
+16,A,tab_perm,estimate,Figure 1,0.7818497381369683,0.78,consistent
+16,A,tab_perm,lo,Figure 1,0.7558380319292035,0.76,consistent
+16,A,tab_perm,hi,Figure 1,0.8065818949431922,0.81,consistent
+16,B,tab_perm,estimate,Figure 1,0.6651251858063906,0.67,consistent
+16,B,tab_perm,lo,Figure 1,0.6376954735089084,0.64,consistent
+16,B,tab_perm,hi,Figure 1,0.6941645718992671,0.69,consistent
+16,C,tab_perm,estimate,Figure 1,0.40862755334553064,0.41,consistent
+16,C,tab_perm,lo,Figure 1,0.38195657073413486,0.38,consistent
+16,C,tab_perm,hi,Figure 1,0.4341586857343261,0.44,different
+16,D,tab_perm,estimate,Figure 1,0.5582670365471636,0.56,consistent
+16,D,tab_perm,lo,Figure 1,0.5357281460460378,0.54,consistent
+16,D,tab_perm,hi,Figure 1,0.5794723563091845,0.58,consistent
+16,A,hsic,estimate,Figure 1,0.6879398012144429,0.69,consistent
+16,A,hsic,lo,Figure 1,0.6787480706279289,0.68,consistent
+16,A,hsic,hi,Figure 1,0.6970246235739177,0.70,consistent
+16,B,hsic,estimate,Figure 1,0.6469689924004943,0.65,consistent
+16,B,hsic,lo,Figure 1,0.6360661359466407,0.64,consistent
+16,B,hsic,hi,Figure 1,0.658136607429749,0.66,consistent
+16,C,hsic,estimate,Figure 1,0.2980445788399285,0.30,consistent
+16,C,hsic,lo,Figure 1,0.2900596849345942,0.29,consistent
+16,C,hsic,hi,Figure 1,0.3064794704871709,0.31,consistent
+16,D,hsic,estimate,Figure 1,0.4479463356354346,0.45,consistent
+16,D,hsic,lo,Figure 1,0.4400101149552455,0.44,consistent
+16,D,hsic,hi,Figure 1,0.4559445187898097,0.46,consistent
+16,A,lasso,estimate,Figure 1,0.7367181518825031,0.74,consistent
+16,A,lasso,lo,Figure 1,0.7297417283068135,0.73,consistent
+16,A,lasso,hi,Figure 1,0.743290495853214,0.74,consistent
+16,B,lasso,estimate,Figure 1,0.47162648091393733,0.47,consistent
+16,B,lasso,lo,Figure 1,0.46366524835445605,0.46,consistent
+16,B,lasso,hi,Figure 1,0.47910357424617006,0.48,consistent
+16,C,lasso,estimate,Figure 1,0.22964254513104604,0.23,consistent
+16,C,lasso,lo,Figure 1,0.22410600628678717,0.22,consistent
+16,C,lasso,hi,Figure 1,0.2353592991574184,0.24,consistent
+16,D,lasso,estimate,Figure 1,0.6097970720867211,0.61,consistent
+16,D,lasso,lo,Figure 1,0.6009859218233454,0.60,consistent
+16,D,lasso,hi,Figure 1,0.6182093828148617,0.62,consistent
+16,A,dart,estimate,Figure 1,0.7811831148314285,0.78,consistent
+16,A,dart,lo,Figure 1,0.7694740979571075,0.77,consistent
+16,A,dart,hi,Figure 1,0.7920613915766905,0.79,consistent
+16,B,dart,estimate,Figure 1,0.5491186310733759,0.55,consistent
+16,B,dart,lo,Figure 1,0.5342774570470943,0.53,consistent
+16,B,dart,hi,Figure 1,0.5642937109871405,0.56,consistent
+16,C,dart,estimate,Figure 1,0.22478224539041328,0.22,consistent
+16,C,dart,lo,Figure 1,0.21391045120565902,0.21,consistent
+16,C,dart,hi,Figure 1,0.2348772127409973,0.24,different
+16,D,dart,estimate,Figure 1,0.44136702291217794,0.44,consistent
+16,D,dart,lo,Figure 1,0.4305558406681705,0.43,consistent
+16,D,dart,hi,Figure 1,0.45257439764587976,0.45,consistent
+1,main-0,auprc,estimate,Figure 1 mean,0.7535863280421954,0.754,consistent
+1,large,auprc,estimate,Figure 1 mean,0.7705160345053732,0.771,consistent
+1,tab_perm,auprc,estimate,Figure 1 mean,0.6034673784590132,0.603,consistent
+1,hsic,auprc,estimate,Figure 1 mean,0.5202249270225751,0.520,consistent
+1,lasso,auprc,estimate,Figure 1 mean,0.5119460625035519,0.512,consistent
+1,dart,auprc,estimate,Figure 1 mean,0.499112753551849,0.499,consistent
+5,ablation,hit34,estimate,Figure 2,0.06296296296296296,0.06,consistent
+5,main-0,hit34,estimate,Figure 2,0.362962962962963,0.36,consistent
+6,omega-00-0,det_800,estimate,Figure 3 seed panel,0.015,0.01,boundary
+6,omega-01-0,det_800,estimate,Figure 3 seed panel,0.035,0.04,boundary
+6,omega-01-1,det_800,estimate,Figure 3 seed panel,0.085,0.09,boundary
+6,omega-03-0,det_800,estimate,Figure 3 seed panel,0.125,0.12,boundary
+6,omega-03-1,det_800,estimate,Figure 3 seed panel,0.11,0.11,consistent
+6,omega-12-0,det_800,estimate,Figure 3 seed panel,0.615,0.61,boundary
+6,omega-12-1,det_800,estimate,Figure 3 seed panel,0.525,0.53,boundary
+6,omega-30-0,det_800,estimate,Figure 3 seed panel,0.89,0.89,consistent
+6,omega-30-1,det_800,estimate,Figure 3 seed panel,0.745,0.74,boundary
+6,omega-00-0,det_1000,estimate,Figure 3 seed panel,0.09,0.09,consistent
+6,omega-01-0,det_1000,estimate,Figure 3 seed panel,0.3,0.30,consistent
+6,omega-01-1,det_1000,estimate,Figure 3 seed panel,0.305,0.30,boundary
+6,omega-03-0,det_1000,estimate,Figure 3 seed panel,0.32,0.32,consistent
+6,omega-03-1,det_1000,estimate,Figure 3 seed panel,0.485,0.48,boundary
+6,omega-12-0,det_1000,estimate,Figure 3 seed panel,0.995,0.99,boundary
+6,omega-12-1,det_1000,estimate,Figure 3 seed panel,0.99,0.99,consistent
+6,omega-30-0,det_1000,estimate,Figure 3 seed panel,1.0,1.00,consistent
+6,omega-30-1,det_1000,estimate,Figure 3 seed panel,1.0,1.00,consistent
+10,big-exact-knockoff,fdr_10,estimate,Figure 5,0.06131049003309875,0.061,consistent
+10,big-exact-knockoff,fdr_10,se,Figure 5 error bar,0.0023488430576470067,0.002,consistent
+10,big-exact-knockoff,fdr_20,estimate,Figure 5,0.1630878827044072,0.163,consistent
+10,big-exact-knockoff,fdr_20,se,Figure 5 error bar,0.003500979183284382,0.004,boundary
+10,big-exact-lasso,fdr_10,estimate,Figure 5,0.043791909254234256,0.044,consistent
+10,big-exact-lasso,fdr_10,se,Figure 5 error bar,0.00216451455618589,0.002,consistent
+10,big-exact-lasso,fdr_20,estimate,Figure 5,0.1397365540948533,0.140,consistent
+10,big-exact-lasso,fdr_20,se,Figure 5 error bar,0.003772086223573168,0.004,consistent
+10,big-exact-rf,fdr_10,estimate,Figure 5,0.03912422238415434,0.039,consistent
+10,big-exact-rf,fdr_10,se,Figure 5 error bar,0.0024754444151434286,0.002,consistent
+10,big-exact-rf,fdr_20,estimate,Figure 5,0.1491890070092587,0.149,consistent
+10,big-exact-rf,fdr_20,se,Figure 5 error bar,0.004091961693217738,0.004,consistent
+10,big-exact-knockoff,power_10,estimate,Figure 5,0.4717187313633111,0.47,consistent
+10,big-exact-knockoff,power_20,estimate,Figure 5,0.6358749739086355,0.64,consistent
+10,big-exact-lasso,power_10,estimate,Figure 5,0.3279374683176288,0.33,consistent
+10,big-exact-lasso,power_20,estimate,Figure 5,0.46912497018129773,0.47,consistent
+10,big-exact-rf,power_10,estimate,Figure 5,0.08878127236402672,0.09,consistent
+10,big-exact-rf,power_20,estimate,Figure 5,0.2946874720449666,0.29,consistent
+11,mean,auprc,estimate,Table 11 rounded seeds,0.75,0.750,consistent
+11,mean,auprc,sd,Table 11 rounded seeds,0.0036055512754639926,0.003,different
+11,mean,exact,estimate,Table 11 rounded seeds,0.18533333333333335,0.185,consistent
+11,mean,exact,sd,Table 11 rounded seeds,0.006506407098647718,0.007,consistent
+11,mean,C,estimate,Table 11 rounded seeds,0.5973333333333333,0.597,consistent
+11,mean,C,sd,Table 11 rounded seeds,0.010408329997330672,0.010,consistent
+11,mean,ece,estimate,Table 11 rounded seeds,0.0005666666666666667,0.001,consistent
+11,mean,ece,sd,Table 11 rounded seeds,0.00011547005383792514,0.000,consistent
+11,mean,exact_C800,estimate,Table 11 rounded seeds,0.20233333333333334,0.202,consistent
+11,mean,exact_C800,sd,Table 11 rounded seeds,0.03650114153466071,0.037,consistent

@@ -1,0 +1,11 @@
+{
+  "datasets": 10070,
+  "legacy_rows": 11013,
+  "verified_test_hashes": 0,
+  "oracle_cases": 9720,
+  "real_splits": 350,
+  "max_abs_rmse_error": 2.4868995751603507e-14,
+  "max_abs_ratio_error": 1.0436096431476471e-14,
+  "test_rows": 2572120,
+  "detail": "Historical exports without a test hash were replayed with the case RNG. The QR re-fit checks the original OLS metrics. Real split replay establishes the keyed test rows only."
+}

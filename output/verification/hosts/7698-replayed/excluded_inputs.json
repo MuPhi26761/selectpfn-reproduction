@@ -1,0 +1,28 @@
+{
+  "excluded": 2,
+  "explained": 2,
+  "distinct": [
+    {
+      "key": "knockoff/L20/300/200/0.5/5/3",
+      "split": "train",
+      "seed": "13876690933314092174",
+      "local": "fe3257be8dcc7130f2f2514e",
+      "remote": "b6f699473cf153388124d8b6",
+      "entries": 60320,
+      "largest_rounded_change": 1.000000082740371e-10,
+      "changes": [
+        {
+          "distance": 0.0,
+          "field": "y",
+          "position": [
+            139
+          ],
+          "offset": 60139,
+          "before": 3.5618954618,
+          "after": 3.5618954617
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

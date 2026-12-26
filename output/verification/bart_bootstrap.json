@@ -1,0 +1,57 @@
+{
+  "cases": 2400,
+  "selected": 20,
+  "false_counts": {
+    "12": 600,
+    "14": 600,
+    "15": 1200
+  },
+  "mean": 0.6999999999999997,
+  "bootstrap_se": 0.00125,
+  "limiting_percentiles": [
+    0.6975416666666666,
+    0.7024375
+  ],
+  "original_resamples": 2000,
+  "primary_estimates": [
+    0.6974786458333332,
+    0.7024791666666665
+  ],
+  "printed": {
+    "published": [
+      "0.698",
+      "0.703"
+    ],
+    "observed": [
+      "0.697",
+      "0.702"
+    ]
+  },
+  "simulated_intervals": 524288,
+  "finite_pair_probability": {
+    "even": {
+      "published": 0.13531112670898438,
+      "observed": 0.2147369384765625
+    },
+    "up": {
+      "published": 0.16698837280273438,
+      "observed": 0.2039203643798828
+    }
+  },
+  "max_mc_standard_error": 0.0006905339660024878,
+  "probability_of_midpoint_per_endpoint": [
+    0.051544189453125,
+    0.04249382019042969
+  ],
+  "marginal_central_95": [
+    [
+      0.6973958333333333,
+      0.6976875
+    ],
+    [
+      0.7022916666666666,
+      0.7025833333333333
+    ]
+  ],
+  "interpretation": "Independent finite-resampling variation conditional on this observed all-variable panel. The author's resampling seed, tie handling and historical selections are unknown."
+}

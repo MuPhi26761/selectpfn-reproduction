@@ -1,0 +1,12 @@
+{
+  "step": 36662,
+  "checkpoint": "34106080623b87f2ebbb16fd6cff890634cedb22eb3a09a23b768f6e6c70bc85",
+  "study": "34106080623b87f2ebbb16fd6cff890634cedb22eb3a09a23b768f6e6c70bc85",
+  "csv": "b52a8a8ec5a407f2fb3e05b517f7894c815b91982f76756be1bf5a83c3931d55",
+  "byte_identical": true,
+  "duplicate_counted_once": true,
+  "changed_file_rejected": true,
+  "inconsistent_exports_rejected": true,
+  "model_only": false,
+  "config_sha": "3c6f0f032f92e3faefcd73008d0312d4ee6edf4e1ebf7139e25a284774c1bf31"
+}

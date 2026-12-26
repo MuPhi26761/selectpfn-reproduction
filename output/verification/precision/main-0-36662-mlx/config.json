@@ -1,0 +1,154 @@
+{
+  "fp32": {
+    "method": "main-0",
+    "sha256": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+    "step": 36662,
+    "config": {
+      "name": "main-0",
+      "steps": 80000,
+      "seed": 0,
+      "model": {
+        "width": 128,
+        "layers": 6,
+        "heads": 4,
+        "bins": 256,
+        "bound": 3.5,
+        "tail": 0.5
+      },
+      "prior": {
+        "kind": "main",
+        "omega": 0.12,
+        "relabel": false
+      },
+      "cells": 350000,
+      "max_p": 500,
+      "max_rows": 1000,
+      "max_tasks": 0,
+      "lr": 0.0003,
+      "version": 1
+    },
+    "device": "mlx",
+    "precision": "fp32",
+    "full_schedule": false,
+    "history": [
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 1,
+        "micro_cells": 375000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 745,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 1890,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 7699,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 21544,
+        "micro_cells": 380000
+      }
+    ],
+    "tasks": 5812638,
+    "cells": 12833074508
+  },
+  "bf16": {
+    "method": "main-0",
+    "sha256": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+    "step": 36662,
+    "config": {
+      "name": "main-0",
+      "steps": 80000,
+      "seed": 0,
+      "model": {
+        "width": 128,
+        "layers": 6,
+        "heads": 4,
+        "bins": 256,
+        "bound": 3.5,
+        "tail": 0.5
+      },
+      "prior": {
+        "kind": "main",
+        "omega": 0.12,
+        "relabel": false
+      },
+      "cells": 350000,
+      "max_p": 500,
+      "max_rows": 1000,
+      "max_tasks": 0,
+      "lr": 0.0003,
+      "version": 1
+    },
+    "device": "mlx",
+    "precision": "bf16",
+    "full_schedule": false,
+    "history": [
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 1,
+        "micro_cells": 375000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 745,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 1890,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 7699,
+        "micro_cells": 380000
+      },
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 21544,
+        "micro_cells": 380000
+      }
+    ],
+    "tasks": 5812638,
+    "cells": 12833074508
+  }
+}

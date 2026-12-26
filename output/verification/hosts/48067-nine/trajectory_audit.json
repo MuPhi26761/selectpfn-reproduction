@@ -1,0 +1,80 @@
+{
+  "36662": {
+    "counters": {
+      "selections_recomputed": 3674,
+      "rankings_recomputed": 3604,
+      "grids_audited": 8,
+      "complete_grids": 0,
+      "records": 4674,
+      "paired_training_checks": 894,
+      "test_fingerprints_present": 214
+    },
+    "unique_benchmark_datasets": 2780,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 720,
+        "sha256": "bbf7dcb153eef2c3f87967d9ca165ef3fb1087fd96bccd40df019a352598c18d"
+      },
+      {
+        "file": "low/main-0.jsonl",
+        "records": 240,
+        "sha256": "08d6b64bdf599ae493c1cb6d12059ddb7f80ae4203f088fa25e0bc080484d842"
+      },
+      {
+        "file": "prediction/main-0.jsonl",
+        "records": 144,
+        "sha256": "27fd362e211153e6a46117085eb6341e9425165c5000cb3bfa09060d54c010ed"
+      },
+      {
+        "file": "support/main-0.jsonl",
+        "records": 1620,
+        "sha256": "193ad5d0beaf63fd50df6bee9d7f5ab97d0301228aab9a764941159a0a953d67"
+      },
+      {
+        "file": "sweep/main-0.jsonl",
+        "records": 600,
+        "sha256": "f1315b3a227079dffa8b8c041e6f9942ab760b8a30306443aa7656ad93346259"
+      },
+      {
+        "file": "response/main-0.jsonl",
+        "records": 70,
+        "sha256": "5e9f9c658ecebb4b76ff06d91e86e942dc9bb4c0798f0a945b62ffa638dd58e0"
+      },
+      {
+        "file": "known/main-0.jsonl",
+        "records": 280,
+        "sha256": "bba335c6e062c045e3eda42f3024100ed84f0f7c36a3d1c397507d4b51b47954"
+      },
+      {
+        "file": "calibration/main-0.jsonl",
+        "records": 1000,
+        "sha256": "7b38e023b168f6b259985e037b6f9f75935b001dc793ffa5e1f2a7ab0690240a"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "48067": {
+    "counters": {
+      "selections_recomputed": 960,
+      "rankings_recomputed": 960,
+      "grids_audited": 2,
+      "complete_grids": 0,
+      "records": 960
+    },
+    "unique_benchmark_datasets": 960,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 720,
+        "sha256": "0b97f241d9b1cd5241cf7282d885e51211457ee22913873e20983b39435c355b"
+      },
+      {
+        "file": "low/main-0.jsonl",
+        "records": 240,
+        "sha256": "47439c8b905da86feb53417fdd02b50a33a1de17dd0d1537faa7d4329259df0f"
+      }
+    ],
+    "rounding_witnesses": []
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "title": "SelectPFN-comparison.pdf",
+  "pages": 32,
+  "bookmarks": 32,
+  "contents_links": 29,
+  "numerical_entries": 1465,
+  "measured_entries": 927,
+  "checked_cell_strings": 1562,
+  "smallest_table_font": 7.66,
+  "plots": 6,
+  "plot_points": 49,
+  "source_sha256": "11940d6504e137bbb2c122d47bacfa6ee852d03447d5db6b583a9f076fa15596",
+  "pdf_sha256": "d06113a78863d6de46f77afe95ea1dd43efa6fbc90d7b04a21eedbdc5b2fb593",
+  "sections": [
+    {
+      "page": 1,
+      "key": "contents",
+      "label": "SelectPFN  /  Reproduction guide"
+    },
+    {
+      "page": 2,
+      "key": "methods",
+      "label": "Design and interpretation"
+    },
+    {
+      "page": 3,
+      "key": "scale",
+      "label": "Training and evaluation sizes"
+    },
+    {
+      "page": 4,
+      "key": "key",
+      "label": "A guide to the measures"
+    },
+    {
+      "page": 5,
+      "key": "t1",
+      "label": "Table 1  /  Variable selection on the main grid"
+    },
+    {
+      "page": 6,
+      "key": "t2",
+      "label": "Table 2  /  How the large model compares"
+    },
+    {
+      "page": 7,
+      "key": "f1",
+      "label": "Figure 1  /  AUPRC by design"
+    },
+    {
+      "page": 8,
+      "key": "t3",
+      "label": "Table 3  /  Selection with 20 predictors"
+    },
+    {
+      "page": 9,
+      "key": "t4",
+      "label": "Table 4  /  Recovering the exact set of active predictors"
+    },
+    {
+      "page": 10,
+      "key": "t5",
+      "label": "Table 5  /  Removing the interaction-only family"
+    },
+    {
+      "page": 11,
+      "key": "f2",
+      "label": "Figure 2  /  Interaction detection"
+    },
+    {
+      "page": 12,
+      "key": "t6",
+      "label": "Table 6  /  Prior weight and the detection threshold"
+    },
+    {
+      "page": 13,
+      "key": "f3",
+      "label": "Figure 3  /  Prior weights"
+    },
+    {
+      "page": 14,
+      "key": "t7",
+      "label": "Table 7  /  Amortized inference against an exact GP posterior"
+    },
+    {
+      "page": 15,
+      "key": "t8",
+      "label": "Table 8  /  Calibration of inclusion probabilities"
+    },
+    {
+      "page": 16,
+      "key": "f4",
+      "label": "Figure 4  /  Calibration"
+    },
+    {
+      "page": 17,
+      "key": "t9",
+      "label": "Table 9  /  Prediction against TabPFN on all columns"
+    },
+    {
+      "page": 18,
+      "key": "t10",
+      "label": "Table 10  /  False discoveries and power with knockoffs"
+    },
+    {
+      "page": 19,
+      "key": "f5",
+      "label": "Figure 5  /  Knockoffs"
+    },
+    {
+      "page": 20,
+      "key": "t11",
+      "label": "Table 11  /  Sensitivity to the training seed"
+    },
+    {
+      "page": 21,
+      "key": "t12",
+      "label": "Table 12  /  Known active sets on observed covariates"
+    },
+    {
+      "page": 22,
+      "key": "t13",
+      "label": "Table 13  /  Predicting observed responses with added nulls"
+    },
+    {
+      "page": 23,
+      "key": "t14",
+      "label": "Table 14  /  Prior specification"
+    },
+    {
+      "page": 24,
+      "key": "t15",
+      "label": "Table 15  /  All paired differences in average precision  ·  Main"
+    },
+    {
+      "page": 25,
+      "key": "t15b",
+      "label": "Table 15  /  All paired differences in average precision  ·  Large"
+    },
+    {
+      "page": 26,
+      "key": "t16",
+      "label": "Table 16  /  Ranking performance by simulation design"
+    },
+    {
+      "page": 27,
+      "key": "f6",
+      "label": "Figure 6  /  Toy prior"
+    },
+    {
+      "page": 28,
+      "key": "t17",
+      "label": "Table 17  /  Largest calibration error within each stratum  ·  Observable"
+    },
+    {
+      "page": 29,
+      "key": "t17b",
+      "label": "Table 17  /  Largest calibration error within each stratum  ·  Latent"
+    },
+    {
+      "page": 30,
+      "key": "t18",
+      "label": "Table 18  /  Support recovery across all six designs"
+    },
+    {
+      "page": 31,
+      "key": "t19",
+      "label": "Table 19  /  Prediction error relative to the noise floor"
+    },
+    {
+      "page": 32,
+      "key": "t20",
+      "label": "Table 20  /  Paired comparisons for 20 predictors"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "8b734acb0bc21aae702663a770636ca7c3dbfe8af2ffd15da426ebca935aeb4a",
+  "files": 30,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 36662,
+    "tasks": 5812638,
+    "cells": 12833074508,
+    "seconds": 14094.077739883,
+    "selection_bce": 0.15128874778747559,
+    "prediction_nll": 0.9931105375289917,
+    "lr": 0.000174764386509186,
+    "seconds_per_step": 0.35717651388511146
+  },
+  "log_records": 383,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 745,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1890,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 7699,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 21544,
+      "micro_cells": 380000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "34106080623b87f2ebbb16fd6cff890634cedb22eb3a09a23b768f6e6c70bc85",
+  "schedule_verified": true,
+  "records": {
+    "counters": {
+      "selections_recomputed": 33440,
+      "paired_training_checks": 24179,
+      "grids_audited": 13,
+      "complete_grids": 6,
+      "records": 37158,
+      "test_fingerprints_present": 1050,
+      "thresholds_recomputed": 5568
+    },
+    "unique_benchmark_datasets": 12045,
+    "files": [
+      {
+        "file": "main/enet.jsonl",
+        "records": 6503,
+        "sha256": "5c85b3c41ceae5c68cca66b3fbd2f9b54bd583eb79ff840568f2c5c5ba76381a"
+      },
+      {
+        "file": "main/lasso.jsonl",
+        "records": 6503,
+        "sha256": "5d3ad8c22ac02816590bef540f8a78b5957b7eec783934fe6b1d5c6e4d2914d6"
+      },
+      {
+        "file": "main/mcp.jsonl",
+        "records": 6503,
+        "sha256": "d3d1008217a7877ddf768b4cd287454423b9f9c7f8a67be31ddee5451418614f"
+      },
+      {
+        "file": "main/scad.jsonl",
+        "records": 6503,
+        "sha256": "1009334c8a3df2b1d4deb9848db4d37408268e02a674662695df4e885ce1a115"
+      },
+      {
+        "file": "low/lasso.jsonl",
+        "records": 2400,
+        "sha256": "367b6fdf248e97473a860267a4178287457ecb31a0aa93ae0a5acf86e0c57fd5"
+      },
+      {
+        "file": "response/lasso.jsonl",
+        "records": 350,
+        "sha256": "982e163d9687094937a2c1b9aa4bc793f33bf1c794f194b72f3ba68786ebae90"
+      },
+      {
+        "file": "response/lassonet.jsonl",
+        "records": 350,
+        "sha256": "2edda338b09a2136fd5eccc65da554cb9e8c9b16171eb2470dedc6f5bd1d61cb"
+      },
+      {
+        "file": "response/scad.jsonl",
+        "records": 350,
+        "sha256": "efa48361d3d3c9d339d2273206566eaf02edd6d52b9691990e201ef1a9709824"
+      },
+      {
+        "file": "known/lasso.jsonl",
+        "records": 1400,
+        "sha256": "01cd602a22fe74cd4efab0dcd61c9db9628f64b39ebac2daef98bf59ee15715e"
+      },
+      {
+        "file": "known/lassonet.jsonl",
+        "records": 1178,
+        "sha256": "1d9a5fb54d9cea5efef2d00e5af3b2068a7881b78550d24aba3781cffb50d300"
+      },
+      {
+        "file": "known/scad.jsonl",
+        "records": 1400,
+        "sha256": "be7cee388e99bf55f2bef043d2f0dfa2f0535bb9994aeea0f06a8e78788d1739"
+      },
+      {
+        "file": "knockoff/rf.jsonl",
+        "records": 2784,
+        "sha256": "3441e8bd8f1e94641ac9b40d2e5ddceca0f56bd2998c72353dff544d3b7e14d4"
+      },
+      {
+        "file": "numerics/gp.jsonl",
+        "records": 934,
+        "sha256": "495af7987715f0389cdf0f4557e738c60289dc5004e79487fb7c14ff4aa4540d"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "bundle_sha256": "5bcb5361c97df499cf4280e37a5f00496f695fc7da27a77efe84938d42adf39d"
+}

@@ -1,0 +1,92 @@
+# SelectPFN · Bilan de la reproduction
+
+Cette version correspond à l’archive de mesures `35efe66e328086b8…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+
+**Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
+
+[Comparer les résultats](compare/index.html) · [Tableaux et figures en PDF](pdf/SelectPFN-comparison.pdf) · [Tableau de bord](budget/index.html) · [Rapport de recherche](pdf/SelectPFN-independent.pdf)
+
+## Avancement du protocole adapté
+
+| Travail | Terminé | Prévu |
+|---|---:|---:|
+| Entraînements | 5 | 17 |
+| Mises à jour des paramètres | 30 373 | 52 000 |
+| Évaluations des modèles | 23 | 44 |
+| Cas mesurés pour ces modèles | 17 058 | 28 936 |
+| Comparaisons avec les autres méthodes | 41 | 42 |
+| Cas mesurés pour les comparaisons | 18 834 | 18 906 |
+
+Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
+
+## Résultats principaux
+
+L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur plus élevée est préférable. Chaque colonne ci-dessous utilise les mêmes cas pour les méthodes présentées. Les 720 premiers cas font partie des 7 200.
+
+| Modèle | Étapes | AUPRC sur 720 cas | AUPRC sur 7 200 cas |
+|---|---:|---:|---:|
+| Adapté · main-0 | 4 000 | 0,6104 | 0,6123 |
+| Adapté · main-1 | 4 000 | 0,6200 | 0,6213 |
+| Adapté · main-2 | 4 000 | 0,6208 | 0,6239 |
+| Lots d’origine | 36 662 | 0,7754 | 0,7805 |
+| Lots d’origine | 48 067 | 0,7809 | 0,7845 |
+
+Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
+
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **48 067 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+
+Le [suivi A100](verification/a100/README.md) sépare les essais de vitesse et l’entraînement du modèle principal. Le [carnet A100](colab/a100/SelectPFN_A100.ipynb) reprend les lots d’origine à 48 067 étapes avec le [kit vérifié](colab/a100/SelectPFN-A100-48067.zip).
+
+Une copie du modèle à l’étape 48 067 est passée à des lots de 16 000 cellules pour la suite. Cette [expérience distincte](verification/continuation-transfer.json) a atteint 48 811 étapes. Elle conserve l’état de l’optimiseur et le calendrier du taux d’apprentissage.
+
+[Dix groupes indépendants de cas](verification/panels/full_main_blocks.csv) permettent de vérifier la variabilité d’un test à cinq répétitions par configuration, à poids fixes.
+
+### Processus gaussiens
+
+Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.
+
+| Modèle adapté | Erreur moyenne | Article | Accord | Article |
+|---|---:|---:|---:|---:|
+| 1 250 étapes | 0,3995 | 0,047 | 0,1840 | 0,780 |
+| 5 000 étapes | 0,2306 | 0,037 | 0,4240 | 0,820 |
+
+[Détail par durée d’entraînement](verification/panels/gp_schedules.csv). Les premiers tests utilisent 500 cas. Les extensions à 2 000 cas sont présentées séparément.
+
+## Dans quelle mesure les chiffres coïncident-ils ?
+
+- Le protocole adapté fournit **498 des 848 estimations**. 26 respectent l’arrondi ou l’inégalité publiée. Sur les 494 estimations avec toutes les statistiques associées, 20 satisfont aussi ces comparaisons.
+- À l’échelle d’origine, **14 des 226 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
+- Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
+- Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
+
+## Budget et reprise
+
+Le suivi de Colab recense 10 sessions libérées et estime la consommation cumulée à **58,58 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 83,42 unités au dernier [relevé](verification/a100/allowance.json).
+
+1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
+2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.
+3. Pour reprendre le modèle principal avec des lots plus petits, ouvrez [le notebook de reprise](colab/SelectPFN_Continue.ipynb). Les archives de poids sont indépendantes du ZIP de mesures.
+
+## Couverture détaillée
+
+| Modèle | Mises à jour vérifiées | Objectif adapté |
+|---|---:|---:|
+| main-0 | 4 000 | 4 000 |
+| main-1 | 4 000 | 4 000 |
+| main-2 | 4 000 | 4 000 |
+| large | 0 | 6 000 |
+| ablation | 4 000 | 4 000 |
+| omega-00-0 | 1 886 | 2 000 |
+| omega-01-0 | 1 809 | 2 000 |
+| omega-01-1 | 1 894 | 2 000 |
+| omega-03-0 | 1 667 | 2 000 |
+| omega-03-1 | 967 | 2 000 |
+| omega-12-0 | 657 | 2 000 |
+| omega-12-1 | 0 | 2 000 |
+| omega-30-0 | 0 | 2 000 |
+| omega-30-1 | 0 | 2 000 |
+| knockoff | 0 | 3 000 |
+| gp | 5 000 | 5 000 |
+| gp-large | 493 | 4 000 |
+
+Le [registre des évaluations](budget/report/panel_coverage.csv) indique les cas terminés et restants pour chaque étude et chaque méthode. La [comparaison complète](compare/results.csv) conserve les résultats sans arrondi, les effectifs et les absences de mesure.

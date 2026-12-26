@@ -1,0 +1,11 @@
+{
+  "event": "interrupted transfer",
+  "first_crc_failure": "archive/data.pkl",
+  "verification": "rejected",
+  "sha256": "fc4f9a2d918f67f5a19c6a5d94dbdcfc09d0bb92c7033ffb4ef7c1d23b1697f0",
+  "optimizer_steps_observed": {
+    "10500": 79,
+    "10750": 53
+  },
+  "next_verified": "backup-main-0-paper-11000.json"
+}

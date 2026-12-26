@@ -1,0 +1,16 @@
+{
+  "book_sha256": "f691e3e87416f8e3d0850644160401a565b7f481a47b3a99a59ed30f9947f04f",
+  "input_sha256": "2667440a2e5c8204689c8a11de0b3bee473faa84d5506b779444e44598248e5b",
+  "export_sha256": "cf7692d6829ff078fa203abec48329a961364b475360b9faa45160f678da6ccd",
+  "schedule": "budget",
+  "model": "omega-00-0",
+  "device": "cpu",
+  "minutes": 1,
+  "step_before": 100,
+  "step_after": 108,
+  "tasks_added": 44,
+  "cells_added": 133929,
+  "schedule_verified": true,
+  "disposable_copy": true,
+  "research_archive_unchanged": true
+}

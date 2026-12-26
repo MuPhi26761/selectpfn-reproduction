@@ -1,0 +1,10 @@
+{
+  "saved_utc": "2026-12-25T14:32:20Z",
+  "submitted_sha256": "a4fa09e46122b884cb275e417c37060cbaec46f9b4ea97260f247bbfc42dd9a7",
+  "cpu_default_sha256": "f691e3e87416f8e3d0850644160401a565b7f481a47b3a99a59ed30f9947f04f",
+  "access": "restricted",
+  "preview": true,
+  "connected": false,
+  "hardware": "CPU default saved in Colab",
+  "cells_identical_in_local_versions": true
+}

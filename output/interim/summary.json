@@ -1,0 +1,148 @@
+{
+  "entries": 1465,
+  "rounding_witnesses": 1,
+  "statuses": {
+    "reduced": 248,
+    "missing": 651,
+    "match": 86,
+    "different": 430,
+    "partial": 50
+  },
+  "bootstrap": 2000,
+  "bins": 10,
+  "counts": {
+    "reduced": 19,
+    "missing": 42,
+    "match": 38,
+    "partial": 7,
+    "different": 26
+  },
+  "metrics": {
+    "reduced": 229,
+    "missing": 609,
+    "different": 404,
+    "match": 48,
+    "partial": 43
+  },
+  "by_table": {
+    "1": {
+      "reduced": 16,
+      "missing": 20,
+      "match": 24,
+      "different": 125,
+      "partial": 19
+    },
+    "2": {
+      "missing": 84
+    },
+    "3": {
+      "reduced": 14,
+      "missing": 14,
+      "match": 10,
+      "different": 74,
+      "partial": 8
+    },
+    "4": {
+      "reduced": 12,
+      "missing": 12
+    },
+    "5": {
+      "reduced": 7,
+      "missing": 7
+    },
+    "6": {
+      "missing": 91,
+      "reduced": 7
+    },
+    "7": {
+      "missing": 39,
+      "different": 7
+    },
+    "8": {
+      "reduced": 5,
+      "missing": 5
+    },
+    "9": {
+      "partial": 9,
+      "missing": 9
+    },
+    "10": {
+      "missing": 28,
+      "different": 31,
+      "match": 25
+    },
+    "11": {
+      "reduced": 5,
+      "missing": 20
+    },
+    "12": {
+      "reduced": 11,
+      "missing": 11,
+      "match": 10,
+      "different": 64
+    },
+    "13": {
+      "reduced": 9,
+      "missing": 9,
+      "match": 6,
+      "different": 48
+    },
+    "14": {},
+    "15": {
+      "reduced": 55,
+      "missing": 99,
+      "partial": 8
+    },
+    "16": {
+      "reduced": 12,
+      "missing": 23,
+      "different": 39,
+      "match": 9,
+      "partial": 1
+    },
+    "17": {
+      "different": 26,
+      "reduced": 26,
+      "missing": 26
+    },
+    "18": {
+      "reduced": 54,
+      "missing": 54
+    },
+    "19": {
+      "missing": 72,
+      "different": 16,
+      "match": 2
+    },
+    "20": {
+      "reduced": 15,
+      "missing": 28,
+      "partial": 5
+    }
+  },
+  "prose": {
+    "missing": 90,
+    "different": 38,
+    "reduced": 8,
+    "hardware": 4,
+    "partial": 7,
+    "match": 9
+  },
+  "figures": {
+    "reduced": 17,
+    "missing": 145,
+    "partial": 1,
+    "complete": 27
+  },
+  "experiments": {
+    "grids": 90,
+    "grids_by_status": {
+      "reduced": 8,
+      "missing": 36,
+      "complete": 42,
+      "partial": 4
+    },
+    "required_records": 510498,
+    "remaining_at_paper_scale": 237144
+  }
+}

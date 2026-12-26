@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "c2168b3b45fd4cbae36d820d8d29b0369534c6a3ac855088b1d024be6621bd29",
+  "profile": "compact",
+  "results": {
+    "gp": {
+      "step": 3000,
+      "complete": false,
+      "source_device": "mlx",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 3001,
+      "tasks_added": 4,
+      "cells_added": 14784,
+      "schedule_verified": true
+    }
+  },
+  "temporary_updates_discarded": true,
+  "original_runs_unchanged": true
+}

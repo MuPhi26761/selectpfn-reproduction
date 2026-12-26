@@ -1,0 +1,45 @@
+{
+  "mlx.core.float32": {
+    "selection": {
+      "maximum": 9.685754776000977e-08,
+      "rms": 4.742633710750488e-08
+    },
+    "prediction": {
+      "maximum": 1.0728836059570312e-06,
+      "rms": 2.190840785265799e-07
+    },
+    "selection_split": {
+      "maximum": 0.0,
+      "rms": 0.0
+    },
+    "prediction_split": {
+      "maximum": 0.0,
+      "rms": 0.0
+    },
+    "selection_grad_diff": 1.1641532182693481e-09,
+    "prediction_grad_diff": 4.0978193283081055e-08,
+    "loss_diff": 0.0
+  },
+  "mlx.core.bfloat16": {
+    "selection": {
+      "maximum": 0.0006356686353683472,
+      "rms": 0.00032876391925019304
+    },
+    "prediction": {
+      "maximum": 0.016313031315803528,
+      "rms": 0.004025126585578888
+    },
+    "selection_split": {
+      "maximum": 0.0,
+      "rms": 0.0
+    },
+    "prediction_split": {
+      "maximum": 0.0,
+      "rms": 0.0
+    },
+    "selection_grad_diff": 3.0517578125e-05,
+    "prediction_grad_diff": 0.000732421875,
+    "loss_diff": 0.0
+  },
+  "adamw_max_abs": 1.4901161193847656e-08
+}

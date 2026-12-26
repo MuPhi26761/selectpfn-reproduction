@@ -1,0 +1,2 @@
+segment,last_active_utc,last_active_step,first_absent_utc,last_displayed_step,last_displayed_tasks,last_saved,displayed_balance,session_count,action
+6,2026-12-18T23:33:16Z,42700,2026-12-18T23:41:04Z,43900,6675985,36662,153,0,restore_from_last_verified_archive

@@ -1,0 +1,12 @@
+{
+  "scope": "Constraints on reported values only. Independent measurements are excluded.",
+  "mean_ranges": 28,
+  "paired_subpanels": 4,
+  "means_narrowed": 18,
+  "holm_censored": 26,
+  "holm_valid": 9,
+  "holm_conflicts": [],
+  "counts": 134,
+  "unique_counts": 3,
+  "feasible_seeds": 5
+}

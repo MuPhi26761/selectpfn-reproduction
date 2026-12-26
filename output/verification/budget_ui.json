@@ -1,0 +1,10 @@
+{
+  "jobs": 86,
+  "complete": 64,
+  "checkpoints": 12,
+  "filter_cases": 4,
+  "allowance_checks": 4,
+  "projection_checks": 8,
+  "links": 27,
+  "issues": []
+}

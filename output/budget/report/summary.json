@@ -1,0 +1,117 @@
+{
+  "entries": 1465,
+  "rounding_witnesses": 0,
+  "statuses": {
+    "partial": 927,
+    "missing": 538
+  },
+  "bootstrap": 2000,
+  "bins": 10,
+  "counts": {
+    "partial": 90,
+    "missing": 42
+  },
+  "metrics": {
+    "partial": 837,
+    "missing": 496
+  },
+  "by_table": {
+    "1": {
+      "partial": 188,
+      "missing": 16
+    },
+    "2": {
+      "missing": 84
+    },
+    "3": {
+      "partial": 106,
+      "missing": 14
+    },
+    "4": {
+      "partial": 12,
+      "missing": 12
+    },
+    "5": {
+      "partial": 14
+    },
+    "6": {
+      "missing": 78,
+      "partial": 20
+    },
+    "7": {
+      "partial": 33,
+      "missing": 13
+    },
+    "8": {
+      "partial": 5,
+      "missing": 5
+    },
+    "9": {
+      "partial": 9,
+      "missing": 9
+    },
+    "10": {
+      "missing": 28,
+      "partial": 56
+    },
+    "11": {
+      "partial": 25
+    },
+    "12": {
+      "partial": 85,
+      "missing": 11
+    },
+    "13": {
+      "partial": 63,
+      "missing": 9
+    },
+    "14": {},
+    "15": {
+      "partial": 65,
+      "missing": 97
+    },
+    "16": {
+      "partial": 66,
+      "missing": 18
+    },
+    "17": {
+      "partial": 52,
+      "missing": 26
+    },
+    "18": {
+      "partial": 54,
+      "missing": 54
+    },
+    "19": {
+      "partial": 54,
+      "missing": 36
+    },
+    "20": {
+      "partial": 20,
+      "missing": 28
+    }
+  },
+  "prose": {
+    "partial": 65,
+    "missing": 63,
+    "hardware": 4,
+    "different": 17,
+    "match": 7
+  },
+  "figures": {
+    "partial": 42,
+    "missing": 141,
+    "complete": 7
+  },
+  "experiments": {
+    "grids": 90,
+    "grids_by_status": {
+      "reduced": 24,
+      "missing": 21,
+      "partial": 41,
+      "complete": 4
+    },
+    "required_records": 510498,
+    "remaining_at_paper_scale": 375568
+  }
+}

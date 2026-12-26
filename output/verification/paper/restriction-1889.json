@@ -1,0 +1,354 @@
+{
+  "fp32": {
+    "name": "main-0",
+    "metadata": {
+      "method": "main-0",
+      "sha256": "ad81e287ef7eacdef467229e316777375af802a8c7e15b757478e7fbb0b18e8a",
+      "step": 1889,
+      "config": {
+        "name": "main-0",
+        "steps": 80000,
+        "seed": 0,
+        "model": {
+          "width": 128,
+          "layers": 6,
+          "heads": 4,
+          "bins": 256,
+          "bound": 3.5,
+          "tail": 0.5
+        },
+        "prior": {
+          "kind": "main",
+          "omega": 0.12,
+          "relabel": false
+        },
+        "cells": 350000,
+        "max_p": 500,
+        "max_rows": 1000,
+        "max_tasks": 0,
+        "lr": 0.0003,
+        "version": 1
+      },
+      "device": "cpu",
+      "precision": "fp32",
+      "full_schedule": false,
+      "history": [
+        {
+          "device": "cuda",
+          "hardware": "NVIDIA A100-SXM4-40GB",
+          "library": "torch 2.14.1+cu130",
+          "precision": "bf16",
+          "first_step": 1,
+          "micro_cells": 375000
+        },
+        {
+          "device": "cuda",
+          "hardware": "NVIDIA A100-SXM4-40GB",
+          "library": "torch 2.14.1+cu130",
+          "precision": "bf16",
+          "first_step": 745,
+          "micro_cells": 380000
+        }
+      ],
+      "tasks": 330366,
+      "cells": 661073421
+    },
+    "summary": {
+      "excluded_gradient_max": 0.0,
+      "padding_value_logit_difference": 0.0,
+      "other_query_logit_difference": 0.0,
+      "other_query_gradient_max": 0.0,
+      "selected_query_gradient_max": 2.5285935401916504,
+      "selection_padding_max": 3.2782554626464844e-07,
+      "selection_row_permutation_max": 5.364418029785156e-07,
+      "selection_column_permutation_max": 2.980232238769531e-07,
+      "excluded_cells": 7020,
+      "subsets": 15,
+      "exact_restriction": true
+    },
+    "details": [
+      {
+        "p": 10,
+        "n": 36,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          3,
+          5
+        ],
+        "excluded_cells": 946,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 1.104278564453125,
+        "selection_padding_max": 2.682209014892578e-07,
+        "selection_row_permutation_max": 2.5331974029541016e-07,
+        "selection_column_permutation_max": 2.384185791015625e-07
+      },
+      {
+        "p": 12,
+        "n": 37,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          4,
+          6
+        ],
+        "excluded_cells": 1144,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.418483018875122,
+        "selection_padding_max": 3.2782554626464844e-07,
+        "selection_row_permutation_max": 2.980232238769531e-07,
+        "selection_column_permutation_max": 2.980232238769531e-07
+      },
+      {
+        "p": 14,
+        "n": 38,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          5,
+          5
+        ],
+        "excluded_cells": 1440,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.453761577606201,
+        "selection_padding_max": 2.384185791015625e-07,
+        "selection_row_permutation_max": 2.682209014892578e-07,
+        "selection_column_permutation_max": 2.384185791015625e-07
+      },
+      {
+        "p": 16,
+        "n": 39,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          6,
+          7
+        ],
+        "excluded_cells": 1610,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.4751856327056885,
+        "selection_padding_max": 0.0,
+        "selection_row_permutation_max": 5.364418029785156e-07,
+        "selection_column_permutation_max": 2.980232238769531e-07
+      },
+      {
+        "p": 18,
+        "n": 40,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          7,
+          7
+        ],
+        "excluded_cells": 1880,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.5285935401916504,
+        "selection_padding_max": 2.384185791015625e-07,
+        "selection_row_permutation_max": 2.980232238769531e-07,
+        "selection_column_permutation_max": 2.980232238769531e-07
+      }
+    ],
+    "swaps": []
+  },
+  "bf16": {
+    "name": "main-0",
+    "metadata": {
+      "method": "main-0",
+      "sha256": "ad81e287ef7eacdef467229e316777375af802a8c7e15b757478e7fbb0b18e8a",
+      "step": 1889,
+      "config": {
+        "name": "main-0",
+        "steps": 80000,
+        "seed": 0,
+        "model": {
+          "width": 128,
+          "layers": 6,
+          "heads": 4,
+          "bins": 256,
+          "bound": 3.5,
+          "tail": 0.5
+        },
+        "prior": {
+          "kind": "main",
+          "omega": 0.12,
+          "relabel": false
+        },
+        "cells": 350000,
+        "max_p": 500,
+        "max_rows": 1000,
+        "max_tasks": 0,
+        "lr": 0.0003,
+        "version": 1
+      },
+      "device": "cpu",
+      "precision": "bf16",
+      "full_schedule": false,
+      "history": [
+        {
+          "device": "cuda",
+          "hardware": "NVIDIA A100-SXM4-40GB",
+          "library": "torch 2.14.1+cu130",
+          "precision": "bf16",
+          "first_step": 1,
+          "micro_cells": 375000
+        },
+        {
+          "device": "cuda",
+          "hardware": "NVIDIA A100-SXM4-40GB",
+          "library": "torch 2.14.1+cu130",
+          "precision": "bf16",
+          "first_step": 745,
+          "micro_cells": 380000
+        }
+      ],
+      "tasks": 330366,
+      "cells": 661073421
+    },
+    "summary": {
+      "excluded_gradient_max": 0.0,
+      "padding_value_logit_difference": 0.0,
+      "other_query_logit_difference": 0.0,
+      "other_query_gradient_max": 0.0,
+      "selected_query_gradient_max": 2.515625,
+      "selection_padding_max": 0.0026488304138183594,
+      "selection_row_permutation_max": 0.003527045249938965,
+      "selection_column_permutation_max": 0.0027878880500793457,
+      "excluded_cells": 7020,
+      "subsets": 15,
+      "exact_restriction": true
+    },
+    "details": [
+      {
+        "p": 10,
+        "n": 36,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          3,
+          5
+        ],
+        "excluded_cells": 946,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 1.171875,
+        "selection_padding_max": 0.0026488304138183594,
+        "selection_row_permutation_max": 0.0013903677463531494,
+        "selection_column_permutation_max": 0.0016859769821166992
+      },
+      {
+        "p": 12,
+        "n": 37,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          4,
+          6
+        ],
+        "excluded_cells": 1144,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.421875,
+        "selection_padding_max": 0.0012321323156356812,
+        "selection_row_permutation_max": 0.003527045249938965,
+        "selection_column_permutation_max": 0.0018005967140197754
+      },
+      {
+        "p": 14,
+        "n": 38,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          5,
+          5
+        ],
+        "excluded_cells": 1440,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.515625,
+        "selection_padding_max": 0.0012190937995910645,
+        "selection_row_permutation_max": 0.001560807228088379,
+        "selection_column_permutation_max": 0.0018215775489807129
+      },
+      {
+        "p": 16,
+        "n": 39,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          6,
+          7
+        ],
+        "excluded_cells": 1610,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.5,
+        "selection_padding_max": 0.0,
+        "selection_row_permutation_max": 0.002553492784500122,
+        "selection_column_permutation_max": 0.0027878880500793457
+      },
+      {
+        "p": 18,
+        "n": 40,
+        "subsets": 3,
+        "columns_kept": [
+          0,
+          7,
+          7
+        ],
+        "excluded_cells": 1880,
+        "excluded_gradient_max": 0.0,
+        "excluded_bits_equal": true,
+        "appended_masked_bits_equal": true,
+        "padding_value_logit_difference": 0.0,
+        "other_query_logit_difference": 0.0,
+        "other_query_gradient_max": 0.0,
+        "selected_query_gradient_max": 2.5,
+        "selection_padding_max": 0.002178370952606201,
+        "selection_row_permutation_max": 0.0015542060136795044,
+        "selection_column_permutation_max": 0.0015542060136795044
+      }
+    ],
+    "swaps": []
+  }
+}

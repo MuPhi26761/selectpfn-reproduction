@@ -1,0 +1,18 @@
+{
+  "counters": {
+    "selections_recomputed": 7200,
+    "rankings_recomputed": 7200,
+    "grids_audited": 1,
+    "complete_grids": 1,
+    "records": 7200
+  },
+  "unique_benchmark_datasets": 7200,
+  "files": [
+    {
+      "file": "main/main-0.jsonl",
+      "records": 7200,
+      "sha256": "67e4e246d2b04835c5eb6e2efcac7067ada972a9772160aae772e83c2d92273f"
+    }
+  ],
+  "rounding_witnesses": []
+}

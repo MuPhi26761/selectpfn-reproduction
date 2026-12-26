@@ -1,0 +1,8 @@
+name: selectpfn-r
+channels:
+  - conda-forge
+dependencies:
+  - r-base=4.5
+  - r-bart=2.9.10
+  - r-ncvreg=3.16.0
+  - r-glmnet=5.0

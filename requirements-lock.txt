@@ -1,0 +1,23 @@
+# Python 3.12. Primary versions of the libraries used in the local experiments.
+# Omit torch when retaining a preinstalled CUDA build. See pyproject.toml for extras.
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.2
+scikit-learn==1.6.1
+pyarrow==22.0.0
+matplotlib==3.9.2
+torch==2.9.0
+PyYAML==6.0.1
+tabpfn==2.0.9
+einops==0.8.1
+huggingface-hub==0.36.0
+lassonet==0.0.20
+linearpfn @ git+https://github.com/schiekiera/LinearPFN.git@97ac4f970df655b12d40a3b4a35fa3b2264ce6dd
+mlx==0.32.5; sys_platform=="darwin" and platform_machine=="arm64"
+pytest==7.4.4
+nbclient==0.8.0
+nbformat==5.10.4
+ipykernel>=6
+pypdf==7.4.1
+PyMuPDF==2.3
+reportlab==4.4.4

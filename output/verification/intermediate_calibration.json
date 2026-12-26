@@ -1,0 +1,36 @@
+{
+  "scope": "Separate analysis of an intermediate checkpoint",
+  "model": "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd",
+  "step": 36662,
+  "tasks": 10000,
+  "summary": {
+    "bins": 10,
+    "pairs": 1083752,
+    "positives": 45447,
+    "auprc": 0.6690297054649127,
+    "ece": 0.0034610606184224263,
+    "deviation": 0.016913814057940842,
+    "boundaries_in_ties": 9,
+    "max_over_ties": 0.017310584530835893,
+    "always_within": true,
+    "within": 10,
+    "observable": 10,
+    "robust_groups": 9,
+    "only_sensitive_bin": {
+      "group": "p=5-20",
+      "bin": 8,
+      "n": 3325,
+      "prediction": 0.19487456782643955,
+      "observed": 812,
+      "minimum": 811,
+      "maximum": 817,
+      "observed_gap": 0.04933595848934991,
+      "max_gap": 0.050839717887846164,
+      "random_exceedance": 0.002714043303383185,
+      "exact_exceedance": "13021/4797639"
+    }
+  },
+  "checked_report": true,
+  "integration": "One precision value per distinct score. All tied variables enter together.",
+  "report_order": "Stable ordering by string task key and column index before sorting by probability."
+}

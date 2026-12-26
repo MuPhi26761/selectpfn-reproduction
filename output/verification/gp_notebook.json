@@ -1,0 +1,26 @@
+{
+  "notebook_sha256": "ddde64852334f89d111b468ef69b19552de18871092ab5ef8d91149fb36c6b1e",
+  "paper_preview": [
+    "train/gp/25000",
+    "evaluate/gp/25000",
+    "train/gp/100000",
+    "evaluate/gp/100000"
+  ],
+  "default_check": {
+    "steps": 12,
+    "cases": 2,
+    "archive_sha256": "be8ef94781dc4426f461d82d0b0503daa8b618a779ba7f28de8a0e6e9ef4e07a"
+  },
+  "extended_check": {
+    "override": "12 to 16 steps in temporary check profile",
+    "models": [
+      "check/checkpoints/gp/model-16.pt",
+      "check/checkpoints/gp/model-4.pt"
+    ],
+    "cases": {
+      "check/results/gp/gp-100k.jsonl": 2,
+      "check/results/gp/gp-25k.jsonl": 2
+    },
+    "archive_sha256": "d0db23d3404cf12365b0f7177fc5aa69bc6900eb5752a4a7422a083c39900e9a"
+  }
+}

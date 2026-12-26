@@ -1,0 +1,42 @@
+{
+  "saved_engine": [
+    "mlx",
+    "bf16"
+  ],
+  "replay_engine": [
+    "cpu",
+    "fp32"
+  ],
+  "step": 5000,
+  "full_schedule": false,
+  "sha256": "e5f74ea542c5582ef4c460529a905751f0bf909d38521b3b7b656eb7bcc3e4a2",
+  "max_abs": 0.0006764829158782959,
+  "mean_abs": 0.00023182528603448522,
+  "changed_mpm": 0,
+  "saved": {
+    "tasks": 128,
+    "total_pips": 1187,
+    "identical_within_task": 103,
+    "median_range": 0.0,
+    "max_range": 0.0008668303489685059,
+    "min_pip": 0.33111974596977234,
+    "max_pip": 0.332852303981781,
+    "selected": 0,
+    "mean_mae": 0.40706382857121715,
+    "valid_ap_tasks": 112,
+    "mean_ap": 0.35881599799010516
+  },
+  "replay": {
+    "tasks": 128,
+    "total_pips": 1187,
+    "identical_within_task": 0,
+    "median_range": 1.5527009963989258e-05,
+    "max_range": 7.152557373046875e-05,
+    "min_pip": 0.33164915442466736,
+    "max_pip": 0.3330165147781372,
+    "selected": 0,
+    "mean_mae": 0.4070729563669094,
+    "valid_ap_tasks": 112,
+    "mean_ap": 0.5758988701601372
+  }
+}

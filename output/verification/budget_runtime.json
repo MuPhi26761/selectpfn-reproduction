@@ -1,0 +1,11 @@
+{
+  "cell_sha256": "102daa3b3adc7ef9c2847f8f0518211dfc8a719cdf9dc219d9d2a978ae6993c1",
+  "notebook_sha256": "f691e3e87416f8e3d0850644160401a565b7f481a47b3a99a59ed30f9947f04f",
+  "rejected_unverified": true,
+  "cached_matrices": 4,
+  "isolated": true,
+  "device": "cpu",
+  "steps": 12,
+  "files": 9,
+  "exported": true
+}

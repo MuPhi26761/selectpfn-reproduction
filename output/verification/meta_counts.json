@@ -1,0 +1,27 @@
+{
+  "tasks": 10000,
+  "pairs": 1083752,
+  "active": 45447,
+  "reference_pairs": 1060307,
+  "pair_active": 0.04193487070842776,
+  "empty_tasks": 364,
+  "null_pair_count": 51999,
+  "sd_p": 124.64403169997287,
+  "n_eff_equal_column_probability": 4305.456434481749,
+  "discrepancy_labels": [
+    "SNR=null",
+    "family=null",
+    "|S|=0",
+    "|S|=1-3"
+  ],
+  "theory_pre_filter": {
+    "order": 32,
+    "expected_p": 107.48609697675093,
+    "sd_p": 124.84996214457067,
+    "initial_pair_null": 0.49079182454997466,
+    "post_redraw_pair_null": 0.04907918245499747,
+    "post_redraw_task_null": 0.036172253556787964,
+    "ratio_se_10000": 0.0035060724026135764,
+    "quadrature_change_16_to_32": 1.249000902703301e-16
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "77e4ed5a8ed5cde6c77fe2ca3d28388e63d1c9551240332d119cad1bac5eab42",
+  "files": 30,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 21543,
+    "tasks": 3742367,
+    "cells": 7540104507,
+    "seconds": 8693.926026453999,
+    "selection_bce": 0.12529955804347992,
+    "prediction_nll": 0.9107493758201599,
+    "lr": 0.0002546025319205362,
+    "seconds_per_step": 0.39004162105034307
+  },
+  "log_records": 230,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 745,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1890,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 7699,
+      "micro_cells": 380000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "ef66b46e155e6722146e1261121d47fc904d7edd4ca2ceac2507b5e91fe4210b",
+  "schedule_verified": true,
+  "records": {
+    "counters": {
+      "selections_recomputed": 18143,
+      "paired_training_checks": 11776,
+      "grids_audited": 13,
+      "complete_grids": 6,
+      "records": 20386,
+      "test_fingerprints_present": 1050,
+      "thresholds_recomputed": 2618
+    },
+    "unique_benchmark_datasets": 7676,
+    "files": [
+      {
+        "file": "main/enet.jsonl",
+        "records": 2871,
+        "sha256": "d01b77b2d4304a0186ae5e6390e744463b14a5227082161661409375cc9ef38f"
+      },
+      {
+        "file": "main/lasso.jsonl",
+        "records": 2871,
+        "sha256": "c9d31d85e0fcdb283d9e273cfb8e69aaa8374af9fe8895f2e7deb3bce3e0ef06"
+      },
+      {
+        "file": "main/mcp.jsonl",
+        "records": 2871,
+        "sha256": "27f9c0cf5b41018add24ccd4b4dd145c642c7f800f00be71056287741257f6c9"
+      },
+      {
+        "file": "main/scad.jsonl",
+        "records": 2871,
+        "sha256": "7de0d2bc9e1ce59e107c70fe39109bda698ce761329b5e8a9ede485f2574a748"
+      },
+      {
+        "file": "low/lasso.jsonl",
+        "records": 2400,
+        "sha256": "367b6fdf248e97473a860267a4178287457ecb31a0aa93ae0a5acf86e0c57fd5"
+      },
+      {
+        "file": "response/lasso.jsonl",
+        "records": 350,
+        "sha256": "982e163d9687094937a2c1b9aa4bc793f33bf1c794f194b72f3ba68786ebae90"
+      },
+      {
+        "file": "response/lassonet.jsonl",
+        "records": 350,
+        "sha256": "2edda338b09a2136fd5eccc65da554cb9e8c9b16171eb2470dedc6f5bd1d61cb"
+      },
+      {
+        "file": "response/scad.jsonl",
+        "records": 350,
+        "sha256": "efa48361d3d3c9d339d2273206566eaf02edd6d52b9691990e201ef1a9709824"
+      },
+      {
+        "file": "known/lasso.jsonl",
+        "records": 1400,
+        "sha256": "01cd602a22fe74cd4efab0dcd61c9db9628f64b39ebac2daef98bf59ee15715e"
+      },
+      {
+        "file": "known/lassonet.jsonl",
+        "records": 409,
+        "sha256": "3ca93e75e39b83cf677affa5ba786daa8d52c5f7d62779ce2f3d3d3bdbfcbeca"
+      },
+      {
+        "file": "known/scad.jsonl",
+        "records": 1400,
+        "sha256": "be7cee388e99bf55f2bef043d2f0dfa2f0535bb9994aeea0f06a8e78788d1739"
+      },
+      {
+        "file": "knockoff/rf.jsonl",
+        "records": 1309,
+        "sha256": "82ce9e63e23b08495a5f99a95491153e17f9a63015ca585cc46adae0a2d2a195"
+      },
+      {
+        "file": "numerics/gp.jsonl",
+        "records": 934,
+        "sha256": "495af7987715f0389cdf0f4557e738c60289dc5004e79487fb7c14ff4aa4540d"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "bundle_sha256": "b09b81be8b34cb16146d6bce24e42975287b92661a438523034f12bf0ebf08f3"
+}

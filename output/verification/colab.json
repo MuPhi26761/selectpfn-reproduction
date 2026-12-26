@@ -1,0 +1,111 @@
+{
+  "profile": "check",
+  "name": "main-0",
+  "archive_sha256": "e15b985b827e3c2a95d852b897bb05ad740330111671aa5a80b2711554802ab2",
+  "files": 23,
+  "config": {
+    "name": "main-0",
+    "steps": 12,
+    "seed": 0,
+    "model": {
+      "width": 32,
+      "layers": 2,
+      "heads": 2,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 1600,
+    "max_p": 20,
+    "max_rows": 100,
+    "max_tasks": 3,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 12,
+    "tasks": 24,
+    "cells": 17091,
+    "seconds": 1.9237123000000054,
+    "selection_bce": 0.6708338856697083,
+    "prediction_nll": 2.4042482376098633,
+    "lr": 6.0760539578253945e-06,
+    "seconds_per_step": 0.1603093583333338
+  },
+  "log_records": 4,
+  "records": {
+    "results/low/main-0.jsonl": 2,
+    "results/main/main-0.jsonl": 2,
+    "results/prediction/main-0.jsonl": 2,
+    "results/support/ols.jsonl": 3
+  },
+  "evaluation": {
+    "method": "main-0",
+    "sha256": "d9c169dbbcec3aa93cb3093b8a80021534b492488dec5b910bba27353f94a5f1",
+    "step": 12,
+    "config": {
+      "name": "main-0",
+      "steps": 12,
+      "seed": 0,
+      "model": {
+        "width": 32,
+        "layers": 2,
+        "heads": 2,
+        "bins": 256,
+        "bound": 3.5,
+        "tail": 0.5
+      },
+      "prior": {
+        "kind": "main",
+        "omega": 0.12,
+        "relabel": false
+      },
+      "cells": 1600,
+      "max_p": 20,
+      "max_rows": 100,
+      "max_tasks": 3,
+      "lr": 0.0003,
+      "version": 1
+    },
+    "device": "cuda",
+    "precision": "bf16",
+    "full_schedule": false,
+    "history": [
+      {
+        "device": "cuda",
+        "hardware": "NVIDIA A100-SXM4-40GB",
+        "library": "torch 2.14.1+cu130",
+        "precision": "bf16",
+        "first_step": 1,
+        "micro_cells": 30000
+      }
+    ],
+    "tasks": 24,
+    "cells": 17091,
+    "study": "prediction",
+    "draws": 4
+  },
+  "target_fields": 1465,
+  "charts": 6,
+  "paired_with_cpu": true,
+  "max_absolute_cpu_differences": {
+    "main-0/q": 0.0003857910633087158,
+    "main-0/auprc": 0.26749999999999996,
+    "main-0/auroc": 0.12888888888888883,
+    "main-0/selected": 0,
+    "main-0/tpr": 0,
+    "main-0/fdp": 0,
+    "main-0/ratio_noise": 5.9446704069543443e-05,
+    "main-0/rmse": 0.00012936214415670833,
+    "main-0/bma_rmse": 0.00012936214415670833,
+    "ols/ratio_noise": 4.440892098500626e-16,
+    "ols/rmse": 8.881784197001252e-16,
+    "selection_bce": 0.00011456012725830078,
+    "prediction_nll": 0.0003516674041748047
+  }
+}

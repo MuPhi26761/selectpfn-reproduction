@@ -1,0 +1,148 @@
+{
+  "purpose": "Separate CUDA to Metal continuation test. Excluded from Colab counters and reported scores.",
+  "original_checkpoint_sha256": "34106080623b87f2ebbb16fd6cff890634cedb22eb3a09a23b768f6e6c70bc85",
+  "continued_checkpoint_sha256": "1bdc3a100598e8479c159ce0acc8bcb117c8ac45b962ec9490b95bde5564629b",
+  "start": 36662,
+  "stop": 36672,
+  "added": {
+    "step": 10,
+    "tasks": 1539,
+    "cells": 3477849,
+    "train_seconds": 74.48246420899522
+  },
+  "seconds_per_update": 7.4482464208995225,
+  "state_change": {
+    "parameters": {
+      "count": 1885825,
+      "changed": 1885300,
+      "relative_l2": 0.0037720094838977923
+    },
+    "exp_avg": {
+      "count": 1885314,
+      "changed": 1885314,
+      "relative_l2": 1.3902987823489896
+    },
+    "exp_avg_sq": {
+      "count": 1885314,
+      "changed": 1885313,
+      "relative_l2": 0.16918501222565788
+    }
+  },
+  "schedule_verified": true,
+  "log_prefix_bytes": 87385,
+  "steps": [
+    {
+      "step": 36663,
+      "tasks": 5812683,
+      "cells": 12833426048,
+      "seconds": 14107.684789341994,
+      "selection_bce": 0.17141897645261553,
+      "prediction_nll": 0.9310762246449789,
+      "lr": 0.00017475845827080722,
+      "seconds_per_step": 13.60704945899488
+    },
+    {
+      "step": 36664,
+      "tasks": 5812692,
+      "cells": 12833763521,
+      "seconds": 14111.459154049993,
+      "selection_bce": 0.11528081748474506,
+      "prediction_nll": 1.1691443125406902,
+      "lr": 0.00017475252999267342,
+      "seconds_per_step": 8.690707083496818
+    },
+    {
+      "step": 36665,
+      "tasks": 5812797,
+      "cells": 12834115061,
+      "seconds": 14116.513850716994,
+      "selection_bce": 0.28865413254215605,
+      "prediction_nll": 1.5148536863781155,
+      "lr": 0.00017474660167479423,
+      "seconds_per_step": 7.478703611331487
+    },
+    {
+      "step": 36666,
+      "tasks": 5812900,
+      "cells": 12834465879,
+      "seconds": 14123.462833882997,
+      "selection_bce": 0.24120680655090554,
+      "prediction_nll": 1.0699372499891857,
+      "lr": 0.0001747406733171791,
+      "seconds_per_step": 7.34627349999937
+    },
+    {
+      "step": 36667,
+      "tasks": 5813578,
+      "cells": 12834815727,
+      "seconds": 14132.998465174995,
+      "selection_bce": 0.21322919661316547,
+      "prediction_nll": 0.9645028409704697,
+      "lr": 0.00017473474491983758,
+      "seconds_per_step": 7.784145058399008
+    },
+    {
+      "step": 36668,
+      "tasks": 5813593,
+      "cells": 12835166727,
+      "seconds": 14137.221252799998,
+      "selection_bce": 0.10212348489246023,
+      "prediction_nll": 0.906182320912679,
+      "lr": 0.0001747288164827792,
+      "seconds_per_step": 7.190585486166431
+    },
+    {
+      "step": 36669,
+      "tasks": 5813955,
+      "cells": 12835516419,
+      "seconds": 14146.706981467,
+      "selection_bce": 0.12304166103430214,
+      "prediction_nll": 0.9303232095518165,
+      "lr": 0.00017472288800601346,
+      "seconds_per_step": 7.518463083428547
+    },
+    {
+      "step": 36670,
+      "tasks": 5814079,
+      "cells": 12835865107,
+      "seconds": 14151.651608132994,
+      "selection_bce": 0.22278242029490006,
+      "prediction_nll": 1.0429218969037457,
+      "lr": 0.00017471695948954985,
+      "seconds_per_step": 7.196733531249265
+    },
+    {
+      "step": 36671,
+      "tasks": 5814169,
+      "cells": 12836214757,
+      "seconds": 14163.626878257997,
+      "selection_bce": 0.04262183457612991,
+      "prediction_nll": 0.8666989750332303,
+      "lr": 0.000174711030933398,
+      "seconds_per_step": 7.727682041666412
+    },
+    {
+      "step": 36672,
+      "tasks": 5814177,
+      "cells": 12836552357,
+      "seconds": 14168.560204091995,
+      "selection_bce": 0.17094296627669792,
+      "prediction_nll": 0.8460918366909027,
+      "lr": 0.0001747051023375673,
+      "seconds_per_step": 7.4482464208995225
+    }
+  ],
+  "devices": [
+    {
+      "device": "mlx",
+      "hardware": "Apple M5 Pro",
+      "library": "mlx 0.32.5",
+      "precision": "bf16",
+      "first_step": 36663,
+      "micro_cells": 64000,
+      "checkpoint_cells": 95000,
+      "attention_chunk": 24576,
+      "attention_trigger": 65536
+    }
+  ]
+}
