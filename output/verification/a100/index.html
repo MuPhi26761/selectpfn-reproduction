@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SelectPFN · Mesures sur L4</title><style>
+:root {--ink:#102d38;--muted:#486169;--teal:#04786c;--fog:#edf4f2;--rust:#a04a21;--rule:#d9e5e4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f7faf8;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header>div{max-width:1120px;padding:0 32px;margin:auto}header{background:#102f3a;color:#fff;padding:38px 0 35px}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.17}h1{font-size:clamp(33px,5vw,51px);margin:12px 0 12px}h2{font-size:30px;margin:30px 0 10px}
+h3{font-size:16px;margin:0 0 6px}header p{font-size:17px;color:#d9eae8;max-width:790px}
+.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:#9adecb}
+a{color:#006d62;font-weight:570;text-decoration-thickness:1px;text-underline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:19px 0 0}nav a{color:white;text-decoration:none;font-size:14px;border:1px solid #6c888c;border-radius:5px;padding:7px 13px}
+nav a:first-child{background:#bcf0dd;color:#123034;border-color:transparent}nav a:hover,nav a:focus{background:#fff;color:#102d38}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card,.box,.scroll{background:white;border:1px solid var(--rule);border-radius:9px}
+.card{padding:18px 21px}.card b{font-weight:600;font-size:27px;display:block;line-height:1.56;font-variant-numeric:tabular-nums}
+.card span,.note{color:var(--muted);font-size:13px}.note{max-width:870px}
+progress{width:100%;height:8px;border-radius:5px;border:0;background:var(--fog);accent-color:var(--teal)}progress::-webkit-progress-bar{background:var(--fog);border-radius:6px}progress::-webkit-progress-value{background:var(--teal);border-radius:6px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:11px 15px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;text-align:right}
+th:first-child,td:first-child,th.left,td.left{text-align:left}
+th{background:#e5efed;color:#2d5252;font-weight:650}
+tr:last-child td{border-bottom:none}tbody tr:hover{background:#f2f8f6}.ok{color:var(--teal);font-weight:650}.gap{color:var(--rust)}
+label{display:block;font-size:13px;font-weight:600}input,select{font:inherit;padding:8px 9px;border:1px solid #aac1c2;border-radius:5px;background:white;color:var(--ink);max-width:100%;margin:5px 0}
+input[type=number]{width:105px} .box{padding:17px 22px;margin:19px 0}.fields{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+output{color:#006457;font-weight:650} .hint{border-left:3px solid var(--teal);padding:4px 15px;margin:15px 0;color:var(--muted);max-width:930px}
+details{margin:20px 0}summary{cursor:pointer;font-weight:650}summary+div{margin-top:10px}footer{border-top:1px solid var(--rule);margin-top:28px;padding:18px 0 35px}
+@media(max-width:740px){main,header>div{padding:0 15px}.grid{grid-template-columns:1fr;gap:9px}.card{padding:13px 16px}.card b{font-size:22px}.fields{gap:8px}th,td{padding:9px 12px}}
+@media print{.scroll{overflow:visible}nav,.fields,.box{display:none}table{font-size:10px}th,td{padding:4px}tr,.card{break-inside:avoid}header{background:#fff;color:#102f3a;padding:10px 0}header p,.eyebrow{color:#29454b}}
+
+h1 {max-width:900px} header p{margin:7px 0 15px}
+.compare{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(180px,2fr) 110px;
+  padding:10px 0;gap:16px;align-items:center;border-bottom:1px solid var(--rule)}
+.compare:last-child{border:0} .compare small{display:block;color:var(--muted)}
+.compare strong{font-size:14px}.metric{text-align:right;font-variant-numeric:tabular-nums}
+.rail{display:block;position:relative;height:23px;border-radius:3px;background:var(--fog)}
+.fill{height:100%;border-radius:3px;background:#768e99}
+.pick .fill{background:#04786c}.bad .fill{background:#bf805c}
+.ref{height:31px;top:-4px;width:2px;background:#143948;position:absolute}
+#remaining{font-size:19px;display:block;margin:10px 0}
+.view label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.view{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}
+#cost{font-weight:600} input[type=range]{width:210px;max-width:100%;accent-color:#04786c}
+@media(max-width:690px){.compare{grid-template-columns:1fr 92px;gap:4px}
+.compare .rail{grid-row:2;grid-column:1 / span 2;margin:6px 0}.metric{grid-row:1;grid-column:2}}
+@media print{.view label,.controls{display:none}.box{display:block}}
+</style></head>
+    <body><header><div><div class="eyebrow">SelectPFN · Modèle principal · 350 000 cellules par mise à jour</div>
+    <h1>Entraînement sur NVIDIA L4</h1><p>Conservation de davantage d’activations avec 5 processus et 2 lots anticipés par processus. Le débit augmente de 13,6 % en validation avec chargement des données.</p>
+    <nav><a href="#mesures">Mesures</a><a href="#protocole">Protocole</a><a href="README.md">Rapport détaillé</a><a href="../../BILAN.md">Bilan du projet</a></nav></div></header>
+    <main><div class="grid"><div class="card">Étapes de production vérifiées<b>48 067 / 80 000</b><span>7 174 052 tâches simulées</span></div><div class="card">Référence sur lots préparés<b>3 209 / h</b><span>36 lots, deux passages en ordre inverse</span></div><div class="card">Validation avec chargement<b>2 935 / h</b><span>1,226 s par étape en phase 2</span></div></div><section id="scenario" data-hours="9.047859009593338"><h2>Temps restant pour ce modèle</h2>
+        <p>Les 31 933 mises à jour restantes représentent environ <b>9,05 h</b> de calcul avant les transferts.
+        Le calcul utilise 1,226 s par étape en phase 2 (validation sur 48 et 64 étapes) et 0,979 s en phase 3 (extrapolation d’après les lots préparés).</p>
+        <div class="box controls"><h3>Estimer le coût avec une marge</h3><div class="fields">
+        <label>Tarif en unités/h<br><input id="price" type="number" min="0.01" step="0.01" value="2.73"></label>
+        <label>Minutes de transfert par heure entamée<br><input id="idle" type="number" min="0" value="2"></label>
+        <label>Marge sur le temps de calcul · <span id="safety">15 %</span><br><input id="margin" type="range" min="0" max="50" step="1" value="15"></label></div>
+        <output id="remaining" aria-live="polite">10,77 h estimées · 29,41 unités</output>
+        <p class="note">Simulation locale. Elle exclut la file d’attente, les autres modèles et les évaluations. Elle ne pilote aucune session Colab.</p></div></section><section id="mesures"><h2>Débit mesuré sur les mêmes lots</h2>
+    <div class="view"><p class="note">Le trait indique le débit de référence. Les barres montrent des étapes par heure.</p>
+    <label><input type="checkbox" id="valid"> Masquer les variantes hors tolérance numérique</label></div>
+    <div class="box"><div class="compare pick"><div><strong>Conservation de davantage d’activations</strong><small>Candidat retenu pour la validation</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:96.154%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 619 / h</strong><small>× 1,128</small></div></div><div class="compare bad"><div><strong>Attention économe si longueur ≤ 64</strong><small>Hors tolérance numérique</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:93.343%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 513 / h</strong><small>× 1,095</small></div></div><div class="compare bad"><div><strong>Compilation du MLP</strong><small>Hors tolérance numérique</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:90.305%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 399 / h</strong><small>× 1,059</small></div></div><div class="compare "><div><strong>PyTorch automatique</strong><small>Seuils numériques respectés</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:85.276%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 209 / h</strong><small>× 1,000</small></div></div><div class="compare "><div><strong>FlashAttention sans masque</strong><small>Seuils numériques respectés</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:85.113%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 203 / h</strong><small>× 0,998</small></div></div><div class="compare "><div><strong>Suppression d’une copie du contexte</strong><small>Seuils numériques respectés</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:85.045%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 201 / h</strong><small>× 0,997</small></div></div><div class="compare bad"><div><strong>Micro-lot plafonné à 520 000</strong><small>Hors tolérance numérique</small></div>
+        <div class="rail" aria-hidden="true"><div class="fill" style="width:84.656%"></div><i class="ref" style="left:85.276%"></i></div>
+        <div class="metric"><strong>3 186 / h</strong><small>× 0,993</small></div></div></div><p class="note">LayerNorm sans promotion automatique · essai incomplet, exclu du classement.</p><h2>Effet du chargement des données</h2><div class="scroll"><table><thead><tr><th>Variante</th><th>Processus</th><th>Anticipation</th><th>Étapes/h</th><th>Attente</th><th>Écart des poids</th><th>Validation</th></tr></thead><tbody><tr><td>PyTorch automatique</td><td>5</td><td>2</td><td>2 583</td>
+            <td>0,0 %</td><td>0,000 %</td><td>Conforme</td></tr><tr class="ok"><td>Conservation de davantage d’activations</td><td>5</td><td>2</td><td>2 935</td>
+            <td>0,0 %</td><td>6,850 %</td><td>Retenu</td></tr><tr><td>Conservation de davantage d’activations</td><td>8</td><td>2</td><td>2 934</td>
+            <td>0,0 %</td><td>6,601 %</td><td>Conforme</td></tr><tr><td>Conservation de davantage d’activations</td><td>5</td><td>8</td><td>2 932</td>
+            <td>0,0 %</td><td>8,790 %</td><td>Écarté</td></tr><tr><td>Conservation de davantage d’activations</td><td>8</td><td>8</td><td>2 932</td>
+            <td>0,0 %</td><td>7,903 %</td><td>Conforme</td></tr></tbody></table></div><p class="note">Deux fenêtres qui se recouvrent, de 48 et 64 étapes après amorçage. L’écart des poids est rapporté au déplacement de la référence. Un gain de 2,5 % au total et une amélioration dans chaque fenêtre sont nécessaires.</p></section><section id="donnees"><h2>Données régénérées sur deux machines</h2>
+        <p>Comparaison Mac et Colab sur 3 682 tâches simulées. Les étiquettes de pertinence coïncident pour les 91 893 variables. Les masques imposés et les tirages de sous-ensembles coïncident. Les 14 032 839 valeurs des variables explicatives sont identiques à l’octet près. Pour les réponses, 737 valeurs sur 637 549 diffèrent avec un écart absolu maximal de 4,77e-07.</p>
+        <p class="hint">Les variantes sur le GPU utilisent toutes les mêmes lots.
+        <a href="input-parity.json">Écarts par lot et par composante</a></p></section><section id="protocole"><h2>Ce que mesure la comparaison</h2>
+    <p>Chaque variante repart de la sauvegarde de l’étape 48 067 avec le même état d’AdamW. Les lots couvrent les deux phases restantes. Douze contrôles numériques incluent quatre tables de grande dimension. Les essais sont écartés de la trajectoire principale.</p>
+    <p class="hint">Le débit des lots préparés exclut la création des tâches. Le changement de GPU, de précision et de phase empêche d’attribuer à l’abonnement seul les différences entre les sessions.</p></section>
+    <footer><a href="measures.csv">Mesures CSV</a> · <a href="SelectPFN-L4-paired-48067.json">Données brutes</a> · <a href="audit.json">Contrôles</a> · <a href="SelectPFN-L4-validation-48067.json">Validation</a> · <a href="forecast.json">Calcul des durées</a></footer></main><script>
+const byId = id => document.getElementById(id);
+const toggle = byId("valid");
+function filterRows(){
+  for(const el of document.querySelectorAll(".compare.bad")) el.hidden = toggle.checked;
+}
+toggle.addEventListener("change", filterRows);
+const scenario=byId("scenario");
+if(scenario){
+ const fmt=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2,minimumFractionDigits:2});
+ function revise(){
+   const factor=1+byId("margin").valueAsNumber/100;
+   const rate=byId("price").valueAsNumber;
+   const overhead=byId("idle").valueAsNumber;
+   byId("safety").textContent=byId("margin").value+" %";
+   const h=Number(scenario.dataset.hours)*factor;
+   const allocation=h+Math.ceil(h)*overhead/60;
+   byId("remaining").textContent= !Number.isFinite(rate)||!Number.isFinite(overhead)||rate<=0||overhead<0?
+      "Vérifier le tarif et la durée des transferts." :
+      fmt.format(allocation)+" h estimées · "+fmt.format(allocation*rate)+" unités";
+ }
+ for(const k of ["margin","price","idle"])byId(k).addEventListener("input",revise);
+ revise();
+}
+</script></body></html>

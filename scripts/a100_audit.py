@@ -287,7 +287,7 @@ def process(directory, kit, paired, expected, flow=None, fsha=None):
             continue
         with (directory / f"{name}.csv").open("w", newline="") as f:
             keys = list(dict.fromkeys(k for row in rows for k in row))
-            writer = csv.DictWriter(f, fieldnames=keys)
+            writer = csv.DictWriter(f, fieldnames=keys, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
     print(

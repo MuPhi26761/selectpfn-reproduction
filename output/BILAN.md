@@ -35,7 +35,9 @@ Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe
 
 L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **48 067 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
 
-Le [suivi A100](verification/a100/README.md) sépare les essais de vitesse et l’entraînement du modèle principal. Le [carnet A100](colab/a100/SelectPFN_A100.ipynb) reprend les lots d’origine à 48 067 étapes avec le [kit vérifié](colab/a100/SelectPFN-A100-48067.zip).
+Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
+
+[Comparaison sur NVIDIA L4](verification/a100/index.html). Le débit a augmenté de **13,6 %** sur les deux séries de validation réunies. Ces mesures incluent la génération des données. Les essais ont utilisé des copies indépendantes.
 
 Une copie du modèle à l’étape 48 067 est passée à des lots de 16 000 cellules pour la suite. Cette [expérience distincte](verification/continuation-transfer.json) a atteint 48 811 étapes. Elle conserve l’état de l’optimiseur et le calendrier du taux d’apprentissage.
 
@@ -61,7 +63,7 @@ Le tableau 7 compare les probabilités d’inclusion à une référence calculé
 
 ## Budget et reprise
 
-Le suivi de Colab recense 11 sessions libérées et estime la consommation cumulée à **58,69 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 83,31 unités au dernier [relevé](verification/a100/allowance.json).
+Le suivi de Colab recense 13 sessions libérées et estime la consommation cumulée à **60,49 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 81,51 unités au dernier [relevé](verification/a100/allowance.json).
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.

@@ -19,6 +19,16 @@ Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) reprend la même sau
 
 Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le brouillon privé `checkpoint-48067` fournit les mesures et leur empreinte. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
 
+### Essais sur L4
+
+Les [mesures sur L4](output/verification/a100/index.html) et le [protocole](output/verification/a100/README.md) distinguent le débit de calcul sur lots préparés du débit avec création des données. Le dossier porte le nom historique `a100`. Le modèle de GPU indiqué dans chaque compte rendu vient du matériel réellement attribué. La comparaison des 40 lots synthétiques vérifie les entrées de chaque variante à partir des mêmes empreintes. La commande suivante réexamine les mesures sauvegardées sans utiliser de GPU.
+
+```bash
+python -m scripts.gpu_dashboard --rate 2.73
+```
+
+Le tarif est celui de la session mesurée. Avant tout nouveau calcul Colab, utilisez le tarif de votre session et le solde restant sous votre plafond. Le [script de comparaison des données](scripts/input_parity.py) contrôle séparément les variables explicatives, les réponses, les étiquettes de pertinence et le tirage des sous-ensembles. Les différences entre machines sont documentées sans modifier les données ni les paramètres du modèle.
+
 ## Project guide
 
 | Start here | Contents |
@@ -410,6 +420,8 @@ The adapted bundle is `output/checkpoints/SelectPFN-budget.zip`. Its [inventory]
 The exploratory GP continuation uses `output/checkpoints/SelectPFN-compact-gp.zip` with the `compact` profile and model `gp`. See the [saved state](output/verification/models-compact-gp.json) and [input verification for the 4,738-step kit](output/verification/compact-gp-base-4738.json). The 25,000 and 100,000 milestones are targets. Only reached milestones with complete evaluations enter the comparison. This run keeps the original number of updates and uses smaller batches.
 
 Run `python -m scripts.gp_series` from a clean clone to verify the initial GP state, including its training log, task counts and AdamW moments. This check uses the [packaged GP kit](output/colab/compact/SelectPFN-GP-compact-4738.zip) and does not train a model. Run `python -m scripts.gp_colab_bridge` to build the separate G4, L4, T4 or A100 continuation kit from that state. Open the [compact GP notebook](output/colab/compact-gpu/SelectPFN-GP-compact-4738.ipynb) in Colab and upload its matching ZIP from `output/colab/compact-gpu/`. Enter the displayed hourly rate and set a runtime allowance within the remaining project budget. In `restore` mode leave minutes at zero. Use `train` for a bounded segment and save each downloaded ZIP with its displayed SHA-256.
+
+To check the multi-GPU launcher itself, run `python -m scripts.gp_series --kit output/colab/compact-gpu/SelectPFN-GP-compact-4738.zip`. The original and multi-GPU launchers have different outer digests. Both must contain the exact same initial training state.
 
 For each export, append one `--segment FILE SHA256` pair to the verification command, in chronological order. Include the separate export at 25,000 steps. The verifier checks the log prefix, GPU, precision, first-stage weights and optimizer clock. Add `--destination runs/colab` to keep the latest verified state in its own directory, leaving the active experiment untouched. Reuse a verified export after a runtime interruption by running `python -m scripts.gp_colab_bridge --snapshot FILE --expected SHA256` to build the next kit.
 

@@ -55,7 +55,55 @@ def pool(trials, selection):
     )
 
 
-def render(evidence, inputs, budget, schedule, completed):
+def input_note(data, evidence):
+    """Summarise component differences, retaining the original bitwise test."""
+    from scripts.input_parity import combine
+
+    rows = data["batches_detail"]
+    if (
+        not evidence
+        or data["benchmark_sha256"] != evidence["benchmark_sha256"]
+        or len(rows) != evidence["paired_input_hashes"]
+        or len({r["step"] for r in rows}) != len(rows)
+        or sum(r["identical"] for r in rows) != evidence["local_byte_matches"]
+        or sum(r["tasks"] for r in rows) != data["tasks"]
+        or combine(rows) != data["summary"]
+    ):
+        raise ValueError("Input comparison differs from the paired experiment")
+    if {r["step"] - 1 for r in rows} != set(
+        a100_benchmark.PHASE2 + a100_benchmark.PHASE3 + a100_benchmark.STRESS
+    ):
+        raise ValueError("Input comparison used another schedule")
+    stats = data["summary"]
+    lab = stats["labels"]
+    masks = sum(stats[k]["values_differ"] for k in ("forced_mask", "sample_flag", "uniform_1", "uniform_2"))
+    details = []
+    for k, label in (("features", "variables explicatives"), ("responses", "réponses")):
+        r = stats[k]
+        if r["bits_differ"] == 0:
+            details.append(f"Les {num(r['size'])} valeurs des {label} sont identiques à l’octet près.")
+            continue
+        peak = f"{r['max_abs']:.3g}".replace(".", ",")
+        details.append(
+            f"Pour les {label}, {num(r['values_differ'])} valeurs sur {num(r['size'])} diffèrent "
+            f"avec un écart absolu maximal de {peak}."
+        )
+    labels = (
+        f"Les étiquettes de pertinence coïncident pour les {num(lab['size'])} variables."
+        if not lab["values_differ"]
+        else f"La pertinence diffère pour {num(lab['values_differ'])} des {num(lab['size'])} variables."
+    )
+    subsets = (
+        "Les masques imposés et les tirages de sous-ensembles coïncident."
+        if not masks
+        else f"Les masques imposés et les tirages de sous-ensembles présentent {num(masks)} différences."
+    )
+    return " ".join(
+        [f"Comparaison Mac et Colab sur {num(data['tasks'])} tâches simulées.", labels, subsets, *details]
+    )
+
+
+def render(evidence, inputs, budget, schedule, completed, parity=None):
     sections = []
     add = sections.append
     target = a100_recovery.device(evidence["gpu"]) if evidence else "GPU"
@@ -127,8 +175,10 @@ def render(evidence, inputs, budget, schedule, completed):
             f"Le contrôle répété du réglage de référence {'satisfait' if repeat['accepted'] else 'dépasse'} les seuils numériques. "
             f"Les variantes partagent {evidence['paired_input_hashes']} empreintes de lots sur cette machine. "
             f"La régénération sur le Mac en retrouve {evidence['local_byte_matches']} à l’octet près. "
-            "Les empreintes des lots synthétiques ne renseignent pas sur le fichier de données privé de l’auteur."
+            "Les empreintes portent uniquement sur les données générées pour cette reproduction."
         )
+        if parity:
+            add(input_note(parity, evidence) + " [Détail par lot et par composante](input-parity.json)")
         add("## Temps de calcul des mises à jour")
         add(
             "Le chronométrage couvre le transfert des tenseurs, les deux passes du modèle, les gradients et AdamW. "
@@ -287,7 +337,15 @@ def report(output):
             "available_after_reserve",
         )
         overview.write_text(json.dumps({k: total[k] for k in keys}, indent=2) + "\n")
-    content = render(checked, data["inputs"], read(overview), schedule, completed)
+    parity = dest / "input-parity.json"
+    content = render(
+        checked,
+        data["inputs"],
+        read(overview),
+        schedule,
+        completed,
+        read(parity) if parity.is_file() else None,
+    )
     path = dest / "README.md"
     path.write_text(content)
     print(path, completed["last"]["step"], "tested" if checked else "pending")

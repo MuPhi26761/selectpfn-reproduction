@@ -6,7 +6,7 @@ import json
 import pytest
 
 from scripts.gp_colab_bridge import REL
-from scripts.gp_series import BOUNDARY, KIT, check_change, verify
+from scripts.gp_series import BOUNDARY, GPU_KIT, GPU_SOURCE, KIT, SOURCE, check_change, verify
 from selectpfn.train import config, phase
 
 
@@ -102,6 +102,22 @@ def test_original_checkpoint_has_no_colab_steps():
     assert case["milestones"] == {} and case["segments"] == []
 
 
+@pytest.mark.skipif(not (KIT.is_file() and GPU_KIT.is_file()), reason="Both local kits required")
+def test_multi_gpu_kit_starts_at_identical_anchor():
+    old = verify([])
+    new = verify([], kit=GPU_KIT)
+    assert new.pop("starting_kit_sha256") == GPU_SOURCE
+    assert old.pop("starting_kit_sha256") == SOURCE
+    assert new == old
+
+
+def test_reject_unverified_launcher_before_unpacking(tmp_path):
+    kit = tmp_path / GPU_KIT.name
+    kit.write_bytes(b"substitution")
+    with pytest.raises(ValueError, match="initial GP kit"):
+        verify([], kit=kit)
+
+
 @pytest.mark.skipif(not KIT.is_file(), reason="Local release kit required")
 def test_avoid_installing_without_new_data(tmp_path):
     with pytest.raises(ValueError, match="No new export"):
@@ -125,3 +141,34 @@ def test_alternative_gpu_continuity(name, precision):
     step["precision"] = "fp32"
     with pytest.raises(ValueError):
         check_change(before, after, x, y)
+
+
+def test_stage_gp_evaluation_uses_only_verified_milestones(tmp_path):
+    from scripts.check_studies import checksum
+    from scripts.gp_series import stage_models
+
+    source = tmp_path / "original"
+    dest = tmp_path / "study"
+    first = source / REL / "model-25000.pt"
+    final = first.with_name("model-100000.pt")
+    first.parent.mkdir(parents=True)
+    first.write_bytes(b"first")
+    final.write_bytes(b"last")
+    first.with_name("latest.pt").write_bytes(b"optimizer")
+    info = {"milestones": {first.name: checksum(first)}}
+    with pytest.raises(ValueError, match="independent"):
+        stage_models(info, source, source / "compact")
+    stage_models(info, source, dest)
+    folder = dest / "checkpoints/gp"
+    assert [f.name for f in folder.iterdir()] == [first.name]
+    info["milestones"][final.name] = checksum(final)
+    stage_models(info, source, dest)
+    assert (folder / final.name).read_bytes() == b"last"
+    assert (folder / first.name).read_bytes() == b"first"
+    (folder / first.name).write_bytes(b"modified")
+    with pytest.raises(FileExistsError):
+        stage_models(info, source, dest)
+    with pytest.raises(ValueError, match="Different GP milestone"):
+        stage_models({"milestones": {final.name: "different"}}, source, dest)
+    with pytest.raises(ValueError, match="No completed"):
+        stage_models({"milestones": {}}, source, dest)

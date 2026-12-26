@@ -21,6 +21,8 @@ from scripts.gp_colab_bridge import CELLS, FIRST, REL, ROOT, TASKS, gpu_family, 
 
 KIT = ROOT / "output/colab/compact/SelectPFN-GP-compact-4738.zip"
 SOURCE = "f6cea8ff9562a636ddc5579b2acf36470b6b2a018c6dcc0d66c592f919206054"
+GPU_KIT = ROOT / "output/colab/compact-gpu/SelectPFN-GP-compact-4738.zip"
+GPU_SOURCE = "ec4b6e5d79f32e301ca1079ea56777015e792cbe1d1ba4a4e5e89aa3ae8dd915"
 LOG = REL + "training.jsonl"
 INITIAL = 4738
 BOUNDARY = 25000
@@ -94,8 +96,35 @@ def check_change(previous, current, old_log, new_log):
     )
 
 
-def verify(segments, destination=None, kit=KIT):
-    if checksum(kit) != SOURCE:
+def stage_models(summary, source, evaluation):
+    """Copy only frozen milestones for inference, preserving the original optimizer."""
+    if not summary["milestones"]:
+        raise ValueError("No completed GP milestone")
+    target = Path(evaluation) / "checkpoints" / "gp"
+    if target.is_symlink() or (target / "latest.pt").exists():
+        raise ValueError("Use an independent evaluation directory")
+    copies = {}
+    for name, digest in summary["milestones"].items():
+        if name not in ("model-25000.pt", "model-100000.pt"):
+            raise ValueError("Unknown GP milestone")
+        file = source / REL / name
+        if file.is_symlink() or checksum(file) != digest:
+            raise ValueError("Different GP milestone on disk")
+        other = target / name
+        if other.exists() and (other.is_symlink() or checksum(other) != digest):
+            raise FileExistsError(other)
+        copies[other] = file
+    for other, file in copies.items():
+        keep(other, file.read_bytes())
+        if checksum(other) != summary["milestones"][file.name]:
+            raise ValueError("GP evaluation copy changed")
+
+
+def verify(segments, destination=None, kit=KIT, evaluation=None):
+    # Both launchers carry the same immutable base.zip. Verify the outer and
+    # inner digests independently so a rebuilt launcher cannot change the anchor.
+    kit_sha = checksum(kit)
+    if kit_sha not in (SOURCE, GPU_SOURCE):
         raise ValueError("Verify the initial GP kit")
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / "base.zip"
@@ -119,6 +148,7 @@ def verify(segments, destination=None, kit=KIT):
         run = previous["runs"]["gp"]
         summary = dict(
             anchor=FIRST,
+            starting_kit_sha256=kit_sha,
             segments=ledger,
             last=run["last"],
             complete=run["complete"],
@@ -136,12 +166,17 @@ def verify(segments, destination=None, kit=KIT):
             keep(root / "export.zip", Path(segments[-1][0]).read_bytes())
             if checksum(root / "export.zip") != previous["sha256"]:
                 raise ValueError("Saved archive differs")
+        if evaluation is not None:
+            stage_models(summary, folder, evaluation)
         return summary
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kit", type=Path, default=KIT, help="Original or multi-GPU 4,738-step ZIP")
     parser.add_argument("--segment", nargs=2, action="append", default=[], metavar=("ARCHIVE", "SHA256"))
     parser.add_argument("--destination", type=Path, help="Optional parent for a verified copy")
+    parser.add_argument("--evaluation", type=Path, help="Separate root for immutable model files only")
     args = parser.parse_args()
-    print(json.dumps(verify(args.segment, args.destination), indent=2, allow_nan=False))
+    result = verify(args.segment, args.destination, args.kit, args.evaluation)
+    print(json.dumps(result, indent=2, allow_nan=False))

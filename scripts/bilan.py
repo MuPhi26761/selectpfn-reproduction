@@ -129,6 +129,24 @@ def build(out):
                 "[point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).",
             ]
         )
+        if (proof / "a100/index.html").is_file() and (proof / "a100/audit.json").is_file():
+            audit = load(proof / "a100/audit.json")
+            if "flow" in audit:
+                selection = audit["flow"]["selected"]
+                gain = float(selection["speedup"])
+                status = (
+                    f"Le débit a augmenté de **{num((gain - 1) * 100, 1)} %** "
+                    "sur les deux séries de validation réunies."
+                    if gain > 1
+                    else "Les critères de validation ont conduit à conserver le réglage de référence."
+                )
+                guide.extend(
+                    [
+                        "",
+                        f"[Comparaison sur {audit['gpu']['name']}](verification/a100/index.html). {status} "
+                        "Ces mesures incluent la génération des données. Les essais ont utilisé des copies indépendantes.",
+                    ]
+                )
     transfer = proof / "continuation-transfer.json"
     if transfer.exists():
         saved_tail = load(transfer)
@@ -164,7 +182,7 @@ def build(out):
         for name, title in [
             ("gp-25k", "1 250 étapes"),
             ("gp-100k", "5 000 étapes"),
-            ("gp-large", "Grand modèle"),
+            ("gp-large", "Grand modèle · 4 000 étapes"),
         ]:
             a, b = (values["7", name, m] for m in ("mae", "agreement"))
             if a["measured"] and b["measured"]:
@@ -179,6 +197,28 @@ def build(out):
                 "Les premiers tests utilisent 500 cas. Les extensions à 2 000 cas sont présentées séparément.",
             ]
         )
+        expanded = [
+            r
+            for r in read(proof / "panels/gp_schedules.csv")
+            if r["profile"] in ("budget", "compact") and int(r["task_count"]) == 2000
+        ]
+        if expanded:
+            guide.extend(
+                [
+                    "",
+                    "Les résultats suivants portent sur les 2 000 cas du protocole de test. "
+                    "La cible d’entraînement reste fixée à 16 000 cellules par mise à jour.",
+                    "",
+                    "| Modèle | Étapes | Erreur moyenne | Accord | Accord si la référence sélectionne au moins une variable |",
+                    "|---|---:|---:|---:|---:|",
+                ]
+            )
+            for row in expanded:
+                label = "Grand" if row["method"] == "gp-large" else "Standard"
+                guide.append(
+                    f"| {label} | {num(row['step'])} | {num(row['mae'], 4)} | {num(row['agreement'], 4)} | "
+                    f"{num(row['reference_nonempty_agreement'], 4)} |"
+                )
     guide.extend(
         [
             "",

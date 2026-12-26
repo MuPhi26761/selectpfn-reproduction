@@ -1,0 +1,21 @@
+{
+  "step": 48067,
+  "remaining": 31933,
+  "rate": 2.73,
+  "measured_phase2_updates": 0,
+  "measured_phase3_updates": 0,
+  "isolated_phase2_s": 1.1491929512083299,
+  "isolated_phase3_s": 0.9175859669583417,
+  "phase2_s": 1.2264234131339435,
+  "phase3_s": 0.9792514931958124,
+  "from_flow": true,
+  "third_extrapolated": true,
+  "training_hours": 9.047859009593338,
+  "training_units": 24.700655096189813,
+  "buffered_hours": 10.771704527699006,
+  "buffered_units": 29.406753360618286,
+  "hardware": "NVIDIA L4",
+  "validation_s": 1.2264234131339435,
+  "speedup_in_validation": 1.1364739504947379,
+  "validation_sha256": "5f86a3702a2a18c7d0ab97cf40ab33b3a6fcac92cb03f458d54fcefe000939c5"
+}

@@ -165,7 +165,13 @@ def freeze(label, export, resume):
                     )
                     + "\n"
                 )
-                small_gp = freeze_compact(Path("runs/compact/results"), hold / "gp-compact")
+                gp_results = Path("runs/compact/results")
+                gp_colab = Path("runs/compact-eval/results")
+                if any((gp_colab / "gp").glob("gp-*.jsonl")):
+                    if any((gp_results / "gp").glob("gp-*.jsonl")):
+                        raise ValueError("Separate local and Colab GP evaluations before freezing")
+                    gp_results = gp_colab
+                small_gp = freeze_compact(gp_results, hold / "gp-compact")
                 if small_gp:
                     (host / "compact_gp_audit.json").write_text(json.dumps(small_gp, indent=2) + "\n")
             if Path("runs/trajectory").is_dir():

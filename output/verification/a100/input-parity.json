@@ -1,0 +1,3169 @@
+{
+  "benchmark_sha256": "c7ada9134c07ac526c87127ad1bd370adc7192653b3992876b46e294904ee74c",
+  "inputs_sha256": "adfac039e58f128dd60225893041616ea4c514a0ed32d6d2784248ba1e7d165b",
+  "local_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  },
+  "remote_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "batches": 40,
+  "identical": 19,
+  "tasks": 3682,
+  "summary": {
+    "features": {
+      "size": 14032839,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    },
+    "responses": {
+      "size": 637549,
+      "bits_differ": 737,
+      "values_differ": 737,
+      "tasks_affected": 126,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 1.80398416814648e-09,
+      "max_abs": 4.76837158203125e-07
+    },
+    "labels": {
+      "size": 91893,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    },
+    "forced_mask": {
+      "size": 91893,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    },
+    "sample_flag": {
+      "size": 3682,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    },
+    "uniform_1": {
+      "size": 91893,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    },
+    "uniform_2": {
+      "size": 91893,
+      "bits_differ": 0,
+      "values_differ": 0,
+      "tasks_affected": 0,
+      "above_1e_6": 0,
+      "above_1e_4": 0,
+      "rms": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "batches_detail": [
+    {
+      "step": 48068,
+      "identical": false,
+      "tasks": 242,
+      "parts": {
+        "features": {
+          "size": 350658,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 38962,
+          "bits_differ": 44,
+          "values_differ": 44,
+          "tasks_affected": 15,
+          "max_abs": 4.76837158203125e-07,
+          "sum_squares": 2.704461749491148e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 2178,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 2178,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 242,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 2178,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 2178,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48069,
+      "identical": false,
+      "tasks": 192,
+      "parts": {
+        "features": {
+          "size": 350784,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 38976,
+          "bits_differ": 49,
+          "values_differ": 49,
+          "tasks_affected": 15,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 1.7140627838526518e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1728,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1728,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 192,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1728,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1728,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48070,
+      "identical": true,
+      "tasks": 40,
+      "parts": {
+        "features": {
+          "size": 354320,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 4120,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 3440,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 3440,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 40,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 3440,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 3440,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48071,
+      "identical": true,
+      "tasks": 18,
+      "parts": {
+        "features": {
+          "size": 359856,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 14994,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 18,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48072,
+      "identical": false,
+      "tasks": 57,
+      "parts": {
+        "features": {
+          "size": 347700,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 34770,
+          "bits_differ": 60,
+          "values_differ": 60,
+          "tasks_affected": 3,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 7.499866884214806e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 570,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 570,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 57,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 570,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 570,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48073,
+      "identical": true,
+      "tasks": 3,
+      "parts": {
+        "features": {
+          "size": 341418,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 2217,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 462,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 462,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 3,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 462,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 462,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48074,
+      "identical": false,
+      "tasks": 192,
+      "parts": {
+        "features": {
+          "size": 349440,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 69888,
+          "bits_differ": 142,
+          "values_differ": 142,
+          "tasks_affected": 13,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 2.636328863962856e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 960,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 960,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 192,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 960,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 960,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48075,
+      "identical": true,
+      "tasks": 26,
+      "parts": {
+        "features": {
+          "size": 347412,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 3406,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 2652,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 2652,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 26,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 2652,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 2652,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48076,
+      "identical": false,
+      "tasks": 60,
+      "parts": {
+        "features": {
+          "size": 352080,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 19560,
+          "bits_differ": 6,
+          "values_differ": 6,
+          "tasks_affected": 2,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 1.87081795367805e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1080,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1080,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 60,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1080,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1080,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48077,
+      "identical": false,
+      "tasks": 180,
+      "parts": {
+        "features": {
+          "size": 349920,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 14580,
+          "bits_differ": 2,
+          "values_differ": 2,
+          "tasks_affected": 2,
+          "max_abs": 3.725290298461914e-09,
+          "sum_squares": 1.4094628242311558e-17,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 4320,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 4320,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 180,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 4320,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 4320,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48078,
+      "identical": false,
+      "tasks": 490,
+      "parts": {
+        "features": {
+          "size": 350350,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 26950,
+          "bits_differ": 15,
+          "values_differ": 15,
+          "tasks_affected": 7,
+          "max_abs": 2.9802322387695312e-08,
+          "sum_squares": 1.0996054666313239e-15,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 6370,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 6370,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 490,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 6370,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 6370,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 48079,
+      "identical": true,
+      "tasks": 12,
+      "parts": {
+        "features": {
+          "size": 347880,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 5352,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 780,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 780,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 12,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 780,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 780,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53335,
+      "identical": false,
+      "tasks": 133,
+      "parts": {
+        "features": {
+          "size": 348726,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 9177,
+          "bits_differ": 3,
+          "values_differ": 3,
+          "tasks_affected": 2,
+          "max_abs": 2.9802322387695312e-08,
+          "sum_squares": 1.790234627208065e-15,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 5054,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 5054,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 133,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 5054,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 5054,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53336,
+      "identical": false,
+      "tasks": 191,
+      "parts": {
+        "features": {
+          "size": 349530,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 23302,
+          "bits_differ": 24,
+          "values_differ": 24,
+          "tasks_affected": 9,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 1.5737302953844345e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 2865,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 2865,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 191,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 2865,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 2865,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53337,
+      "identical": false,
+      "tasks": 148,
+      "parts": {
+        "features": {
+          "size": 350020,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 8140,
+          "bits_differ": 2,
+          "values_differ": 2,
+          "tasks_affected": 1,
+          "max_abs": 4.656612873077393e-10,
+          "sum_squares": 2.303929616531697e-19,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 6364,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 6364,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 148,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 6364,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 6364,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53338,
+      "identical": false,
+      "tasks": 25,
+      "parts": {
+        "features": {
+          "size": 348075,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 20475,
+          "bits_differ": 23,
+          "values_differ": 23,
+          "tasks_affected": 1,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 3.82892400914686e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 425,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 425,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 25,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 425,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 425,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53339,
+      "identical": false,
+      "tasks": 659,
+      "parts": {
+        "features": {
+          "size": 349929,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 38881,
+          "bits_differ": 20,
+          "values_differ": 20,
+          "tasks_affected": 10,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 9.993790734200148e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 5931,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 5931,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 659,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 5931,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 5931,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53340,
+      "identical": true,
+      "tasks": 29,
+      "parts": {
+        "features": {
+          "size": 347072,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 2552,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 3944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 3944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 29,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 3944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 3944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53341,
+      "identical": true,
+      "tasks": 34,
+      "parts": {
+        "features": {
+          "size": 347004,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 2142,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 5508,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 5508,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 34,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 5508,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 5508,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53342,
+      "identical": false,
+      "tasks": 32,
+      "parts": {
+        "features": {
+          "size": 352768,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 1664,
+          "bits_differ": 1,
+          "values_differ": 1,
+          "tasks_affected": 1,
+          "max_abs": 1.4901161193847656e-08,
+          "sum_squares": 2.220446049250313e-16,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 6784,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 6784,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 32,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 6784,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 6784,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53343,
+      "identical": true,
+      "tasks": 1,
+      "parts": {
+        "features": {
+          "size": 300188,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 994,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 302,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 302,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 1,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 302,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 302,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53344,
+      "identical": true,
+      "tasks": 9,
+      "parts": {
+        "features": {
+          "size": 346896,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 7227,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 9,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 432,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53345,
+      "identical": false,
+      "tasks": 43,
+      "parts": {
+        "features": {
+          "size": 347913,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 11997,
+          "bits_differ": 30,
+          "values_differ": 30,
+          "tasks_affected": 3,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 8.448379799561034e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1247,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1247,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 43,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1247,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1247,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53346,
+      "identical": false,
+      "tasks": 264,
+      "parts": {
+        "features": {
+          "size": 350064,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 13464,
+          "bits_differ": 3,
+          "values_differ": 3,
+          "tasks_affected": 3,
+          "max_abs": 5.960464477539063e-08,
+          "sum_squares": 3.774975124160029e-15,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 6864,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 6864,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 264,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 6864,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 6864,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69501,
+      "identical": true,
+      "tasks": 19,
+      "parts": {
+        "features": {
+          "size": 341905,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 1121,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 5795,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 5795,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 19,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 5795,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 5795,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69502,
+      "identical": true,
+      "tasks": 8,
+      "parts": {
+        "features": {
+          "size": 346528,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 5096,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 544,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 544,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 8,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 544,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 544,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69503,
+      "identical": false,
+      "tasks": 118,
+      "parts": {
+        "features": {
+          "size": 350224,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 43778,
+          "bits_differ": 48,
+          "values_differ": 48,
+          "tasks_affected": 8,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 8.825698079805398e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 118,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 944,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69504,
+      "identical": true,
+      "tasks": 3,
+      "parts": {
+        "features": {
+          "size": 302100,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 795,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1140,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1140,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 3,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1140,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1140,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69505,
+      "identical": false,
+      "tasks": 39,
+      "parts": {
+        "features": {
+          "size": 346437,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 16497,
+          "bits_differ": 36,
+          "values_differ": 36,
+          "tasks_affected": 2,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 7.313848962228753e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 819,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 819,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 39,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 819,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 819,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69506,
+      "identical": true,
+      "tasks": 9,
+      "parts": {
+        "features": {
+          "size": 332280,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 1170,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 2556,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 2556,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 9,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 2556,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 2556,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69507,
+      "identical": true,
+      "tasks": 18,
+      "parts": {
+        "features": {
+          "size": 342720,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 3060,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 2016,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 2016,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 18,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 2016,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 2016,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69508,
+      "identical": true,
+      "tasks": 5,
+      "parts": {
+        "features": {
+          "size": 374680,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 1615,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1160,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1160,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 5,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1160,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1160,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69509,
+      "identical": false,
+      "tasks": 118,
+      "parts": {
+        "features": {
+          "size": 351168,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 21948,
+          "bits_differ": 26,
+          "values_differ": 26,
+          "tasks_affected": 5,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 1.2925967059402611e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 1888,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 1888,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 118,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 1888,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 1888,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69510,
+      "identical": false,
+      "tasks": 16,
+      "parts": {
+        "features": {
+          "size": 351744,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 7328,
+          "bits_differ": 9,
+          "values_differ": 9,
+          "tasks_affected": 1,
+          "max_abs": 1.1920928955078125e-07,
+          "sum_squares": 1.644576348144977e-14,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 768,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 768,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 16,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 768,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 768,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69511,
+      "identical": false,
+      "tasks": 93,
+      "parts": {
+        "features": {
+          "size": 351168,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 43896,
+          "bits_differ": 103,
+          "values_differ": 103,
+          "tasks_affected": 12,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 3.7060460223673625e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 744,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 744,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 93,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 744,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 744,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 69549,
+      "identical": true,
+      "tasks": 4,
+      "parts": {
+        "features": {
+          "size": 381000,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 3048,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 500,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 500,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 4,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 500,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 500,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53937,
+      "identical": true,
+      "tasks": 3,
+      "parts": {
+        "features": {
+          "size": 382050,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 2547,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 450,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 450,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 3,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 450,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 450,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 58839,
+      "identical": true,
+      "tasks": 1,
+      "parts": {
+        "features": {
+          "size": 329212,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 676,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 487,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 487,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 1,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 487,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 487,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 53916,
+      "identical": false,
+      "tasks": 146,
+      "parts": {
+        "features": {
+          "size": 348940,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 69788,
+          "bits_differ": 91,
+          "values_differ": 91,
+          "tasks_affected": 11,
+          "max_abs": 2.384185791015625e-07,
+          "sum_squares": 3.525661208293729e-13,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 730,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 730,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 146,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 730,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 730,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    },
+    {
+      "step": 59282,
+      "identical": true,
+      "tasks": 2,
+      "parts": {
+        "features": {
+          "size": 460680,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "responses": {
+          "size": 1396,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "labels": {
+          "size": 660,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "forced_mask": {
+          "size": 660,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "sample_flag": {
+          "size": 2,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_1": {
+          "size": 660,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        },
+        "uniform_2": {
+          "size": 660,
+          "bits_differ": 0,
+          "values_differ": 0,
+          "tasks_affected": 0,
+          "max_abs": 0.0,
+          "sum_squares": 0.0,
+          "above_1e_6": 0,
+          "above_1e_4": 0
+        }
+      }
+    }
+  ]
+}
