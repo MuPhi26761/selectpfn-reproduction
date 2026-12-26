@@ -52,6 +52,7 @@ CONTROLS = (
 ESTIMATES = "full_main_grid.csv"
 CONTRASTS = "full_main_contrasts.csv"
 BLOCKS = "full_main_blocks.csv"
+ABLATION = "ablation_by_design.csv"
 
 
 def check_nested(anchor, grid, *, completed=False):
@@ -240,6 +241,24 @@ def contrasts(models, pairs, draws):
             )
 
 
+def ablation_by_design(models, designs, draws):
+    """Table 5 diagnostic, holding the update count and simulated cases fixed."""
+    pair = (MODEL, "ablation")
+    if "ablation" not in models:
+        return
+    designs = np.asarray(designs)
+    if designs.ndim != 1 or set(designs) != set("ABCD"):
+        raise ValueError("Expected the four main designs")
+    labels, sizes = np.unique(designs, return_counts=True)
+    if not np.all(sizes == sizes[0]):
+        raise ValueError("Unbalanced ablation grid")
+    for group in ["all", *labels.tolist()]:
+        mask = designs == group if group != "all" else np.ones(len(designs), bool)
+        by_design = {m: {k: x[mask] for k, x in models[m].items()} for m in pair}
+        for row in contrasts(by_design, [pair], draws):
+            yield dict(group=group, **row)
+
+
 def replicate_blocks(ref, initial, models, pairs):
     """Describe all ten disjoint 720-case panels with identical design balance."""
     cases = list(ref.values())
@@ -330,6 +349,11 @@ def evaluate(budget, extended, trajectory, controls, out, draws=2000, interim=No
         panels.append(dict(panel=f"full_main_{k}", cases=len(group), planned=len(keys), complete=True))
     write_csv(out / ESTIMATES, rows)
     write_csv(out / BLOCKS, list(replicate_blocks(ref, initial, models, pairs)))
+    if "ablation" in models:
+        matched = [r for r in rows if r["method"] in (MODEL, "ablation") and r["group"] == "all"]
+        if len({r["step"] for r in matched}) != 1:
+            raise ValueError("The main and ablation schedules must match")
+        write_csv(out / ABLATION, list(ablation_by_design(models, designs, draws)))
     paired = list(contrasts(models, pairs, draws))
     if paired:
         write_csv(out / CONTRASTS, paired)

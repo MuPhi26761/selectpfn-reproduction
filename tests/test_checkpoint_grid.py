@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from scripts.budget_plan import schedule
-from scripts.checkpoint_grid import contrasts, estimates, vectorize
+from scripts.checkpoint_grid import ablation_by_design, contrasts, estimates, vectorize
 from scripts.extend_panel import GROUPS
 from scripts.extended_results import split_metrics
 
@@ -41,6 +41,21 @@ def test_recovery_and_paired_draw():
     (r,) = contrasts(m, [("a", "b")], 200)
     assert r["estimate"] == pytest.approx(0.05)
     assert r["lo"] == pytest.approx(r["hi"])
+
+
+def test_ablation_uses_the_same_cases_in_each_design():
+    group = np.array(list("ABCD" * 3))
+    baseline = np.linspace(0.2, 0.7, len(group))
+    delta = np.tile([-0.1, -0.1, 0.2, 0.0], 3)
+    models = {"main-0": {"auprc": baseline + delta}, "ablation": {"auprc": baseline}}
+    rows = list(ablation_by_design(models, group, 200))
+    assert [r["group"] for r in rows] == ["all", "A", "B", "C", "D"]
+    assert [r["cases"] for r in rows] == [12, 3, 3, 3, 3]
+    assert [r["estimate"] for r in rows] == pytest.approx([0, -0.1, -0.1, 0.2, 0])
+    assert rows[3]["lo"] == pytest.approx(rows[3]["hi"])
+    assert list(ablation_by_design({"main-0": models["main-0"]}, group, 10)) == []
+    with pytest.raises(ValueError, match="Unbalanced"):
+        list(ablation_by_design(models, group[:-1], 10))
 
 
 def test_knockoff_denominators_and_no_mixing():

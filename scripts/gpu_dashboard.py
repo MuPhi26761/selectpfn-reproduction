@@ -8,7 +8,7 @@ import math
 from html import escape
 from pathlib import Path
 
-from scripts import a100_report
+from scripts import a100_report, gpu_history
 from scripts.a100_recovery import device, filenames, read
 from scripts.a100_report import name, num, percent, pool
 from scripts.budget_dashboard import STYLE
@@ -88,7 +88,7 @@ def comparison(rows, choice, gpu):
     return "".join(parts)
 
 
-def render(audit, saved, projection, price, parity=None):
+def render(audit, saved, projection, price, parity=None, production=()):
     gpu = device(audit["gpu"])
     probe, final = filenames(gpu)
     flow = audit.get("flow")
@@ -191,6 +191,8 @@ def render(audit, saved, projection, price, parity=None):
         parts.append(
             '</tbody></table></div><p class="note">Deux fenêtres qui se recouvrent, de 48 et 64 étapes après amorçage. L’écart des poids est rapporté au déplacement de la référence. Un gain de 2,5 % au total et une amélioration dans chaque fenêtre sont nécessaires.</p>'
         )
+    if production:
+        parts.append(gpu_history.section(production))
     if parity:
         note = escape(a100_report.input_note(parity, audit))
         parts.append(f"""</section><section id="donnees"><h2>Données régénérées sur deux machines</h2>
@@ -221,7 +223,8 @@ def build(output, price):
     if projection:
         (dest / "forecast.json").write_text(json.dumps(projection, indent=2, allow_nan=False) + "\n")
     parity = dest / "input-parity.json"
-    text = render(checked, saved, projection, price, read(parity) if parity.is_file() else None)
+    production = gpu_history.save(root, saved["last"]["step"], device(checked["gpu"]), price)
+    text = render(checked, saved, projection, price, read(parity) if parity.is_file() else None, production)
     (dest / "index.html").write_text(text)
     print("GPU report", checked["gpu"]["name"], saved["last"]["step"], projection)
 

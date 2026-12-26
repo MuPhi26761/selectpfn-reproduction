@@ -166,6 +166,40 @@ def build(out):
                 "la variabilité d’un test à cinq répétitions par configuration, à poids fixes.",
             ]
         )
+    if "ablation_by_design.csv" in files:
+        ablation = [r for r in read(proof / "panels/ablation_by_design.csv") if r["metric"] == "auprc"]
+        if [r["group"] for r in ablation] != ["all", *"ABCD"]:
+            raise ValueError("Incomplete matched comparison for Table 5")
+        guide.extend(
+            [
+                "",
+                "### Comment le changement du mélange d’entraînement affecte-t-il les résultats ?",
+                "",
+                f"Les deux modèles adaptés ont reçu {num(main['main-0']['step'])} mises à jour. "
+                "La variante du tableau 5 retire la famille d’interactions pures, redistribue les poids "
+                "et modifie le tirage de certains coefficients. "
+                "On soustrait son AUPRC à celle du modèle principal "
+                "sur chaque jeu de données. Un écart positif favorise le modèle principal.",
+                "",
+                "| Scénario | Cas appariés | Principal | Variante | Écart | Intervalle à 95 % |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for row in ablation:
+            name = "Ensemble" if row["group"] == "all" else row["group"]
+            guide.append(
+                f"| {name} | {num(row['cases'])} | {num(row['value'], 4)} | "
+                f"{num(row['baseline_value'], 4)} | {num(row['estimate'], 4)} | "
+                f"[{num(row['lo'], 4)} à {num(row['hi'], 4)}] |"
+            )
+        guide.extend(
+            [
+                "",
+                "L’article indique un écart de 0,026 sur l’ensemble et de 0,106 sur C. "
+                "Les [intervalles appariés](verification/panels/ablation_by_design.csv) reposent sur "
+                "2 000 rééchantillonnages des cas, à poids fixes. Ils ne mesurent pas la variation entre entraînements.",
+            ]
+        )
     if "gp_schedules.csv" in files:
         guide.extend(
             [
