@@ -1,18 +1,18 @@
 source,quantity,published,measured,display,difference,status
-Table 7,EoneMAE,0.037,,,,missing
-Table 7,EoneMPM,0.820,,,,missing
-Section 5 · posterior,EoneNearTieShare,44,,,,missing
-Table 7,EoneLMAE,0.028,,,,missing
-Table 7,EoneLMPM,0.846,,,,missing
-Table 7,EoneLNT,0.942,,,,missing
-Table 7,EoneLNLL,0.016,,,,missing
-Section 5 · posterior,EoneLRegret,0.0095,,,,missing
-Section 5 · posterior,EoneLRegretBound,0.021,,,,missing
+Table 7,EoneMAE,0.037,0.2360178261183784,0.236,0.1990178261183784,reduced
+Table 7,EoneMPM,0.820,0.4115,0.411,-0.4085,reduced
+Section 5 · posterior,EoneNearTieShare,44,11.206030150753769,11,-32.79396984924623,reduced
+Table 7,EoneLMAE,0.028,0.25666443752051865,0.257,0.22866443752051865,reduced
+Table 7,EoneLMPM,0.846,0.3645,0.364,-0.4815,reduced
+Table 7,EoneLNT,0.942,0.42071386775892333,0.421,-0.5212861322410767,reduced
+Table 7,EoneLNLL,0.016,0.22473932922030734,0.225,0.20873932922030736,reduced
+Section 5 · posterior,EoneLRegret,0.0095,0.15363535439395623,0.1536,0.14413535439395622,reduced
+Section 5 · posterior,EoneLRegretBound,0.021,0.2547735916495228,0.255,0.2337735916495228,reduced
 Table 1,EthreeFDRTwol,0.070,,,,missing
 Table 1,EthreeFDRDart,0.632,0.7147155367103615,0.715,0.08271553671036147,different
-Section 5 · paired gain,EthreePriorGain,+0.026,,,,missing
-Section 5 · paired gain,EthreePriorGainlo,0.024,,,,missing
-Section 5 · paired gain,EthreePriorGainhi,0.027,,,,missing
+Section 5 · paired gain,EthreePriorGain,+0.026,0.0007237267411895981,0.001,-0.025276273258810402,reduced
+Section 5 · paired gain,EthreePriorGainlo,0.024,-0.0009241832501017015,-0.001,-0.024924183250101702,reduced
+Section 5 · paired gain,EthreePriorGainhi,0.027,0.002329601256438562,0.002,-0.024670398743561438,reduced
 Table 15,EthreeSizeGain,+0.017,,,,missing
 Table 15,EthreeSizeGainlo,0.016,,,,missing
 Table 15,EthreeSizeGainhi,0.018,,,,missing
@@ -90,25 +90,25 @@ Appendix B.4,Swap error exact,0,,,,missing
 Appendix B.5,Label audit affected,1,7,7,6.0,different
 Appendix B.5,Label audit rate,5e-6,6.140350877192983e-05,6e-05,5.640350877192983e-05,different
 Appendix B.5,Label audit upper_95,1.5e-4,0.00011533122157592334,1.2e-04,-3.466877842407665e-05,different
-Section 5.4,Predictive gap gp-25k,0.036,,,,missing
-Section 5.4,Predictive gap gp-100k,0.024,,,,missing
+Section 5.4,Predictive gap gp-25k,0.036,0.3811138250710305,0.381,0.3451138250710305,reduced
+Section 5.4,Predictive gap gp-100k,0.024,0.2309096690332571,0.231,0.2069096690332571,reduced
 Appendix B.3,Pooled variable count,17961,17966,17966,5.0,different
 Appendix B.3,Near-ties (%),4.9,4.436157185795391,4.4,-0.46384281420460916,different
-Appendix B.3,gp-25k regret,0.0222,,,,missing
-Appendix B.3,gp-100k regret,0.0154,,,,missing
-Appendix B.3,gp-25k refined,0.041,,,,missing
-Appendix B.3,gp-100k refined,0.031,,,,missing
-Appendix B.3,gp-25k twice_error,0.094,,,,missing
-Appendix B.3,gp-100k twice_error,0.074,,,,missing
-Appendix B.3,gp-25k sqrt_twice_kl,0.290,,,,missing
-Appendix B.3,gp-100k sqrt_twice_kl,0.242,,,,missing
-Appendix B.3,gp-25k near_share (%),36,,,,missing
-Appendix B.3,gp-100k near_share (%),44,,,,missing
-Appendix B.3,gp-25k margin_on_disagreement,0.22,,,,missing
-Appendix B.3,gp-100k margin_on_disagreement,0.18,,,,missing
-Appendix B.3,gp-25k misclassification_bound_holds,1,,,,missing
-Appendix B.3,gp-100k misclassification_bound_holds,1,,,,missing
-Section 5.4,Individual variable agreement,95.8,,,,missing
+Appendix B.3,gp-25k regret,0.0222,0.2658149926846142,0.2658,0.24361499268461423,reduced
+Appendix B.3,gp-100k regret,0.0154,0.14496738371468104,0.1450,0.12956738371468104,reduced
+Appendix B.3,gp-25k refined,0.041,0.37608902838610997,0.376,0.33508902838611,reduced
+Appendix B.3,gp-100k refined,0.031,0.23721147296362646,0.237,0.20621147296362646,reduced
+Appendix B.3,gp-25k twice_error,0.094,0.7872743687041722,0.787,0.6932743687041723,reduced
+Appendix B.3,gp-100k twice_error,0.074,0.4732584132879645,0.473,0.39925841328796446,reduced
+Appendix B.3,gp-25k sqrt_twice_kl,0.290,1.0049917955906538,1.005,0.7149917955906537,reduced
+Appendix B.3,gp-100k sqrt_twice_kl,0.242,0.777409775629817,0.777,0.535409775629817,reduced
+Appendix B.3,gp-25k near_share (%),36,7.635346388020404,8,-28.364653611979595,reduced
+Appendix B.3,gp-100k near_share (%),44,11.436100131752305,11,-32.563899868247695,reduced
+Appendix B.3,gp-25k margin_on_disagreement,0.22,0.3929267861257017,0.39,0.1729267861257017,reduced
+Appendix B.3,gp-100k margin_on_disagreement,0.18,0.34314677415256395,0.34,0.16314677415256396,reduced
+Appendix B.3,gp-25k misclassification_bound_holds,1,1,1,0.0,reduced
+Appendix B.3,gp-100k misclassification_bound_holds,1,1,1,0.0,reduced
+Section 5.4,Individual variable agreement,95.8,77.84704441723255,77.8,-17.952955582767444,reduced
 Section 5.4,Near-ties (%),5,4.436157185795391,4,-0.5638428142046088,different
 Section 5.4,mpm_oracle excess RMSE (%),8.7,,,,missing
 Section 5.4,bma_oracle excess RMSE (%),7.3,,,,missing
@@ -125,17 +125,17 @@ Section 6.1,topo_2_1 retained predictors,189,189,189,0.0,match
 Section 6.1,topo_2_1 median maximum absolute correlation,0.95,0.9492366226189736,0.95,-0.0007633773810263866,match
 Section 5.4,large auprc in prose,0.771,,,,missing
 Section 5.4,main-0 auprc in prose,0.754,0.612283741597457,0.612,-0.14171625840254298,reduced
-Section 5.4,lassonet auprc in prose,0.543,0.5109885059446717,0.511,-0.03201149405532833,partial
+Section 5.4,lassonet auprc in prose,0.543,0.5108084988289041,0.511,-0.032191501171095926,different
 Section 5.4,large exact in prose,0.215,,,,missing
 Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
 Section 5.4,linear fdp in prose,0.113,0.11992036204536205,0.120,0.006920362045362047,different
 Section 5.4,tab_shap auprc in prose,0.825,0.8878531817050505,0.888,0.0628531817050505,partial
-Section 5.4,gp-25k mae in prose,0.047,,,,missing
+Section 5.4,gp-25k mae in prose,0.047,0.3981149664094733,0.398,0.3511149664094733,reduced
 Section 5.4,main-0 ece in prose,0.0005,,,,missing
 Section 5.4,large ece in prose,0.0009,,,,missing
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,,,,missing
-Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,partial
-Section 5.4,Main competing selectors fdp maximum,0.92,0.912719909269913,0.91,-0.007280090730087063,partial
+Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,different
+Section 5.4,Main competing selectors fdp maximum,0.92,0.912719909269913,0.91,-0.007280090730087063,different
 Section 5.4,Low dimensional SelectPFN fdp minimum,0.068,,,,missing
 Section 5.4,Low dimensional SelectPFN fdp maximum,0.070,,,,missing
 Section 6.2,Real predictors competing selectors fdp minimum,0.74,0.7015399833260955,0.70,-0.03846001667390453,different

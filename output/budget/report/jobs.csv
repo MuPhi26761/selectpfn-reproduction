@@ -29,10 +29,10 @@ main,ablation,evaluate,ablation,80000,4000,720,7200,7200,reduced,python -m selec
 low,ablation,evaluate,ablation,80000,4000,240,2400,2400,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/ablation/model-80000.pt --study low --draws 64 --packed --max-cells 320000
 support,ablation,evaluate,ablation,80000,4000,1620,9720,9720,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/ablation/model-80000.pt --study support --draws 64 --packed --max-cells 320000
 sweep,ablation,evaluate,ablation,80000,4000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/ablation/model-80000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-00-0,evaluate,omega-00-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-00-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-01-0,evaluate,omega-01-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-01-1,evaluate,omega-01-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-03-0,evaluate,omega-03-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-00-0,evaluate,omega-00-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-00-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-01-0,evaluate,omega-01-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-01-1,evaluate,omega-01-1,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-03-0,evaluate,omega-03-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-03-1,evaluate,omega-03-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-12-0,evaluate,omega-12-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-12-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-12-1,evaluate,omega-12-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-12-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
@@ -42,7 +42,7 @@ sign,knockoff,evaluate,knockoff,60000,,0,20,20,missing,python -m selectpfn.evalu
 knockoff,knockoff,evaluate,knockoff,60000,,0,9600,9600,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/knockoff/model-60000.pt --study knockoff --draws 64 --packed --max-cells 320000
 gp,gp-25k,evaluate,gp,25000,1250,500,2000,2000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/gp/model-25000.pt --study gp --draws 64 --packed --max-cells 320000
 gp,gp-100k,evaluate,gp,100000,5000,500,2000,2000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/gp/model-100000.pt --study gp --draws 64 --packed --max-cells 320000
-gp,gp-large,evaluate,gp-large,80000,,0,2000,2000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/gp-large/model-80000.pt --study gp --draws 64 --packed --max-cells 320000
+gp,gp-large,evaluate,gp-large,80000,4000,500,2000,2000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/gp-large/model-80000.pt --study gp --draws 64 --packed --max-cells 320000
 main,lasso,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods lasso
 main,enet,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods enet
 main,scad,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods scad
@@ -55,7 +55,7 @@ main,gpard,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work ru
 main,group,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods group
 main,lassonet,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods lassonet
 main,sparse,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods sparse
-main,tab_perm,baselines,,,,72,1440,1440,reduced,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods tab_perm
+main,tab_perm,baselines,,,,119,1440,1440,reduced,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods tab_perm
 low,lasso,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods lasso
 low,dart,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods dart
 low,bart,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods bart

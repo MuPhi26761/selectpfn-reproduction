@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import statistics
 from pathlib import Path
 
@@ -10,6 +11,51 @@ from scripts.release_status import load, read
 
 def num(x, precision=0):
     return f"{float(x):,.{precision}f}".replace(",", " ").replace(".", ",")
+
+
+def real_data(rows, values):
+    """Check the shared observations before comparing the two OpenML panels."""
+    available = {(r["study"], r["method"], r["metric"]): r for r in rows}
+    details = []
+    for study, table, measures in [
+        ("known", "12", [("auprc", "AUPRC"), ("fdp", "Part de fausses découvertes")]),
+        ("response", "13", [("null_share", "Part de variables ajoutées"), ("tab_ratio", "RMSE / TabPFN")]),
+    ]:
+        for method, label in [("main-0", "Standard"), ("large", "Grand")]:
+            if not any((study, method, m) in available for m, _ in measures):
+                continue
+            for metric, title in measures:
+                row = available[study, method, metric]
+                initial = values[table, method, metric]
+                if (
+                    int(row["initial_cases"]) != int(initial["available"])
+                    or int(row["full_cases"]) != int(initial["expected"])
+                    or not math.isclose(float(initial["measured"]), float(row["initial"]), abs_tol=1e-12)
+                ):
+                    raise ValueError(f"OpenML panel mismatch for {method}/{metric}")
+                details.append(
+                    f"| {table} | {label} | {title} | {num(row['initial_cases'])} → {num(row['full_cases'])} | "
+                    f"{num(row['initial'], 4)} | {num(row['full'], 4)} | {initial['published'].replace('.', ',')} |"
+                )
+    if not details:
+        return []
+    return [
+        "",
+        "### Tests sur les données OpenML",
+        "",
+        "Le tableau 12 utilise des données réelles avec une réponse simulée et des variables actives connues. "
+        "Le tableau 13 conserve la réponse observée et ajoute des variables sans signal. "
+        "Chaque extension conserve les poids du modèle adapté et tous les cas du test initial.",
+        "",
+        "| Tableau | Modèle | Mesure | Nombre de cas | Test initial | Test complet | Article |",
+        "|---:|---|---|---:|---:|---:|---:|",
+        *details,
+        "",
+        "La RMSE est la racine de l’erreur quadratique moyenne. On calcule la moyenne géométrique "
+        "des rapports entre la RMSE de SelectPFN et celle de TabPFN sur chaque cas. "
+        "Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) "
+        "séparent les cas initiaux des cas supplémentaires.",
+    ]
 
 
 def build(out):
@@ -200,6 +246,8 @@ def build(out):
                 "2 000 rééchantillonnages des cas, à poids fixes. Ils ne mesurent pas la variation entre entraînements.",
             ]
         )
+    if "extended_results.csv" in files:
+        guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))
     if "gp_schedules.csv" in files:
         guide.extend(
             [

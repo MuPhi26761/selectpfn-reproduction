@@ -125,7 +125,7 @@ Section 6.1,topo_2_1 retained predictors,189,189,189,0.0,match
 Section 6.1,topo_2_1 median maximum absolute correlation,0.95,0.9492366226189736,0.95,-0.0007633773810263866,match
 Section 5.4,large auprc in prose,0.771,,,,missing
 Section 5.4,main-0 auprc in prose,0.754,,,,missing
-Section 5.4,lassonet auprc in prose,0.543,0.5109885059446717,0.511,-0.03201149405532833,partial
+Section 5.4,lassonet auprc in prose,0.543,0.5108084988289041,0.511,-0.032191501171095926,different
 Section 5.4,large exact in prose,0.215,,,,missing
 Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
 Section 5.4,linear fdp in prose,0.113,0.11992036204536205,0.120,0.006920362045362047,different
@@ -134,8 +134,8 @@ Section 5.4,gp-25k mae in prose,0.047,0.4000546035461819,0.400,0.353054603546181
 Section 5.4,main-0 ece in prose,0.0005,,,,missing
 Section 5.4,large ece in prose,0.0009,,,,missing
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,,,,missing
-Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,partial
-Section 5.4,Main competing selectors fdp maximum,0.92,0.912719909269913,0.91,-0.007280090730087063,partial
+Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,different
+Section 5.4,Main competing selectors fdp maximum,0.92,0.912719909269913,0.91,-0.007280090730087063,different
 Section 5.4,Low dimensional SelectPFN fdp minimum,0.068,,,,missing
 Section 5.4,Low dimensional SelectPFN fdp maximum,0.070,,,,missing
 Section 6.2,Real predictors competing selectors fdp minimum,0.74,0.7015399833260955,0.70,-0.03846001667390453,different

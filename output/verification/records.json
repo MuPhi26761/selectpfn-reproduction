@@ -1,11 +1,11 @@
 {
   "counters": {
-    "selections_recomputed": 88723,
-    "paired_training_checks": 119636,
+    "selections_recomputed": 89700,
+    "paired_training_checks": 120613,
     "legacy_individual_flags_recovered": 1728,
     "grids_audited": 46,
-    "complete_grids": 42,
-    "records": 273354,
+    "complete_grids": 43,
+    "records": 274331,
     "verified_training_rounding": 1,
     "test_fingerprints_present": 1426,
     "legacy_test_fingerprints_absent": 10888,
@@ -55,8 +55,8 @@
     },
     {
       "file": "main/lassonet.jsonl",
-      "records": 6223,
-      "sha256": "ce67a1be61029895f5a9e1d9a6cd712f9c2ff50178c5e7c166ba613183b868a4"
+      "records": 7200,
+      "sha256": "fc5ca2779a14e3205f1dc72ab33ff9fbc5ae99d2efb10fb324afc357097e4473"
     },
     {
       "file": "main/mcp.jsonl",

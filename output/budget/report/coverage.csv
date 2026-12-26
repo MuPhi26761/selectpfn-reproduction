@@ -15,7 +15,7 @@ main,main-2,720,7200,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f
 main,mcp,720,7200,False,[],primary,,,,,,{},,,,
 main,scad,720,7200,False,[],primary,,,,,,{},,,,
 main,sparse,720,7200,False,[],primary,,,,,,{},,,,
-main,tab_perm,72,1440,True,['mlx'],primary,,,fp32,,1,{},,,,
+main,tab_perm,119,1440,True,['mlx'],primary,,,fp32,,1,{},,,,
 low,ablation,240,2400,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
 low,bart,240,2400,False,[],primary,,,,,,{},,,,
 low,dart,240,2400,False,[],primary,,,,,,{},,,,
@@ -37,6 +37,10 @@ sweep,ablation,600,3000,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846
 sweep,main-0,600,3000,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 sweep,main-1,600,3000,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 sweep,main-2,600,3000,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216
+sweep,omega-00-0,600,3000,True,['mlx'],primary,8f37e74d6155391281fcf48596db2166a42c3664abe0fc9bab4792288ff0b6d5,2000,bf16,,,,False,,12141,58289138
+sweep,omega-01-0,600,3000,True,['mlx'],primary,888e5131e799a9defb0363071b2672e60392e4f81c6dad2ab8ba96cf3909d159,2000,bf16,,,,False,,12141,58289138
+sweep,omega-01-1,600,3000,True,['mlx'],primary,ad784f74ba31e60905e5f1ba5d524d4bf6c3ba28a3633e64852b5f3bdf7eab57,2000,bf16,,,,False,,12095,52819061
+sweep,omega-03-0,600,3000,True,['mlx'],primary,64ad6d28475676fde0bb06ae7d17c8e35292b13353d1c6ac913351000bcb7ae6,2000,bf16,,,,False,,12141,58289138
 response,bart,70,350,False,[],primary,,,,,,{},,,,
 response,dart,70,350,False,[],primary,,,,,,{},,,,
 response,group,70,350,False,[],primary,,,,,,{},,,,
@@ -60,6 +64,7 @@ knockoff,lasso,960,9600,False,[],primary,,,,,,,,,,
 knockoff,rf,960,9600,False,[],primary,,,,,,,,,,
 gp,gp-100k,500,2000,True,['mlx'],primary,99beb260a3f0bfd25aa8ef38ed62b1125967b1d69867d9aecb237d66c297e589,5000,bf16,64,,,False,True,52407,79979328
 gp,gp-25k,500,2000,True,['mlx'],primary,f56b6699f73d791ea27b435ab517f7fb33ee7dd25a439568728436f330661874,1250,bf16,64,,,False,True,13256,20025764
+gp,gp-large,500,2000,True,['mlx'],primary,7f14197a3317707787f7a3f010c5b166ee49e4389da645385ea25f183e30c14a,4000,bf16,64,,,False,True,41681,63982803
 numerics,audit,114000,114000,False,[],primary,,,,,,,,,,
 numerics,dart,500,2000,False,[],primary,,,,,,,,,,
 numerics,gp,500,2000,False,[],primary,,,,,,,,,,

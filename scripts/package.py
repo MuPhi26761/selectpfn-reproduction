@@ -12,6 +12,7 @@ BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / "output"
 ROOT_FILES = (
     "README.md",
+    "CHECKPOINT.md",
     "METHODOLOGY.md",
     "THEORY.md",
     "pyproject.toml",

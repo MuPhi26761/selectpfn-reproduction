@@ -3,30 +3,30 @@
   "rounding_witnesses": 0,
   "statuses": {
     "missing": 921,
-    "match": 86,
-    "different": 430,
-    "partial": 28
+    "match": 90,
+    "different": 442,
+    "partial": 12
   },
   "bootstrap": 2000,
   "bins": 10,
   "counts": {
     "missing": 65,
-    "match": 38,
-    "partial": 3,
+    "match": 39,
+    "partial": 2,
     "different": 26
   },
   "metrics": {
     "missing": 856,
-    "different": 404,
-    "match": 48,
-    "partial": 25
+    "different": 416,
+    "match": 51,
+    "partial": 10
   },
   "by_table": {
     "1": {
       "missing": 36,
-      "match": 24,
-      "different": 125,
-      "partial": 19
+      "match": 28,
+      "different": 137,
+      "partial": 3
     },
     "2": {
       "missing": 84
@@ -102,10 +102,10 @@
   },
   "prose": {
     "missing": 104,
-    "different": 38,
+    "different": 41,
     "hardware": 1,
     "match": 9,
-    "partial": 4
+    "partial": 1
   },
   "figures": {
     "missing": 162,
@@ -116,10 +116,10 @@
     "grids": 90,
     "grids_by_status": {
       "missing": 44,
-      "complete": 42,
-      "partial": 4
+      "complete": 43,
+      "partial": 3
     },
     "required_records": 510498,
-    "remaining_at_paper_scale": 237144
+    "remaining_at_paper_scale": 236167
   }
 }

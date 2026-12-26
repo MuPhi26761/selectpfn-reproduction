@@ -28,10 +28,10 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <p>Each row compares a new measurement with the value printed in the paper. Records may share a dataset across methods, seeds and tables. The paper’s original plots and their digitized values are excluded from the new measurements.</p></div></header><main>
 <nav class="jump"><a href="#tables">Search all tables</a><a href="#runs">Run coverage</a><a href="#toy">Prior sensitivity</a><a href="#plots">Figures</a></nav>
 <div class="cards">
-<div class="card"><small>Raw records</small><b>273,354</b></div>
+<div class="card"><small>Raw records</small><b>274,331</b></div>
 <div class="card"><small>Published entries</small><b>1,465</b></div>
-<div class="card"><small>Full metric entries</small><b>452</b></div>
-<div class="card"><small>Metric matches</small><b>48</b></div>
+<div class="card"><small>Full metric entries</small><b>467</b></div>
+<div class="card"><small>Metric matches</small><b>51</b></div>
 <div class="card"><small>Unmeasured entries</small><b>921</b></div>
 </div>
 <p><b>Reading the comparison</b> &nbsp; Full metric entries exclude dataset counts and denominators. A match means agreement at the printed precision on a complete grid. The original seed hash and design D weights are unavailable. A match cannot establish identical raw results.</p>
@@ -62,7 +62,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>main</td><td class="l">group</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>main</td><td class="l">hsic</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>main</td><td class="l">lasso</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
-<tr><td>main</td><td class="l">lassonet</td><td>6,223</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>main</td><td class="l">lassonet</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>main</td><td class="l">mcp</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>main</td><td class="l">scad</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>main</td><td class="l">sparse</td><td>7,200</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
@@ -122,7 +122,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
   <button id="clear" type="button">Reset</button><output aria-live="polite" id="visible"></output>
 </div>
 
-<details class="targets" id="t1"><summary>1 &nbsp; Selection <small><span class="found"></span>168 of 204 available · 13 metric matches</small></summary>
+<details class="targets" id="t1"><summary>1 &nbsp; Selection <small><span class="found"></span>168 of 204 available · 16 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
 <tr data-kind="count" data-status="missing"><td>main-0</td><td class="l">count</td><td>estimate</td><td>7200</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">auprc</td><td>estimate</td><td>0.754</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
@@ -289,22 +289,22 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="different"><td>group</td><td class="l">exact</td><td>estimate</td><td>0.000</td><td title="0.0054167">0.005</td><td>0.0054167</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
 <tr data-kind="performance" data-status="different"><td>group</td><td class="l">exact</td><td>lo</td><td>0.000</td><td title="0.00375">0.004</td><td>0.00375</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
 <tr data-kind="performance" data-status="different"><td>group</td><td class="l">exact</td><td>hi</td><td>0.000</td><td title="0.0072222">0.007</td><td>0.0072222</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
-<tr data-kind="count" data-status="partial"><td>lassonet</td><td class="l">count</td><td>estimate</td><td>7200</td><td title="6223">6223</td><td>-977</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auprc</td><td>estimate</td><td>0.543</td><td title="0.51099">0.511</td><td>-0.032011</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auprc</td><td>lo</td><td>0.536</td><td title="0.50478">0.505</td><td>-0.031224</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auprc</td><td>hi</td><td>0.549</td><td title="0.51732">0.517</td><td>-0.031677</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auroc</td><td>estimate</td><td>0.805</td><td title="0.81381">0.814</td><td>0.0088069</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auroc</td><td>lo</td><td>0.802</td><td title="0.81049">0.810</td><td>0.0084889</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">auroc</td><td>hi</td><td>0.808</td><td title="0.81722">0.817</td><td>0.009225</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">tpr</td><td>estimate</td><td>0.573</td><td title="0.68617">0.686</td><td>0.11317</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">tpr</td><td>lo</td><td>0.566</td><td title="0.6788">0.679</td><td>0.1128</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">tpr</td><td>hi</td><td>0.581</td><td title="0.69374">0.694</td><td>0.11274</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">fdp</td><td>estimate</td><td>0.628</td><td title="0.73218">0.732</td><td>0.10418</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">fdp</td><td>lo</td><td>0.621</td><td title="0.7258">0.726</td><td>0.1048</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">fdp</td><td>hi</td><td>0.634</td><td title="0.73856">0.739</td><td>0.10456</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">exact</td><td>estimate</td><td>0.000</td><td title="0.00048208">0.000</td><td>0.00048208</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">exact</td><td>lo</td><td>0.000</td><td title="0">0.000</td><td>0</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>lassonet</td><td class="l">exact</td><td>hi</td><td>0.001</td><td title="0.0011249">0.001</td><td>0.00012486</td><td>6,223 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="count" data-status="match"><td>lassonet</td><td class="l">count</td><td>estimate</td><td>7200</td><td title="7200">7200</td><td>0</td><td>7,200 / 7,200</td><td><span class="tag match">match</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auprc</td><td>estimate</td><td>0.543</td><td title="0.51081">0.511</td><td>-0.032192</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auprc</td><td>lo</td><td>0.536</td><td title="0.50475">0.505</td><td>-0.031252</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auprc</td><td>hi</td><td>0.549</td><td title="0.51676">0.517</td><td>-0.032243</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auroc</td><td>estimate</td><td>0.805</td><td title="0.81429">0.814</td><td>0.009286</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auroc</td><td>lo</td><td>0.802</td><td title="0.81125">0.811</td><td>0.009252</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">auroc</td><td>hi</td><td>0.808</td><td title="0.81733">0.817</td><td>0.0093262</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">tpr</td><td>estimate</td><td>0.573</td><td title="0.68712">0.687</td><td>0.11412</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">tpr</td><td>lo</td><td>0.566</td><td title="0.67969">0.680</td><td>0.11369</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">tpr</td><td>hi</td><td>0.581</td><td title="0.69423">0.694</td><td>0.11323</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">fdp</td><td>estimate</td><td>0.628</td><td title="0.73416">0.734</td><td>0.10616</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">fdp</td><td>lo</td><td>0.621</td><td title="0.72813">0.728</td><td>0.10713</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="different"><td>lassonet</td><td class="l">fdp</td><td>hi</td><td>0.634</td><td title="0.74048">0.740</td><td>0.10648</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
+<tr data-kind="performance" data-status="match"><td>lassonet</td><td class="l">exact</td><td>estimate</td><td>0.000</td><td title="0.00041667">0.000</td><td>0.00041667</td><td>7,200 / 7,200</td><td><span class="tag match">match</span></td></tr>
+<tr data-kind="performance" data-status="match"><td>lassonet</td><td class="l">exact</td><td>lo</td><td>0.000</td><td title="0">0.000</td><td>0</td><td>7,200 / 7,200</td><td><span class="tag match">match</span></td></tr>
+<tr data-kind="performance" data-status="match"><td>lassonet</td><td class="l">exact</td><td>hi</td><td>0.001</td><td title="0.00097222">0.001</td><td>-2.7778e-05</td><td>7,200 / 7,200</td><td><span class="tag match">match</span></td></tr>
 <tr data-kind="count" data-status="match"><td>sparse</td><td class="l">count</td><td>estimate</td><td>7200</td><td title="7200">7200</td><td>0</td><td>7,200 / 7,200</td><td><span class="tag match">match</span></td></tr>
 <tr data-kind="performance" data-status="different"><td>sparse</td><td class="l">auprc</td><td>estimate</td><td>0.358</td><td title="0.3052">0.305</td><td>-0.052802</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>
 <tr data-kind="performance" data-status="different"><td>sparse</td><td class="l">auprc</td><td>lo</td><td>0.352</td><td title="0.29997">0.300</td><td>-0.052031</td><td>7,200 / 7,200</td><td><span class="tag different">different</span></td></tr>

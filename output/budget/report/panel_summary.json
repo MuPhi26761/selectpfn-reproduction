@@ -1,15 +1,15 @@
 {
   "model": {
     "jobs": 44,
-    "complete": 23,
-    "observed": 17058,
+    "complete": 28,
+    "observed": 19958,
     "planned": 28936,
     "original": 226760
   },
   "control": {
     "jobs": 42,
     "complete": 41,
-    "observed": 18834,
+    "observed": 18881,
     "planned": 18906,
     "original": 167570
   },
@@ -270,6 +270,6 @@
     "total": 4998
   },
   "seed_metrics": 5,
-  "estimates": 305,
-  "contrasts": 791
+  "estimates": 325,
+  "contrasts": 821
 }

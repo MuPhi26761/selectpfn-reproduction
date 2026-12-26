@@ -53,7 +53,7 @@ main,dc,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs -
 main,hsic,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods hsic
 main,gpard,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods gpard
 main,group,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods group
-main,lassonet,baselines,,,,6223,7200,977,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods lassonet
+main,lassonet,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods lassonet
 main,sparse,baselines,,,,7200,7200,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods sparse
 main,tab_perm,baselines,,,,1,1440,1439,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods tab_perm
 low,lasso,baselines,,,,2400,2400,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods lasso

@@ -1,13 +1,13 @@
 source,quantity,published,measured,display,difference,status
 Table 7,EoneMAE,0.037,0.23064471869862102,0.231,0.19364471869862102,partial
 Table 7,EoneMPM,0.820,0.424,0.424,-0.39599999999999996,partial
-Section 5 · posterior,EoneNearTieShare,44,,,,missing
-Table 7,EoneLMAE,0.028,,,,missing
-Table 7,EoneLMPM,0.846,,,,missing
-Table 7,EoneLNT,0.942,,,,missing
-Table 7,EoneLNLL,0.016,,,,missing
-Section 5 · posterior,EoneLRegret,0.0095,,,,missing
-Section 5 · posterior,EoneLRegretBound,0.021,,,,missing
+Section 5 · posterior,EoneNearTieShare,44,12.234580384226492,12,-31.76541961577351,partial
+Table 7,EoneLMAE,0.028,0.25183631069816736,0.252,0.22383631069816737,partial
+Table 7,EoneLMPM,0.846,0.384,0.384,-0.46199999999999997,partial
+Table 7,EoneLNT,0.942,0.4470588235294118,0.447,-0.49494117647058816,partial
+Table 7,EoneLNLL,0.016,0.2291563267848468,0.229,0.2131563267848468,partial
+Section 5 · posterior,EoneLRegret,0.0095,0.14599077777852773,0.1460,0.13649077777852772,partial
+Section 5 · posterior,EoneLRegretBound,0.021,0.24830723497168872,0.248,0.22730723497168873,partial
 Table 1,EthreeFDRTwol,0.070,,,,missing
 Table 1,EthreeFDRDart,0.632,0.7102105833307979,0.710,0.07821058333079789,partial
 Section 5 · paired gain,EthreePriorGain,+0.026,-0.0012826853455766803,-0.001,-0.02728268534557668,partial
@@ -75,13 +75,13 @@ Section 5.4,"large detection x3,x4 at n=800",0.52,,,,missing
 Section 5.4,"ablation detection x3,x4 at n=800",0.06,0.011111111111111112,0.01,-0.048888888888888885,partial
 Appendix B.5,"x5 detection at SNR=1, n=800",0.98,0.0,0.00,-0.98,partial
 Appendix B.5,"x3,x4 detection at SNR=1, n=800",0.00,0.011111111111111112,0.01,0.011111111111111112,partial
-Section 5.4,"Seed-average detection, n=800, omega=0.0",0.01,,,,missing
-Section 5.4,"Seed-average detection, n=800, omega=0.01",0.06,,,,missing
+Section 5.4,"Seed-average detection, n=800, omega=0.0",0.01,0.0,0.00,-0.01,partial
+Section 5.4,"Seed-average detection, n=800, omega=0.01",0.06,0.0,0.00,-0.06,partial
 Section 5.4,"Seed-average detection, n=800, omega=0.03",0.12,,,,missing
 Section 5.4,"Seed-average detection, n=800, omega=0.12",0.57,,,,missing
 Section 5.4,"Seed-average detection, n=800, omega=0.3",0.82,,,,missing
-Section 5.4,"Seed-average detection, n=1000, omega=0.0",0.09,,,,missing
-Section 5.4,"Seed-average detection, n=1000, omega=0.01",0.30,,,,missing
+Section 5.4,"Seed-average detection, n=1000, omega=0.0",0.09,0.0,0.00,-0.09,partial
+Section 5.4,"Seed-average detection, n=1000, omega=0.01",0.30,0.0,0.00,-0.3,partial
 Section 5.4,"Seed-average detection, n=1000, omega=0.03",0.40,,,,missing
 Section 5.4,"Seed-average detection, n=1000, omega=0.12",0.99,,,,missing
 Section 5.4,"Seed-average detection, n=1000, omega=0.3",1.00,,,,missing
@@ -108,7 +108,7 @@ Appendix B.3,gp-25k margin_on_disagreement,0.22,0.38347212883645704,0.38,0.16347
 Appendix B.3,gp-100k margin_on_disagreement,0.18,0.32870360338056565,0.33,0.14870360338056565,partial
 Appendix B.3,gp-25k misclassification_bound_holds,1,1,1,0.0,partial
 Appendix B.3,gp-100k misclassification_bound_holds,1,1,1,0.0,partial
-Section 5.4,Individual variable agreement,95.8,,,,missing
+Section 5.4,Individual variable agreement,95.8,78.0952380952381,78.1,-17.704761904761895,partial
 Section 5.4,Near-ties (%),5,4.629014396456257,5,-0.3709856035437431,partial
 Section 5.4,mpm_oracle excess RMSE (%),8.7,10.663931946595916,10.7,1.9639319465959169,partial
 Section 5.4,bma_oracle excess RMSE (%),7.3,9.475701829302462,9.5,2.1757018293024624,partial
@@ -142,7 +142,7 @@ Section 6.2,Real predictors competing selectors fdp minimum,0.74,0.7145990259147
 Section 6.2,Real predictors competing selectors fdp maximum,0.92,0.9160291717849058,0.92,-0.003970828215094202,partial
 Section 5.4,Prior weight FPR minimum,0.003,,,,missing
 Section 5.4,Prior weight FPR maximum,0.005,,,,missing
-Section 5.4,Prior weight 0.0 seed-mean AUPRC,0.795,,,,missing
+Section 5.4,Prior weight 0.0 seed-mean AUPRC,0.795,0.6036352741243809,0.604,-0.19136472587561915,partial
 Section 5.4,Prior weight 0.3 seed-mean AUPRC,0.895,,,,missing
 Section 6.2,Superconduct large RMSE,0.59,,,,missing
 Section 6.2,Superconduct penalized and neural RMSE minimum,0.64,0.652340563427628,0.65,0.012340563427628015,partial

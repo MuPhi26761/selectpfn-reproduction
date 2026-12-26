@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `35efe66e328086b8…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `33c504d4ba91c007…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -10,12 +10,12 @@ Cette version correspond à l’archive de mesures `35efe66e328086b8…`. Les ch
 
 | Travail | Terminé | Prévu |
 |---|---:|---:|
-| Entraînements | 5 | 17 |
-| Mises à jour des paramètres | 30 373 | 52 000 |
-| Évaluations des modèles | 23 | 44 |
-| Cas mesurés pour ces modèles | 17 058 | 28 936 |
+| Entraînements | 10 | 17 |
+| Mises à jour des paramètres | 41 435 | 52 000 |
+| Évaluations des modèles | 28 | 44 |
+| Cas mesurés pour ces modèles | 19 958 | 28 936 |
 | Comparaisons avec les autres méthodes | 41 | 42 |
-| Cas mesurés pour les comparaisons | 18 834 | 18 906 |
+| Cas mesurés pour les comparaisons | 18 881 | 18 906 |
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -28,12 +28,13 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 | Adapté · main-0 | 4 000 | 0,6104 | 0,6123 |
 | Adapté · main-1 | 4 000 | 0,6200 | 0,6213 |
 | Adapté · main-2 | 4 000 | 0,6208 | 0,6239 |
+| Adapté · ablation | 4 000 | 0,6117 | 0,6116 |
 | Lots d’origine | 36 662 | 0,7754 | 0,7805 |
 | Lots d’origine | 48 067 | 0,7809 | 0,7845 |
 
 Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
 
-L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **48 067 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **51 039 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
 
 Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
 
@@ -43,6 +44,33 @@ Une copie du modèle à l’étape 48 067 est passée à des lots de 16 000 
 
 [Dix groupes indépendants de cas](verification/panels/full_main_blocks.csv) permettent de vérifier la variabilité d’un test à cinq répétitions par configuration, à poids fixes.
 
+### Comment le changement du mélange d’entraînement affecte-t-il les résultats ?
+
+Les deux modèles adaptés ont reçu 4 000 mises à jour. La variante du tableau 5 retire la famille d’interactions pures, redistribue les poids et modifie le tirage de certains coefficients. On soustrait son AUPRC à celle du modèle principal sur chaque jeu de données. Un écart positif favorise le modèle principal.
+
+| Scénario | Cas appariés | Principal | Variante | Écart | Intervalle à 95 % |
+|---|---:|---:|---:|---:|---:|
+| Ensemble | 7 200 | 0,6123 | 0,6116 | 0,0007 | [-0,0009 à 0,0023] |
+| A | 1 800 | 0,7375 | 0,7576 | -0,0201 | [-0,0228 à -0,0173] |
+| B | 1 800 | 0,7287 | 0,7548 | -0,0260 | [-0,0290 à -0,0232] |
+| C | 1 800 | 0,3552 | 0,3072 | 0,0480 | [0,0446 à 0,0517] |
+| D | 1 800 | 0,6277 | 0,6267 | 0,0011 | [-0,0014 à 0,0035] |
+
+L’article indique un écart de 0,026 sur l’ensemble et de 0,106 sur C. Les [intervalles appariés](verification/panels/ablation_by_design.csv) reposent sur 2 000 rééchantillonnages des cas, à poids fixes. Ils ne mesurent pas la variation entre entraînements.
+
+### Tests sur les données OpenML
+
+Le tableau 12 utilise des données réelles avec une réponse simulée et des variables actives connues. Le tableau 13 conserve la réponse observée et ajoute des variables sans signal. Chaque extension conserve les poids du modèle adapté et tous les cas du test initial.
+
+| Tableau | Modèle | Mesure | Nombre de cas | Test initial | Test complet | Article |
+|---:|---|---|---:|---:|---:|---:|
+| 12 | Standard | AUPRC | 280 → 1 400 | 0,3687 | 0,3727 | 0,517 |
+| 12 | Standard | Part de fausses découvertes | 280 → 1 400 | 0,3489 | 0,3335 | 0,21 |
+| 13 | Standard | Part de variables ajoutées | 70 → 350 | 0,0333 | 0,0267 | 0,116 |
+| 13 | Standard | RMSE / TabPFN | 70 → 350 | 1,4339 | 1,3859 | 1,325 |
+
+La RMSE est la racine de l’erreur quadratique moyenne. On calcule la moyenne géométrique des rapports entre la RMSE de SelectPFN et celle de TabPFN sur chaque cas. Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) séparent les cas initiaux des cas supplémentaires.
+
 ### Processus gaussiens
 
 Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.
@@ -51,19 +79,28 @@ Le tableau 7 compare les probabilités d’inclusion à une référence calculé
 |---|---:|---:|---:|---:|
 | 1 250 étapes | 0,3995 | 0,047 | 0,1840 | 0,780 |
 | 5 000 étapes | 0,2306 | 0,037 | 0,4240 | 0,820 |
+| Grand modèle · 4 000 étapes | 0,2518 | 0,028 | 0,3840 | 0,846 |
 
 [Détail par durée d’entraînement](verification/panels/gp_schedules.csv). Les premiers tests utilisent 500 cas. Les extensions à 2 000 cas sont présentées séparément.
 
+Les résultats suivants portent sur les 2 000 cas du protocole de test. La cible d’entraînement reste fixée à 16 000 cellules par mise à jour.
+
+| Modèle | Étapes | Erreur moyenne | Accord | Accord si la référence sélectionne au moins une variable |
+|---|---:|---:|---:|---:|
+| Standard | 1 250 | 0,3981 | 0,1890 | 0,0000 |
+| Standard | 5 000 | 0,2360 | 0,4115 | 0,3718 |
+| Grand | 4 000 | 0,2567 | 0,3645 | 0,3231 |
+
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
-- Le protocole adapté fournit **498 des 848 estimations**. 26 respectent l’arrondi ou l’inégalité publiée. Sur les 494 estimations avec toutes les statistiques associées, 20 satisfont aussi ces comparaisons.
-- À l’échelle d’origine, **14 des 226 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
+- Le protocole adapté fournit **525 des 848 estimations**. 30 respectent l’arrondi ou l’inégalité publiée. Sur les 517 estimations avec toutes les statistiques associées, 24 satisfont aussi ces comparaisons.
+- À l’échelle d’origine, **15 des 231 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
 - Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
 - Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
 
 ## Budget et reprise
 
-Le suivi de Colab recense 13 sessions libérées et estime la consommation cumulée à **60,49 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 81,51 unités au dernier [relevé](verification/a100/allowance.json).
+Le suivi de Colab recense 14 sessions libérées et estime la consommation cumulée à **63,06 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 78,94 unités au dernier [relevé](verification/a100/allowance.json).
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.
@@ -78,17 +115,17 @@ Le suivi de Colab recense 13 sessions libérées et estime la consommation cumul
 | main-2 | 4 000 | 4 000 |
 | large | 0 | 6 000 |
 | ablation | 4 000 | 4 000 |
-| omega-00-0 | 1 886 | 2 000 |
-| omega-01-0 | 1 809 | 2 000 |
-| omega-01-1 | 1 894 | 2 000 |
-| omega-03-0 | 1 667 | 2 000 |
-| omega-03-1 | 967 | 2 000 |
-| omega-12-0 | 657 | 2 000 |
-| omega-12-1 | 0 | 2 000 |
-| omega-30-0 | 0 | 2 000 |
-| omega-30-1 | 0 | 2 000 |
-| knockoff | 0 | 3 000 |
+| omega-00-0 | 2 000 | 2 000 |
+| omega-01-0 | 2 000 | 2 000 |
+| omega-01-1 | 2 000 | 2 000 |
+| omega-03-0 | 2 000 | 2 000 |
+| omega-03-1 | 1 855 | 2 000 |
+| omega-12-0 | 1 569 | 2 000 |
+| omega-12-1 | 1 143 | 2 000 |
+| omega-30-0 | 1 047 | 2 000 |
+| omega-30-1 | 915 | 2 000 |
+| knockoff | 1 906 | 3 000 |
 | gp | 5 000 | 5 000 |
-| gp-large | 493 | 4 000 |
+| gp-large | 4 000 | 4 000 |
 
 Le [registre des évaluations](budget/report/panel_coverage.csv) indique les cas terminés et restants pour chaque étude et chaque méthode. La [comparaison complète](compare/results.csv) conserve les résultats sans arrondi, les effectifs et les absences de mesure.

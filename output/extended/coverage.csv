@@ -1,4 +1,5 @@
 study,method,records,expected,reduced,devices,source,sha256,step,precision,draws,ensemble,options,full_schedule,packed,tasks,cells
+main,ablation,7200,7200,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
 main,main-0,7200,7200,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 main,main-1,7200,7200,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 main,main-2,7200,7200,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216
@@ -10,7 +11,7 @@ main,gpard,7200,7200,False,[],controls,,,,,,{},,,,
 main,group,7200,7200,False,[],controls,,,,,,{},,,,
 main,hsic,7200,7200,False,[],controls,,,,,,{},,,,
 main,lasso,7200,7200,False,[],controls,,,,,,{},,,,
-main,lassonet,6223,7200,False,[],controls,,,,,,{},,,,
+main,lassonet,7200,7200,False,[],controls,,,,,,{},,,,
 main,mcp,7200,7200,False,[],controls,,,,,,{},,,,
 main,scad,7200,7200,False,[],controls,,,,,,{},,,,
 main,sparse,7200,7200,False,[],controls,,,,,,{},,,,
@@ -24,6 +25,7 @@ low,sparse,2400,2400,False,[],controls,,,,,,{},,,,
 low,tab_shap,48,960,False,['mlx'],controls,,,fp32,,8,{},,,,
 prediction,tab_all,144,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
+response,main-0,350,350,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,64,,,False,True,24332,110467899
 response,bart,350,350,False,[],controls,,,,,,{},,,,
 response,dart,350,350,False,[],controls,,,,,,{},,,,
 response,group,350,350,False,[],controls,,,,,,{},,,,
@@ -31,6 +33,7 @@ response,lasso,350,350,False,[],controls,,,,,,{},,,,
 response,lassonet,350,350,False,[],controls,,,,,,{},,,,
 response,scad,350,350,False,[],controls,,,,,,{},,,,
 response,tab_all,350,350,False,['mlx'],controls,,,fp32,,8,{},,,,
+known,main-0,1400,1400,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 known,bart,1400,1400,False,[],controls,,,,,,{},,,,
 known,dart,1400,1400,False,[],controls,,,,,,{},,,,
 known,group,1400,1400,False,[],controls,,,,,,{},,,,
@@ -40,6 +43,9 @@ known,lassonet,1400,1400,False,[],controls,,,,,,{},,,,
 known,scad,1400,1400,False,[],controls,,,,,,{},,,,
 knockoff,lasso,9600,9600,False,[],controls,,,,,,,,,,
 knockoff,rf,9600,9600,False,[],controls,,,,,,,,,,
+gp,gp-100k,2000,2000,True,['mlx'],primary,99beb260a3f0bfd25aa8ef38ed62b1125967b1d69867d9aecb237d66c297e589,5000,bf16,64,,,False,True,52407,79979328
+gp,gp-25k,2000,2000,True,['mlx'],primary,f56b6699f73d791ea27b435ab517f7fb33ee7dd25a439568728436f330661874,1250,bf16,64,,,False,True,13256,20025764
+gp,gp-large,2000,2000,True,['mlx'],primary,7f14197a3317707787f7a3f010c5b166ee49e4389da645385ea25f183e30c14a,4000,bf16,64,,,False,True,41681,63982803
 numerics,audit,114000,114000,False,[],controls,,,,,,,,,,
 numerics,dart,2000,2000,False,[],controls,,,,,,,,,,
 numerics,gp,2000,2000,False,[],controls,,,,,,,,,,

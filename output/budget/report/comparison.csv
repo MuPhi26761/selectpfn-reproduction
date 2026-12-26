@@ -196,13 +196,13 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 1,23,sparse,exact,estimate,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
 1,23,sparse,exact,lo,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
 1,23,sparse,exact,hi,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
-1,23,tab_perm,count,estimate,1440,72,72,-1368.0,72,1440,partial,True,False,count,partial
-1,23,tab_perm,auprc,estimate,0.603,0.7419286488536766,0.742,0.13892864885367662,72,1440,partial,True,False,performance,partial
-1,23,tab_perm,auprc,lo,0.588,0.6858112259234745,0.686,0.09781122592347458,72,1440,partial,True,False,performance,partial
-1,23,tab_perm,auprc,hi,0.618,0.7951120928376934,0.795,0.17711209283769336,72,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,estimate,0.809,0.8952672019338687,0.895,0.08626720193386861,72,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,lo,0.801,0.8645479042562376,0.865,0.06354790425623758,72,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,hi,0.818,0.9239538116204781,0.924,0.10595381162047812,72,1440,partial,True,False,performance,partial
+1,23,tab_perm,count,estimate,1440,119,119,-1321.0,119,1440,partial,True,False,count,partial
+1,23,tab_perm,auprc,estimate,0.603,0.6180527124282043,0.618,0.015052712428204273,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,auprc,lo,0.588,0.565791599462341,0.566,-0.022208400537658934,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,auprc,hi,0.618,0.6683332071105068,0.668,0.05033320711050682,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,auroc,estimate,0.809,0.8134964690818373,0.813,0.004496469081837207,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,auroc,lo,0.801,0.7846427336819503,0.785,-0.01635726631804979,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,auroc,hi,0.818,0.8435019788956853,0.844,0.025501978895685395,119,1440,partial,True,False,performance,partial
 2,23,large-vs-dart,count,estimate,7200,,,,,,missing,,,count,missing
 2,23,large-vs-dart,delta,estimate,0.271,,,,,,missing,,,performance,missing
 2,23,large-vs-dart,delta,lo,0.266,,,,,,missing,,,performance,missing
@@ -445,34 +445,34 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 5,26,ablation,low_C,estimate,0.823,0.7220716375366788,0.722,-0.10092836246332115,60,600,partial,True,False,performance,partial
 5,26,ablation,hit34,estimate,0.06,0.011111111111111112,0.01,-0.048888888888888885,90,540,partial,True,False,performance,partial
 5,26,ablation,exact,estimate,0.01,0.0,0.00,-0.01,90,540,partial,True,False,performance,partial
-6,28,omega-00-0,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
-6,28,omega-00-0,t50_12,estimate,91,,,,,,missing,,,performance,missing
+6,28,omega-00-0,t50_34,estimate,not reached,not reached,not reached,,600,3000,partial,True,True,performance,partial
+6,28,omega-00-0,t50_12,estimate,91,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-00-0,t50_12,lo,79,,,,,,missing,,,performance,missing
 6,28,omega-00-0,t50_12,hi,99,,,,,,missing,,,performance,missing
-6,28,omega-00-0,det_800,estimate,0.01,,,,,,missing,,,performance,missing
-6,28,omega-00-0,det_1000,estimate,0.09,,,,,,missing,,,performance,missing
-6,28,omega-00-0,auprc,estimate,0.795,,,,,,missing,,,performance,missing
-6,28,omega-01-0,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
-6,28,omega-01-0,t50_12,estimate,111,,,,,,missing,,,performance,missing
+6,28,omega-00-0,det_800,estimate,0.01,0.0,0.00,-0.01,20,100,partial,True,False,performance,partial
+6,28,omega-00-0,det_1000,estimate,0.09,0.0,0.00,-0.09,20,100,partial,True,False,performance,partial
+6,28,omega-00-0,auprc,estimate,0.795,0.6036352741243809,0.604,-0.19136472587561915,600,3000,partial,True,False,performance,partial
+6,28,omega-01-0,t50_34,estimate,not reached,not reached,not reached,,600,3000,partial,True,True,performance,partial
+6,28,omega-01-0,t50_12,estimate,111,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-01-0,t50_12,lo,101,,,,,,missing,,,performance,missing
 6,28,omega-01-0,t50_12,hi,121,,,,,,missing,,,performance,missing
-6,28,omega-01-0,det_800,estimate,0.04,,,,,,missing,,,performance,missing
-6,28,omega-01-0,det_1000,estimate,0.30,,,,,,missing,,,performance,missing
-6,28,omega-01-0,auprc,estimate,0.810,,,,,,missing,,,performance,missing
-6,28,omega-01-1,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
-6,28,omega-01-1,t50_12,estimate,96,,,,,,missing,,,performance,missing
+6,28,omega-01-0,det_800,estimate,0.04,0.0,0.00,-0.04,20,100,partial,True,False,performance,partial
+6,28,omega-01-0,det_1000,estimate,0.30,0.0,0.00,-0.3,20,100,partial,True,False,performance,partial
+6,28,omega-01-0,auprc,estimate,0.810,0.5853468636073161,0.585,-0.22465313639268392,600,3000,partial,True,False,performance,partial
+6,28,omega-01-1,t50_34,estimate,not reached,not reached,not reached,,600,3000,partial,True,True,performance,partial
+6,28,omega-01-1,t50_12,estimate,96,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-01-1,t50_12,lo,87,,,,,,missing,,,performance,missing
 6,28,omega-01-1,t50_12,hi,105,,,,,,missing,,,performance,missing
-6,28,omega-01-1,det_800,estimate,0.09,,,,,,missing,,,performance,missing
-6,28,omega-01-1,det_1000,estimate,0.30,,,,,,missing,,,performance,missing
-6,28,omega-01-1,auprc,estimate,0.814,,,,,,missing,,,performance,missing
-6,28,omega-03-0,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
-6,28,omega-03-0,t50_12,estimate,92,,,,,,missing,,,performance,missing
+6,28,omega-01-1,det_800,estimate,0.09,0.0,0.00,-0.09,20,100,partial,True,False,performance,partial
+6,28,omega-01-1,det_1000,estimate,0.30,0.0,0.00,-0.3,20,100,partial,True,False,performance,partial
+6,28,omega-01-1,auprc,estimate,0.814,0.5663816598681987,0.566,-0.24761834013180128,600,3000,partial,True,False,performance,partial
+6,28,omega-03-0,t50_34,estimate,not reached,not reached,not reached,,600,3000,partial,True,True,performance,partial
+6,28,omega-03-0,t50_12,estimate,92,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-03-0,t50_12,lo,81,,,,,,missing,,,performance,missing
 6,28,omega-03-0,t50_12,hi,101,,,,,,missing,,,performance,missing
-6,28,omega-03-0,det_800,estimate,0.12,,,,,,missing,,,performance,missing
-6,28,omega-03-0,det_1000,estimate,0.32,,,,,,missing,,,performance,missing
-6,28,omega-03-0,auprc,estimate,0.823,,,,,,missing,,,performance,missing
+6,28,omega-03-0,det_800,estimate,0.12,0.0,0.00,-0.12,20,100,partial,True,False,performance,partial
+6,28,omega-03-0,det_1000,estimate,0.32,0.0,0.00,-0.32,20,100,partial,True,False,performance,partial
+6,28,omega-03-0,auprc,estimate,0.823,0.6299999220637769,0.630,-0.1930000779362231,600,3000,partial,True,False,performance,partial
 6,28,omega-03-1,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
 6,28,omega-03-1,t50_12,estimate,86,,,,,,missing,,,performance,missing
 6,28,omega-03-1,t50_12,lo,76,,,,,,missing,,,performance,missing
@@ -569,19 +569,19 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 7,28,gp-100k,randomized,lo,0.846,0.50995,0.510,-0.33604999999999996,500,2000,partial,True,False,performance,partial
 7,28,gp-100k,randomized,hi,0.875,0.596,0.596,-0.279,500,2000,partial,True,False,performance,partial
 7,28,gp-100k,nll_gap,estimate,0.024,0.2363507659495658,0.236,0.2123507659495658,500,2000,partial,True,False,performance,partial
-7,28,gp-large,mae,estimate,0.028,,,,,,missing,,,performance,missing
-7,28,gp-large,mae,lo,0.027,,,,,,missing,,,performance,missing
-7,28,gp-large,mae,hi,0.030,,,,,,missing,,,performance,missing
-7,28,gp-large,agreement,estimate,0.846,,,,,,missing,,,performance,missing
-7,28,gp-large,agreement,lo,0.831,,,,,,missing,,,performance,missing
-7,28,gp-large,agreement,hi,0.862,,,,,,missing,,,performance,missing
-7,28,gp-large,unambiguous,estimate,0.942,,,,,,missing,,,performance,missing
-7,28,gp-large,unambiguous,lo,0.931,,,,,,missing,,,performance,missing
-7,28,gp-large,unambiguous,hi,0.953,,,,,,missing,,,performance,missing
-7,28,gp-large,randomized,estimate,0.884,,,,,,missing,,,performance,missing
-7,28,gp-large,randomized,lo,0.871,,,,,,missing,,,performance,missing
-7,28,gp-large,randomized,hi,0.898,,,,,,missing,,,performance,missing
-7,28,gp-large,nll_gap,estimate,0.016,,,,,,missing,,,performance,missing
+7,28,gp-large,mae,estimate,0.028,0.25183631069816736,0.252,0.22383631069816737,500,2000,partial,True,False,performance,partial
+7,28,gp-large,mae,lo,0.027,0.2409982092482345,0.241,0.2139982092482345,500,2000,partial,True,False,performance,partial
+7,28,gp-large,mae,hi,0.030,0.2633597577807235,0.263,0.23335975778072351,500,2000,partial,True,False,performance,partial
+7,28,gp-large,agreement,estimate,0.846,0.384,0.384,-0.46199999999999997,500,2000,partial,True,False,performance,partial
+7,28,gp-large,agreement,lo,0.831,0.34,0.340,-0.49099999999999994,500,2000,partial,True,False,performance,partial
+7,28,gp-large,agreement,hi,0.862,0.428,0.428,-0.434,500,2000,partial,True,False,performance,partial
+7,28,gp-large,unambiguous,estimate,0.942,0.4470588235294118,0.447,-0.49494117647058816,500,2000,partial,True,False,performance,partial
+7,28,gp-large,unambiguous,lo,0.931,0.3976470588235294,0.398,-0.5333529411764706,500,2000,partial,True,False,performance,partial
+7,28,gp-large,unambiguous,hi,0.953,0.49176470588235294,0.492,-0.461235294117647,500,2000,partial,True,False,performance,partial
+7,28,gp-large,randomized,estimate,0.884,0.52,0.520,-0.364,500,2000,partial,True,False,performance,partial
+7,28,gp-large,randomized,lo,0.871,0.474,0.474,-0.397,500,2000,partial,True,False,performance,partial
+7,28,gp-large,randomized,hi,0.898,0.562,0.562,-0.33599999999999997,500,2000,partial,True,False,performance,partial
+7,28,gp-large,nll_gap,estimate,0.016,0.2291563267848468,0.229,0.2131563267848468,500,2000,partial,True,False,performance,partial
 7,28,dart,mae,estimate,0.335,0.4033476471000457,0.403,0.0683476471000457,500,2000,partial,False,False,performance,partial
 7,28,dart,agreement,estimate,0.156,0.118,0.118,-0.038000000000000006,500,2000,partial,False,False,performance,partial
 7,28,dart,unambiguous,estimate,0.167,0.11764705882352941,0.118,-0.0493529411764706,500,2000,partial,False,False,performance,partial
@@ -966,11 +966,11 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 15,57,main-0-vs-sparse,delta,hi,0.401,0.3126076830245275,0.313,-0.0883923169754725,720,7200,partial,True,False,performance,partial
 15,57,main-0-vs-sparse,p,estimate,<1e-300,2.9896008340715368e-112,2.9896008e-112,,720,7200,partial,True,False,performance,partial
 15,57,main-0-vs-sparse,holm,estimate,<1e-300,,,,,,missing,,,performance,missing
-15,57,main-0-vs-tab_perm,count,estimate,1440,72,72,-1368.0,72,1440,partial,True,False,count,partial
-15,57,main-0-vs-tab_perm,delta,estimate,0.147,0.006315919767612245,0.006,-0.14068408023238774,72,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,delta,lo,0.140,-0.03079426443946198,-0.031,-0.170794264439462,72,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,delta,hi,0.155,0.04070063959203804,0.041,-0.11429936040796196,72,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,p,estimate,1.2e-183,0.7657242003958737,7.7e-01,0.7657242003958737,72,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,count,estimate,1440,119,119,-1321.0,119,1440,partial,True,False,count,partial
+15,57,main-0-vs-tab_perm,delta,estimate,0.147,-0.0016060872368237648,-0.002,-0.14860608723682375,119,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,delta,lo,0.140,-0.029207055951249082,-0.029,-0.1692070559512491,119,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,delta,hi,0.155,0.023604967105450778,0.024,-0.13139503289454924,119,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,p,estimate,1.2e-183,0.9169295141298506,9.2e-01,0.9169295141298506,119,1440,partial,True,False,performance,partial
 15,57,main-0-vs-tab_perm,holm,estimate,2.3e-183,,,,,,missing,,,performance,missing
 15,57,large-vs-dart,count,estimate,7200,,,,,,missing,,,count,missing
 15,57,large-vs-dart,delta,estimate,0.271,,,,,,missing,,,performance,missing
@@ -1116,9 +1116,9 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 16,57,C,group,estimate,0.26,0.22664692934194425,0.23,-0.03335307065805576,180,1800,partial,False,False,performance,partial
 16,57,C,group,lo,0.25,0.20523314563171302,0.21,-0.04476685436828698,180,1800,partial,False,False,performance,partial
 16,57,C,group,hi,0.26,0.24848881955223173,0.25,-0.011511180447768277,180,1800,partial,False,False,performance,partial
-16,57,C,tab_perm,estimate,0.41,,,,,,missing,,,performance,missing
-16,57,C,tab_perm,lo,0.38,,,,,,missing,,,performance,missing
-16,57,C,tab_perm,hi,0.44,,,,,,missing,,,performance,missing
+16,57,C,tab_perm,estimate,0.41,0.37695213072997535,0.38,-0.03304786927002462,36,360,partial,True,False,performance,partial
+16,57,C,tab_perm,lo,0.38,0.3034831395673972,0.30,-0.0765168604326028,36,360,partial,True,False,performance,partial
+16,57,C,tab_perm,hi,0.44,0.4532197322038754,0.45,0.0132197322038754,36,360,partial,True,False,performance,partial
 16,57,D,main-0,estimate,0.68,0.6300934421432909,0.63,-0.049906557856709166,180,1800,partial,True,False,performance,partial
 16,57,D,main-0,lo,0.67,0.5987594587617766,0.60,-0.07124054123822343,180,1800,partial,True,False,performance,partial
 16,57,D,main-0,hi,0.69,0.6602107592327445,0.66,-0.02978924076725542,180,1800,partial,True,False,performance,partial
@@ -1137,9 +1137,9 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 16,57,D,group,estimate,0.57,0.5692461143200894,0.57,-0.0007538856799105265,180,1800,partial,False,True,performance,partial
 16,57,D,group,lo,0.56,0.5305687576079537,0.53,-0.02943124239204631,180,1800,partial,False,False,performance,partial
 16,57,D,group,hi,0.58,0.6077003644742133,0.61,0.027700364474213313,180,1800,partial,False,False,performance,partial
-16,57,D,tab_perm,estimate,0.56,,,,,,missing,,,performance,missing
-16,57,D,tab_perm,lo,0.54,,,,,,missing,,,performance,missing
-16,57,D,tab_perm,hi,0.58,,,,,,missing,,,performance,missing
+16,57,D,tab_perm,estimate,0.56,0.5962848504738628,0.60,0.03628485047386276,11,360,partial,True,False,performance,partial
+16,57,D,tab_perm,lo,0.54,0.4921505064624733,0.49,-0.04784949353752671,11,360,partial,True,False,performance,partial
+16,57,D,tab_perm,hi,0.58,0.6958935603343481,0.70,0.11589356033434817,11,360,partial,True,False,performance,partial
 17,58,dependence=ar1,pairs,estimate,269745,26409,26409,-243336.0,1000,10000,partial,False,False,count,partial
 17,58,dependence=ar1,main-0,estimate,0.004,0.022770809111270038,0.023,0.018770809111270038,1000,10000,partial,True,False,performance,partial
 17,58,dependence=ar1,large,estimate,0.009,,,,,,missing,,,performance,missing

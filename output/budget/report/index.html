@@ -28,11 +28,11 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <p>Each row compares a new measurement with the value printed in the paper. Records may share a dataset across methods, seeds and tables. The paper’s original plots and their digitized values are excluded from the new measurements.</p></div></header><main>
 <nav class="jump"><a href="#tables">Search all tables</a><a href="#runs">Run coverage</a><a href="#toy">Prior sensitivity</a><a href="#plots">Figures</a></nav>
 <div class="cards">
-<div class="card"><small>Raw records</small><b>152,060</b></div>
+<div class="card"><small>Raw records</small><b>155,007</b></div>
 <div class="card"><small>Published entries</small><b>1,465</b></div>
 <div class="card"><small>Full metric entries</small><b>0</b></div>
 <div class="card"><small>Metric matches</small><b>0</b></div>
-<div class="card"><small>Unmeasured entries</small><b>538</b></div>
+<div class="card"><small>Unmeasured entries</small><b>499</b></div>
 </div>
 <p><b>Reading the comparison</b> &nbsp; Full metric entries exclude dataset counts and denominators. A match means agreement at the printed precision on a complete grid. The original seed hash and design D weights are unavailable. A match cannot establish identical raw results.</p>
 <p class="muted">Partial rows use fewer observations than specified. Reduced rows use a smaller training budget or evaluation setting. Both remain outside the match count. A dash means no estimate is available. Interval endpoints, standard errors and repeated cells are tracked separately.</p>
@@ -43,6 +43,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>calibration</td><td class="l">main-2</td><td>1,000</td><td>10,000</td><td>4000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>gp</td><td class="l">gp-100k</td><td>500</td><td>2,000</td><td>5000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>gp</td><td class="l">gp-25k</td><td>500</td><td>2,000</td><td>1250</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>gp</td><td class="l">gp-large</td><td>500</td><td>2,000</td><td>4000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>knockoff</td><td class="l">lasso</td><td>960</td><td>9,600</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>knockoff</td><td class="l">rf</td><td>960</td><td>9,600</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>known</td><td class="l">bart</td><td>280</td><td>1,400</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
@@ -78,7 +79,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>main</td><td class="l">mcp</td><td>720</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>main</td><td class="l">scad</td><td>720</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>main</td><td class="l">sparse</td><td>720</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
-<tr><td>main</td><td class="l">tab_perm</td><td>72</td><td>1,440</td><td>—</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>main</td><td class="l">tab_perm</td><td>119</td><td>1,440</td><td>—</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>numerics</td><td class="l">audit</td><td>114,000</td><td>114,000</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>numerics</td><td class="l">dart</td><td>500</td><td>2,000</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>numerics</td><td class="l">gp</td><td>500</td><td>2,000</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
@@ -107,6 +108,10 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>sweep</td><td class="l">main-0</td><td>600</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>sweep</td><td class="l">main-1</td><td>600</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>sweep</td><td class="l">main-2</td><td>600</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>sweep</td><td class="l">omega-00-0</td><td>600</td><td>3,000</td><td>2000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>sweep</td><td class="l">omega-01-0</td><td>600</td><td>3,000</td><td>2000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>sweep</td><td class="l">omega-01-1</td><td>600</td><td>3,000</td><td>2000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>sweep</td><td class="l">omega-03-0</td><td>600</td><td>3,000</td><td>2000</td><td>Reduced</td><td><span class="tag partial">partial</span></td></tr>
 </table></div></details>
 <h2 id="toy">Appendix B.5 • Prior sensitivity</h2><section><p>Enumerated all 304 structures on 2,100 simulated datasets. The unreported interior noise grid, kernel variances and seeds were specified independently.</p>
 <div class="scroll"><table><tr><th>Log inverse weight</th><th>New threshold</th><th>Ratio</th></tr>
@@ -344,13 +349,13 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>sparse</td><td class="l">exact</td><td>estimate</td><td>0.000</td><td title="0">0.000</td><td>0</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>sparse</td><td class="l">exact</td><td>lo</td><td>0.000</td><td title="0">0.000</td><td>0</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>sparse</td><td class="l">exact</td><td>hi</td><td>0.000</td><td title="0">0.000</td><td>0</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="count" data-status="partial"><td>tab_perm</td><td class="l">count</td><td>estimate</td><td>1440</td><td title="72">72</td><td>-1368</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>estimate</td><td>0.603</td><td title="0.74193">0.742</td><td>0.13893</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>lo</td><td>0.588</td><td title="0.68581">0.686</td><td>0.097811</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>hi</td><td>0.618</td><td title="0.79511">0.795</td><td>0.17711</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>estimate</td><td>0.809</td><td title="0.89527">0.895</td><td>0.086267</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>lo</td><td>0.801</td><td title="0.86455">0.865</td><td>0.063548</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>hi</td><td>0.818</td><td title="0.92395">0.924</td><td>0.10595</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="count" data-status="partial"><td>tab_perm</td><td class="l">count</td><td>estimate</td><td>1440</td><td title="119">119</td><td>-1321</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>estimate</td><td>0.603</td><td title="0.61805">0.618</td><td>0.015053</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>lo</td><td>0.588</td><td title="0.56579">0.566</td><td>-0.022208</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auprc</td><td>hi</td><td>0.618</td><td title="0.66833">0.668</td><td>0.050333</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>estimate</td><td>0.809</td><td title="0.8135">0.813</td><td>0.0044965</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>lo</td><td>0.801</td><td title="0.78464">0.785</td><td>-0.016357</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>tab_perm</td><td class="l">auroc</td><td>hi</td><td>0.818</td><td title="0.8435">0.844</td><td>0.025502</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
 </table></div></details>
 <details class="targets" id="t2"><summary>2 &nbsp; Paired comparisons <small><span class="found"></span>0 of 84 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
@@ -606,36 +611,36 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>ablation</td><td class="l">hit34</td><td>estimate</td><td>0.06</td><td title="0.011111">0.01</td><td>-0.048889</td><td>90 / 540</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>ablation</td><td class="l">exact</td><td>estimate</td><td>0.01</td><td title="0">0.00</td><td>-0.01</td><td>90 / 540</td><td><span class="tag partial">partial</span></td></tr>
 </table></div></details>
-<details class="targets" id="t6"><summary>6 &nbsp; Prior weight <small><span class="found"></span>20 of 98 available · 0 metric matches</small></summary>
+<details class="targets" id="t6"><summary>6 &nbsp; Prior weight <small><span class="found"></span>40 of 98 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_12</td><td>estimate</td><td>91</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-00-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-00-0</td><td class="l">t50_12</td><td>estimate</td><td>91</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_12</td><td>lo</td><td>79</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_12</td><td>hi</td><td>99</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">det_800</td><td>estimate</td><td>0.01</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">det_1000</td><td>estimate</td><td>0.09</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">auprc</td><td>estimate</td><td>0.795</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">t50_12</td><td>estimate</td><td>111</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-00-0</td><td class="l">det_800</td><td>estimate</td><td>0.01</td><td title="0">0.00</td><td>-0.01</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-00-0</td><td class="l">det_1000</td><td>estimate</td><td>0.09</td><td title="0">0.00</td><td>-0.09</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-00-0</td><td class="l">auprc</td><td>estimate</td><td>0.795</td><td title="0.60364">0.604</td><td>-0.19136</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-0</td><td class="l">t50_12</td><td>estimate</td><td>111</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">t50_12</td><td>lo</td><td>101</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">t50_12</td><td>hi</td><td>121</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">det_800</td><td>estimate</td><td>0.04</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">det_1000</td><td>estimate</td><td>0.30</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-0</td><td class="l">auprc</td><td>estimate</td><td>0.810</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">t50_12</td><td>estimate</td><td>96</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-0</td><td class="l">det_800</td><td>estimate</td><td>0.04</td><td title="0">0.00</td><td>-0.04</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-0</td><td class="l">det_1000</td><td>estimate</td><td>0.30</td><td title="0">0.00</td><td>-0.3</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-0</td><td class="l">auprc</td><td>estimate</td><td>0.810</td><td title="0.58535">0.585</td><td>-0.22465</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-1</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-1</td><td class="l">t50_12</td><td>estimate</td><td>96</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">t50_12</td><td>lo</td><td>87</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">t50_12</td><td>hi</td><td>105</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">det_800</td><td>estimate</td><td>0.09</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">det_1000</td><td>estimate</td><td>0.30</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-01-1</td><td class="l">auprc</td><td>estimate</td><td>0.814</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">t50_12</td><td>estimate</td><td>92</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-1</td><td class="l">det_800</td><td>estimate</td><td>0.09</td><td title="0">0.00</td><td>-0.09</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-1</td><td class="l">det_1000</td><td>estimate</td><td>0.30</td><td title="0">0.00</td><td>-0.3</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-01-1</td><td class="l">auprc</td><td>estimate</td><td>0.814</td><td title="0.56638">0.566</td><td>-0.24762</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-03-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-03-0</td><td class="l">t50_12</td><td>estimate</td><td>92</td><td title="not reached">not reached</td><td>—</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">t50_12</td><td>lo</td><td>81</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">t50_12</td><td>hi</td><td>101</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">det_800</td><td>estimate</td><td>0.12</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">det_1000</td><td>estimate</td><td>0.32</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>omega-03-0</td><td class="l">auprc</td><td>estimate</td><td>0.823</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-03-0</td><td class="l">det_800</td><td>estimate</td><td>0.12</td><td title="0">0.00</td><td>-0.12</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-03-0</td><td class="l">det_1000</td><td>estimate</td><td>0.32</td><td title="0">0.00</td><td>-0.32</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>omega-03-0</td><td class="l">auprc</td><td>estimate</td><td>0.823</td><td title="0.63">0.630</td><td>-0.193</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-03-1</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-03-1</td><td class="l">t50_12</td><td>estimate</td><td>86</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-03-1</td><td class="l">t50_12</td><td>lo</td><td>76</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
@@ -707,7 +712,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>main-2</td><td class="l">det_1000</td><td>estimate</td><td>1.00</td><td title="0">0.00</td><td>-1</td><td>20 / 100</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>main-2</td><td class="l">auprc</td><td>estimate</td><td>0.894</td><td title="0.6463">0.646</td><td>-0.2477</td><td>600 / 3,000</td><td><span class="tag partial">partial</span></td></tr>
 </table></div></details>
-<details class="targets" id="t7"><summary>7 &nbsp; GP posterior <small><span class="found"></span>33 of 46 available · 0 metric matches</small></summary>
+<details class="targets" id="t7"><summary>7 &nbsp; GP posterior <small><span class="found"></span>46 of 46 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
 <tr data-kind="performance" data-status="partial"><td>gp-25k</td><td class="l">mae</td><td>estimate</td><td>0.047</td><td title="0.39949">0.399</td><td>0.35249</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>gp-25k</td><td class="l">mae</td><td>lo</td><td>0.046</td><td title="0.39183">0.392</td><td>0.34583</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
@@ -735,19 +740,19 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>gp-100k</td><td class="l">randomized</td><td>lo</td><td>0.846</td><td title="0.50995">0.510</td><td>-0.33605</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>gp-100k</td><td class="l">randomized</td><td>hi</td><td>0.875</td><td title="0.596">0.596</td><td>-0.279</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>gp-100k</td><td class="l">nll_gap</td><td>estimate</td><td>0.024</td><td title="0.23635">0.236</td><td>0.21235</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">mae</td><td>estimate</td><td>0.028</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">mae</td><td>lo</td><td>0.027</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">mae</td><td>hi</td><td>0.030</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">agreement</td><td>estimate</td><td>0.846</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">agreement</td><td>lo</td><td>0.831</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">agreement</td><td>hi</td><td>0.862</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">unambiguous</td><td>estimate</td><td>0.942</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">unambiguous</td><td>lo</td><td>0.931</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">unambiguous</td><td>hi</td><td>0.953</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">randomized</td><td>estimate</td><td>0.884</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">randomized</td><td>lo</td><td>0.871</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">randomized</td><td>hi</td><td>0.898</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>gp-large</td><td class="l">nll_gap</td><td>estimate</td><td>0.016</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">mae</td><td>estimate</td><td>0.028</td><td title="0.25184">0.252</td><td>0.22384</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">mae</td><td>lo</td><td>0.027</td><td title="0.241">0.241</td><td>0.214</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">mae</td><td>hi</td><td>0.030</td><td title="0.26336">0.263</td><td>0.23336</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">agreement</td><td>estimate</td><td>0.846</td><td title="0.384">0.384</td><td>-0.462</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">agreement</td><td>lo</td><td>0.831</td><td title="0.34">0.340</td><td>-0.491</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">agreement</td><td>hi</td><td>0.862</td><td title="0.428">0.428</td><td>-0.434</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">unambiguous</td><td>estimate</td><td>0.942</td><td title="0.44706">0.447</td><td>-0.49494</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">unambiguous</td><td>lo</td><td>0.931</td><td title="0.39765">0.398</td><td>-0.53335</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">unambiguous</td><td>hi</td><td>0.953</td><td title="0.49176">0.492</td><td>-0.46124</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">randomized</td><td>estimate</td><td>0.884</td><td title="0.52">0.520</td><td>-0.364</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">randomized</td><td>lo</td><td>0.871</td><td title="0.474">0.474</td><td>-0.397</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">randomized</td><td>hi</td><td>0.898</td><td title="0.562">0.562</td><td>-0.336</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>gp-large</td><td class="l">nll_gap</td><td>estimate</td><td>0.016</td><td title="0.22916">0.229</td><td>0.21316</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>dart</td><td class="l">mae</td><td>estimate</td><td>0.335</td><td title="0.40335">0.403</td><td>0.068348</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>dart</td><td class="l">agreement</td><td>estimate</td><td>0.156</td><td title="0.118">0.118</td><td>-0.038</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>dart</td><td class="l">unambiguous</td><td>estimate</td><td>0.167</td><td title="0.11765">0.118</td><td>-0.049353</td><td>500 / 2,000</td><td><span class="tag partial">partial</span></td></tr>
@@ -1154,11 +1159,11 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>main-0-vs-sparse</td><td class="l">delta</td><td>hi</td><td>0.401</td><td title="0.31261">0.313</td><td>-0.088392</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>main-0-vs-sparse</td><td class="l">p</td><td>estimate</td><td>&lt;1e-300</td><td title="2.9896e-112">2.9896008e-112</td><td>—</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-0-vs-sparse</td><td class="l">holm</td><td>estimate</td><td>&lt;1e-300</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="count" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">count</td><td>estimate</td><td>1440</td><td title="72">72</td><td>-1368</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>estimate</td><td>0.147</td><td title="0.0063159">0.006</td><td>-0.14068</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>lo</td><td>0.140</td><td title="-0.030794">-0.031</td><td>-0.17079</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>hi</td><td>0.155</td><td title="0.040701">0.041</td><td>-0.1143</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">p</td><td>estimate</td><td>1.2e-183</td><td title="0.76572">7.7e-01</td><td>0.76572</td><td>72 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="count" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">count</td><td>estimate</td><td>1440</td><td title="119">119</td><td>-1321</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>estimate</td><td>0.147</td><td title="-0.0016061">-0.002</td><td>-0.14861</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>lo</td><td>0.140</td><td title="-0.029207">-0.029</td><td>-0.16921</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">delta</td><td>hi</td><td>0.155</td><td title="0.023605">0.024</td><td>-0.1314</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0-vs-tab_perm</td><td class="l">p</td><td>estimate</td><td>1.2e-183</td><td title="0.91693">9.2e-01</td><td>0.91693</td><td>119 / 1,440</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-0-vs-tab_perm</td><td class="l">holm</td><td>estimate</td><td>2.3e-183</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="count" data-status="missing"><td>large-vs-dart</td><td class="l">count</td><td>estimate</td><td>7200</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large-vs-dart</td><td class="l">delta</td><td>estimate</td><td>0.271</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
@@ -1245,7 +1250,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="missing"><td>large-vs-main-0</td><td class="l">p</td><td>estimate</td><td>6.1e-133</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large-vs-main-0</td><td class="l">holm</td><td>estimate</td><td>6.1e-133</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 </table></div></details>
-<details class="targets" id="t16"><summary>16 &nbsp; AUPRC by design <small><span class="found"></span>66 of 84 available · 0 metric matches</small></summary>
+<details class="targets" id="t16"><summary>16 &nbsp; AUPRC by design <small><span class="found"></span>72 of 84 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
 <tr data-kind="performance" data-status="partial"><td>A</td><td class="l">main-0</td><td>estimate</td><td>0.89</td><td title="0.72989">0.73</td><td>-0.16011</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>A</td><td class="l">main-0</td><td>lo</td><td>0.88</td><td title="0.69927">0.70</td><td>-0.18073</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
@@ -1307,9 +1312,9 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>C</td><td class="l">group</td><td>estimate</td><td>0.26</td><td title="0.22665">0.23</td><td>-0.033353</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>C</td><td class="l">group</td><td>lo</td><td>0.25</td><td title="0.20523">0.21</td><td>-0.044767</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>C</td><td class="l">group</td><td>hi</td><td>0.26</td><td title="0.24849">0.25</td><td>-0.011511</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>C</td><td class="l">tab_perm</td><td>estimate</td><td>0.41</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>C</td><td class="l">tab_perm</td><td>lo</td><td>0.38</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>C</td><td class="l">tab_perm</td><td>hi</td><td>0.44</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>C</td><td class="l">tab_perm</td><td>estimate</td><td>0.41</td><td title="0.37695">0.38</td><td>-0.033048</td><td>36 / 360</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>C</td><td class="l">tab_perm</td><td>lo</td><td>0.38</td><td title="0.30348">0.30</td><td>-0.076517</td><td>36 / 360</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>C</td><td class="l">tab_perm</td><td>hi</td><td>0.44</td><td title="0.45322">0.45</td><td>0.01322</td><td>36 / 360</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">main-0</td><td>estimate</td><td>0.68</td><td title="0.63009">0.63</td><td>-0.049907</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">main-0</td><td>lo</td><td>0.67</td><td title="0.59876">0.60</td><td>-0.071241</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">main-0</td><td>hi</td><td>0.69</td><td title="0.66021">0.66</td><td>-0.029789</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
@@ -1328,9 +1333,9 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">group</td><td>estimate</td><td>0.57</td><td title="0.56925">0.57</td><td>-0.00075389</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">group</td><td>lo</td><td>0.56</td><td title="0.53057">0.53</td><td>-0.029431</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
 <tr data-kind="performance" data-status="partial"><td>D</td><td class="l">group</td><td>hi</td><td>0.58</td><td title="0.6077">0.61</td><td>0.0277</td><td>180 / 1,800</td><td><span class="tag partial">partial</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>D</td><td class="l">tab_perm</td><td>estimate</td><td>0.56</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>D</td><td class="l">tab_perm</td><td>lo</td><td>0.54</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>D</td><td class="l">tab_perm</td><td>hi</td><td>0.58</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>D</td><td class="l">tab_perm</td><td>estimate</td><td>0.56</td><td title="0.59628">0.60</td><td>0.036285</td><td>11 / 360</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>D</td><td class="l">tab_perm</td><td>lo</td><td>0.54</td><td title="0.49215">0.49</td><td>-0.047849</td><td>11 / 360</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>D</td><td class="l">tab_perm</td><td>hi</td><td>0.58</td><td title="0.69589">0.70</td><td>0.11589</td><td>11 / 360</td><td><span class="tag partial">partial</span></td></tr>
 </table></div></details>
 <details class="targets" id="t17"><summary>17 &nbsp; Calibration strata <small><span class="found"></span>52 of 78 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>

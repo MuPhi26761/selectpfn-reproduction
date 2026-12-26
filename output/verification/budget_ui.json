@@ -1,7 +1,7 @@
 {
   "jobs": 86,
-  "complete": 64,
-  "checkpoints": 12,
+  "complete": 69,
+  "checkpoints": 16,
   "filter_cases": 4,
   "allowance_checks": 4,
   "projection_checks": 8,
