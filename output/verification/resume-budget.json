@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "499d4e0dc0b0df9ab4f64f8c4f72a1cdd7edb5f677cd3c6e4f8b7ae073481717",
+  "archive_sha256": "49c080d160e3d787269451ad95bec67872bc04799a646ff212cc1518c8149e6b",
   "profile": "budget",
   "results": {
     "ablation": {
@@ -18,15 +18,15 @@
       "original_verified": true
     },
     "knockoff": {
-      "step": 1906,
+      "step": 2793,
       "complete": false,
       "source_device": "mlx",
       "test_device": "cpu",
       "changed_tensors": 168,
       "parameters": 170,
-      "test_step": 1907,
+      "test_step": 2794,
       "tasks_added": 1,
-      "cells_added": 44786,
+      "cells_added": 36400,
       "schedule_verified": true
     },
     "main-0": {
@@ -65,63 +65,49 @@
       "original_verified": true
     },
     "omega-03-1": {
-      "step": 1855,
-      "complete": false,
-      "source_device": "cpu",
-      "test_device": "cpu",
-      "changed_tensors": 132,
-      "parameters": 134,
-      "test_step": 1856,
-      "tasks_added": 1,
-      "cells_added": 96600,
-      "schedule_verified": true
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
     },
     "omega-12-0": {
-      "step": 1569,
-      "complete": false,
-      "source_device": "cpu",
-      "test_device": "cpu",
-      "changed_tensors": 132,
-      "parameters": 134,
-      "test_step": 1570,
-      "tasks_added": 6,
-      "cells_added": 15312,
-      "schedule_verified": true
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
     },
     "omega-12-1": {
-      "step": 1143,
+      "step": 1913,
       "complete": false,
       "source_device": "cpu",
       "test_device": "cpu",
-      "changed_tensors": 132,
+      "changed_tensors": 131,
       "parameters": 134,
-      "test_step": 1144,
+      "test_step": 1914,
       "tasks_added": 1,
-      "cells_added": 61950,
+      "cells_added": 56726,
       "schedule_verified": true
     },
     "omega-30-0": {
-      "step": 1047,
+      "step": 1732,
       "complete": false,
       "source_device": "cpu",
       "test_device": "cpu",
       "changed_tensors": 132,
       "parameters": 134,
-      "test_step": 1048,
-      "tasks_added": 6,
-      "cells_added": 15792,
+      "test_step": 1733,
+      "tasks_added": 3,
+      "cells_added": 17550,
       "schedule_verified": true
     },
     "omega-30-1": {
-      "step": 915,
+      "step": 1756,
       "complete": false,
       "source_device": "cpu",
       "test_device": "cpu",
       "changed_tensors": 132,
       "parameters": 134,
-      "test_step": 916,
-      "tasks_added": 13,
-      "cells_added": 16575,
+      "test_step": 1757,
+      "tasks_added": 1,
+      "cells_added": 12218,
       "schedule_verified": true
     }
   },

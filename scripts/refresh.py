@@ -184,6 +184,18 @@ def freeze(label, export, resume):
                     (host / "full_grid_audit.json").write_text(json.dumps(extra_grid, indent=2) + "\n")
                 if stages:
                     (host / "trajectory_audit.json").write_text(json.dumps(stages, indent=2) + "\n")
+                from scripts.tab_prediction import freeze as freeze_tab
+
+                prediction = freeze_tab(
+                    budget,
+                    hold / "trajectory",
+                    hold / "tab-prediction",
+                    Path("runs/tab-prediction-5/results"),
+                    Path("runs/extended/results"),
+                    Path("runs/trajectory/step-80000/main-grid"),
+                )
+                if prediction:
+                    (host / "tab_prediction_audit.json").write_text(json.dumps(prediction, indent=2) + "\n")
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")

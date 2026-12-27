@@ -1,6 +1,6 @@
 {
-  "verified_members": 498,
-  "records_sha256": "33c504d4ba91c007b58c941a6a105f0c74bf6adc05116744695ad2b8e9a2b9ae",
+  "verified_members": 522,
+  "records_sha256": "20e6dd71a6f02bb3304cb4dd9636e9417ff0d0ea0578267327c4403a7739866b",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -194,7 +194,7 @@
       },
       "coverage.csv": {
         "byte_identical": true,
-        "rows": 74,
+        "rows": 76,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -215,13 +215,13 @@
       },
       "omega_diagnostic.csv": {
         "byte_identical": true,
-        "rows": 4,
+        "rows": 6,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
       "omega_contrasts.csv": {
         "byte_identical": true,
-        "rows": 30,
+        "rows": 50,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -254,13 +254,13 @@
       },
       "panel_estimates.csv": {
         "byte_identical": true,
-        "rows": 325,
+        "rows": 333,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
       "paired_effects.csv": {
         "byte_identical": true,
-        "rows": 821,
+        "rows": 833,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -292,7 +292,7 @@
       },
       "coverage.csv": {
         "byte_identical": true,
-        "rows": 55,
+        "rows": 56,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -346,19 +346,19 @@
     },
     "checkpoint_cases.csv": {
       "byte_identical": true,
-      "rows": 38,
+      "rows": 45,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "checkpoint_estimates.csv": {
       "byte_identical": true,
-      "rows": 375,
+      "rows": 400,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "checkpoint_pairs.csv": {
       "byte_identical": true,
-      "rows": 510,
+      "rows": 560,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -388,7 +388,7 @@
     },
     "extended_results.csv": {
       "byte_identical": true,
-      "rows": 29,
+      "rows": 32,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -490,7 +490,13 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 30,
+      "rows": 36,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "tab_prediction_pairs.csv": {
+      "byte_identical": true,
+      "rows": 50,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

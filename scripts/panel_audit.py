@@ -224,6 +224,11 @@ def recalculate(root, folder, dest, model_roots=()):
 
             (budget,) = [p for p in model_roots if p.name == "budget-results"]
             lengths.extend(learning_curve.evaluate(budget, trajectory, work))
+            tab = folder.parent / "tab-prediction"
+            if (tab / "design.json").is_file():
+                from scripts import tab_prediction
+
+                lengths.extend(tab_prediction.evaluate(budget, trajectory, tab, work))
         extended = folder.parent / "extended"
         if extended.is_dir():
             from scripts import extended_results

@@ -1,0 +1,20 @@
+{
+  "proof": {
+    "counters": {
+      "grids_audited": 1,
+      "complete_grids": 0,
+      "records": 144
+    },
+    "unique_benchmark_datasets": 144,
+    "files": [
+      {
+        "file": "main/tab_perm.jsonl",
+        "records": 144,
+        "sha256": "718b168a286c67c5ac0561a935afd7c3e6e84a580bc93d0ac3f40fffbf5d03ba"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "design": "One replication per setting, ensemble size 1, incomplete training schedules. Differences are model minus permutation control.",
+  "draws": 2000
+}

@@ -1,6 +1,9 @@
-"""Verify Colab GP exports against the archived 4,738-step state without fitting a model.
+"""Verify GP exports against the archived 4,738-step state without fitting a model.
 
 Each --segment takes the downloaded file and the SHA-256 displayed by Colab.
+Use --local-segment for initial MLX continuations with their recorded hashes.
+Local continuations must match the original training environment and precede
+all Colab continuations. A CUDA segment is never inferred from an MLX export.
 Use chronological order, including the export at the end of the first phase.
 The destination is separate from the live experiment and may be reused only
 when its files are unchanged.
@@ -51,7 +54,7 @@ def check_snapshot(data):
     return run
 
 
-def check_change(previous, current, old_log, new_log):
+def check_change(previous, current, old_log, new_log, *, local=False):
     """Check ancestry and both GP milestones after verifying tensors and training schedules."""
     old, new = map(check_snapshot, (previous, current))
     start, stop = old["last"]["step"], new["last"]["step"]
@@ -66,18 +69,37 @@ def check_change(previous, current, old_log, new_log):
     before = old["states"]["latest.pt"]["history"]
     after = new["states"]["latest.pt"]["history"]
     if len(after) != len(before) + 1 or after[:-1] != before:
-        raise ValueError("Expected one uninterrupted Colab segment per export")
+        raise ValueError("Expected one uninterrupted training segment per export")
     extra = after[-1]
-    gpu = gpu_family(extra["hardware"])
-    expected = dict(
-        device="cuda", precision="fp16" if gpu == "T4" else "bf16", first_step=start + 1, micro_cells=30000
-    )
-    if any(extra.get(k) != v for k, v in expected.items()):
-        raise ValueError("Different GPU, precision, starting step or microbatch")
+    if local:
+        expected = dict(
+            device="mlx",
+            precision="bf16",
+            micro_cells=30000,
+            checkpoint_cells=50000,
+            attention_chunk=24576,
+            attention_trigger=65536,
+        )
+        if (
+            not before
+            or extra != {**before[-1], "first_step": start + 1}
+            or any(extra.get(k) != v for k, v in expected.items())
+        ):
+            raise ValueError("Local GP settings differ from the verified MLX continuation")
+    else:
+        gpu = gpu_family(extra["hardware"])
+        expected = dict(
+            device="cuda",
+            precision="fp16" if gpu == "T4" else "bf16",
+            first_step=start + 1,
+            micro_cells=30000,
+        )
+        if any(extra.get(k) != v for k, v in expected.items()):
+            raise ValueError("Different GPU, precision, starting step or microbatch")
     suffix = [json.loads(line)["step"] for line in new_log[len(old_log) :].splitlines()]
     steps = {start + 1, stop, *range(100 * (start // 100 + 1), stop, 100)}
     if suffix != sorted(steps):
-        raise ValueError("Missing or unexpected Colab training log entries")
+        raise ValueError("Missing or unexpected training log entries")
     duration = new["last"]["seconds"] - old["last"]["seconds"]
     if not duration > 0:
         raise ValueError("Non-increasing training clock")
@@ -90,6 +112,7 @@ def check_change(previous, current, old_log, new_log):
         cells=new["last"]["cells"] - old["last"]["cells"],
         seconds=duration,
         updates_per_hour=3600 * (stop - start) / duration,
+        device=extra["device"],
         hardware=extra["hardware"],
         precision=extra["precision"],
         checkpoint=new["states"]["latest.pt"]["sha256"],
@@ -120,7 +143,7 @@ def stage_models(summary, source, evaluation):
             raise ValueError("GP evaluation copy changed")
 
 
-def verify(segments, destination=None, kit=KIT, evaluation=None):
+def verify(segments, destination=None, kit=KIT, evaluation=None, *, local_segments=()):
     # Both launchers carry the same immutable base.zip. Verify the outer and
     # inner digests independently so a rebuilt launcher cannot change the anchor.
     kit_sha = checksum(kit)
@@ -136,13 +159,20 @@ def verify(segments, destination=None, kit=KIT, evaluation=None):
         if (initial["step"], initial["tasks"], initial["cells"]) != (INITIAL, TASKS, CELLS):
             raise ValueError("Unexpected starting counters")
         ledger = []
-        for i, (archive, sha) in enumerate(segments):
+        sequence = [*local_segments, *segments]
+        for i, (archive, sha) in enumerate(sequence):
             if not re.fullmatch(r"[0-9a-f]{64}", sha):
                 raise ValueError("Enter the exact SHA-256 printed at export")
             new = Path(tmp) / str(i)
             current = restore(Path(archive), "compact", sha, new)
             ledger.append(
-                check_change(previous, current, (folder / LOG).read_bytes(), (new / LOG).read_bytes())
+                check_change(
+                    previous,
+                    current,
+                    (folder / LOG).read_bytes(),
+                    (new / LOG).read_bytes(),
+                    local=i < len(local_segments),
+                )
             )
             previous, folder = current, new
         run = previous["runs"]["gp"]
@@ -159,11 +189,11 @@ def verify(segments, destination=None, kit=KIT, evaluation=None):
                 raise ValueError("No new export to install")
             # Recheck the last archive on installation, including its externally recorded digest.
             root = Path(destination) / f"compact-gp-{run['last']['step']}"
-            restored = restore(Path(segments[-1][0]), "compact", previous["sha256"], root / "run")
+            restored = restore(Path(sequence[-1][0]), "compact", previous["sha256"], root / "run")
             if restored != previous:
                 raise ValueError("Installation differs from the verified snapshot")
             keep(root / "lineage.json", (json.dumps(summary, indent=2, allow_nan=False) + "\n").encode())
-            keep(root / "export.zip", Path(segments[-1][0]).read_bytes())
+            keep(root / "export.zip", Path(sequence[-1][0]).read_bytes())
             if checksum(root / "export.zip") != previous["sha256"]:
                 raise ValueError("Saved archive differs")
         if evaluation is not None:
@@ -175,8 +205,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kit", type=Path, default=KIT, help="Original or multi-GPU 4,738-step ZIP")
     parser.add_argument("--segment", nargs=2, action="append", default=[], metavar=("ARCHIVE", "SHA256"))
+    parser.add_argument(
+        "--local-segment",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("ARCHIVE", "SHA256"),
+        help="MLX segment before the first Colab segment",
+    )
     parser.add_argument("--destination", type=Path, help="Optional parent for a verified copy")
     parser.add_argument("--evaluation", type=Path, help="Separate root for immutable model files only")
     args = parser.parse_args()
-    result = verify(args.segment, args.destination, args.kit, args.evaluation)
+    result = verify(
+        args.segment, args.destination, args.kit, args.evaluation, local_segments=args.local_segment
+    )
     print(json.dumps(result, indent=2, allow_nan=False))

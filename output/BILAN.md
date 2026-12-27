@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `33c504d4ba91c007…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `20e6dd71a6f02bb3…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -10,12 +10,12 @@ Cette version correspond à l’archive de mesures `33c504d4ba91c007…`. Les ch
 
 | Travail | Terminé | Prévu |
 |---|---:|---:|
-| Entraînements | 10 | 17 |
-| Mises à jour des paramètres | 41 435 | 52 000 |
-| Évaluations des modèles | 28 | 44 |
-| Cas mesurés pour ces modèles | 19 958 | 28 936 |
-| Comparaisons avec les autres méthodes | 41 | 42 |
-| Cas mesurés pour les comparaisons | 18 881 | 18 906 |
+| Entraînements | 12 | 17 |
+| Mises à jour des paramètres | 45 194 | 52 000 |
+| Évaluations des modèles | 30 | 44 |
+| Cas mesurés pour ces modèles | 21 158 | 28 936 |
+| Comparaisons avec les autres méthodes | 42 | 42 |
+| Cas mesurés pour les comparaisons | 18 906 | 18 906 |
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -34,7 +34,7 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 
 Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
 
-L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **51 039 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **53 330 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
 
 Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
 
@@ -71,6 +71,20 @@ Le tableau 12 utilise des données réelles avec une réponse simulée et des va
 
 La RMSE est la racine de l’erreur quadratique moyenne. On calcule la moyenne géométrique des rapports entre la RMSE de SelectPFN et celle de TabPFN sur chaque cas. Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) séparent les cas initiaux des cas supplémentaires.
 
+### Prédiction sur données simulées
+
+Une valeur inférieure à 1 indique que SelectPFN prédit mieux que TabPFN en moyenne géométrique. Chaque rapport compare les racines des erreurs quadratiques moyennes (RMSE) sur les mêmes observations. SelectPFN utilise 64 tirages et TabPFN un ensemble de huit modèles.
+
+| Modèle | Étapes | Cas | RMSE SelectPFN / TabPFN | Intervalle à 95 % |
+|---|---:|---:|---:|---:|
+| Standard adapté | 4 000 | 144 | 1,1930 | 1,1674 à 1,2217 |
+| Lots d’origine | 7 698 | 144 | 1,0485 | 1,0352 à 1,0618 |
+| Lots d’origine | 21 543 | 144 | 1,0035 | 0,9913 à 1,0149 |
+| Lots d’origine | 36 662 | 144 | 0,9713 | 0,9591 à 0,9835 |
+| Lots d’origine | 48 067 | 144 | 0,9590 | 0,9457 à 0,9718 |
+
+Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. Chaque extension à cinq répétitions inclut la première. L’article en utilise 50. Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.
+
 ### Processus gaussiens
 
 Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.
@@ -93,14 +107,14 @@ Les résultats suivants portent sur les 2 000 cas du protocole de test. La cib
 
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
-- Le protocole adapté fournit **525 des 848 estimations**. 30 respectent l’arrondi ou l’inégalité publiée. Sur les 517 estimations avec toutes les statistiques associées, 24 satisfont aussi ces comparaisons.
+- Le protocole adapté fournit **535 des 848 estimations**. 31 respectent l’arrondi ou l’inégalité publiée. Sur les 525 estimations avec toutes les statistiques associées, 25 satisfont aussi ces comparaisons.
 - À l’échelle d’origine, **15 des 231 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
 - Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
 - Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
 
 ## Budget et reprise
 
-Le suivi de Colab recense 14 sessions libérées et estime la consommation cumulée à **63,06 unités** selon leurs durées et tarifs, pour un plafond de 150 unités existantes. Après une réserve de 8 unités, il reste environ 78,94 unités au dernier [relevé](verification/a100/allowance.json).
+Au relevé du 27/12/2026 à 03 h 30 UTC, Colab comptait 15 sessions libérées. La durée des connexions et leurs tarifs donnent une consommation estimée de **65,24 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 76,76 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.
@@ -119,12 +133,12 @@ Le suivi de Colab recense 14 sessions libérées et estime la consommation cumul
 | omega-01-0 | 2 000 | 2 000 |
 | omega-01-1 | 2 000 | 2 000 |
 | omega-03-0 | 2 000 | 2 000 |
-| omega-03-1 | 1 855 | 2 000 |
-| omega-12-0 | 1 569 | 2 000 |
-| omega-12-1 | 1 143 | 2 000 |
-| omega-30-0 | 1 047 | 2 000 |
-| omega-30-1 | 915 | 2 000 |
-| knockoff | 1 906 | 3 000 |
+| omega-03-1 | 2 000 | 2 000 |
+| omega-12-0 | 2 000 | 2 000 |
+| omega-12-1 | 1 913 | 2 000 |
+| omega-30-0 | 1 732 | 2 000 |
+| omega-30-1 | 1 756 | 2 000 |
+| knockoff | 2 793 | 3 000 |
 | gp | 5 000 | 5 000 |
 | gp-large | 4 000 | 4 000 |
 

@@ -1,0 +1,130 @@
+{
+  "archive_sha256": "499d4e0dc0b0df9ab4f64f8c4f72a1cdd7edb5f677cd3c6e4f8b7ae073481717",
+  "profile": "budget",
+  "results": {
+    "ablation": {
+      "step": 4000,
+      "complete": true,
+      "original_verified": true
+    },
+    "gp": {
+      "step": 5000,
+      "complete": true,
+      "original_verified": true
+    },
+    "gp-large": {
+      "step": 4000,
+      "complete": true,
+      "original_verified": true
+    },
+    "knockoff": {
+      "step": 1906,
+      "complete": false,
+      "source_device": "mlx",
+      "test_device": "cpu",
+      "changed_tensors": 168,
+      "parameters": 170,
+      "test_step": 1907,
+      "tasks_added": 1,
+      "cells_added": 44786,
+      "schedule_verified": true
+    },
+    "main-0": {
+      "step": 4000,
+      "complete": true,
+      "original_verified": true
+    },
+    "main-1": {
+      "step": 4000,
+      "complete": true,
+      "original_verified": true
+    },
+    "main-2": {
+      "step": 4000,
+      "complete": true,
+      "original_verified": true
+    },
+    "omega-00-0": {
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
+    },
+    "omega-01-0": {
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
+    },
+    "omega-01-1": {
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
+    },
+    "omega-03-0": {
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
+    },
+    "omega-03-1": {
+      "step": 1855,
+      "complete": false,
+      "source_device": "cpu",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 1856,
+      "tasks_added": 1,
+      "cells_added": 96600,
+      "schedule_verified": true
+    },
+    "omega-12-0": {
+      "step": 1569,
+      "complete": false,
+      "source_device": "cpu",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 1570,
+      "tasks_added": 6,
+      "cells_added": 15312,
+      "schedule_verified": true
+    },
+    "omega-12-1": {
+      "step": 1143,
+      "complete": false,
+      "source_device": "cpu",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 1144,
+      "tasks_added": 1,
+      "cells_added": 61950,
+      "schedule_verified": true
+    },
+    "omega-30-0": {
+      "step": 1047,
+      "complete": false,
+      "source_device": "cpu",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 1048,
+      "tasks_added": 6,
+      "cells_added": 15792,
+      "schedule_verified": true
+    },
+    "omega-30-1": {
+      "step": 915,
+      "complete": false,
+      "source_device": "cpu",
+      "test_device": "cpu",
+      "changed_tensors": 132,
+      "parameters": 134,
+      "test_step": 916,
+      "tasks_added": 13,
+      "cells_added": 16575,
+      "schedule_verified": true
+    }
+  },
+  "temporary_updates_discarded": true,
+  "original_runs_unchanged": true
+}

@@ -15,7 +15,7 @@ main,main-2,720,7200,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f
 main,mcp,720,7200,False,[],primary,,,,,,{},,,,
 main,scad,720,7200,False,[],primary,,,,,,{},,,,
 main,sparse,720,7200,False,[],primary,,,,,,{},,,,
-main,tab_perm,119,1440,True,['mlx'],primary,,,fp32,,1,{},,,,
+main,tab_perm,144,1440,True,['mlx'],primary,,,fp32,,1,{},,,,
 low,ablation,240,2400,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
 low,bart,240,2400,False,[],primary,,,,,,{},,,,
 low,dart,240,2400,False,[],primary,,,,,,{},,,,
@@ -41,6 +41,8 @@ sweep,omega-00-0,600,3000,True,['mlx'],primary,8f37e74d6155391281fcf48596db2166a
 sweep,omega-01-0,600,3000,True,['mlx'],primary,888e5131e799a9defb0363071b2672e60392e4f81c6dad2ab8ba96cf3909d159,2000,bf16,,,,False,,12141,58289138
 sweep,omega-01-1,600,3000,True,['mlx'],primary,ad784f74ba31e60905e5f1ba5d524d4bf6c3ba28a3633e64852b5f3bdf7eab57,2000,bf16,,,,False,,12095,52819061
 sweep,omega-03-0,600,3000,True,['mlx'],primary,64ad6d28475676fde0bb06ae7d17c8e35292b13353d1c6ac913351000bcb7ae6,2000,bf16,,,,False,,12141,58289138
+sweep,omega-03-1,600,3000,True,['mlx'],primary,b52ba4835ed2a819f299071ac94208613a7287aa12fa94b94872a520cc27c740,2000,bf16,,,,False,,12095,52819061
+sweep,omega-12-0,600,3000,True,['mlx'],primary,c211289535a445048f1692493fe6e83cb363c11fd2665056a06b59d40473b6a1,2000,bf16,,,,False,,12141,58289138
 response,bart,70,350,False,[],primary,,,,,,{},,,,
 response,dart,70,350,False,[],primary,,,,,,{},,,,
 response,group,70,350,False,[],primary,,,,,,{},,,,

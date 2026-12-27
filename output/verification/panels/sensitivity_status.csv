@@ -13,10 +13,15 @@ mixture_short_25k,2000,2000,True
 neural_low,48,48,True
 neural_main,144,144,True
 design_c_moments,5680,5680,True
-balanced_main_7698,960,4998,False
+balanced_main_7698,4998,4998,True
 balanced_main_21543,4998,4998,True
 balanced_main_36662,4998,4998,True
 balanced_main_48067,4998,4998,True
+tab_prediction_adapted_main-0_1,144,144,True
+tab_prediction_step-7698_main-0_1,144,144,True
+tab_prediction_step-21543_main-0_1,144,144,True
+tab_prediction_step-36662_main-0_1,144,144,True
+tab_prediction_step-48067_main-0_1,144,144,True
 replicates_main_main-0,7200,7200,True
 replicates_main_main-1,7200,7200,True
 replicates_main_main-2,7200,7200,True
@@ -26,6 +31,7 @@ replicates_gp_gp-large,2000,2000,True
 replicates_known_main-0,1400,1400,True
 replicates_response_main-0,350,350,True
 replicates_main_ablation,7200,7200,True
+replicates_sweep_main-0,3000,3000,True
 full_main_36662,7200,7200,True
 full_main_48067,7200,7200,True
 tree_replay,9502,9502,True

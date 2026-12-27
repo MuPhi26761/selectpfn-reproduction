@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import statistics
+from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.release_status import load, read
@@ -56,6 +57,55 @@ def real_data(rows, values):
         "Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) "
         "séparent les cas initiaux des cas supplémentaires.",
     ]
+
+
+def prediction_panel(rows):
+    lines = []
+    for r in rows:
+        if r["group"] != "all" or r["measure"] != "bma_tab":
+            continue
+        cases, reps, step = (int(r[k]) for k in ("cases", "replicates", "step"))
+        x, lo, hi = (float(r[k]) for k in ("estimate", "lo", "hi"))
+        if reps not in (1, 5) or cases != 144 * reps or not (0 < lo <= hi < math.inf and 0 < x < math.inf):
+            raise ValueError("Inconsistent paired prediction summary")
+        name = "Grand adapté" if r["model"] == "large" else "Standard adapté" if step == 4000 else "Lots d’origine"
+        lines.append(
+            f"| {name} | {num(step)} | {num(cases)} | {num(x, 4)} | {num(lo, 4)} à {num(hi, 4)} |"
+        )
+    if not lines:
+        return []
+    return [
+        "",
+        "### Prédiction sur données simulées",
+        "",
+        "Une valeur inférieure à 1 indique que SelectPFN prédit mieux que TabPFN en moyenne géométrique. "
+        "Chaque rapport compare les racines des erreurs quadratiques moyennes (RMSE) sur les mêmes observations. "
+        "SelectPFN utilise 64 tirages et TabPFN un ensemble de huit modèles.",
+        "",
+        "| Modèle | Étapes | Cas | RMSE SelectPFN / TabPFN | Intervalle à 95 % |",
+        "|---|---:|---:|---:|---:|",
+        *lines,
+        "",
+        "Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. "
+        "Chaque extension à cinq répétitions inclut la première. L’article en utilise 50. "
+        "Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.",
+    ]
+
+
+def budget_note(cloud):
+    status = " et une session en cours" if cloud.get("active_at_observation") else ""
+    stamp = datetime.fromisoformat(cloud["through"]).astimezone(timezone.utc).strftime("%d/%m/%Y à %H h %M")
+    summary = (
+        f"Au relevé du {stamp} UTC, Colab comptait {cloud['released_sessions']} sessions libérées{status}. "
+        f"La durée des connexions et leurs tarifs donnent une consommation estimée de "
+        f"**{num(cloud['connected_time_units'], 2)} unités** sur les {num(cloud['cap'])} autorisées. "
+    )
+    if cloud.get("unreconciled_display"):
+        return summary + "L’écart avec le solde affiché reste à vérifier avant toute nouvelle dépense."
+    return summary + (
+        f"Après une réserve de {num(cloud['reserve'])} unités, le [budget disponible](verification/a100/allowance.json) "
+        f"est estimé à {num(cloud['available_after_reserve'], 2)} unités."
+    )
 
 
 def build(out):
@@ -248,6 +298,8 @@ def build(out):
         )
     if "extended_results.csv" in files:
         guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))
+    if "tab_prediction_pairs.csv" in files:
+        guide.extend(prediction_panel(read(proof / "panels/tab_prediction_pairs.csv")))
     if "gp_schedules.csv" in files:
         guide.extend(
             [
@@ -321,15 +373,7 @@ def build(out):
             "",
             "## Budget et reprise",
             "",
-            f"Le suivi de Colab recense {cloud['released_sessions']} sessions libérées et estime la consommation cumulée à "
-            f"**{num(cloud['connected_time_units'], 2)} unités** selon leurs durées et tarifs, "
-            f"pour un plafond de {num(cloud['cap'])} unités existantes. "
-            + (
-                "Le dernier affichage de solde est incohérent. Aucune unité supplémentaire n’est affectée tant que ce point reste incertain."
-                if cloud.get("unreconciled_display")
-                else f"Après une réserve de {num(cloud['reserve'])} unités, il reste environ "
-                f"{num(cloud['available_after_reserve'], 2)} unités au dernier [relevé](verification/a100/allowance.json)."
-            ),
+            budget_note(cloud),
             "",
             "1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) "
             "dans Colab avec le fichier **SelectPFN-records.zip** de la même version.",

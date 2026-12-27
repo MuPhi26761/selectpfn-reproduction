@@ -1,0 +1,65 @@
+{
+  "counters": {
+    "selections_recomputed": 33550,
+    "rankings_recomputed": 33200,
+    "paired_training_checks": 21800,
+    "grids_audited": 10,
+    "complete_grids": 10,
+    "records": 39550,
+    "test_fingerprints_present": 350
+  },
+  "unique_benchmark_datasets": 11750,
+  "files": [
+    {
+      "file": "main/ablation.jsonl",
+      "records": 7200,
+      "sha256": "7e5a77ac85ddf46d4a12b18c494065219d3ff1ba9789888978b4618397e23d10"
+    },
+    {
+      "file": "main/main-0.jsonl",
+      "records": 7200,
+      "sha256": "67e4e246d2b04835c5eb6e2efcac7067ada972a9772160aae772e83c2d92273f"
+    },
+    {
+      "file": "main/main-1.jsonl",
+      "records": 7200,
+      "sha256": "ea2fd95818a098b746de23809fdb9a9c6a30447b89d0e2b292b7cf15d7755fa4"
+    },
+    {
+      "file": "main/main-2.jsonl",
+      "records": 7200,
+      "sha256": "4e594bbe12d6b6e2a28597326469a59b20fcfac34d6b8addc811a797142934ad"
+    },
+    {
+      "file": "sweep/main-0.jsonl",
+      "records": 3000,
+      "sha256": "84965a9b6a8c37c47488fdf8c1dda8e3f9c81a2e83a64bb617dbca76e96e83e7"
+    },
+    {
+      "file": "response/main-0.jsonl",
+      "records": 350,
+      "sha256": "8650ae044dabb235a5c268f8e320459f044921419cfd8d257d19ef97fda647f3"
+    },
+    {
+      "file": "known/main-0.jsonl",
+      "records": 1400,
+      "sha256": "39a1494c2a3a6a364964152861056d386c4451c033797dae9a7efce506db7498"
+    },
+    {
+      "file": "gp/gp-100k.jsonl",
+      "records": 2000,
+      "sha256": "d27a36b5ced24071383a2edaa0fc80f7a64b89eb79cc0e826dfd871b8f49e765"
+    },
+    {
+      "file": "gp/gp-25k.jsonl",
+      "records": 2000,
+      "sha256": "4a01203ae4ecf57ded1cefbea0b91571a0f09b792deb73bd04292aca2faab402"
+    },
+    {
+      "file": "gp/gp-large.jsonl",
+      "records": 2000,
+      "sha256": "ebc98818f9050390ffd615a2de6ec84ada9b7cbbbba9f3f2949f92b7fd4caffd"
+    }
+  ],
+  "rounding_witnesses": []
+}

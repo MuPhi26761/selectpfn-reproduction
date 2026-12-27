@@ -33,8 +33,8 @@ sweep,omega-00-0,evaluate,omega-00-0,40000,2000,600,3000,3000,reduced,python -m 
 sweep,omega-01-0,evaluate,omega-01-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-01-1,evaluate,omega-01-1,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-01-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-03-0,evaluate,omega-03-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-03-1,evaluate,omega-03-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
-sweep,omega-12-0,evaluate,omega-12-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-12-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-03-1,evaluate,omega-03-1,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-03-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
+sweep,omega-12-0,evaluate,omega-12-0,40000,2000,600,3000,3000,reduced,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-12-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-12-1,evaluate,omega-12-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-12-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-30-0,evaluate,omega-30-0,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-30-0/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
 sweep,omega-30-1,evaluate,omega-30-1,40000,,0,3000,3000,missing,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/omega-30-1/model-40000.pt --study sweep --draws 64 --packed --max-cells 320000
@@ -55,7 +55,7 @@ main,gpard,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work ru
 main,group,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods group
 main,lassonet,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods lassonet
 main,sparse,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods sparse
-main,tab_perm,baselines,,,,119,1440,1440,reduced,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods tab_perm
+main,tab_perm,baselines,,,,144,1440,1440,reduced,python -m selectpfn.plan --work runs --profile paper --stage baselines --study main --methods tab_perm
 low,lasso,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods lasso
 low,dart,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods dart
 low,bart,baselines,,,,240,2400,2160,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study low --methods bart

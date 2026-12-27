@@ -28,11 +28,11 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <p>Each row compares a new measurement with the value printed in the paper. Records may share a dataset across methods, seeds and tables. The paper’s original plots and their digitized values are excluded from the new measurements.</p></div></header><main>
 <nav class="jump"><a href="#tables">Search all tables</a><a href="#runs">Run coverage</a><a href="#toy">Prior sensitivity</a><a href="#plots">Figures</a></nav>
 <div class="cards">
-<div class="card"><small>Raw records</small><b>310,881</b></div>
+<div class="card"><small>Raw records</small><b>313,881</b></div>
 <div class="card"><small>Published entries</small><b>1,465</b></div>
 <div class="card"><small>Full metric entries</small><b>467</b></div>
 <div class="card"><small>Metric matches</small><b>51</b></div>
-<div class="card"><small>Unmeasured entries</small><b>748</b></div>
+<div class="card"><small>Unmeasured entries</small><b>743</b></div>
 </div>
 <p><b>Reading the comparison</b> &nbsp; Full metric entries exclude dataset counts and denominators. A match means agreement at the printed precision on a complete grid. The original seed hash and design D weights are unavailable. A match cannot establish identical raw results.</p>
 <p class="muted">Partial rows use fewer observations than specified. Reduced rows use a smaller training budget or evaluation setting. Both remain outside the match count. A dash means no estimate is available. Interval endpoints, standard errors and repeated cells are tracked separately.</p>
@@ -93,6 +93,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>response</td><td class="l">scad</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>response</td><td class="l">tab_all</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>support</td><td class="l">ols</td><td>9,720</td><td>9,720</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
+<tr><td>sweep</td><td class="l">main-0</td><td>3,000</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
 </table></div></details>
 <h2 id="toy">Appendix B.5 • Prior sensitivity</h2><section><p>Enumerated all 304 structures on 2,100 simulated datasets. The unreported interior noise grid, kernel variances and seeds were specified independently.</p>
 <div class="scroll"><table><tr><th>Log inverse weight</th><th>New threshold</th><th>Ratio</th></tr>
@@ -592,7 +593,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="missing"><td>ablation</td><td class="l">hit34</td><td>estimate</td><td>0.06</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>ablation</td><td class="l">exact</td><td>estimate</td><td>0.01</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 </table></div></details>
-<details class="targets" id="t6"><summary>6 &nbsp; Prior weight <small><span class="found"></span>0 of 98 available · 0 metric matches</small></summary>
+<details class="targets" id="t6"><summary>6 &nbsp; Prior weight <small><span class="found"></span>5 of 98 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_34</td><td>estimate</td><td>not reached</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>omega-00-0</td><td class="l">t50_12</td><td>estimate</td><td>91</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
@@ -671,13 +672,13 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">det_800</td><td>estimate</td><td>0.99</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">det_1000</td><td>estimate</td><td>1.00</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">auprc</td><td>estimate</td><td>0.924</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">t50_34</td><td>estimate</td><td>249</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">t50_34</td><td>estimate</td><td>249</td><td title="not reached">not reached</td><td>—</td><td>3,000 / 3,000</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">t50_34</td><td>lo</td><td>236</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">t50_34</td><td>hi</td><td>262</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">t50_12</td><td>estimate</td><td>&lt;56</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">det_800</td><td>estimate</td><td>0.97</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">det_1000</td><td>estimate</td><td>1.00</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">auprc</td><td>estimate</td><td>0.905</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">t50_12</td><td>estimate</td><td>&lt;56</td><td title="434.69">434.68569</td><td>—</td><td>3,000 / 3,000</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">det_800</td><td>estimate</td><td>0.97</td><td title="0">0.00</td><td>-0.97</td><td>100 / 100</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">det_1000</td><td>estimate</td><td>1.00</td><td title="0">0.00</td><td>-1</td><td>100 / 100</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">auprc</td><td>estimate</td><td>0.905</td><td title="0.62473">0.625</td><td>-0.28027</td><td>3,000 / 3,000</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-1</td><td class="l">t50_34</td><td>estimate</td><td>405</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-1</td><td class="l">t50_34</td><td>lo</td><td>386</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>main-1</td><td class="l">t50_34</td><td>hi</td><td>427</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>

@@ -6,18 +6,18 @@ This project separates the typeset paper, consistency checks on published figure
 
 ## Recalculer les résultats sauvegardés
 
-Le [bilan en français](output/BILAN.md) indique les expériences terminées et les écarts avec l’article. **Le projet est en pause.** Le [point de reprise du 26 décembre](CHECKPOINT.md) récapitule les 51 039 étapes du modèle principal sur 80 000 et les 41 435 étapes du protocole adapté sur 52 000. Les résultats numériques diffèrent encore de ceux du papier.
+Le [point de reprise](CHECKPOINT.md) décrit les derniers calculs vérifiés. Le [bilan en français](output/BILAN.md) et les comparaisons correspondent à l’archive de mesures dont le bilan indique l’empreinte. Les calculs sont en pause depuis le 27 décembre 2026, à 53 330 mises à jour pour le modèle principal. Les résultats numériques diffèrent encore de ceux de l’article.
 
 Le [carnet CPU](SelectPFN_Replay.ipynb) reconstruit les tableaux et les figures sans lancer d’entraînement. Récupérez son archive de mesures et son empreinte depuis les [fichiers de la version privée](https://github.com/MuPhi26761/selectpfn-reproduction/releases) avec un compte autorisé. Depuis la racine du dépôt, le client GitHub permet aussi de les télécharger et de les vérifier.
 
 ```bash
-gh release download checkpoint-51039 --pattern 'SelectPFN-records.zip*' --dir output
+gh release download checkpoint-53330 --pattern 'SelectPFN-records.zip*' --dir output
 (cd output && shasum -a 256 -c SelectPFN-records.zip.sha256)
 ```
 
-Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Pour poursuivre à 51 039, voir le [point de reprise](CHECKPOINT.md). Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP](output/colab/compact/SelectPFN-GP-compact-4738.zip) reprend l’expérience distincte sur les processus gaussiens à 4 738 étapes.
+Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Pour poursuivre à 53 330, voir le [point de reprise](CHECKPOINT.md). Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP initial](output/colab/compact/SelectPFN-GP-compact-4738.zip) correspond à 4 738 étapes. La sauvegarde locale GP vérifiée atteint 9 927 étapes.
 
-Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le brouillon privé `checkpoint-51039` fournit les mesures et leur empreinte. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
+Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le brouillon privé `checkpoint-53330` fournit les mesures et leur empreinte. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
 
 ### Essais sur L4
 
@@ -26,6 +26,12 @@ Les [mesures sur L4](output/verification/a100/index.html) et le [protocole](outp
 ```bash
 python -m scripts.gpu_dashboard --rate 2.73
 ```
+
+Pour vérifier une nouvelle archive issue de la L4, exécutez `python -m scripts.segment_chain ARCHIVE --previous ETAPE --sha256 EMPREINTE` avant de l’importer. Le contrôle compare les poids du dernier jalon, l’état de l’optimiseur, les compteurs et les journaux aux données déjà enregistrées.
+
+La sauvegarde actuelle se restaure avec le carnet inactif et le kit de l’étape 53 330. La commande `python -m scripts.resume_notebook 53330 --limit 30` les régénère à partir de l’archive de poids locale vérifiée. L’outil facultatif `scripts.l4_fit` utilisé lors de la session précédente dépend du kit de l’étape 51 039. Pour reprendre à 53 330, utilisez le nouveau carnet et contrôlez chaque export avant de continuer.
+
+Une interruption du navigateur peut empêcher le transfert. Récupérez les exports et leurs justificatifs depuis `/content` avant de libérer la machine. L’arrêt du calcul laisse la machine connectée. La facturation continue jusqu’à sa libération.
 
 Le tarif est celui de la session mesurée. Avant tout nouveau calcul Colab, utilisez le tarif de votre session et le solde restant sous votre plafond. Le [script de comparaison des données](scripts/input_parity.py) contrôle séparément les variables explicatives, les réponses, les étiquettes de pertinence et le tirage des sous-ensembles. Les différences entre machines sont documentées sans modifier les données ni les paramètres du modèle.
 

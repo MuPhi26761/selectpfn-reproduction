@@ -39,3 +39,27 @@ def test_openml_summary_rejects_inconsistent_panels(key):
     rows[-1][key] = 0
     with pytest.raises(ValueError, match="panel mismatch"):
         real_data(rows, values)
+
+
+def test_live_budget_separates_held_reserve_and_available():
+    from scripts.bilan import budget_note
+
+    obs = dict(through="2026-12-27T02:42:17+00:00", released_sessions=14, active_at_observation=True,
+               cap=150, reserve=8, connected_time_units=63.0573, available_after_reserve=78.9427)
+    t=budget_note(obs)
+    assert all(s in t for s in ["02 h 42 UTC","14 sessions libérées et une session en cours", "63,06", "150", "78,94"])
+    assert "en cours" not in budget_note(dict(obs, active_at_observation=False))
+    assert "78,94" not in budget_note(dict(obs, unreconciled_display=True))
+
+
+def test_paired_prediction_report():
+    from scripts.bilan import prediction_panel
+
+    row = dict(model="main-0", step=48067, group="all", cases=144, replicates=1,
+               measure="bma_tab", estimate=.97, lo=.94, hi=.99)
+    assert not prediction_panel([dict(row, group="A")])
+    assert any("0,9700" in line for line in prediction_panel([row]))
+    with pytest.raises(ValueError):
+        prediction_panel([dict(row, cases=145)])
+    with pytest.raises(ValueError):
+        prediction_panel([dict(row, lo=-1)])

@@ -53,6 +53,10 @@ def expected_counts():
 
 
 def verified_model(k):
+    return verify_checkpoint(k, cfg_at(k))
+
+
+def verify_checkpoint(k, expected_config):
     """Validate the running state and recompute the tensor identity outside the evaluator."""
     folder = Path(f"runs/colab/main-0-paper-{k}/paper/checkpoints") / MODEL
     proof = json.loads(Path(f"output/verification/colab-main-0-paper-{k}.json").read_text())
@@ -61,8 +65,10 @@ def verified_model(k):
     if not proof["schedule_verified"] or proof["checkpoint_sha256"] != digest:
         raise ValueError(f"Unverified paper state for {k}")
     ckpt = validate(state, "paper", MODEL, training=True)
-    if ckpt["config"] != cfg_at(k) or ckpt["step"] != k:
+    if ckpt["config"] != expected_config or ckpt["step"] != k:
         raise ValueError(f"Wrong checkpoint at {k}")
+    if any(proof["last"][key] != ckpt[key] for key in ("step", "cells", "tasks")):
+        raise ValueError(f"Inconsistent counters at {k}")
     net = init_net(ckpt["config"])
     net.load_state_dict(ckpt["model"], strict=True)
     return dict(
@@ -77,11 +83,15 @@ def verified_model(k):
 
 
 def check_header(spec, k, study, identity):
+    verify_inference(spec, k, study, identity, cfg_at(k))
+
+
+def verify_inference(spec, k, study, identity, expected_config):
     wanted = dict(
         method=MODEL,
         study=study,
         step=k,
-        config=cfg_at(k),
+        config=expected_config,
         sha256=identity["weights"],
         tasks=identity["tasks"],
         cells=identity["cells"],

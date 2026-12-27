@@ -172,3 +172,56 @@ def test_stage_gp_evaluation_uses_only_verified_milestones(tmp_path):
         stage_models({"milestones": {final.name: "different"}}, source, dest)
     with pytest.raises(ValueError, match="No completed"):
         stage_models({"milestones": {}}, source, dest)
+
+
+def apple_snapshot(step, previous=None):
+    summary = snap(step, previous)
+    history = summary["runs"]["gp"]["states"]["latest.pt"]["history"]
+    history[-1].update(
+        device="mlx",
+        hardware="Apple M5 Pro",
+        library="mlx 0.32.5",
+        precision="bf16",
+        micro_cells=30000,
+        checkpoint_cells=50000,
+        attention_chunk=24576,
+        attention_trigger=65536,
+    )
+    return summary
+
+
+def test_local_phase_then_colab_phase_still_stops_at_boundary():
+    start = apple_snapshot(24890)
+    middle = apple_snapshot(25000, start)
+    end = snap(25100, middle)
+    old = log(24890)
+    local = old + log(24891, 24900, 25000)
+    final = local + log(25001, 25100)
+    with pytest.raises(ValueError):
+        check_change(start, middle, old, local)
+    assert check_change(start, middle, old, local, local=True)["device"] == "mlx"
+    assert check_change(middle, end, local, final)["device"] == "cuda"
+    with pytest.raises(ValueError, match="separate export"):
+        check_change(start, apple_snapshot(25001, start), old, local + log(25001), local=True)
+    with pytest.raises(ValueError, match="Local GP settings"):
+        check_change(middle, end, local, final, local=True)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("micro_cells", 1),
+        ("hardware", "Other"),
+        ("precision", "fp32"),
+        ("first_step", 4740),
+        ("library", "other"),
+        ("attention_chunk", 5000),
+        ("checkpoint_cells", 30000),
+    ],
+)
+def test_local_must_preserve_mlx_environment(field, value):
+    before = apple_snapshot(4738)
+    after = apple_snapshot(4800, before)
+    after["runs"]["gp"]["states"]["latest.pt"]["history"][-1][field] = value
+    with pytest.raises(ValueError, match="Local GP settings"):
+        check_change(before, after, log(4738), log(4738, 4739, 4800), local=True)

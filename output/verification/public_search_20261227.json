@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-27T02:18:10.790944+00:00",
+  "query": "SelectPFN",
+  "user": "r08in",
+  "checks": {
+    "github": {
+      "results": 0,
+      "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+      "url": "https://api.github.com/search/repositories?q=SelectPFN"
+    },
+    "user": {
+      "results": [
+        "r08in/GCRNN",
+        "r08in/PAWLS",
+        "r08in/PAWPH"
+      ],
+      "sha256": "7d90e7336e4f0ac094c06dedc7cdac59f1d76db6b8642369f181c70580d64330",
+      "url": "https://api.github.com/users/r08in/repos?per_page=100"
+    },
+    "models": {
+      "results": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://huggingface.co/api/models?search=SelectPFN"
+    },
+    "datasets": {
+      "results": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://huggingface.co/api/datasets?search=SelectPFN"
+    },
+    "zenodo": {
+      "results": 0,
+      "sha256": "7cab897c0d944546c535a6a94fd29196e00fa7d0d0dc46aca5d96c6572aa2e04",
+      "url": "https://zenodo.org/api/records?q=SelectPFN"
+    },
+    "paper": {
+      "results": [
+        "v1"
+      ],
+      "sha256": "608719e7d07c3e928c50e48772507361f9253291a874bd3911f402b485d8dc91",
+      "url": "https://arxiv.org/abs/2610.21950"
+    }
+  },
+  "scope": "Public endpoints queried without sign-in. Indexed or cached results can be incomplete. No match by title does not establish that no release exists.",
+  "paper": "https://arxiv.org/abs/2610.21950v1",
+  "source": "https://arxiv.org/src/2610.21950v1",
+  "comparison": "All six response bodies are byte-identical to the preceding public checks. Responses may have been cached."
+}

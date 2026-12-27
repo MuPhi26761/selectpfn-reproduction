@@ -4,7 +4,7 @@ table,2,Paired comparisons,42,0,28,0,14,0,0,0
 table,3,Low dimension,61,54,50,44,9,8,0,0
 table,4,Support highlights,24,12,0,0,0,0,0,0
 table,5,Ablation,10,10,4,4,0,0,0,0
-table,6,Prior weight,70,40,28,0,0,0,13,16
+table,6,Prior weight,70,50,28,0,0,0,16,20
 table,7,GP posterior,22,22,24,24,0,0,0,0
 table,8,Calibration,8,4,0,0,2,1,0,0
 table,9,Prediction,12,6,4,2,2,1,0,0
@@ -21,8 +21,8 @@ table,19,Prediction vs noise,90,54,0,0,0,0,0,0
 table,20,Low-dimensional comparisons,24,8,16,8,8,4,0,0
 figure,1,AUPRC by design,24,20,48,40,0,0,0,0
 figure,2,Interaction detection,9,6,18,12,0,0,0,0
-figure,3,Prior weights,118,68,0,0,0,0,0,0
+figure,3,Prior weights,118,92,0,0,0,0,0,0
 figure,4,Calibration,20,10,40,20,0,0,0,0
 figure,5,Knockoffs,12,8,12,8,0,0,0,0
 figure,6,Toy prior,7,7,0,0,0,0,0,0
-text,,Additional text and appendix claims,156,106,0,0,0,0,0,0
+text,,Additional text and appendix claims,156,108,0,0,0,0,0,0

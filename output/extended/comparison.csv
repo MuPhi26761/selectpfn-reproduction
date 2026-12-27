@@ -522,13 +522,13 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 6,28,large,det_800,estimate,0.99,,,,,,missing,,,performance,missing
 6,28,large,det_1000,estimate,1.00,,,,,,missing,,,performance,missing
 6,28,large,auprc,estimate,0.924,,,,,,missing,,,performance,missing
-6,28,main-0,t50_34,estimate,249,,,,,,missing,,,performance,missing
+6,28,main-0,t50_34,estimate,249,not reached,not reached,,3000,3000,reduced,True,False,performance,reduced
 6,28,main-0,t50_34,lo,236,,,,,,missing,,,performance,missing
 6,28,main-0,t50_34,hi,262,,,,,,missing,,,performance,missing
-6,28,main-0,t50_12,estimate,<56,,,,,,missing,,,performance,missing
-6,28,main-0,det_800,estimate,0.97,,,,,,missing,,,performance,missing
-6,28,main-0,det_1000,estimate,1.00,,,,,,missing,,,performance,missing
-6,28,main-0,auprc,estimate,0.905,,,,,,missing,,,performance,missing
+6,28,main-0,t50_12,estimate,<56,434.68568740517475,434.68569,,3000,3000,reduced,True,False,performance,reduced
+6,28,main-0,det_800,estimate,0.97,0.0,0.00,-0.97,100,100,reduced,True,False,performance,reduced
+6,28,main-0,det_1000,estimate,1.00,0.0,0.00,-1.0,100,100,reduced,True,False,performance,reduced
+6,28,main-0,auprc,estimate,0.905,0.6247349330935039,0.625,-0.2802650669064961,3000,3000,reduced,True,False,performance,reduced
 6,28,main-1,t50_34,estimate,405,,,,,,missing,,,performance,missing
 6,28,main-1,t50_34,lo,386,,,,,,missing,,,performance,missing
 6,28,main-1,t50_34,hi,427,,,,,,missing,,,performance,missing

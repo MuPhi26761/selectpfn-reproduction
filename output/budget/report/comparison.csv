@@ -196,13 +196,13 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 1,23,sparse,exact,estimate,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
 1,23,sparse,exact,lo,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
 1,23,sparse,exact,hi,0.000,0.0,0.000,0.0,720,7200,partial,False,True,performance,partial
-1,23,tab_perm,count,estimate,1440,119,119,-1321.0,119,1440,partial,True,False,count,partial
-1,23,tab_perm,auprc,estimate,0.603,0.6180527124282043,0.618,0.015052712428204273,119,1440,partial,True,False,performance,partial
-1,23,tab_perm,auprc,lo,0.588,0.565791599462341,0.566,-0.022208400537658934,119,1440,partial,True,False,performance,partial
-1,23,tab_perm,auprc,hi,0.618,0.6683332071105068,0.668,0.05033320711050682,119,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,estimate,0.809,0.8134964690818373,0.813,0.004496469081837207,119,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,lo,0.801,0.7846427336819503,0.785,-0.01635726631804979,119,1440,partial,True,False,performance,partial
-1,23,tab_perm,auroc,hi,0.818,0.8435019788956853,0.844,0.025501978895685395,119,1440,partial,True,False,performance,partial
+1,23,tab_perm,count,estimate,1440,144,144,-1296.0,144,1440,partial,True,False,count,partial
+1,23,tab_perm,auprc,estimate,0.603,0.6411345458414431,0.641,0.03813454584144316,144,1440,partial,True,False,performance,partial
+1,23,tab_perm,auprc,lo,0.588,0.5943471878041381,0.594,0.006347187804138121,144,1440,partial,True,False,performance,partial
+1,23,tab_perm,auprc,hi,0.618,0.6882093407875617,0.688,0.07020934078756169,144,1440,partial,True,False,performance,partial
+1,23,tab_perm,auroc,estimate,0.809,0.8286635929890627,0.829,0.019663592989062617,144,1440,partial,True,False,performance,partial
+1,23,tab_perm,auroc,lo,0.801,0.800598351436471,0.801,-0.00040164856352908895,144,1440,partial,True,True,performance,partial
+1,23,tab_perm,auroc,hi,0.818,0.8545487006558237,0.855,0.03654870065582372,144,1440,partial,True,False,performance,partial
 2,23,large-vs-dart,count,estimate,7200,,,,,,missing,,,count,missing
 2,23,large-vs-dart,delta,estimate,0.271,,,,,,missing,,,performance,missing
 2,23,large-vs-dart,delta,lo,0.266,,,,,,missing,,,performance,missing
@@ -473,20 +473,20 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 6,28,omega-03-0,det_800,estimate,0.12,0.0,0.00,-0.12,20,100,partial,True,False,performance,partial
 6,28,omega-03-0,det_1000,estimate,0.32,0.0,0.00,-0.32,20,100,partial,True,False,performance,partial
 6,28,omega-03-0,auprc,estimate,0.823,0.6299999220637769,0.630,-0.1930000779362231,600,3000,partial,True,False,performance,partial
-6,28,omega-03-1,t50_34,estimate,not reached,,,,,,missing,,,performance,missing
-6,28,omega-03-1,t50_12,estimate,86,,,,,,missing,,,performance,missing
+6,28,omega-03-1,t50_34,estimate,not reached,not reached,not reached,,600,3000,partial,True,True,performance,partial
+6,28,omega-03-1,t50_12,estimate,86,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-03-1,t50_12,lo,76,,,,,,missing,,,performance,missing
 6,28,omega-03-1,t50_12,hi,94,,,,,,missing,,,performance,missing
-6,28,omega-03-1,det_800,estimate,0.11,,,,,,missing,,,performance,missing
-6,28,omega-03-1,det_1000,estimate,0.48,,,,,,missing,,,performance,missing
-6,28,omega-03-1,auprc,estimate,0.825,,,,,,missing,,,performance,missing
-6,28,omega-12-0,t50_34,estimate,536,,,,,,missing,,,performance,missing
+6,28,omega-03-1,det_800,estimate,0.11,0.0,0.00,-0.11,20,100,partial,True,False,performance,partial
+6,28,omega-03-1,det_1000,estimate,0.48,0.0,0.00,-0.48,20,100,partial,True,False,performance,partial
+6,28,omega-03-1,auprc,estimate,0.825,0.5641671924586332,0.564,-0.26083280754136673,600,3000,partial,True,False,performance,partial
+6,28,omega-12-0,t50_34,estimate,536,not reached,not reached,,600,3000,partial,True,False,performance,partial
 6,28,omega-12-0,t50_34,lo,513,,,,,,missing,,,performance,missing
 6,28,omega-12-0,t50_34,hi,562,,,,,,missing,,,performance,missing
-6,28,omega-12-0,t50_12,estimate,60,,,,,,missing,,,performance,missing
-6,28,omega-12-0,det_800,estimate,0.61,,,,,,missing,,,performance,missing
-6,28,omega-12-0,det_1000,estimate,0.99,,,,,,missing,,,performance,missing
-6,28,omega-12-0,auprc,estimate,0.870,,,,,,missing,,,performance,missing
+6,28,omega-12-0,t50_12,estimate,60,4498.8871806860625,4499,4438.8871806860625,600,3000,partial,True,False,performance,partial
+6,28,omega-12-0,det_800,estimate,0.61,0.0,0.00,-0.61,20,100,partial,True,False,performance,partial
+6,28,omega-12-0,det_1000,estimate,0.99,0.0,0.00,-0.99,20,100,partial,True,False,performance,partial
+6,28,omega-12-0,auprc,estimate,0.870,0.6229099197281989,0.623,-0.24709008027180113,600,3000,partial,True,False,performance,partial
 6,28,omega-12-1,t50_34,estimate,622,,,,,,missing,,,performance,missing
 6,28,omega-12-1,t50_34,lo,591,,,,,,missing,,,performance,missing
 6,28,omega-12-1,t50_34,hi,655,,,,,,missing,,,performance,missing
@@ -966,11 +966,11 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 15,57,main-0-vs-sparse,delta,hi,0.401,0.3126076830245275,0.313,-0.0883923169754725,720,7200,partial,True,False,performance,partial
 15,57,main-0-vs-sparse,p,estimate,<1e-300,2.9896008340715368e-112,2.9896008e-112,,720,7200,partial,True,False,performance,partial
 15,57,main-0-vs-sparse,holm,estimate,<1e-300,,,,,,missing,,,performance,missing
-15,57,main-0-vs-tab_perm,count,estimate,1440,119,119,-1321.0,119,1440,partial,True,False,count,partial
-15,57,main-0-vs-tab_perm,delta,estimate,0.147,-0.0016060872368237648,-0.002,-0.14860608723682375,119,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,delta,lo,0.140,-0.029207055951249082,-0.029,-0.1692070559512491,119,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,delta,hi,0.155,0.023604967105450778,0.024,-0.13139503289454924,119,1440,partial,True,False,performance,partial
-15,57,main-0-vs-tab_perm,p,estimate,1.2e-183,0.9169295141298506,9.2e-01,0.9169295141298506,119,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,count,estimate,1440,144,144,-1296.0,144,1440,partial,True,False,count,partial
+15,57,main-0-vs-tab_perm,delta,estimate,0.147,-0.016311058840493546,-0.016,-0.16331105884049354,144,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,delta,lo,0.140,-0.041338546600974836,-0.041,-0.18133854660097484,144,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,delta,hi,0.155,0.008997293500722496,0.009,-0.1460027064992775,144,1440,partial,True,False,performance,partial
+15,57,main-0-vs-tab_perm,p,estimate,1.2e-183,0.1950305340255789,2.0e-01,0.1950305340255789,144,1440,partial,True,False,performance,partial
 15,57,main-0-vs-tab_perm,holm,estimate,2.3e-183,,,,,,missing,,,performance,missing
 15,57,large-vs-dart,count,estimate,7200,,,,,,missing,,,count,missing
 15,57,large-vs-dart,delta,estimate,0.271,,,,,,missing,,,performance,missing
@@ -1137,9 +1137,9 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 16,57,D,group,estimate,0.57,0.5692461143200894,0.57,-0.0007538856799105265,180,1800,partial,False,True,performance,partial
 16,57,D,group,lo,0.56,0.5305687576079537,0.53,-0.02943124239204631,180,1800,partial,False,False,performance,partial
 16,57,D,group,hi,0.58,0.6077003644742133,0.61,0.027700364474213313,180,1800,partial,False,False,performance,partial
-16,57,D,tab_perm,estimate,0.56,0.5962848504738628,0.60,0.03628485047386276,11,360,partial,True,False,performance,partial
-16,57,D,tab_perm,lo,0.54,0.4921505064624733,0.49,-0.04784949353752671,11,360,partial,True,False,performance,partial
-16,57,D,tab_perm,hi,0.58,0.6958935603343481,0.70,0.11589356033434817,11,360,partial,True,False,performance,partial
+16,57,D,tab_perm,estimate,0.56,0.7037287549284442,0.70,0.14372875492844417,36,360,partial,True,False,performance,partial
+16,57,D,tab_perm,lo,0.54,0.629520578020485,0.63,0.08952057802048496,36,360,partial,True,False,performance,partial
+16,57,D,tab_perm,hi,0.58,0.7809200283763246,0.78,0.2009200283763246,36,360,partial,True,False,performance,partial
 17,58,dependence=ar1,pairs,estimate,269745,26409,26409,-243336.0,1000,10000,partial,False,False,count,partial
 17,58,dependence=ar1,main-0,estimate,0.004,0.022770809111270038,0.023,0.018770809111270038,1000,10000,partial,True,False,performance,partial
 17,58,dependence=ar1,large,estimate,0.009,,,,,,missing,,,performance,missing
