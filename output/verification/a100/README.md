@@ -51,11 +51,11 @@ Ces mesures de bout en bout concernent la deuxième phase. Le coût par étape p
 
 ## Avancement vérifié et budget
 
-**64 234 / 80 000 étapes** vérifiées dans l’export, soit 8 825 532 tâches et 22 482 041 806 cellules. Le calendrier déterministe prévoit 10 320 375 tâches et 27 999 116 703 cellules au terme des 80 000 étapes. Les projections sont issues des seules dimensions des tables.
+**67 912 / 80 000 étapes** vérifiées dans l’export, soit 9 176 384 tâches et 23 768 863 859 cellules. Le calendrier déterministe prévoit 10 320 375 tâches et 27 999 116 703 cellules au terme des 80 000 étapes. Les projections sont issues des seules dimensions des tables.
 
-Les 16 167 nouvelles étapes exportées ont pris 4,61 h d’entraînement mesuré, soit 3 506 étapes/h en incluant les attentes de chargement. Le temps de connexion supplémentaire est comptabilisé dans le suivi des unités.
+Les 19 845 nouvelles étapes exportées ont pris 5,61 h d’entraînement mesuré, soit 3 537 étapes/h en incluant les attentes de chargement. Le temps de connexion supplémentaire est comptabilisé dans le suivi des unités.
 
-À la date de la lecture du 2026-12-28 à 11:58:59 UTC, le solde estimé sous le plafond cumulé de 150 unités était de 76,18 unités. Après la réserve de 8 unités, cela laisse 68,18 unités. Le suivi prend la plus prudente des estimations issues de la durée de connexion et des variations du solde corrigées du changement d’abonnement.
+À la date de la lecture du 2026-12-28 à 12:57:10 UTC, le solde estimé sous le plafond cumulé de 150 unités était de 73,53 unités. Après la réserve de 8 unités, cela laisse 65,53 unités. Le suivi prend la plus prudente des estimations issues de la durée de connexion et des variations du solde corrigées du changement d’abonnement.
 
 ## Fichiers de contrôle
 

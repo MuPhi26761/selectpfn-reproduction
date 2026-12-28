@@ -14,7 +14,7 @@ Les deux entraînements ci-dessous ont la même architecture et la même graine 
 
 | Entraînement de `main-0` | Étapes vérifiées | Étapes prévues | Cellules visées par lot | Tableaux vus |
 |---|---:|---:|---:|---:|
-| Principal | 64 234 | 80 000 | 350 000 | 8 825 532 |
+| Principal | 67 912 | 80 000 | 350 000 | 9 176 384 |
 | Adapté | 4 000 | 4 000 | 16 000 | 24 332 |
 
 Sur l’ensemble du [plan d’entraînement](budget/training.csv), le modèle standard adapté traite environ 0,39 % des cellules du modèle principal. Le temps de calcul dépend également des dimensions de chaque tableau.
@@ -83,7 +83,7 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 
 Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
 
-L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **64 234 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **67 912 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
 
 Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
 
@@ -210,7 +210,7 @@ Une valeur inférieure à 1 indique que SelectPFN prédit mieux que TabPFN en mo
 | Lots d’origine | 36 662 | 144 | 0,9713 | 0,9591 à 0,9835 |
 | Lots d’origine | 48 067 | 144 | 0,9590 | 0,9457 à 0,9718 |
 
-Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. Chaque extension à cinq répétitions inclut la première. L’article en utilise 50. Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.
+Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. Chaque extension inclut les cas précédents. L’article utilise 50 répétitions par configuration. Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.
 
 ### Prédiction sur les six scénarios du tableau 19
 
@@ -271,7 +271,7 @@ La [comparaison avec l’article](compare/index.html#gp) et le [rapport du table
 
 ## Budget et reprise
 
-Au relevé du 28/12/2026 à 11 h 58 UTC, Colab comptait 15 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **73,82 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 68,18 unités.
+Au relevé du 28/12/2026 à 12 h 57 UTC, Colab comptait 15 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **76,47 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 65,53 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.

@@ -80,9 +80,19 @@ Le surcroît de perte logarithmique par rapport à la prédiction exacte vaut 0,
 
 Ce diagnostic dépend de l’ordre des remplacements. Il indique que, sur ce modèle, les erreurs des probabilités d’inclusion et des prédictions conditionnelles contribuent le plus à l’écart. La [comparaison des deux calendriers](output/verification/panels/gp_schedule_pairs.csv) conserve les mêmes cas et mesure l’incertitude par rééchantillonnage apparié.
 
+## Tableau 9 · Comment comparer les erreurs de prédiction ?
+
+Le papier compare SelectPFN et TabPFN dans 144 configurations. Une configuration fixe le scénario, le nombre de lignes, le nombre de variables, la corrélation et le rapport signal sur bruit. Pour chaque configuration, on calcule séparément la moyenne des erreurs de chaque méthode sur les répétitions. On divise la moyenne de SelectPFN par celle de TabPFN. La moyenne géométrique de ces **144 rapports** et son intervalle à 95 % se calculent sur les configurations. Un rapport inférieur à 1 favorise SelectPFN.
+
+Le calcul utilise les mêmes données d’entraînement et de test pour les deux méthodes. À chaque répétition complète correspondent 144 nouvelles paires. Le papier en utilise 50 par configuration, soit 7 200 paires. Les comparaisons intermédiaires gardent les 144 configurations et réduisent les répétitions. Le maximum et le nombre de rapports supérieurs à 1,05 sont particulièrement sensibles à cette réduction.
+
+Le [diagnostic par jeu de données](output/verification/panels/tab_prediction_pairs.csv) fait directement la moyenne géométrique des rapports individuels. Avec une seule répétition, les deux estimations centrales coïncident. Dès qu’on dispose de plusieurs répétitions, le rapport des moyennes et la moyenne des rapports peuvent diverger. La comparaison avec le tableau 9 utilise le premier calcul.
+
+Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.csv), au jalon de 48 067 étapes, le [rapport global](output/verification/prediction-144/table9_estimates.csv) atteint 0,9590, avec un intervalle à 95 % de 0,9452 à 0,9707. Sept configurations sur 144 dépassent 1,05, avec un maximum de 1,0943. Le papier rapporte 0,946, zéro dépassement et un maximum de 1,039 après 80 000 étapes et 50 répétitions. La comparaison finale nécessite d’achever l’entraînement et d’augmenter le nombre de répétitions.
+
 ## Que fait la L4 dans le carnet Colab ?
 
-Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 64 234](output/verification/colab-main-0-paper-64234.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
+Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 67 912](output/verification/colab-main-0-paper-67912.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
 
 Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 600 étapes jusqu’à 0,0003 puis une décroissance en cosinus. Le plafond de variables passe de 50 à 200 puis à 500. Sur L4, cinq processus préparent les données en avance. Un lot volumineux peut être traité par morceaux avant une seule mise à jour des poids. Chaque reprise restaure aussi les informations accumulées par l’optimiseur.
 
@@ -90,7 +100,7 @@ Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 
 |---|---|---|---:|
 | 1 à 36 662 | A100 | BF16 | 36 662 |
 | 36 663 à 48 067 | T4 | FP16 | 11 405 |
-| 48 068 à 64 234 | L4 | BF16 | 16 167 |
+| 48 068 à 67 912 | L4 | BF16 | 19 845 |
 
 L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) prolongent ce relevé au fil des exports.
 

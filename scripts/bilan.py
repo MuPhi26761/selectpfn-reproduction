@@ -580,14 +580,82 @@ def real_data(rows, values):
     ]
 
 
+def table9_panel(rows, pairs):
+    """Keep condition-level summaries distinct from per-dataset ratio diagnostics."""
+    from scripts.tab_prediction import REPEATS
+
+    def key(r):
+        return r["model"], int(r["step"]), int(r["replicates"])
+
+    per_case = {key(r): r for r in pairs if r["group"] == "all" and r["measure"] == "bma_tab"}
+    if not rows or len(rows) != len(per_case) or {key(r) for r in rows} != set(per_case):
+        raise ValueError("Mismatched Table 9 coverage")
+    result = [
+        "",
+        "### Tableau 9 · Prédiction par rapport à TabPFN",
+        "",
+        "Dans chacune des 144 configurations, on divise l’erreur quadratique moyenne sous racine "
+        "(RMSE) de SelectPFN, moyennée sur les répétitions, par celle de TabPFN. La moyenne géométrique "
+        "de ces 144 rapports est inférieure à 1 si SelectPFN prédit mieux dans l’ensemble. Le calcul "
+        "utilise 64 tirages de sous-ensembles et huit composantes pour TabPFN. Le tableau indique "
+        "combien de configurations dépassent un rapport de 1,05, ainsi que le rapport maximal.",
+        "",
+        "| Réseau | Étapes | Répétitions | Rapport et IC à 95 % | Au-dessus de 1,05 | Maximum |",
+        "|---|---:|---:|---:|---:|---:|",
+        "| Standard du papier | 80 000 | 50 | 0,946 [0,936 à 0,955] | 0 / 144 | 1,039 |",
+        "| Grand du papier | 120 000 | 50 | 0,950 [0,936 à 0,963] | 7 / 144 | 1,229 |",
+    ]
+    for r in rows:
+        model, step, reps = key(r)
+        p = per_case[key(r)]
+        x, lo, hi, worst = (float(r[k]) for k in ("bma_tab", "lo", "hi", "worst"))
+        count = int(r["exceed"])
+        if (
+            reps not in REPEATS
+            or int(r["cases"]) != 144 * reps
+            or p["cases"] != r["cases"]
+            or p["sha256"] != r["sha256"]
+            or (reps == 1 and not math.isclose(x, float(p["estimate"]), rel_tol=1e-12))
+            or int(r["denominator"]) != 144
+            or not 0 <= count <= 144
+            or (count > 0) != (worst > 1.05)
+            or not (0 < x <= worst < math.inf and 0 < lo <= hi < math.inf)
+            or r["full_training"] != str(model == "main-0" and step == 80000)
+            or r["complete"] != str(r["full_training"] == "True" and reps == 50)
+        ):
+            raise ValueError("Unexpected Table 9 estimate")
+        name = (
+            "Grand adapté" if model == "large" else "Standard adapté" if step == 4000 else "Lots d’origine"
+        )
+        result.append(
+            f"| {name} | {num(step)} | {reps} | {num(x, 4)} [{num(lo, 4)} à {num(hi, 4)}] | "
+            f"{count} / 144 | {num(worst, 4)} |"
+        )
+    result.extend(
+        [
+            "",
+            "Chaque extension contient les répétitions précédentes. Les intervalles reposent sur 2 000 "
+            "rééchantillonnages des [144 configurations](verification/panels/table9_settings.csv). "
+            "Avec peu de répétitions, les moyennes par configuration et leur maximum sont plus variables. "
+            "Les [six mesures](verification/panels/table9_estimates.csv) comprennent aussi la comparaison "
+            "sur les vraies variables et le score CRPS de la distribution prédictive. Le "
+            "[diagnostic par jeu](verification/panels/tab_prediction_pairs.csv) fait séparément la moyenne "
+            "géométrique des rapports individuels sur les mêmes données.",
+        ]
+    )
+    return result
+
+
 def prediction_panel(rows):
+    from scripts.tab_prediction import REPEATS
+
     lines = []
     for r in rows:
         if r["group"] != "all" or r["measure"] != "bma_tab":
             continue
         cases, reps, step = (int(r[k]) for k in ("cases", "replicates", "step"))
         x, lo, hi = (float(r[k]) for k in ("estimate", "lo", "hi"))
-        if reps not in (1, 5) or cases != 144 * reps or not (0 < lo <= hi < math.inf and 0 < x < math.inf):
+        if reps not in REPEATS or cases != 144 * reps or not (0 < lo <= hi < math.inf and 0 < x < math.inf):
             raise ValueError("Inconsistent paired prediction summary")
         name = (
             "Grand adapté"
@@ -612,7 +680,7 @@ def prediction_panel(rows):
         *lines,
         "",
         "Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. "
-        "Chaque extension à cinq répétitions inclut la première. L’article en utilise 50. "
+        "Chaque extension inclut les cas précédents. L’article utilise 50 répétitions par configuration. "
         "Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.",
     ]
 
@@ -966,7 +1034,16 @@ def build(out):
     guide.extend(calibration_table(out, manifest))
     if "extended_results.csv" in files:
         guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))
-    if "tab_prediction_pairs.csv" in files:
+    if "table9_estimates.csv" in files:
+        if "table9_settings.csv" not in files or "tab_prediction_pairs.csv" not in files:
+            raise ValueError("Missing Table 9 settings or matched pairs")
+        guide.extend(
+            table9_panel(
+                read(proof / "panels/table9_estimates.csv"),
+                read(proof / "panels/tab_prediction_pairs.csv"),
+            )
+        )
+    elif "tab_prediction_pairs.csv" in files:
         guide.extend(prediction_panel(read(proof / "panels/tab_prediction_pairs.csv")))
     if "support_prediction_pairs.csv" in files:
         guide.extend(support_guide(read(proof / "panels/support_prediction_pairs.csv")))

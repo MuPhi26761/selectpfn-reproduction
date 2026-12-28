@@ -1,14 +1,17 @@
-"""Matched synthetic prediction checks for 1 and 5 of the 50 published replicates.
+"""Matched synthetic prediction checks on fixed nested grids of up to 50 repeats.
 
 Keep the MLX TabPFN ensemble (8 components) separate from the one-component
 feature permutation experiment. Never enlarge a panel with unmatched cases.
-The first replicate is nested in the five-replicate extension.
+Every extension contains its original replicate verbatim. Each model can have
+fewer complete repeats than the reference and the other networks.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -23,14 +26,19 @@ from selectpfn.statistics import bootstrap
 STUDY = "prediction"
 CONTROL = "tab_all"
 FILE = "tab_prediction_pairs.csv"
-REPEATS = (1, 5)
+TABLE = "table9_estimates.csv"
+SETTINGS = "table9_settings.csv"
+REPEATS = (1, 5, 10, 15, 20, 30, 40, 50)
+PER_REPEAT = 144
 SPEC = {"replicates": list(REPEATS), "ensemble": 8, "draws": 64, "paper_replicates": 50}
+ORIGINAL = dict(SPEC, replicates=[1, 5])
 CONTROL_HEADER = dict(method=CONTROL, study=STUDY, options={}, ensemble=8, device="mlx", precision="fp32")
 
 
+@lru_cache(maxsize=len(REPEATS), typed=True)
 def keys(reps):
-    if reps not in REPEATS:
-        raise ValueError("Use one or five complete replicates")
+    if type(reps) is not int or reps not in REPEATS:
+        raise ValueError("Use a complete registered prediction grid")
     return tuple(c.key for c in grid(STUDY, reps))
 
 
@@ -48,18 +56,26 @@ def compare_prefix(initial, extension, name):
         raise ValueError(f"Different inference settings or initial records for {name}")
 
 
-def frozen_prefix(anchor, source, dest, method):
-    """Freeze exactly five repeats if complete, retaining the first one verbatim."""
-    one, five = keys(1), keys(5)
-    initial = selected(anchor, STUDY, method, one, strict=True)
-    if len(initial[1]) != len(one):
-        return False
-    header, raw = selected(source, STUDY, method, five)
-    if len(raw) != len(five):
-        return False
+def through(records, limit):
+    """Keep only whole comparison grids shared by a model and its reference."""
+    ids = keys(limit)
+    if tuple(records) != ids[: len(records)]:
+        raise ValueError("Missing or nonconsecutive prediction cases")
+    return max((k for k in REPEATS if PER_REPEAT * k <= len(records)), default=0)
+
+
+def frozen_prefix(anchor, source, dest, method, limit=5):
+    """Keep the largest predeclared prefix and verify the first replicate byte for byte."""
+    initial = selected(anchor, STUDY, method, keys(1), strict=True)
+    if tuple(initial[1]) != keys(1):
+        return 0
+    header, raw = selected(source, STUDY, method, keys(limit))
+    count = through(raw, limit)
+    if count <= 1:
+        return 0
     compare_prefix(initial, (header, raw), method)
-    put(dest, STUDY, method, header, raw)
-    return True
+    put(dest, STUDY, method, header, {k: raw[k] for k in keys(count)})
+    return count
 
 
 def freeze(budget, trajectory, dest, tab, adapted, full):
@@ -71,16 +87,20 @@ def freeze(budget, trajectory, dest, tab, adapted, full):
     dest.mkdir(parents=True)
     dump(dest / "design.json", SPEC)
     proof = {}
-    if len(selected(tab, STUDY, CONTROL, keys(5))[1]) < len(keys(5)):
+    limit = through(selected(tab, STUDY, CONTROL, keys(50))[1], 50)
+    if limit <= 1:
         return proof
+    longest = 0
     for label, method, k, folder in candidates(budget, trajectory):
         if label != "adapted" and k != 80000:
             continue
         live = adapted if label == "adapted" else full
-        if frozen_prefix(folder, live, dest / label, method):
+        reps = frozen_prefix(folder, live, dest / label, method, limit)
+        if reps:
+            longest = max(longest, reps)
             proof[label] = audit(dest / label, verify_rounding=True)
     if proof:
-        if not frozen_prefix(budget, tab, dest / "control", CONTROL):
+        if frozen_prefix(budget, tab, dest / "control", CONTROL, longest) != longest:
             raise ValueError("Incomplete first TabPFN replicate")
         proof["control"] = audit(dest / "control", verify_rounding=True)
     return proof
@@ -128,28 +148,120 @@ def paired_ratios(left, right, method, step, weights):
     return ratios
 
 
+def frozen_grid(root, method, limit):
+    header, rows = selected(root, STUDY, method, keys(limit), strict=True)
+    if not rows:
+        return header, rows
+    count = through(rows, limit)
+    if count <= 1 or len(rows) != PER_REPEAT * count:
+        raise ValueError("Incomplete frozen prediction extension")
+    return header, rows
+
+
+def by_setting(header, rows, tab, method, reps, draws=2000):
+    """Run the primary Table 9 estimator on a verified common prefix.
+
+    The diagnostic in tab_prediction_pairs.csv averages ratios over individual
+    datasets. The paper divides the mean errors within each setting first, then
+    pools the resulting 144 ratios. Those estimates can differ after repeat 1.
+    """
+    from selectpfn.aggregate import Ledger
+
+    cases = list(grid(STUDY, reps))
+    if tuple(rows) != keys(reps) or tuple(tab) != keys(reps):
+        raise ValueError("Both methods must cover every setting and repeat")
+    for case in cases:
+        x, y = json.loads(rows[case.key]), json.loads(tab[case.key])
+        if any(x.get(k) != v or y.get(k) != v for k, v in case.metadata().items()):
+            raise ValueError(f"Different prediction simulation at {case.key}")
+        if any(not 0 < x[m] < math.inf for m in ("mpm_rmse", "crps")):
+            raise ValueError("Invalid median-model error or predictive score")
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d)
+        put(path, STUDY, CONTROL, CONTROL_HEADER, tab)
+        put(path, STUDY, method, header, rows)
+        ledger = Ledger(path, draws=draws)
+        ledger.prediction()
+    details = ledger.details[STUDY][method]
+    estimates = {
+        metric if statistic == "estimate" else statistic: value["measured"]
+        for (t, name, metric, statistic), value in ledger.entries.items()
+        if t == 9 and name == method
+    }
+    values = details["by_setting"]
+    if (
+        len(values) != PER_REPEAT
+        or len({v["setting"] for v in values}) != PER_REPEAT
+        or details["paired"] != len(cases)
+        or estimates["denominator"] != PER_REPEAT
+        or any(v["datasets"] != reps for v in values)
+        or any(a["n"] != len(cases) for a in ledger.entries.values())
+        or sum(v["bma_tab"] > 1.05 for v in values) != estimates["exceed"]
+        or max(v["bma_tab"] for v in values) != estimates["worst"]
+        or not math.isclose(
+            math.prod(v["bma_tab"] ** (1 / PER_REPEAT) for v in values), estimates["bma_tab"], rel_tol=1e-12
+        )
+    ):
+        raise ValueError("Inconsistent Table 9 group counts or relative errors")
+    model = dict(model=method, step=header["step"], sha256=header["sha256"], replicates=reps)
+    metrics = dict(
+        **model,
+        cases=len(cases),
+        full_training=header["full_schedule"],
+        complete=header["full_schedule"] and reps == 50,
+        **estimates,
+    )
+    fields = ("design", "n", "p", "rho", "snr")
+    cells = [
+        dict(
+            **model,
+            **dict(zip(fields, v["setting"], strict=True)),
+            cases=v["datasets"],
+            bma_tab=v["bma_tab"],
+            oracle_tab_s0=v["oracle_tab"],
+        )
+        for v in values
+    ]
+    return metrics, cells
+
+
 def evaluate(budget: Path, trajectory: Path, folder: Path, out: Path, draws=2000):
-    if json.loads((folder / "design.json").read_text()) != SPEC:
+    design = json.loads((folder / "design.json").read_text())
+    if design not in (SPEC, ORIGINAL):
         raise ValueError("Unexpected prediction study")
-    summaries, coverage = [], []
-    for reps in REPEATS:
-        ids = keys(reps)
-        target = budget if reps == 1 else folder / "control"
-        control = selected(target, STUDY, CONTROL, ids, strict=True)
-        if not control[1] and reps == 5:
-            if any(folder.glob("*/prediction/*.jsonl")):
-                raise ValueError("Model extension without control")
+    reference = frozen_grid(folder / "control", CONTROL, design["replicates"][-1])
+    max_reps = len(reference[1]) // PER_REPEAT
+    longer = {}
+    for label, method, _, _ in candidates(budget, trajectory):
+        extended = frozen_grid(folder / label, method, max(1, max_reps))
+        if extended[1]:
+            longer[label, method] = extended
+    if not max_reps and any(folder.glob("*/prediction/*.jsonl")):
+        raise ValueError("Model extension without control")
+    summaries, coverage, tables, settings = [], [], [], []
+    for reps in design["replicates"]:
+        if reps > max(1, max_reps):
             continue
+        ids = keys(reps)
+        if reps == 1:
+            control = selected(budget, STUDY, CONTROL, ids, strict=True)
+        else:
+            control = reference[0], {k: reference[1][k] for k in ids}
         if control[0] != CONTROL_HEADER or tuple(control[1]) != ids:
             raise ValueError("Incomplete TabPFN benchmark")
         if reps > 1:
             compare_prefix(selected(budget, STUDY, CONTROL, keys(1), strict=True), control, CONTROL)
         n_models = 0
         for label, method, step, origin in candidates(budget, trajectory):
-            root = origin if reps == 1 else folder / label
-            header, rows = selected(root, STUDY, method, ids, strict=True)
-            if not rows or (reps == 1 and len(rows) < len(ids)):
-                continue
+            if reps == 1:
+                header, rows = selected(origin, STUDY, method, ids, strict=True)
+                if len(rows) < len(ids):
+                    continue
+            else:
+                header, rows = longer.get((label, method), (None, {}))
+                if len(rows) < len(ids):
+                    continue
+                rows = {k: rows[k] for k in ids}
             if tuple(rows) != ids:
                 raise ValueError("Incomplete prediction extension")
             if reps > 1:
@@ -168,6 +280,10 @@ def evaluate(budget: Path, trajectory: Path, folder: Path, out: Path, draws=2000
             if any(header.get(k) != v for k, v in wanted.items()) or len(header.get("sha256", "")) != 64:
                 raise ValueError(f"Wrong prediction settings for {label}/{method}")
             stats = paired_ratios(rows, control[1], method, step, header["sha256"])
+            if design == SPEC:
+                metrics, cells = by_setting(header, rows, control[1], method, reps, draws)
+                tables.append(metrics)
+                settings.extend(cells)
             designs = np.array([c.design for c in grid(STUDY, reps)])
             for group in ("all", "A", "B", "C", "D"):
                 mask = np.ones(len(ids), bool) if group == "all" else designs == group
@@ -197,9 +313,11 @@ def evaluate(budget: Path, trajectory: Path, folder: Path, out: Path, draws=2000
                 )
             )
             n_models += 1
-        if reps == 5 and not n_models:
+        if reps > 1 and not n_models:
             raise ValueError("No complete model comparison for the TabPFN extension")
     if summaries:
         out.mkdir(exist_ok=True, parents=True)
         write_csv(out / FILE, summaries)
+        write_csv(out / TABLE, tables)
+        write_csv(out / SETTINGS, settings)
     return coverage

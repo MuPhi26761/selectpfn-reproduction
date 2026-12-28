@@ -84,7 +84,7 @@ The columns give restored updates and scheduled updates. A dash means no checked
 
 | Run | Paper schedule | Budget schedule | Earlier pilot | Verified evidence |
 |---|---:|---:|---:|---|
-| main-0 | 64,234 / 80,000 | 4,000 / 4,000 | — | [paper](colab-main-0-paper-64234.json) · [budget](models-budget.json) |
+| main-0 | 67,912 / 80,000 | 4,000 / 4,000 | — | [paper](colab-main-0-paper-67912.json) · [budget](models-budget.json) |
 | main-1 | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 | main-2 | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 | large | — | 4,500 / 6,000 | — | [budget](models-budget.json) |
