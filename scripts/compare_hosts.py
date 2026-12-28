@@ -259,7 +259,7 @@ def audit_excluded(items):
     )
 
 
-def host_report(local, colab, out, snapshot=None, verify_rounding=False):
+def host_report(local, colab, out, snapshot=None, verify_rounding=False, prediction_extension=None):
     left, right = inventory(local), inventory(colab)
     if not right:
         raise ValueError("No compatible control records discovered in the Colab directory")
@@ -269,6 +269,16 @@ def host_report(local, colab, out, snapshot=None, verify_rounding=False):
     ):
         raise ValueError("Create a fresh snapshot outside the raw experiment directories")
     out.mkdir(exist_ok=True, parents=True)
+    if prediction_extension is not None:
+        from scripts.tab_prediction import CONTROL, STUDY, primary_control
+
+        if snapshot is None:
+            raise ValueError("A prediction extension needs a fresh snapshot")
+        dest = snapshot.parent / (snapshot.name + "-prediction-source")
+        repeats = primary_control(local, prediction_extension, dest)
+        if repeats:
+            left[STUDY, CONTROL] = [dest / STUDY / (CONTROL + ".jsonl")]
+            print("Verified local prediction repeats", repeats)
     tables, metrics, issues, files = [], [], [], []
     for study, method in sorted(left.keys() | right.keys()):
         key = (study, method)
@@ -357,5 +367,6 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, default=Path("output/verification/hosts"))
     p.add_argument("--snapshot", type=Path)
     p.add_argument("--verify-rounding", action="store_true")
+    p.add_argument("--prediction-extension", type=Path, help="Local 8-estimator TabPFN prediction study")
     a = p.parse_args()
-    host_report(a.local, a.colab, a.out, a.snapshot, a.verify_rounding)
+    host_report(a.local, a.colab, a.out, a.snapshot, a.verify_rounding, a.prediction_extension)

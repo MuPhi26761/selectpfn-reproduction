@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `1fe6ca3bfa0c9075…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `d7dc640f244b6515…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -14,7 +14,7 @@ Les deux entraînements ci-dessous ont la même architecture et la même graine 
 
 | Entraînement de `main-0` | Étapes vérifiées | Étapes prévues | Cellules visées par lot | Tableaux vus |
 |---|---:|---:|---:|---:|
-| Principal | 71 573 | 80 000 | 350 000 | 9 523 215 |
+| Principal | 75 233 | 80 000 | 350 000 | 9 870 052 |
 | Adapté | 4 000 | 4 000 | 16 000 | 24 332 |
 
 Sur l’ensemble du [plan d’entraînement](budget/training.csv), le modèle standard adapté traite environ 0,39 % des cellules du modèle principal. Le temps de calcul dépend également des dimensions de chaque tableau.
@@ -42,11 +42,11 @@ Avec les références déjà disponibles, 205 indicateurs peuvent être étudié
 | Entraînements | 17 | 17 |
 | Mises à jour des paramètres | 52 000 | 52 000 |
 | Évaluations des modèles | 37 | 44 |
-| Cas mesurés pour ces modèles | 24 942 | 28 936 |
+| Cas mesurés pour ces modèles | 26 191 | 28 936 |
 | Comparaisons avec les autres méthodes | 42 | 42 |
 | Cas mesurés pour les comparaisons | 18 906 | 18 906 |
 
-**30 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 129 810 observations, dont 19 270 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
+**31 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 137 010 observations, dont 19 414 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -83,7 +83,7 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 
 Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
 
-L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **71 573 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **75 233 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
 
 ### Tableau 1 · Modèle intermédiaire à 48 067 étapes
 
@@ -292,8 +292,19 @@ Dans chacune des 144 configurations, on divise l’erreur quadratique moyenne so
 | Lots d’origine | 21 543 | 1 | 1,0035 [0,9921 à 1,0139] | 24 / 144 | 1,2566 |
 | Lots d’origine | 36 662 | 1 | 0,9713 [0,9587 à 0,9821] | 13 / 144 | 1,1071 |
 | Lots d’origine | 48 067 | 1 | 0,9590 [0,9452 à 0,9707] | 7 / 144 | 1,0943 |
+| Standard adapté | 4 000 | 5 | 1,1915 [1,1653 à 1,2191] | 116 / 144 | 1,5977 |
 
 Chaque extension contient les répétitions précédentes. Les intervalles reposent sur 2 000 rééchantillonnages des [144 configurations](verification/panels/table9_settings.csv). Avec peu de répétitions, les moyennes par configuration et leur maximum sont plus variables. Les [six mesures](verification/panels/table9_estimates.csv) comprennent aussi la comparaison sur les vraies variables et le score CRPS de la distribution prédictive. Le [diagnostic par jeu](verification/panels/tab_prediction_pairs.csv) fait séparément la moyenne géométrique des rapports individuels sur les mêmes données.
+
+### Tableau 9 · Coût de la sélection et qualité de la distribution prédictive
+
+Ces deux mesures utilisent les **7 200 jeux** du test, soit 50 répétitions dans chacune des 144 configurations. Elles se calculent avec SelectPFN seul. Le nombre de répétitions communes avec TabPFN figure dans la comparaison précédente.
+
+Le premier rapport compare l’erreur de prédiction avec les variables retenues au seuil de 0,5 (MPM) à celle obtenue en donnant les vraies variables au même réseau. Un rapport de 1,10 correspond à un surcroît d’erreur de 10 %. Le score CRPS compare la distribution prédite par le mélange de 64 sous-ensembles à la réponse observée. Une valeur plus faible est préférable pour les deux mesures.
+
+| Réseau | Étapes | RMSE MPM / vraies variables | Article | CRPS | Article |
+|---|---:|---:|---:|---:|---:|
+| [Standard adapté](extended/comparison.csv) | 4 000 | 1,1094 | 1,087 | 1,4708 | 1,228 |
 
 ### Prédiction sur les six scénarios du tableau 19
 
@@ -347,18 +358,18 @@ La [comparaison avec l’article](compare/index.html#gp) et le [rapport du table
 
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
-- Le protocole adapté fournit **704 des 848 estimations**. 31 respectent l’arrondi ou l’inégalité publiée. Sur les 691 estimations avec toutes les statistiques associées, 25 satisfont aussi ces comparaisons.
+- Le protocole adapté fournit **761 des 848 estimations**. 35 respectent l’arrondi ou l’inégalité publiée. Sur les 748 estimations avec toutes les statistiques associées, 29 satisfont aussi ces comparaisons.
 - À l’échelle d’origine, **15 des 231 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
 - Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
 - Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
 
 ## Budget et reprise
 
-Au relevé du 28/12/2026 à 13 h 56 UTC, Colab comptait 15 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **79,19 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 62,81 unités.
+Au relevé du 28/12/2026 à 14 h 57 UTC, Colab comptait 15 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **81,96 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 60,04 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.
-3. Pour poursuivre le modèle principal à l’étape 71 573 avec ses lots d’origine, la commande `python -m scripts.l4_fit notebook 71573` prépare un carnet inactif à partir de la sauvegarde locale vérifiée. Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée issue de l’étape 48 067. Les poids sont archivés séparément des mesures.
+3. Pour poursuivre le modèle principal à l’étape 75 233 avec ses lots d’origine, la commande `python -m scripts.l4_fit notebook 75233` prépare un carnet inactif à partir de la sauvegarde locale vérifiée. Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée issue de l’étape 48 067. Les poids sont archivés séparément des mesures.
 4. Le [carnet L4 du tableau 6](colab/omega/SelectPFN-omega-L4-30ba695c1062.ipynb) entraîne les variantes dans l’ordre prévu avec le profil `compact`. Le nombre de modèles, la durée maximale et le plafond commun à la session sont réglables avant le lancement. Déconnectez le GPU après avoir récupéré les sauvegardes.
 
 ## Couverture détaillée

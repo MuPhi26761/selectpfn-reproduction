@@ -60,6 +60,44 @@ def test_ratios_compare_like_predictors():
         study.keys(2)
 
 
+def test_whole_prediction_control_is_frozen_once_and_keeps_raw_inputs(tmp_path):
+    local, live = tmp_path / "local", tmp_path / "live"
+    records = {}
+    for case in list(study.grid("prediction", 10))[:721]:
+        _, r = example(case.key)
+        r.update(case.metadata())
+        records[case.key] = (json.dumps(r) + "\n").encode()
+    initial = {k: records[k] for k in study.keys(1)}
+
+    def store(folder, rows):
+        study.put(folder, "prediction", "tab_all", study.CONTROL_HEADER, rows)
+
+    store(local, initial)
+    store(live, records)
+    path = "prediction/tab_all.jsonl"
+    with (live / path).open("ab") as f:
+        f.write(b'{"step":')
+    frozen = tmp_path / "frozen"
+    assert study.primary_control(local, live, frozen) == 5
+    assert (frozen / path).read_bytes() == b"".join(records[k] for k in study.keys(5))
+    assert (local / path).read_bytes() == b"".join(initial.values())
+    assert (live / path).read_bytes() == b"".join(records.values()) + b'{"step":'
+    assert study.primary_control(frozen, live, tmp_path / "unchanged") == 0
+    assert not (tmp_path / "unchanged").exists()
+    for index, field, value, message in (
+        (0, "rmse", 1.12, "initial records"),
+        (170, "method_seed", "wrong", "Invalid TabPFN"),
+        (505, "test_fingerprint", "", "Invalid TabPFN"),
+        (719, "oracle_rmse", -1, "Invalid TabPFN"),
+    ):
+        k = study.keys(5)[index]
+        row = dict(json.loads(records[k]), **{field: value})
+        bad = tmp_path / field
+        store(bad, {**records, k: (json.dumps(row) + "\n").encode()})
+        with pytest.raises(ValueError, match=message):
+            study.primary_control(local, bad, tmp_path / "never-written")
+
+
 @pytest.mark.parametrize(
     "name,value",
     [

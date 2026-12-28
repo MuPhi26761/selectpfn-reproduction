@@ -1,5 +1,5 @@
 profile,model,step,tasks,cells,steps,complete,proof
-paper,main-0,71573,9523215,25049908692,80000,False,colab-main-0-paper-71573.json
+paper,main-0,75233,9870052,26330609089,80000,False,colab-main-0-paper-75233.json
 short,gp,5000,13377,20283344,5000,True,models-short.json
 short,omega-00-0,2000,5058,12414192,2000,True,models-short.json
 short,omega-01-0,2000,5058,12414192,2000,True,models-short.json

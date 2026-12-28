@@ -113,7 +113,20 @@ def freeze(label, export, resume):
     else:
         remote = control_source(source, has_models)
         root.mkdir(parents=True, exist_ok=False)
-        run("scripts.compare_hosts", remote, "--verify-rounding", "--snapshot", control, "--out", host)
+        tab_live = Path("runs/tab-prediction-5/results")
+        tab_extension = (
+            ["--prediction-extension", tab_live] if (tab_live / "prediction/tab_all.jsonl").exists() else []
+        )
+        run(
+            "scripts.compare_hosts",
+            remote,
+            "--verify-rounding",
+            "--snapshot",
+            control,
+            "--out",
+            host,
+            *tab_extension,
+        )
         copy_finished(Path("runs/short/results"), small)
         copy_finished(Path("results/sensitivity"), hold / "sensitivity")
         trial = Path("runs/tree-replay/results")
@@ -207,7 +220,7 @@ def freeze(label, export, resume):
                     budget,
                     hold / "trajectory",
                     hold / "tab-prediction",
-                    Path("runs/tab-prediction-5/results"),
+                    control,
                     Path("runs/extended/results"),
                     Path("runs/trajectory/step-80000/main-grid"),
                 )

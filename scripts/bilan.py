@@ -1003,6 +1003,81 @@ def table9_panel(rows, pairs):
     return result
 
 
+def prediction_without_tabpfn(extended, primary, paired):
+    """Keep the two standalone Table 9 metrics on all 7,200 cases when TabPFN is partial."""
+    completed = []
+    for rows, adapted in ((extended, True), (primary, False)):
+        for model in ("main-0", "large"):
+            metrics = {}
+            for row in rows:
+                if (
+                    row["table"] != "9"
+                    or row["row"] != model
+                    or row["statistic"] != "estimate"
+                    or row["metric"] not in ("mpm_oracle", "crps")
+                    or row["coverage"] in ("missing", "partial")
+                ):
+                    continue
+                metric = row["metric"]
+                if (
+                    metric in metrics
+                    or row["coverage"] != ("reduced" if adapted else "complete")
+                    or row["reduced"] != str(adapted)
+                    or int(row["available"]) != 7200
+                    or int(row["expected"]) != 7200
+                    or not 0 < float(row["measured"]) < math.inf
+                ):
+                    raise ValueError(f"Inconsistent Table 9 standalone metric for {model}")
+                metrics[metric] = row
+            if not metrics:
+                continue
+            if set(metrics) != {"mpm_oracle", "crps"}:
+                raise ValueError(f"Missing Table 9 standalone metric for {model}")
+            steps = (
+                (4000 if model == "main-0" else 6000)
+                if adapted
+                else (80000 if model == "main-0" else 120000)
+            )
+            for pair in paired:
+                if (pair["model"], int(pair["step"]), int(pair["replicates"])) != (model, steps, 50):
+                    continue
+                if int(pair["cases"]) != 7200 or any(
+                    not math.isclose(float(pair[k]), float(r["measured"]), rel_tol=1e-12)
+                    for k, r in metrics.items()
+                ):
+                    raise ValueError(f"Different standalone and paired Table 9 metrics for {model}")
+            name = "Standard" if model == "main-0" else "Grand réseau"
+            folder = "extended" if adapted else "report"
+            if adapted:
+                name += " adapté"
+            mpm, crps = metrics["mpm_oracle"], metrics["crps"]
+            completed.append(
+                f"| [{name}]({folder}/comparison.csv) | {num(steps)} | "
+                f"{num(mpm['measured'], 4)} | {num(mpm['published'], 3)} | "
+                f"{num(crps['measured'], 4)} | {num(crps['published'], 3)} |"
+            )
+    if not completed:
+        return []
+    return [
+        "",
+        "### Tableau 9 · Coût de la sélection et qualité de la distribution prédictive",
+        "",
+        "Ces deux mesures utilisent les **7 200 jeux** du test, soit 50 répétitions dans chacune des "
+        "144 configurations. Elles se calculent avec SelectPFN seul. Le nombre de répétitions communes "
+        "avec TabPFN figure dans la comparaison précédente.",
+        "",
+        "Le premier rapport compare l’erreur de prédiction avec les variables retenues au seuil de 0,5 "
+        "(MPM) à celle obtenue en donnant les vraies variables au même réseau. Un rapport de 1,10 "
+        "correspond à un surcroît d’erreur de 10 %. Le score CRPS compare la distribution prédite par "
+        "le mélange de 64 sous-ensembles à la réponse observée. Une valeur plus faible est préférable "
+        "pour les deux mesures.",
+        "",
+        "| Réseau | Étapes | RMSE MPM / vraies variables | Article | CRPS | Article |",
+        "|---|---:|---:|---:|---:|---:|",
+        *completed,
+    ]
+
+
 def prediction_panel(rows):
     from scripts.tab_prediction import REPEATS
 
@@ -1464,10 +1539,16 @@ def build(out):
     if "table9_estimates.csv" in files:
         if "table9_settings.csv" not in files or "tab_prediction_pairs.csv" not in files:
             raise ValueError("Missing Table 9 settings or matched pairs")
+        prediction_rows = read(proof / "panels/table9_estimates.csv")
         guide.extend(
             table9_panel(
-                read(proof / "panels/table9_estimates.csv"),
+                prediction_rows,
                 read(proof / "panels/tab_prediction_pairs.csv"),
+            )
+        )
+        guide.extend(
+            prediction_without_tabpfn(
+                all_comparisons if "extended_results.csv" in files else [], primary_rows, prediction_rows
             )
         )
     elif "tab_prediction_pairs.csv" in files:

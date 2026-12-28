@@ -30,7 +30,7 @@ low,tab_shap,48,960,False,['mlx'],primary,,,fp32,,8,{},,,,
 prediction,main-0,144,7200,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,64,,,False,True,24332,110467899
 prediction,tab_all,144,7200,False,['mlx'],primary,,,fp32,,8,{},,,,
 support,ablation,1620,9720,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
-support,large,44,9720,True,['mlx'],primary,826a2db8bcf14e9f21efa7ccfa3c4b8d4c2b0e350e2d7db6cd625bab21a9be77,6000,bf16,,,,False,,36415,159875631
+support,large,1293,9720,True,['mlx'],primary,826a2db8bcf14e9f21efa7ccfa3c4b8d4c2b0e350e2d7db6cd625bab21a9be77,6000,bf16,,,,False,,36415,159875631
 support,main-0,1620,9720,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 support,main-1,1620,9720,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 support,main-2,1620,9720,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216

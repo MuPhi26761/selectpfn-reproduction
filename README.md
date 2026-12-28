@@ -242,6 +242,14 @@ python -m selectpfn.evaluate --study knockoff --method rf --root results
 
 For a frozen checkpoint, use `python -m selectpfn.evaluate --checkpoint PATH --study recommended --root NEW_FOLDER`. The evaluator binds measurements to the state digest. To pause a local run create a file called `PAUSE` in the training directory or results root. For a single baseline use a file such as `results/known/lassonet.PAUSE`. Move the file away before resuming. Apple laptops also stop cleanly when running on battery at or below 19%.
 
+### Compare predictions on common settings in Table 9
+
+The [Table 9 estimates](output/verification/panels/table9_estimates.csv) group paired prediction errors by design, row count, column count, correlation and signal-to-noise ratio. Within each of the 144 settings, divide the mean SelectPFN RMSE by the mean TabPFN RMSE. The reported aggregate is the geometric mean of these [144 ratios](output/verification/panels/table9_settings.csv). Resample the settings for the interval. The [per-dataset diagnostic](output/verification/panels/tab_prediction_pairs.csv) takes ratios before grouping and can give a different answer when settings have multiple replicates.
+
+The eight-estimator TabPFN control starts with a single complete grid in `results/prediction`. For the local MLX extension, keep this initial grid intact and extend a copy under `runs/tab-prediction-5/results/prediction`. The directory name stays fixed as the number of replicates increases. The [refresh command](scripts/refresh.py) selects the largest completed grid of 1, 5, 10, 15, 20, 30, 40 or 50 replicates. It checks the original records byte for byte, fixes the reference before building the reports, and limits each comparison to the replicates available for both models. It verifies the simulation seeds, the training and test fingerprints, and the model identities. The [prediction checks](scripts/tab_prediction.py) leave the live files intact.
+
+Two measures can use all 7,200 SelectPFN cases even when TabPFN covers fewer cases. One compares the model selected at the 0.5 inclusion threshold with the same network given the true active set. The other scores the predictive distribution averaged over 64 subset draws using the continuous ranked probability score. The [summary](output/BILAN.md) reports the sample sizes separately.
+
 ### Check the held-out samples in Table 19
 
 The early least-squares results include training fingerprints. To recover the held-out fingerprints, we reran each least-squares fit with the active predictors and an intercept on the same simulation grid. This command uses a separate directory and one CPU worker.

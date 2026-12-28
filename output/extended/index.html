@@ -28,11 +28,11 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <p>Each row compares a new measurement with the value printed in the paper. Records may share a dataset across methods, seeds and tables. The paper’s original plots and their digitized values are excluded from the new measurements.</p></div></header><main>
 <nav class="jump"><a href="#tables">Search all tables</a><a href="#runs">Run coverage</a><a href="#toy">Prior sensitivity</a><a href="#plots">Figures</a></nav>
 <div class="cards">
-<div class="card"><small>Raw records</small><b>404,141</b></div>
+<div class="card"><small>Raw records</small><b>411,917</b></div>
 <div class="card"><small>Published entries</small><b>1,465</b></div>
 <div class="card"><small>Full metric entries</small><b>467</b></div>
 <div class="card"><small>Metric matches</small><b>51</b></div>
-<div class="card"><small>Unmeasured entries</small><b>541</b></div>
+<div class="card"><small>Unmeasured entries</small><b>532</b></div>
 </div>
 <p><b>Reading the comparison</b> &nbsp; Full metric entries exclude dataset counts and denominators. A match means agreement at the printed precision on a complete grid. The original seed hash and design D weights are unavailable. A match cannot establish identical raw results.</p>
 <p class="muted">Partial rows use fewer observations than specified. Reduced rows use a smaller training budget or evaluation setting. Both remain outside the match count. A dash means no estimate is available. Interval endpoints, standard errors and repeated cells are tracked separately.</p>
@@ -88,7 +88,8 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>numerics</td><td class="l">moments</td><td>64</td><td>64</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>numerics</td><td class="l">openml</td><td>4</td><td>4</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>numerics</td><td class="l">toy</td><td>2,100</td><td>2,100</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
-<tr><td>prediction</td><td class="l">tab_all</td><td>144</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
+<tr><td>prediction</td><td class="l">main-0</td><td>7,200</td><td>7,200</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr><td>prediction</td><td class="l">tab_all</td><td>720</td><td>7,200</td><td>—</td><td>—</td><td><span class="tag partial">partial</span></td></tr>
 <tr><td>response</td><td class="l">bart</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>response</td><td class="l">dart</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>response</td><td class="l">group</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
@@ -776,17 +777,17 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">within</td><td>estimate</td><td>10</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="count" data-status="missing"><td>large</td><td class="l">within</td><td>denominator</td><td>10</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 </table></div></details>
-<details class="targets" id="t9"><summary>9 &nbsp; Prediction <small><span class="found"></span>0 of 18 available · 0 metric matches</small></summary>
+<details class="targets" id="t9"><summary>9 &nbsp; Prediction <small><span class="found"></span>9 of 18 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">bma_tab</td><td>estimate</td><td>0.946</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">bma_tab</td><td>lo</td><td>0.936</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">bma_tab</td><td>hi</td><td>0.955</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">exceed</td><td>estimate</td><td>0</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="count" data-status="missing"><td>main-0</td><td class="l">exceed</td><td>denominator</td><td>144</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">worst</td><td>estimate</td><td>1.039</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">mpm_oracle</td><td>estimate</td><td>1.087</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">oracle_tab_s0</td><td>estimate</td><td>0.974</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-0</td><td class="l">crps</td><td>estimate</td><td>1.228</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">bma_tab</td><td>estimate</td><td>0.946</td><td title="1.1915">1.192</td><td>0.24551</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">bma_tab</td><td>lo</td><td>0.936</td><td title="1.1653">1.165</td><td>0.22928</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">bma_tab</td><td>hi</td><td>0.955</td><td title="1.2191">1.219</td><td>0.26405</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">exceed</td><td>estimate</td><td>0</td><td title="116">116</td><td>116</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="count" data-status="partial"><td>main-0</td><td class="l">exceed</td><td>denominator</td><td>144</td><td title="144">144</td><td>0</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">worst</td><td>estimate</td><td>1.039</td><td title="1.5977">1.598</td><td>0.55874</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">mpm_oracle</td><td>estimate</td><td>1.087</td><td title="1.1094">1.109</td><td>0.022433</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr data-kind="performance" data-status="partial"><td>main-0</td><td class="l">oracle_tab_s0</td><td>estimate</td><td>0.974</td><td title="1.1812">1.181</td><td>0.20719</td><td>720 / 7,200</td><td><span class="tag partial">partial</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">crps</td><td>estimate</td><td>1.228</td><td title="1.4708">1.471</td><td>0.24284</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">bma_tab</td><td>estimate</td><td>0.950</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">bma_tab</td><td>lo</td><td>0.936</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
 <tr data-kind="performance" data-status="missing"><td>large</td><td class="l">bma_tab</td><td>hi</td><td>0.963</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>

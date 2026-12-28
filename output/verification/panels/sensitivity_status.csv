@@ -24,6 +24,7 @@ tab_prediction_step-7698_main-0_1,144,144,True
 tab_prediction_step-21543_main-0_1,144,144,True
 tab_prediction_step-36662_main-0_1,144,144,True
 tab_prediction_step-48067_main-0_1,144,144,True
+tab_prediction_adapted_main-0_5,720,720,True
 ols_replay,9720,9720,True
 support_prediction_main-0_4000,3240,9720,False
 support_prediction_main-0_7698,324,9720,False
@@ -59,6 +60,7 @@ replicates_sweep_main-2,3000,3000,True
 replicates_sweep_ablation,3000,3000,True
 replicates_support_main-0,9720,9720,True
 replicates_support_main-1,9720,9720,True
+replicates_prediction_main-0,7200,7200,True
 full_main_7698,7200,7200,True
 full_main_21543,7200,7200,True
 full_main_36662,7200,7200,True

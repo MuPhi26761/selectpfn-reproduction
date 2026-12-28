@@ -24,8 +24,8 @@ Different hardware,RuntimeSpeedTwos,416,14.09870585130425,14,-401.90129414869574
 "Mean seconds per p=500 dataset, different hardware",RuntimeSPTwol,0.042,,,,missing
 Different hardware,RuntimeSpeedTwol,363,,,,missing
 "Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,8.684151249999998,8.7,-6.715848750000003,hardware
-"Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,,,,missing
-Table 9,EfourGMTwos,0.946,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,2.085730339081258,2.09,1.875730339081258,hardware
+Table 9,EfourGMTwos,0.946,1.191513509888766,1.192,0.24551350988876597,partial
 Table 9,EfourGMTwol,0.950,,,,missing
 Table 5,ExactCeightOne,0.01,,,,missing
 Table 5,ExactCeightTwos,0.24,0.0,0.00,-0.24,reduced
@@ -110,8 +110,8 @@ Appendix B.3,gp-25k misclassification_bound_holds,1,1,1,0.0,reduced
 Appendix B.3,gp-100k misclassification_bound_holds,1,1,1,0.0,reduced
 Section 5.4,Individual variable agreement,95.8,77.84704441723255,77.8,-17.952955582767444,reduced
 Section 5.4,Near-ties (%),5,4.436157185795391,4,-0.5638428142046088,different
-Section 5.4,mpm_oracle excess RMSE (%),8.7,,,,missing
-Section 5.4,bma_oracle excess RMSE (%),7.3,,,,missing
+Section 5.4,mpm_oracle excess RMSE (%),8.7,10.943316755449928,10.9,2.2433167554499285,reduced
+Section 5.4,bma_oracle excess RMSE (%),7.3,9.701234888525612,9.7,2.401234888525612,reduced
 Section 5.4,main-0-vs-linear lower CI in prose,0.046,-0.056477605239618374,-0.056,-0.10247760523961838,reduced
 Section 5.4,large-vs-linear lower CI in prose,0.054,,,,missing
 Appendix B.5,Design C sine gap,0.275,0.2769103453697449,0.277,0.0019103453697448813,different

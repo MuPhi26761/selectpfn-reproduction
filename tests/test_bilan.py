@@ -149,6 +149,39 @@ def test_paired_prediction_report():
         prediction_panel([dict(row, lo=-1)])
 
 
+def test_standalone_prediction_measures_keep_all_repeats_even_with_a_shorter_control():
+    from scripts.bilan import prediction_without_tabpfn
+
+    common = dict(
+        table="9",
+        row="main-0",
+        statistic="estimate",
+        available="7200",
+        expected="7200",
+        coverage="reduced",
+        reduced="True",
+    )
+    extended = [
+        dict(common, metric="mpm_oracle", measured="1.133", published="1.087"),
+        dict(common, metric="crps", measured="1.45", published="1.228"),
+    ]
+    primary = [dict(x, coverage="complete", reduced="False", measured="1.21") for x in extended]
+    paired = dict(model="main-0", step="4000", cases="720", replicates="5", mpm_oracle="1.3", crps="1.4")
+    text = "\n".join(prediction_without_tabpfn(extended, primary, [paired]))
+    assert "7 200 jeux" in text and "1,1330" in text and "1,4500" in text
+    assert "4 000" in text and "80 000" in text and text.count("1,2100") == 2
+    assert not prediction_without_tabpfn([], [dict(r, coverage="partial") for r in primary], [paired])
+    complete = dict(paired, cases="7200", replicates="50", mpm_oracle="1.133", crps="1.45")
+    assert prediction_without_tabpfn(extended, [], [complete])
+    with pytest.raises(ValueError, match="Different standalone"):
+        prediction_without_tabpfn(extended, [], [dict(complete, crps="1.47")])
+    with pytest.raises(ValueError, match="Missing Table 9"):
+        prediction_without_tabpfn(extended[:1], [], [])
+    for bad in ([*extended, extended[0]], primary, [dict(r, available="7199") for r in extended]):
+        with pytest.raises(ValueError, match="Inconsistent Table 9"):
+            prediction_without_tabpfn(bad, [], [])
+
+
 def test_training_guide_distinguishes_the_same_model_in_two_plans():
     from scripts.bilan import training_guide
 

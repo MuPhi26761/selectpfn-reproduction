@@ -2,7 +2,7 @@
   "model": {
     "jobs": 44,
     "complete": 37,
-    "observed": 24942,
+    "observed": 26191,
     "planned": 28936,
     "original": 226760
   },
@@ -270,6 +270,6 @@
     "total": 4998
   },
   "seed_metrics": 5,
-  "estimates": 428,
-  "contrasts": 1404
+  "estimates": 431,
+  "contrasts": 1407
 }

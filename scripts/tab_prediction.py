@@ -64,6 +64,34 @@ def through(records, limit):
     return max((k for k in REPEATS if PER_REPEAT * k <= len(records)), default=0)
 
 
+def primary_control(local, live, dest):
+    """Freeze a whole reference grid without editing the original or the running experiment."""
+    header, anchor = selected(local, STUDY, CONTROL, keys(50), strict=True)
+    if header != CONTROL_HEADER or not anchor or len(anchor) != PER_REPEAT * through(anchor, 50):
+        raise ValueError("Invalid initial TabPFN prediction panel")
+    spec, raw = selected(live, STUDY, CONTROL, keys(50))
+    count = through(raw, 50)
+    if PER_REPEAT * count <= len(anchor):
+        return 0
+    compare_prefix((header, anchor), (spec, raw), CONTROL)
+    keep = {}
+    for case in grid(STUDY, count):
+        record = raw[case.key]
+        r = json.loads(record)
+        if (
+            any(r.get(k) != v for k, v in case.metadata().items())
+            or (r["method"], r["ensemble"], r["backend"], r["precision"]) != (CONTROL, 8, "mlx", "fp32")
+            or r["method_seed"] != str(seed(case.key, CONTROL) % (2**31 - 1))
+            or not r["fingerprint"]
+            or not r["test_fingerprint"]
+            or any(not 0 < r[k] < math.inf for k in ("rmse", "oracle_rmse", "ratio_noise"))
+        ):
+            raise ValueError(f"Invalid TabPFN reference at {case.key}")
+        keep[case.key] = record
+    put(dest, STUDY, CONTROL, spec, keep)
+    return count
+
+
 def frozen_prefix(anchor, source, dest, method, limit=5):
     """Keep the largest predeclared prefix and verify the first replicate byte for byte."""
     initial = selected(anchor, STUDY, method, keys(1), strict=True)
