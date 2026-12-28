@@ -2,22 +2,22 @@
 
 **Une seule trajectoire, celle de `main-0` avec la graine 0, suit le calendrier principal de 80 000 mises à jour et la cible de 350 000 cellules par lot.** Elle a repris sur L4 à l’étape 53 331. Les entraînements adaptés et les évaluations sur le Mac ne consomment aucune unité Colab.
 
-Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différentes variantes. Le [périmètre du modèle standard](output/verification/standard_scope.csv) recense 230 indicateurs sur 16 tableaux. Les références disponibles permettent d’en étudier 205 dès que tous les tests correspondants sont terminés. Dans l’archive actuelle, **67 indicateurs** ont des résultats complets à l’échelle de référence, dont **15 concordent à la précision publiée**, incertitude comprise.
+Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différentes variantes. Le [périmètre du modèle standard](output/verification/standard_scope.csv) recense 230 indicateurs sur 16 tableaux. Les références disponibles permettent d’en étudier 205 dès que tous les tests correspondants sont terminés. Dans l’archive actuelle, **98 indicateurs** ont des résultats complets à l’échelle de référence, dont **16 concordent à la précision publiée**, incertitude comprise.
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `c5613c23eea3` a reconstruit 6 rapports et 36 figures à partir de 697 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `f5eb6cbb934d` a reconstruit 6 rapports et 36 figures à partir de 712 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
 | Modèle principal, lots de 350 000 cellules | 80 000 / 80 000 | Entraînement terminé, poids et optimiseur vérifiés |
-| Tests du standard à 80 000 étapes intégrés à cette archive | 5 / 9 | 17 438 cas inclus sur 50 990, premiers groupes compris |
-| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 2 commencées, 800 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
+| Tests du standard à 80 000 étapes intégrés à cette archive | 6 / 9 | 26 438 cas inclus sur 50 990, premiers groupes compris |
+| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 2 commencées, 4 000 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
 | Méthodes de comparaison du panel adapté | 42 / 42 | 18 906 cas mesurés sur 18 906 |
-| Évaluations adaptées à l’effectif de test de l’article | 36 / 44 | 161 080 cas en comptant chaque modèle séparément |
+| Évaluations adaptées à l’effectif de test de l’article | 38 / 44 | 170 680 cas en comptant chaque modèle séparément |
 | Processus gaussien, lots de 16 000 cellules | 25 000 / 100 000 | Évaluations à 25 000 et à 100 000 |
 
 Un modèle adapté terminé a atteint le nombre d’étapes prévu pour son calendrier réduit. Son évaluation sur des données de test et la comparaison avec l’article sont comptées séparément. Les tests étendus incluent leurs premiers cas. Les lignes du tableau ne s’additionnent pas. Le [bilan](output/BILAN.md) détaille les calendriers et les résultats.
@@ -28,15 +28,16 @@ Au relevé du 28/12/2026 à 16 h 18 UTC, le [budget cumulé](output/verification
 
 ## Résultats déjà disponibles
 
+- Aux [tableaux 8 et 17](output/verification/panels/final_calibration_strata.csv), les 10 groupes observables sur 10 sont dans la tolérance de 0,05, comme dans l’article. ECE de 0,000673 contre 0,0005, AUPRC de 0,6869 contre 0,691. On a tiré 1 083 752 probabilités sur 10 000 simulations, contre 1 060 307 dans la [figure 4](output/verification/panels/final_reliability.csv).
 - [Tableau 13](output/verification/openml-80000/README.md) · Rapport de RMSE par rapport à TabPFN avec la réponse réelle à 80 000 étapes, **1,2270** sur 350 jeux. La valeur publiée est de 1,325.
 - [Tableau 12](output/verification/openml-80000/README.md) · AUPRC sur les variables OpenML avec réponse simulée à 80 000 étapes, **0,5658** sur 1 400 jeux. La valeur publiée est de 0,517.
 - [Tableau 6](output/verification/sweep-80000/README.md) · AUPRC sur les interactions pures à 80 000 étapes, **0,9202** sur 3 000 jeux. La valeur publiée est de 0,905.
 - [Tableau 3](output/verification/low-80000/README.md) · AUPRC à 20 variables à 80 000 étapes, **0,9329** sur 2 400 jeux. La valeur publiée est de 0,916.
 - À **80 000 étapes**, l’AUPRC du [modèle standard](output/report/index.html) sur les 7 200 jeux de test vaut **0,7975**. La valeur de l’article, à la précision publiée, est 0,754.
 - Au [tableau 7](output/gp-compact/index.html), le réseau à 25 000 étapes avec lots réduits a une erreur absolue moyenne de 0,1502 et retrouve exactement la sélection de référence dans 58,85 % des 2 000 cas.
-- Au [tableau 9](output/verification/panels/table9_estimates.csv), le modèle terminé à 80 000 étapes donne un rapport de RMSE de **0,9468** par rapport à TabPFN avec huit composantes. La comparaison porte sur 1 répétition dans chacune des 144 configurations. L’article indique 0,946 sur 50 répétitions.
-- Au [tableau 9 sur les 720 premiers cas](output/verification/prediction-720/README.md), le standard à 80 000 étapes donne un rapport de RMSE de **0,9515**. Cette extension à cinq répétitions inclut les 144 premiers jeux. Elle reste hors du total de l’archive jusqu’à la prochaine intégration.
+- Au [tableau 9](output/verification/panels/table9_estimates.csv), le modèle terminé à 80 000 étapes donne un rapport de RMSE de **0,9515** par rapport à TabPFN avec huit composantes. La comparaison porte sur 5 répétitions dans chacune des 144 configurations. L’article indique 0,946 sur 50 répétitions.
 - Au [tableau 20](output/verification/low-80000/table20.csv), l’écart d’AUPRC avec LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001.
+- Sur les 72 simulations du scénario D des deux premières répétitions, l’AUPRC du standard atteint 0,8071 avec notre générateur initial et 0,7017 en moyenne sur [64 autres tirages](output/verification/panels/design_D_paired.csv). Les poids du générateur de l’auteur ne sont pas connus. Le tableau 1 conserve les 7 200 simulations initiales.
 - Les [comparaisons avec l’article](output/compare/index.html) distinguent les résultats à l’échelle d’origine et ceux du protocole adapté. Les trois modèles standard adaptés ont une AUPRC moyenne de 0,6192 sur les 7 200 cas du test de sélection de variables.
 - Les quatre jalons à 7 698, 21 543, 36 662 et 48 067 étapes ont chacun leurs neuf évaluations sur 4 998 cas. Sur 720 cas communs, l’AUPRC passe successivement par 0,7120, 0,7333, 0,7754 et 0,7809. Sur les mêmes 7 200 cas, elle atteint respectivement 0,7149, 0,7394, 0,7805 et 0,7845.
 - Le [diagnostic complémentaire](output/verification/interim-51039/paired.csv) sur 7 200 cas donne une AUPRC de 0,787086 à 51 039, contre 0,784454 à 48 067. Ce diagnostic laisse inchangés les cinq jalons de la courbe. Les tests du modèle arrivé à 80 000 étapes ont leur propre décompte.

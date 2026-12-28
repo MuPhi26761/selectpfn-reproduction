@@ -1,13 +1,15 @@
-"""Recompute Table 8 and the observable strata in Table 17 for a frozen selection model.
+"""Recompute Table 8 and Table 17 for a frozen selection model.
 
 Sort and integrate the precision-recall steps directly. Check bin definitions and
-the effect of ordering tied probabilities. These estimates never replace a
-measurement from a completed training run.
+the effect of ordering tied probabilities. Keep intermediate and final checks
+in separate files, with the checkpoint identity verified before aggregation.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -27,6 +29,55 @@ def labels(r):
         "n=" + ("<100" if r["n"] < 100 else ">=300" if r["n"] >= 300 else "100-299"),
         "p=" + ("5-20" if r["p"] <= 20 else "101-500" if r["p"] > 100 else "21-100"),
     )
+
+
+def latent_labels(r):
+    """Only available from the simulator. The null tasks have three equivalent labels."""
+    count = len(r["active"])
+    strength = "null" if not count else ">=5" if r["snr"] >= 5 else "1-5" if r["snr"] >= 1 else "<1"
+    size = ">=10" if count > 10 else "=4-10" if count >= 4 else "=1-3" if count else "=0"
+    return "SNR=" + strength, "family=" + r["family"], "|S|" + size
+
+
+def figure_rows(fixed, reference):
+    """Compare equal-width bins by their edges, removing the offset used only in the paper plot."""
+    paper = [r for r in reference if r["model"] == "main-0"]
+    if [int(r["bin"]) for r in paper] != list(range(10)) or [r["bin"] for r in fixed] != list(range(10)):
+        raise ValueError("Missing or repeated Figure 4 bin")
+    results = []
+    for row, target in zip(fixed, paper, strict=True):
+        i = row["bin"]
+        total, active = int(target["n"]), int(target["active"])
+        p, gap = float(target["mean_pip"]), float(target["gap"])
+        if (
+            not 0 <= active <= total
+            or total == 0
+            or not i / 10 <= p <= (i + 1) / 10
+            or not math.isclose(active / total - p, gap, abs_tol=1e-12)
+            or not math.isclose(active / total, float(target["observed"]), abs_tol=1e-12)
+        ):
+            raise ValueError("Inconsistent Figure 4 counts")
+        n = row["n"]
+        observed = row["observed"]
+        count = round(observed * n)
+        if not math.isclose(count / n, observed, abs_tol=1e-12):
+            raise ValueError("Non-integral count for the final model")
+        half = 1.96 * math.sqrt(observed * (1 - observed) / n)
+        results.append(
+            dict(
+                **row,
+                active=count,
+                low=row["y"] - half,
+                high=row["y"] + half,
+                paper_n=total,
+                paper_active=active,
+                paper_mean_pip=p,
+                paper_observed=active / total,
+                paper_gap=gap,
+                difference=row["y"] - gap,
+            )
+        )
+    return results
 
 
 def probabilities(rows):
@@ -163,7 +214,23 @@ def tie_envelope(q, z, bins=10, threshold=0.05):
     return rows
 
 
-def audit(root, controls, out, report=None, optional=False):
+def identity(info, final, replay=None):
+    if final:
+        from scripts.learning_curve import check_header, verified_model
+
+        model = verified_model(80000) if replay is None else replay
+        if model.get("step") != 80000:
+            raise ValueError("Invalid training step in the final checkpoint identity")
+        check_header(info, 80000, "calibration", model)
+        return 80000, model["weights"]
+    if replay is not None:
+        raise ValueError("Replay identity only applies to the final checkpoint")
+    if info["sha256"] != MODEL_HASH or info["step"] != 36662 or info["full_schedule"]:
+        raise ValueError("Expected the 36,662-step intermediate model")
+    return 36662, MODEL_HASH
+
+
+def audit(root, controls, out, report=None, optional=False, final=False, tables=None, replay=None):
     path = root / "calibration/main-0.jsonl"
     if optional and not path.exists():
         return
@@ -171,8 +238,7 @@ def audit(root, controls, out, report=None, optional=False):
     if len(rows) < 10000 and optional:
         return
     info = json.loads(path.with_suffix(".meta.json").read_text())
-    if info["sha256"] != MODEL_HASH or info["step"] != 36662 or info["full_schedule"]:
-        raise ValueError("Expected the 36,662-step intermediate model")
+    step, digest = identity(info, final, replay)
     checks = list(parts(controls / "numerics/meta.jsonl"))
     wanted = {str(i) for i in range(10000)}
     if any(len(series) != 10000 or {t["key"] for t in series} != wanted for series in [checks, rows]):
@@ -180,18 +246,29 @@ def audit(root, controls, out, report=None, optional=False):
     refs = {r["key"]: r for r in checks}
     ordered = sorted(rows, key=lambda r: r["key"])
     groups = defaultdict(list)
+    hidden = defaultdict(list)
     for r in ordered:
         a = refs[r["key"]]
         if (
-            r["step"] != 36662
-            or r["model"] != MODEL_HASH[:16]
+            r["step"] != step
+            or r["model"] != digest[:16]
             or any(r[k] != a[k] for k in ("n", "p", "family", "dep", "snr", "active"))
         ):
             raise ValueError("Different held-out task or checkpoint")
         for label in labels(r):
             groups[label].append(r)
+        if final:
+            for label in latent_labels(r):
+                hidden[label].append(r)
     if len(groups) != 10:
         raise ValueError("Missing observable strata")
+    if final and (
+        len(hidden) != 16
+        or not hidden.get("SNR=null")
+        or hidden["SNR=null"] != hidden.get("family=null")
+        or hidden["SNR=null"] != hidden.get("|S|=0")
+    ):
+        raise ValueError("Missing simulator strata or inconsistent null cases")
     q, z = probabilities(ordered)
     overall = metrics(q, z, 10)
     convention = []
@@ -230,6 +307,12 @@ def audit(root, controls, out, report=None, optional=False):
     if len(possible) == 1:
         # No assumption of independence between bins or observable groups.
         overall["only_sensitive_bin"] = possible[0]
+    latent = []
+    for label, subset in sorted(hidden.items()):
+        preds, truth = probabilities(subset)
+        row = metrics(preds, truth, 10)
+        attach_ties(label, preds, truth, row)
+        latent.append(dict(group=label, tasks=len(subset), **row))
     fixed = []
     for j in range(10):
         ids = (q >= j / 10) & (q < (j + 1) / 10 if j != 9 else q <= 1)
@@ -244,27 +327,75 @@ def audit(root, controls, out, report=None, optional=False):
     if report:
         check = json.loads((report / "details.json").read_text())["calibration"]["main-0"]
         compare(overall, check["summary"], ("auprc", "ece", "deviation", "pairs", "within", "observable"))
-        for item in strata:
+        if final and set(check["groups"]) != set(groups) | set(hidden):
+            raise ValueError("Missing or unexpected calibration strata in Table 17")
+        for item in strata + latent:
             compare(item, check["groups"][item["group"]], ("ece", "deviation", "pairs"))
         for a, b in zip(fixed, check["reliability"], strict=True):
             compare(a, b, ("x", "y", "n", "bin"))
     proof = dict(
-        scope="Separate analysis of an intermediate checkpoint",
-        model=MODEL_HASH,
-        step=36662,
+        scope="Final standard checkpoint at 80,000 steps"
+        if final
+        else "Separate analysis of an intermediate checkpoint",
+        model=digest,
+        step=step,
         tasks=len(rows),
         summary=overall,
         checked_report=bool(report),
         integration="One precision value per distinct score. All tied variables enter together.",
         report_order="Stable ordering by string task key and column index before sorting by probability.",
     )
+    if final:
+        with (Path(__file__).resolve().parents[1] / "reference/figure4_recovery.csv").open(
+            newline=""
+        ) as src:
+            fixed = figure_rows(fixed, csv.DictReader(src))
+        if sum(r["active"] for r in fixed) != overall["positives"]:
+            raise ValueError("Mismatch between equal-width and equal-count bins")
+        proof["figure4"] = dict(
+            paper_pairs=sum(r["paper_n"] for r in fixed),
+            paper_positives=sum(r["paper_active"] for r in fixed),
+            equal_width_ece=sum(abs(r["y"]) * r["n"] for r in fixed) / len(q),
+            paper_equal_width_ece=sum(abs(r["paper_gap"]) * r["paper_n"] for r in fixed)
+            / sum(r["paper_n"] for r in fixed),
+        )
     out.mkdir(parents=True, exist_ok=True)
-    write_csv(out / "intermediate_calibration_strata.csv", strata)
-    write_csv(out / "intermediate_calibration_bins.csv", convention)
-    write_csv(out / "intermediate_calibration_ties.csv", envelope)
-    write_csv(out / "intermediate_reliability.csv", fixed)
-    (out / "intermediate_calibration.json").write_text(json.dumps(proof, indent=2) + "\n")
-    print(proof)
+    tables = out if tables is None else tables
+    tables.mkdir(parents=True, exist_ok=True)
+    tag = "final" if final else "intermediate"
+    hashes = {}
+    for kind, data in (
+        ("calibration_strata", strata),
+        ("calibration_bins", convention),
+        ("calibration_ties", envelope),
+        ("reliability", fixed),
+    ):
+        dest = tables / f"{tag}_{kind}.csv"
+        write_csv(dest, data)
+        hashes[dest.name] = hashlib.sha256(dest.read_bytes()).hexdigest()
+    if final:
+        dest = tables / "final_calibration_latent.csv"
+        write_csv(dest, latent)
+        hashes[dest.name] = hashlib.sha256(dest.read_bytes()).hexdigest()
+        proof["tables_sha256"] = hashes
+        if report:
+            proof["details_sha256"] = hashlib.sha256((report / "details.json").read_bytes()).hexdigest()
+    if replay is None:
+        (out / f"{tag}_calibration.json").write_text(json.dumps(proof, indent=2) + "\n")
+        print(proof)
+    return proof
+
+
+def evaluate(primary, controls, trajectory, out):
+    """Rebuild the final five CSVs in a record-only CPU replay without private weights."""
+    identity_file = trajectory / "step-80000/identity.json"
+    if not identity_file.exists():
+        return []
+    model = json.loads(identity_file.read_text())
+    proof = audit(primary, controls, out, final=True, optional=True, replay=model)
+    if not proof:
+        return []
+    return [dict(panel="standard_calibration", cases=proof["tasks"], planned=10000, complete=True)]
 
 
 if __name__ == "__main__":
@@ -272,6 +403,8 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path("runs/interim/step-36662/results"))
     p.add_argument("--controls", type=Path, default=Path("results"))
     p.add_argument("--out", type=Path, default=Path("output/verification"))
+    p.add_argument("--tables", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--optional", action="store_true")
+    p.add_argument("--final", action="store_true", help="Verify the full 80,000-step standard checkpoint")
     audit(**vars(p.parse_args()))

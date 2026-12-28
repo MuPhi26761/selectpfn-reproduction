@@ -43,7 +43,7 @@ known,hsic,1400,1400,False,[],controls,,,,,,{},,,,
 known,lasso,1400,1400,False,[],controls,,,,,,{},,,,
 known,lassonet,1400,1400,False,[],controls,,,,,,{},,,,
 known,scad,1400,1400,False,[],controls,,,,,,{},,,,
-calibration,main-0,1000,10000,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,,,,True,,10320375,27999116703
+calibration,main-0,10000,10000,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,,,,True,,10320375,27999116703
 knockoff,lasso,9600,9600,False,[],controls,,,,,,,,,,
 knockoff,rf,9600,9600,False,[],controls,,,,,,,,,,
 numerics,audit,114000,114000,False,[],controls,,,,,,,,,,

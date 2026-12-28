@@ -2,42 +2,43 @@
   "entries": 1465,
   "rounding_witnesses": 1,
   "statuses": {
-    "reduced": 430,
-    "missing": 476,
+    "reduced": 617,
     "match": 90,
     "different": 442,
-    "partial": 27
+    "partial": 38,
+    "missing": 278
   },
   "bootstrap": 2000,
   "bins": 10,
   "counts": {
-    "reduced": 26,
-    "missing": 36,
+    "reduced": 57,
     "match": 39,
-    "partial": 5,
+    "partial": 8,
+    "missing": 2,
     "different": 26
   },
   "metrics": {
-    "reduced": 404,
-    "missing": 440,
+    "reduced": 560,
     "different": 416,
     "match": 51,
-    "partial": 22
+    "partial": 30,
+    "missing": 276
   },
   "by_table": {
     "1": {
-      "reduced": 16,
-      "missing": 20,
+      "reduced": 32,
       "match": 28,
       "different": 137,
-      "partial": 3
+      "partial": 3,
+      "missing": 4
     },
     "2": {
-      "missing": 84
+      "reduced": 65,
+      "missing": 16,
+      "partial": 3
     },
     "3": {
-      "reduced": 14,
-      "missing": 14,
+      "reduced": 28,
       "match": 10,
       "different": 74,
       "partial": 8
@@ -87,16 +88,16 @@
     },
     "14": {},
     "15": {
-      "reduced": 60,
-      "missing": 99,
-      "partial": 3
+      "reduced": 125,
+      "missing": 31,
+      "partial": 6
     },
     "16": {
-      "reduced": 12,
-      "missing": 23,
+      "reduced": 24,
       "different": 39,
       "match": 9,
-      "partial": 1
+      "partial": 1,
+      "missing": 11
     },
     "17": {
       "different": 26,
@@ -113,30 +114,30 @@
       "match": 2
     },
     "20": {
-      "reduced": 15,
-      "missing": 28,
-      "partial": 5
+      "reduced": 30,
+      "missing": 8,
+      "partial": 10
     }
   },
   "prose": {
-    "reduced": 75,
-    "missing": 25,
+    "reduced": 86,
     "different": 41,
-    "hardware": 4,
-    "partial": 2,
+    "partial": 5,
+    "hardware": 6,
+    "missing": 9,
     "match": 9
   },
   "figures": {
-    "reduced": 139,
-    "missing": 23,
+    "reduced": 143,
     "partial": 1,
+    "missing": 19,
     "complete": 27
   },
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "reduced": 36,
-      "missing": 8,
+      "reduced": 38,
+      "missing": 6,
       "complete": 43,
       "partial": 3
     },

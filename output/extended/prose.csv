@@ -8,21 +8,21 @@ Table 7,EoneLNT,0.942,0.42071386775892333,0.421,-0.5212861322410767,reduced
 Table 7,EoneLNLL,0.016,0.22473932922030734,0.225,0.20873932922030736,reduced
 Section 5 · posterior,EoneLRegret,0.0095,0.15363535439395623,0.1536,0.14413535439395622,reduced
 Section 5 · posterior,EoneLRegretBound,0.021,0.2547735916495228,0.255,0.2337735916495228,reduced
-Table 1,EthreeFDRTwol,0.070,,,,missing
+Table 1,EthreeFDRTwol,0.070,0.11077704437447083,0.111,0.04077704437447083,reduced
 Table 1,EthreeFDRDart,0.632,0.7147155367103615,0.715,0.08271553671036147,different
 Section 5 · paired gain,EthreePriorGain,+0.026,0.0007237267411895981,0.001,-0.025276273258810402,reduced
 Section 5 · paired gain,EthreePriorGainlo,0.024,-0.0009241832501017015,-0.001,-0.024924183250101702,reduced
 Section 5 · paired gain,EthreePriorGainhi,0.027,0.002329601256438562,0.002,-0.024670398743561438,reduced
-Table 15,EthreeSizeGain,+0.017,,,,missing
-Table 15,EthreeSizeGainlo,0.016,,,,missing
-Table 15,EthreeSizeGainhi,0.018,,,,missing
-Paired margins,EthreeMinGap,0.16,,,,missing
-Paired margins,EthreeMaxGap,0.41,,,,missing
+Table 15,EthreeSizeGain,+0.017,0.03293798925890954,0.033,0.01593798925890954,reduced
+Table 15,EthreeSizeGainlo,0.016,0.031414283960804555,0.031,0.015414283960804555,reduced
+Table 15,EthreeSizeGainhi,0.018,0.03443874593570219,0.034,0.01643874593570219,reduced
+Paired margins,EthreeMinGap,0.16,0.05667919799498744,0.06,-0.10332080200501256,partial
+Paired margins,EthreeMaxGap,0.41,0.3400240788459723,0.34,-0.06997592115402768,partial
 Correlated settings only,EthreeCorrFrac,100,66.66666666666666,67,-33.33333333333334,reduced
 "Mean seconds per p=500 dataset, different hardware",RuntimeSPTwos,0.037,0.6159537862261762,0.616,0.5789537862261762,hardware
 Different hardware,RuntimeSpeedTwos,416,14.09870585130425,14,-401.90129414869574,hardware
-"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwol,0.042,,,,missing
-Different hardware,RuntimeSpeedTwol,363,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwol,0.042,2.9367978175421072,2.937,2.8947978175421074,hardware
+Different hardware,RuntimeSpeedTwol,363,2.9570136555290754,3,-360.04298634447093,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,8.684151249999998,8.7,-6.715848750000003,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,2.085730339081258,2.09,1.875730339081258,hardware
 Table 9,EfourGMTwos,0.946,1.191513509888766,1.192,0.24551350988876597,partial
@@ -43,8 +43,8 @@ Table 3,LowAUPRCLinearPFN,0.866,0.8825493475240719,0.883,0.01654934752407189,dif
 Table 3,LowAUPRCCLinearPFN,0.895,0.9012695193201191,0.901,0.006269519320119099,different
 Table 3,LowAUPRCTwos,0.916,0.8322669858381494,0.832,-0.08373301416185064,reduced
 Table 3,LowAUPRCCTwos,0.892,0.7011138452811568,0.701,-0.19088615471884318,reduced
-Table 3,LowAUPRCTwol,0.923,,,,missing
-Table 3,LowAUPRCCTwol,0.910,,,,missing
+Table 3,LowAUPRCTwol,0.923,0.859172969910347,0.859,-0.06382703008965307,reduced
+Table 3,LowAUPRCCTwol,0.910,0.7532512229259197,0.753,-0.1567487770740803,reduced
 Paired margins,EsevenMinGap,0.17,0.04615642534085731,0.05,-0.1238435746591427,reduced
 Paired margins,EsevenMaxGap,0.26,0.14823139569260305,0.15,-0.11176860430739696,reduced
 Section 6 · seven Holm tests,EsevenMaxP,8.0e-174,7.397756687955268e-27,7.4e-27,7.397756687955268e-27,reduced
@@ -113,7 +113,7 @@ Section 5.4,Near-ties (%),5,4.436157185795391,4,-0.5638428142046088,different
 Section 5.4,mpm_oracle excess RMSE (%),8.7,10.943316755449928,10.9,2.2433167554499285,reduced
 Section 5.4,bma_oracle excess RMSE (%),7.3,9.701234888525612,9.7,2.401234888525612,reduced
 Section 5.4,main-0-vs-linear lower CI in prose,0.046,-0.056477605239618374,-0.056,-0.10247760523961838,reduced
-Section 5.4,large-vs-linear lower CI in prose,0.054,,,,missing
+Section 5.4,large-vs-linear lower CI in prose,0.054,-0.028897714042191415,-0.029,-0.08289771404219141,reduced
 Appendix B.5,Design C sine gap,0.275,0.2769103453697449,0.277,0.0019103453697448813,different
 Appendix B.5,Design C threshold gap,0.249,0.24969809312181102,0.250,0.0006980931218110165,different
 Appendix B.5,Toy sine gap,0.272,0.2764185517968145,0.276,0.004418551796814496,different
@@ -123,11 +123,11 @@ Section 6.1,tecator retained predictors,25,25,25,0.0,match
 Section 6.1,tecator median maximum absolute correlation,0.70,0.6956614909994869,0.70,-0.0043385090005130245,match
 Section 6.1,topo_2_1 retained predictors,189,189,189,0.0,match
 Section 6.1,topo_2_1 median maximum absolute correlation,0.95,0.9492366226189736,0.95,-0.0007633773810263866,match
-Section 5.4,large auprc in prose,0.771,,,,missing
+Section 5.4,large auprc in prose,0.771,0.6452217308563665,0.645,-0.12577826914363355,reduced
 Section 5.4,main-0 auprc in prose,0.754,0.612283741597457,0.612,-0.14171625840254298,reduced
 Section 5.4,lassonet auprc in prose,0.543,0.5108084988289041,0.511,-0.032191501171095926,different
-Section 5.4,large exact in prose,0.215,,,,missing
-Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
+Section 5.4,large exact in prose,0.215,0.02861111111111111,0.029,-0.18638888888888888,reduced
+Section 5.4,large-vs-tab_perm delta in prose,0.16,0.05667919799498744,0.06,-0.10332080200501256,partial
 Section 5.4,linear fdp in prose,0.113,0.11992036204536205,0.120,0.006920362045362047,different
 Section 5.4,tab_shap auprc in prose,0.825,0.8878531817050505,0.888,0.0628531817050505,partial
 Section 5.4,gp-25k mae in prose,0.047,0.3981149664094733,0.398,0.3511149664094733,reduced
@@ -136,8 +136,8 @@ Section 5.4,large ece in prose,0.0009,,,,missing
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,0.070568409238442,0.07,-0.009431590761558,reduced
 Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,different
 Section 5.4,Main competing selectors fdp maximum,0.92,0.912719909269913,0.91,-0.007280090730087063,different
-Section 5.4,Low dimensional SelectPFN fdp minimum,0.068,,,,missing
-Section 5.4,Low dimensional SelectPFN fdp maximum,0.070,,,,missing
+Section 5.4,Low dimensional SelectPFN fdp minimum,0.068,0.1272508244070744,0.127,0.05925082440707438,reduced
+Section 5.4,Low dimensional SelectPFN fdp maximum,0.070,0.13385532754282756,0.134,0.06385532754282755,reduced
 Section 6.2,Real predictors competing selectors fdp minimum,0.74,0.7015399833260955,0.70,-0.03846001667390453,different
 Section 6.2,Real predictors competing selectors fdp maximum,0.92,0.9161063462969424,0.92,-0.003893653703057609,match
 Section 5.4,Prior weight FPR minimum,0.003,0.0011363636363636363,0.001,-0.0018636363636363638,reduced

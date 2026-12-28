@@ -248,6 +248,77 @@ def calibration_row(rows, model, cases):
     return f"{num(ece, 5)} | {num(maximum, 5)} | {num(auprc, 4)} | {int(within)} / 10"
 
 
+def calibration_sensitivity(out, job, values, evidence):
+    """Bind the final tie check to the same inputs as the published estimates."""
+    root = out / "verification"
+    proof = load(root / "final_calibration.json")
+    summary = proof["summary"]
+    if (
+        not proof["checked_report"]
+        or proof["step"] != int(job["step"])
+        or proof["model"] != job["sha256"]
+        or proof["tasks"] != int(job["records"])
+        or proof["details_sha256"] != filehash(out / "report/details.json")
+        or summary["observable"] != 10
+    ):
+        raise ValueError("Final calibration audit belongs to a different run")
+    for kind in (
+        "calibration_strata",
+        "calibration_latent",
+        "calibration_bins",
+        "calibration_ties",
+        "reliability",
+    ):
+        filename = f"final_{kind}.csv"
+        if (
+            filehash(root / "panels" / filename) != proof["tables_sha256"][filename]
+            or evidence.get(filename) != proof["tables_sha256"][filename]
+        ):
+            raise ValueError(f"Unverified calibration audit table {filename}")
+    expected = (
+        f"{num(summary['ece'], 5)} | {num(summary['deviation'], 5)}"
+        f" | {num(summary['auprc'], 4)} | {summary['within']} / 10"
+    )
+    rows = read(root / "panels/final_calibration_strata.csv")
+    robust = sum(float(r["max_over_ties"]) <= 0.05 for r in rows)
+    figure = proof["figure4"]
+    if (
+        expected != values
+        or len(rows) != 10
+        or len({r["group"] for r in rows}) != 10
+        or robust != summary["robust_groups"]
+        or robust > summary["within"]
+        or not summary["deviation"] <= summary["max_over_ties"] <= 1
+    ):
+        raise ValueError("Final calibration results and sensitivity analysis disagree")
+    return [
+        "",
+        f"Sur les {num(summary['pairs'])} probabilités du modèle final, certaines sont identiques. "
+        "Si l’on change l’ordre des ex æquo à la frontière des classes, "
+        f"l’écart maximal sur l’ensemble peut atteindre {num(summary['max_over_ties'], 5)}. "
+        f"Dans {robust} des [10 groupes](verification/panels/final_calibration_strata.csv), "
+        "l’écart reste inférieur ou égal à 0,05 quel que soit cet ordre. "
+        "Le [calcul par classe](verification/panels/final_calibration_ties.csv) donne les bornes. "
+        "Un autre contrôle [fait varier le nombre de classes](verification/panels/final_calibration_bins.csv).",
+        "",
+        "La [figure 4](verification/panels/final_reliability.csv) utilise dix intervalles de largeur 0,1. "
+        f"Ses points et barres d’erreur permettent de reconstituer {num(figure['paper_pairs'])} "
+        f"probabilités dont {num(figure['paper_positives'])} variables actives pour l’article. "
+        f"Nos 10 000 simulations contiennent {num(summary['pairs'])} probabilités "
+        f"dont {num(summary['positives'])} variables actives. "
+        "Les deux échantillons diffèrent donc malgré le même nombre de simulations. "
+        "Avec ce découpage, l’erreur moyenne pondérée atteint "
+        f"{num(figure['equal_width_ece'], 6)} ici et environ "
+        f"{num(figure['paper_equal_width_ece'], 6)} d’après la figure. "
+        "Ces deux valeurs dépendent du découpage et se lisent séparément de l’ECE du tableau 8.",
+        "",
+        "Le [reste du tableau 17](verification/panels/final_calibration_latent.csv) décrit 16 groupes "
+        "définis à partir du simulateur. Les trois lignes correspondant à un signal nul, à la "
+        "famille nulle et à zéro variable active portent sur les mêmes cas. "
+        "Ces groupes sont exclus du décompte des 10 groupes observables.",
+    ]
+
+
 def calibration_table(out, manifest):
     """Read only the matched coverage and estimates of the current archive."""
     names = {
@@ -258,6 +329,7 @@ def calibration_table(out, manifest):
     }
     data = {x["report"]: x["report_sha256"] for x in [manifest, *manifest["secondary"]]}
     results = []
+    sensitivity = []
     for folder, title in names.items():
         if folder not in data:
             continue
@@ -274,6 +346,8 @@ def calibration_table(out, manifest):
                 continue
             model = job["method"]
             values = calibration_row(rows, model, n)
+            if folder == "output/report" and model == "main-0" and int(job["step"]) == 80000 and n == 10000:
+                sensitivity = calibration_sensitivity(out, job, values, manifest["panels"]["files"])
             results.append(f"| {title} · {model} | {num(job['step'])} | {num(n)} | {values} |")
     if not results:
         return []
@@ -295,6 +369,7 @@ def calibration_table(out, manifest):
         "L’article donne une ECE de 0,0005 et une AUPRC de 0,691 pour le modèle standard final. "
         "Ici, l’AUPRC classe ensemble les variables de tous les cas. Le tableau 1 calcule "
         "l’AUPRC pour chaque cas puis en prend la moyenne.",
+        *sensitivity,
     ]
 
 

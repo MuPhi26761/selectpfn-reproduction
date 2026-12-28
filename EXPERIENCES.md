@@ -66,6 +66,8 @@ Au jalon intermédiaire de 48 067 étapes, les 5 400 cas des scénarios A, B
 
 Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN avec **65 réseaux générateurs**. Dans l’étude principale, chaque générateur sert à produire les réponses de 72 jeux, à variables et bruit standardisé identiques. À 36 662 étapes, l’AUPRC vaut 0,7946 avec le générateur initial et 0,6886 en moyenne pour les 64 autres. Deux tirages sur 64 dépassent le premier. Le [diagnostic de sensibilité](output/verification/panels/design_D_sensitivity.csv) suit ce protocole séparément pour chaque jalon étudié. La comparaison principale garde le générateur de départ et les quatre scénarios.
 
+Avec les [poids finaux](output/verification/panels/design_D_paired.csv), le générateur initial donne une AUPRC de **0,8071** sur les mêmes 72 cas D, contre une moyenne de **0,7017** sur les 64 autres tirages. Deux tirages sur 64 le dépassent. En gardant aussi les 216 cas A, B et C des deux premières répétitions, l’AUPRC sur les quatre scénarios passe de 0,8028 avec le tirage initial à 0,7765 en moyenne sur les autres. Pour chacun de ces 64 tirages, le score global augmente entre les étapes 36 662 et 80 000. On retrouve donc l’effet de la poursuite de l’entraînement sur ce sous-ensemble, malgré la sensibilité du niveau du score au générateur.
+
 ## Tableau 6 · Effet de la fréquence des interactions
 
 Le [standard à 80 000 étapes](output/verification/sweep-80000/README.md) fournit la ligne de référence de notre reproduction. Sur 100 jeux de 800 observations avec un rapport signal sur bruit de 5, il sélectionne les deux variables du terme sinusoïdal sur 94 jeux, une seule sur trois jeux et aucune sur trois jeux. Cela donne (2 × 94 + 3) / 200, soit 95,5 % de détections individuelles, contre 97 % dans l’article. Sur les 100 jeux à 1 000 observations avec un rapport signal sur bruit de 20, les deux variables sont toujours retrouvées.
@@ -107,6 +109,23 @@ Le surcroît de perte logarithmique par rapport à la prédiction exacte vaut 0,
 | Remplacer les prédictions conditionnelles exactes par celles du réseau | +0,06233 |
 
 Ce diagnostic dépend de l’ordre des remplacements. Il indique que, sur ce modèle, les erreurs des probabilités d’inclusion et des prédictions conditionnelles contribuent le plus à l’écart. La [comparaison des deux calendriers](output/verification/panels/gp_schedule_pairs.csv) conserve les mêmes cas et mesure l’incertitude par rééchantillonnage apparié.
+
+## Tableaux 8 et 17 · Peut-on se fier aux probabilités annoncées ?
+
+Une variable reçoit une probabilité d’être active. On trie les probabilités des 10 000 simulations, puis on les répartit en dix classes d’effectif presque égal. Dans chaque classe, on compare la probabilité moyenne à la proportion réelle de variables actives. L’ECE résume les écarts absolus en les pondérant par le nombre de variables.
+
+| Modèle standard à 80 000 étapes | Article | Reproduction |
+|---|---:|---:|
+| Erreur moyenne pondérée | 0,0005 | 0,000673 |
+| Plus grand écart entre les dix classes | 0,0034 | 0,002788 |
+| AUPRC sur toutes les variables réunies | 0,691 | 0,686950 |
+| Groupes observables dans la tolérance de 0,05 | 10 / 10 | 10 / 10 |
+
+Cette tolérance est respectée dans chacun des [dix groupes observables](output/verification/panels/final_calibration_strata.csv), même si les variables de même score changent d’ordre aux frontières des classes. Le [contrôle des ex æquo](output/verification/panels/final_calibration_ties.csv) donne un écart maximal possible de 0,003204 sur l’ensemble et de 0,015827 sur le groupe le plus sensible.
+
+Les [seize autres lignes du tableau 17](output/verification/panels/final_calibration_latent.csv) utilisent des informations connues du simulateur. Sur les 364 jeux sans signal, l’écart maximal atteint 0,1512 contre 0,183 dans l’article. Les lignes de signal nul, de famille nulle et de support vide décrivent les mêmes jeux.
+
+Les points de la [figure 4](output/verification/panels/final_reliability.csv) regroupent les variables par intervalles de largeur 0,1. On y reconstitue 1 060 307 variables, dont 46 517 actives. Le nouveau tirage en contient 1 083 752, dont 45 447 actives. Le nombre identique de jeux simulés laisse donc subsister un écart de composition. La moyenne du tableau 1, calculée jeu par jeu, répond à une autre question.
 
 ## Tableau 9 · Comment comparer les erreurs de prédiction ?
 

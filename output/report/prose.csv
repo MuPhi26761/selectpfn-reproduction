@@ -131,7 +131,7 @@ Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
 Section 5.4,linear fdp in prose,0.113,0.11992036204536205,0.120,0.006920362045362047,different
 Section 5.4,tab_shap auprc in prose,0.825,0.8878531817050505,0.888,0.0628531817050505,partial
 Section 5.4,gp-25k mae in prose,0.047,,,,missing
-Section 5.4,main-0 ece in prose,0.0005,0.0029068261377188363,0.0029,0.0024068261377188363,partial
+Section 5.4,main-0 ece in prose,0.0005,0.0006729697196883628,0.0007,0.00017296971968836275,different
 Section 5.4,large ece in prose,0.0009,,,,missing
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,,,,missing
 Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,different

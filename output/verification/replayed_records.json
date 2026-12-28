@@ -1,6 +1,6 @@
 {
-  "verified_members": 697,
-  "records_sha256": "c5613c23eea314212f3c5d1b4d4959f8b9f8f1b266a03b328f64c0b040bee12f",
+  "verified_members": 712,
+  "records_sha256": "f5eb6cbb934d597779a431c12b092a31c461eadb8339b4150da41e0df5bfc300",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -316,7 +316,7 @@
       },
       "coverage.csv": {
         "byte_identical": true,
-        "rows": 82,
+        "rows": 84,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -465,13 +465,19 @@
     },
     "design_D_by_weight.csv": {
       "byte_identical": true,
+      "rows": 390,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "design_D_paired.csv": {
+      "byte_identical": true,
       "rows": 195,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "design_D_sensitivity.csv": {
       "byte_identical": true,
-      "rows": 3,
+      "rows": 6,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -495,25 +501,55 @@
     },
     "extended_results.csv": {
       "byte_identical": true,
-      "rows": 116,
+      "rows": 123,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "final_calibration_bins.csv": {
+      "byte_identical": true,
+      "rows": 6,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "final_calibration_latent.csv": {
+      "byte_identical": true,
+      "rows": 16,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "final_calibration_strata.csv": {
+      "byte_identical": true,
+      "rows": 10,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "final_calibration_ties.csv": {
+      "byte_identical": true,
+      "rows": 270,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "final_reliability.csv": {
+      "byte_identical": true,
+      "rows": 10,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_blocks.csv": {
       "byte_identical": true,
-      "rows": 462,
+      "rows": 472,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_contrasts.csv": {
       "byte_identical": true,
-      "rows": 366,
+      "rows": 371,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_grid.csv": {
       "byte_identical": true,
-      "rows": 480,
+      "rows": 505,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -627,7 +663,7 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 88,
+      "rows": 93,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -651,19 +687,19 @@
     },
     "tab_prediction_pairs.csv": {
       "byte_identical": true,
-      "rows": 80,
+      "rows": 90,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_estimates.csv": {
       "byte_identical": true,
-      "rows": 8,
+      "rows": 9,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_settings.csv": {
       "byte_identical": true,
-      "rows": 1152,
+      "rows": 1296,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

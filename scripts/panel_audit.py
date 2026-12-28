@@ -223,12 +223,13 @@ def recalculate(root, folder, dest, model_roots=()):
         # must keep their original inventory of replay tables.
         pair_plan = folder.parent / "standard-pairs.json"
         if pair_plan.is_file():
-            from scripts import standard_pairs, standard_sweep
+            from scripts import calibration_panel, standard_pairs, standard_sweep
 
             if not model_roots or json.loads(pair_plan.read_text()) != standard_pairs.plan():
                 raise ValueError("Missing or different final comparison plan")
             lengths.extend(standard_pairs.evaluate(model_roots[0], root, work))
             lengths.extend(standard_sweep.evaluate(model_roots[0], work))
+            lengths.extend(calibration_panel.evaluate(model_roots[0], root, trajectory, work))
         if trajectory.is_dir():
             from scripts import draw_panel, learning_curve
 

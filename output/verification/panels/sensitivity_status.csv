@@ -17,12 +17,14 @@ design_c_moments,5680,5680,True
 standard_pairs_main,7200,7200,True
 standard_pairs_low,2400,2400,True
 standard_sweep,3000,3000,True
+standard_calibration,10000,10000,True
 balanced_main_7698,4998,4998,True
 balanced_main_21543,4998,4998,True
 balanced_main_36662,4998,4998,True
 balanced_main_48067,4998,4998,True
 balanced_main_80000,4998,4998,True
 response_weights_36662,124,124,True
+response_weights_80000,124,124,True
 tab_prediction_adapted_main-0_1,144,144,True
 tab_prediction_adapted_large_1,144,144,True
 tab_prediction_step-7698_main-0_1,144,144,True
@@ -31,6 +33,7 @@ tab_prediction_step-36662_main-0_1,144,144,True
 tab_prediction_step-48067_main-0_1,144,144,True
 tab_prediction_step-80000_main-0_1,144,144,True
 tab_prediction_adapted_main-0_5,720,720,True
+tab_prediction_step-80000_main-0_5,720,720,True
 ols_replay,9720,9720,True
 support_prediction_main-0_4000,6480,9720,False
 support_prediction_large_6000,324,9720,False
@@ -55,7 +58,9 @@ replicates_known_main-0,1400,1400,True
 replicates_response_main-0,350,350,True
 replicates_low_main-0,2400,2400,True
 replicates_low_ablation,2400,2400,True
+replicates_low_large,2400,2400,True
 replicates_main_ablation,7200,7200,True
+replicates_main_large,7200,7200,True
 replicates_known_large,1400,1400,True
 replicates_response_large,350,350,True
 replicates_sweep_omega-00-0,3000,3000,True

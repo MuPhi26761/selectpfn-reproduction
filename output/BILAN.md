@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `c5613c23eea31421…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `f5eb6cbb934d5977…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -8,7 +8,7 @@ Cette version correspond à l’archive de mesures `c5613c23eea31421…`. Les ch
 
 ## Résultats du modèle entraîné sur Colab
 
-Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient **17 438 évaluations sur 50 990** et **5 séries complètes sur 9**. Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac sont présentés séparément plus bas.
+Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient **26 438 évaluations sur 50 990** et **6 séries complètes sur 9**. Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac sont présentés séparément plus bas.
 
 | Tableau | Mesure | Cas inclus / prévus | Modèle final | Article | Test |
 |---:|---|---:|---:|---:|---|
@@ -17,16 +17,18 @@ Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive
 | 1 | Part de fausses découvertes | 7 200 / 7 200 | 0,0725 | 0,070 | Complet |
 | 3 | Classement parmi 20 variables · AUPRC | 2 400 / 2 400 | 0,9329 | 0,916 | Complet |
 | 6 | Seuil de détection à 50 % pour la deuxième interaction | 3 000 / 3 000 | 197,6 | 249 | Complet |
+| 8 | Erreur de calibration moyenne | 10 000 / 10 000 | 0,00067 | 0,0005 | Complet |
 | 12 | OpenML avec réponse simulée · AUPRC | 1 400 / 1 400 | 0,5658 | 0,517 | Complet |
 | 13 | OpenML avec réponse observée · RMSE / TabPFN | 350 / 350 | 1,2270 | 1,325 | Complet |
-| 8 | Erreur de calibration moyenne | 1 000 / 10 000 | 0,00291 | 0,0005 | Partiel |
-| 9 | Simulations · RMSE / TabPFN | 144 / 7 200 | 0,9468 | 0,946 | Partiel |
+| 9 | Simulations · RMSE / TabPFN | 720 / 7 200 | 0,9515 | 0,946 | Partiel |
 | 11 | Sélection exacte dans le scénario C à 800 lignes | 90 / 540 | 0,3000 | 0,244 | Partiel |
 | 19 | RMSE / bruit dans le scénario C à 800 lignes | 18 / 540 | 1,1747 | 1,219 | Partiel |
 
 Une AUPRC élevée indique un meilleur classement. Pour le rapport des erreurs de prédiction RMSE / TabPFN, un résultat inférieur à 1 donne l’avantage à SelectPFN. Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, y compris le nombre de comparaisons possibles avec TabPFN.
 
-Sur les **67 indicateurs** du standard calculés avec les effectifs requis, **15** concordent à la précision publiée, bornes d’intervalle comprises. Parmi ces concordances, **13** portent sur des valeurs p. Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.
+Pour le tableau 9, les mesures utilisent les plus grandes séries appariées vérifiées. Ces extensions contiennent les premiers cas et restent distinctes du total du rapport principal tant qu’elles sont partielles.
+
+Sur les **98 indicateurs** du standard calculés avec les effectifs requis, **16** concordent à la précision publiée, bornes d’intervalle comprises. Parmi ces concordances, **13** portent sur des valeurs p. Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.
 
 ## Entraînement principal et entraînements adaptés
 
@@ -55,7 +57,7 @@ Les 9 séries de tests de ce modèle prévoient 50 990 évaluations en comptan
 | Comparaison dont la méthode de référence a encore des cas manquants | 8 |
 | Correction de Holm sur toute la famille, y compris le grand réseau | 17 |
 
-Avec les références déjà disponibles, 205 indicateurs peuvent être étudiés dès que les évaluations correspondantes du standard sont complètes. Les comparaisons incomplètes concernent `tab_all`, `tab_perm`, `tab_shap`. Le rapport principal en contient actuellement **67** à l’échelle de référence, dont **15** concordent à la précision affichée, incertitude comprise. Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.
+Avec les références déjà disponibles, 205 indicateurs peuvent être étudiés dès que les évaluations correspondantes du standard sont complètes. Les comparaisons incomplètes concernent `tab_all`, `tab_perm`, `tab_shap`. Le rapport principal en contient actuellement **98** à l’échelle de référence, dont **16** concordent à la précision affichée, incertitude comprise. Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.
 
 ## Avancement du protocole adapté
 
@@ -68,7 +70,7 @@ Avec les références déjà disponibles, 205 indicateurs peuvent être étudié
 | Comparaisons avec les autres méthodes | 42 | 42 |
 | Cas mesurés pour les comparaisons | 18 906 | 18 906 |
 
-**36 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 161 080 observations, dont 22 944 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
+**38 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 170 680 observations, dont 23 904 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -98,6 +100,7 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 | Adapté · main-1 | 4 000 | 0,6200 | 0,6213 |
 | Adapté · main-2 | 4 000 | 0,6208 | 0,6239 |
 | Adapté · ablation | 4 000 | 0,6117 | 0,6116 |
+| Adapté · large | 6 000 | 0,6445 | 0,6452 |
 | Lots d’origine | 7 698 | 0,7120 | 0,7149 |
 | Lots d’origine | 21 543 | 0,7333 | 0,7394 |
 | Lots d’origine | 36 662 | 0,7754 | 0,7805 |
@@ -162,8 +165,23 @@ Ce diagnostic reprend deux répétitions de chaque configuration de D. Pour chaq
 | 36 662 | Principale | 72 | 0,7946 | 0,6886 | 2 / 64 |
 | 36 662 | 20 variables | 24 | 0,9104 | 0,8829 | 12 / 64 |
 | 36 662 | Variables réelles | 28 | 0,4997 | 0,4670 | 8 / 64 |
+| 80 000 | Principale | 72 | 0,8071 | 0,7017 | 2 / 64 |
+| 80 000 | 20 variables | 24 | 0,9240 | 0,8873 | 9 / 64 |
+| 80 000 | Variables réelles | 28 | 0,5215 | 0,4821 | 7 / 64 |
 
 Le [détail par tirage](verification/panels/design_D_by_weight.csv) et la [dispersion](verification/panels/design_D_sensitivity.csv) mesurent la sensibilité à ce choix. Pour toutes les comparaisons principales, on conserve le tirage initial de graine 0. Aucun de ces tirages ne permet d’identifier les poids de l’auteur.
+
+### Le progrès du modèle dépend-il du réseau générateur de D ?
+
+Pour chacune des deux premières répétitions de chaque configuration, les quatre scénarios A, B, C et D ont le même poids. On garde les réponses de A, B et C et on remplace le générateur de D. Chaque tirage est identique aux deux étapes. La dernière colonne compte les tirages alternatifs pour lesquels l’AUPRC globale augmente entre les deux étapes.
+
+| Étude | Jeux par tirage | 80 000 étapes, tirage initial | 80 000 étapes, moyenne des 64 autres | Gain moyen depuis 36 662, autres tirages | Tirages en hausse |
+|---|---:|---:|---:|---:|---:|
+| Principale | 288 | 0,8028 | 0,7765 | 0,0195 | 64 / 64 |
+| 20 variables | 96 | 0,9234 | 0,9142 | 0,0045 | 64 / 64 |
+| Variables réelles | 112 | 0,5722 | 0,5624 | 0,0182 | 64 / 64 |
+
+Ces [comparaisons par tirage](verification/panels/design_D_paired.csv) partagent les mêmes données. Leur moyenne mesure la sensibilité au générateur sur ce sous-ensemble. Le résultat du tableau 1 conserve ses 7 200 jeux et son générateur initial.
 
 ### Tableau 3 · Sélection parmi 20 variables
 
@@ -244,6 +262,7 @@ Le standard adapté utilise 4 000 étapes et le grand réseau 6 000. La diff
 | Jeux communs | Standard | Grand réseau | Grand moins standard |
 |---:|---:|---:|---:|
 | [720](budget/report/comparison.csv) | 0,6104 | 0,6445 | 0,0341 [0,0294 à 0,0389] |
+| [7 200](extended/comparison.csv) | 0,6123 | 0,6452 | 0,0329 [0,0314 à 0,0344] |
 | Article · 7 200 | 0,754 | 0,771 | 0,017 [0,016 à 0,018] |
 
 Les tableaux 2 et 15 reprennent le même contraste. Le papier utilise 80 000 et 120 000 étapes.
@@ -370,9 +389,15 @@ Les tableaux 8 et 17 regroupent les variables par probabilité prédite, en dix 
 | Adapté · main-0 | 4 000 | 1 000 | 0,00366 | 0,01310 | 0,5468 | 10 / 10 |
 | Adapté · main-0 | 4 000 | 10 000 | 0,00446 | 0,01916 | 0,5317 | 10 / 10 |
 | Intermédiaire · main-0 | 36 662 | 10 000 | 0,00346 | 0,01691 | 0,6690 | 10 / 10 |
-| Principal · main-0 | 80 000 | 1 000 | 0,00291 | 0,01664 | 0,6996 | 10 / 10 |
+| Principal · main-0 | 80 000 | 10 000 | 0,00067 | 0,00279 | 0,6869 | 10 / 10 |
 
 La dernière colonne compte les groupes définis par le nombre de lignes, le nombre de variables ou leur dépendance, où chaque classe a un écart inférieur ou égal à 0,05. L’article donne une ECE de 0,0005 et une AUPRC de 0,691 pour le modèle standard final. Ici, l’AUPRC classe ensemble les variables de tous les cas. Le tableau 1 calcule l’AUPRC pour chaque cas puis en prend la moyenne.
+
+Sur les 1 083 752 probabilités du modèle final, certaines sont identiques. Si l’on change l’ordre des ex æquo à la frontière des classes, l’écart maximal sur l’ensemble peut atteindre 0,00320. Dans 10 des [10 groupes](verification/panels/final_calibration_strata.csv), l’écart reste inférieur ou égal à 0,05 quel que soit cet ordre. Le [calcul par classe](verification/panels/final_calibration_ties.csv) donne les bornes. Un autre contrôle [fait varier le nombre de classes](verification/panels/final_calibration_bins.csv).
+
+La [figure 4](verification/panels/final_reliability.csv) utilise dix intervalles de largeur 0,1. Ses points et barres d’erreur permettent de reconstituer 1 060 307 probabilités dont 46 517 variables actives pour l’article. Nos 10 000 simulations contiennent 1 083 752 probabilités dont 45 447 variables actives. Les deux échantillons diffèrent donc malgré le même nombre de simulations. Avec ce découpage, l’erreur moyenne pondérée atteint 0,000715 ici et environ 0,000443 d’après la figure. Ces deux valeurs dépendent du découpage et se lisent séparément de l’ECE du tableau 8.
+
+Le [reste du tableau 17](verification/panels/final_calibration_latent.csv) décrit 16 groupes définis à partir du simulateur. Les trois lignes correspondant à un signal nul, à la famille nulle et à zéro variable active portent sur les mêmes cas. Ces groupes sont exclus du décompte des 10 groupes observables.
 
 ### Tests sur les données OpenML
 
@@ -440,6 +465,7 @@ Dans chacune des 144 configurations, on divise l’erreur quadratique moyenne so
 | Lots d’origine | 48 067 | 1 | 0,9590 [0,9452 à 0,9707] | 7 / 144 | 1,0943 |
 | Lots d’origine | 80 000 | 1 | 0,9468 [0,9328 à 0,9593] | 4 / 144 | 1,0596 |
 | Standard adapté | 4 000 | 5 | 1,1915 [1,1653 à 1,2191] | 116 / 144 | 1,5977 |
+| Lots d’origine | 80 000 | 5 | 0,9515 [0,9418 à 0,9606] | 0 / 144 | 1,0353 |
 
 Chaque extension contient les répétitions précédentes. Les intervalles reposent sur 2 000 rééchantillonnages des [144 configurations](verification/panels/table9_settings.csv). Avec peu de répétitions, les moyennes par configuration et leur maximum sont plus variables. Les [six mesures](verification/panels/table9_estimates.csv) comprennent aussi la comparaison sur les vraies variables et le score CRPS de la distribution prédictive. Le [diagnostic par jeu](verification/panels/tab_prediction_pairs.csv) fait séparément la moyenne géométrique des rapports individuels sur les mêmes données.
 
@@ -508,7 +534,7 @@ La [comparaison avec l’article](compare/index.html#gp) et le [rapport du table
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
 - Le protocole adapté fournit **848 des 848 estimations**. 36 respectent l’arrondi ou l’inégalité publiée. Sur les 834 estimations avec toutes les statistiques associées, 30 satisfont aussi ces comparaisons.
-- À l’échelle d’origine, **30 des 298 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
+- À l’échelle d’origine, **31 des 329 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
 - Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
 - Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
 

@@ -287,6 +287,20 @@ def rebuild(label, export, resume, package):
     if (PROOF / "a100-local-inputs.json").exists():
         run("scripts.a100_report")
     run("selectpfn.report", *main, "--verify-rounding", "--out", OUTPUT / "report")
+    if (hold / "standard-pairs.json").exists():
+        run(
+            "scripts.calibration_panel",
+            "--root",
+            main[1],
+            "--controls",
+            control,
+            "--report",
+            OUTPUT / "report",
+            "--tables",
+            PROOF / "panels",
+            "--optional",
+            "--final",
+        )
     run("scripts.knockoff_audit", "--root", control)
     run("scripts.design_contributions")
     with (PROOF / "report_ui.json").open("w") as f:

@@ -1,0 +1,37 @@
+{
+  "scope": "Final standard checkpoint at 80,000 steps",
+  "model": "b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf",
+  "step": 80000,
+  "tasks": 10000,
+  "summary": {
+    "bins": 10,
+    "pairs": 1083752,
+    "positives": 45447,
+    "auprc": 0.686949641479931,
+    "ece": 0.0006729697196883628,
+    "deviation": 0.002788439897869766,
+    "boundaries_in_ties": 9,
+    "max_over_ties": 0.0032036648113645746,
+    "always_within": true,
+    "within": 10,
+    "observable": 10,
+    "robust_groups": 10
+  },
+  "checked_report": true,
+  "integration": "One precision value per distinct score. All tied variables enter together.",
+  "report_order": "Stable ordering by string task key and column index before sorting by probability.",
+  "figure4": {
+    "paper_pairs": 1060307,
+    "paper_positives": 46517,
+    "equal_width_ece": 0.0007149183177160335,
+    "paper_equal_width_ece": 0.0004431158362500511
+  },
+  "tables_sha256": {
+    "final_calibration_strata.csv": "f65c20b39e774b4bbb787bd29863a5ef35da68a4dd09e487dc4087ac9a7cb18a",
+    "final_calibration_bins.csv": "3d49feb20d979ee427d5b3f5807a97919e828bc98a309c67ad2cba40a5a133c0",
+    "final_calibration_ties.csv": "62f7454747cdb841e051236d91afa85954561c691c66ee6f8cd6bfed28e03844",
+    "final_reliability.csv": "b28004a992f8ba18b423145ef1b3ce5ad75b88821b8df262709a18e9f3958475",
+    "final_calibration_latent.csv": "bf0a68c4469e18b7de3c3fdc8fca8620d318f8ab97375a55c6c263b6504aaabe"
+  },
+  "details_sha256": "efd8239dceb872f31e0dc21fc201021484d6a00f42e2489d2abc6dde17c251f6"
+}
