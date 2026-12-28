@@ -1,0 +1,77 @@
+{
+  "profile": "compact",
+  "runs": {
+    "omega-12-0": {
+      "name": "omega-12-0",
+      "profile": "compact",
+      "steps": 40000,
+      "last": {
+        "step": 1000,
+        "tasks": 7821,
+        "cells": 16737503,
+        "seconds": 659.3544092920056,
+        "selection_bce": 0.35710466977208855,
+        "prediction_nll": 1.2451749706268311,
+        "lr": 0.0002999809240655126,
+        "seconds_per_step": 0.6591240454166675
+      },
+      "complete": false,
+      "states": {
+        "latest.pt": {
+          "sha256": "de90eee5a59135ad1b25a9878d5f220240b1b83690c4b84932de9a60db398a2c",
+          "step": 1000,
+          "model": "1449fd387b580e84c376512ca6bf7af15cd2cb9efaf01f39cf1a7d15cd76bf3e",
+          "optimizer_verified": true,
+          "train_seconds": 659.3544092920056,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 101,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "f842890ee82083d1f0897779e98e00518073c72d5cbd3ca8e7e4241af849d10a",
+  "files": {
+    "compact/checkpoints/omega-12-0/config.json": "2613cd45ba3a98cc9362163cd31f2e4a70ad371fb2676d27c108f29ee544c295",
+    "compact/checkpoints/omega-12-0/latest.pt": "de90eee5a59135ad1b25a9878d5f220240b1b83690c4b84932de9a60db398a2c",
+    "compact/checkpoints/omega-12-0/training.jsonl": "dbd60764c88234cab8b78b9b3d65cf7407334740048fc9f0f5df9992d6418f38"
+  },
+  "archive": "studies-compact-mlx-omega-12-0-1000.zip",
+  "local_training": "Apple M5 Pro"
+}

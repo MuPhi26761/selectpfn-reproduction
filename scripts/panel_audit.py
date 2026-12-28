@@ -286,6 +286,10 @@ def recalculate(root, folder, dest, model_roots=()):
 
             (budget,) = [p for p in model_roots if p.name == "budget-results"]
             lengths.extend(extended_results.evaluate(budget, extended, root, work))
+            if pair_plan.is_file():
+                from scripts import standard_support
+
+                lengths.extend(standard_support.evaluate(model_roots[0], extended, work))
             if trajectory.is_dir():
                 from scripts import checkpoint_grid
 

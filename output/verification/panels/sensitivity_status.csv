@@ -35,7 +35,7 @@ tab_prediction_step-80000_main-0_1,144,144,True
 tab_prediction_adapted_main-0_5,720,720,True
 tab_prediction_step-80000_main-0_5,720,720,True
 ols_replay,9720,9720,True
-support_prediction_main-0_4000,6480,9720,False
+support_prediction_main-0_4000,9720,9720,True
 support_prediction_large_6000,324,9720,False
 support_prediction_main-0_7698,324,9720,False
 support_prediction_main-0_21543,324,9720,False
@@ -75,6 +75,7 @@ replicates_sweep_omega-30-1,3000,3000,True
 replicates_calibration_main-0,10000,10000,True
 replicates_calibration_main-1,10000,10000,True
 replicates_calibration_main-2,10000,10000,True
+replicates_calibration_large,10000,10000,True
 replicates_sweep_main-0,3000,3000,True
 replicates_sweep_main-1,3000,3000,True
 replicates_sweep_main-2,3000,3000,True
@@ -84,7 +85,9 @@ replicates_knockoff_knockoff,9600,9600,True
 replicates_support_main-0,9720,9720,True
 replicates_support_main-1,9720,9720,True
 replicates_support_main-2,9720,9720,True
+replicates_support_ablation,9720,9720,True
 replicates_prediction_main-0,7200,7200,True
+replicates_support_predict_main-0,9720,9720,True
 full_main_7698,7200,7200,True
 full_main_21543,7200,7200,True
 full_main_36662,7200,7200,True

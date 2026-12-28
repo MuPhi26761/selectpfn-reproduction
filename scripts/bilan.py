@@ -1196,6 +1196,74 @@ def response_change(rows, by_seed):
     return lines
 
 
+def recovery_final(rows, primary):
+    """Reconcile the exact counts with every direct entry in Tables 4, 11 and 18."""
+    data = {r["group"]: r for r in rows}
+    expected = {f"{d}-{n}" for d in ("A", "B", "C", "D", "L", "L10") for n in (100, 300, 800)}
+    if len(rows) != 19 or set(data) != expected | {"all"}:
+        raise ValueError("Unexpected groups in the full support comparison")
+    points = {
+        (r["table"], r["row"], r["metric"]): r
+        for r in primary
+        if r["statistic"] == "estimate" and r["table"] in ("4", "11", "18")
+    }
+
+    def check(key, value):
+        row = points[key]
+        if (
+            row["available"] != "540"
+            or row["expected"] != "540"
+            or not math.isclose(float(row["measured"]), value, rel_tol=0, abs_tol=1e-12)
+        ):
+            raise ValueError("Support summary disagrees with the primary report")
+
+    for group in expected:
+        r = data[group]
+        design, n = group.split("-")
+        if int(r["cases"]) != 540 or int(r["exact"]) - int(r["adapted_exact"]) != int(r["gained"]) - int(
+            r["lost"]
+        ):
+            raise ValueError("Inconsistent exact support counts")
+        for metric in ("exact", "fnr", "fpr"):
+            value = int(r["exact"]) / 540 if metric == "exact" else float(r[metric])
+            check(("18", group, "main-0_" + metric), value)
+            if design in ("C", "D", "L10") and n != "100" and metric != "fpr":
+                check(("4", group, "main-0_" + metric), value)
+    all_cases, c = data["all"], data["C-800"]
+    check(("11", "main-0", "exact_C800"), int(c["exact"]) / 540)
+    fields = ("cases", "exact", "gained", "lost", "adapted_exact", "tied_cases", "inclusive_exact")
+    if (
+        any(int(all_cases[k]) != sum(int(data[g][k]) for g in expected) for k in fields)
+        or sum(int(c[k]) for k in ("both", "one", "neither")) != 540
+        or int(c["exact"]) > int(c["both"])
+        or not math.isclose(
+            (int(all_cases["gained"]) - int(all_cases["lost"])) / 9720,
+            float(all_cases["difference"]),
+            abs_tol=1e-12,
+        )
+    ):
+        raise ValueError("Inconsistent totals for the support grid")
+    return [
+        "",
+        "### Quelle différence observe-t-on sur les 9 720 mêmes jeux ?",
+        "",
+        f"Le standard à 80 000 mises à jour retrouve exactement les variables utiles dans "
+        f"**{num(all_cases['exact'])} cas sur 9 720**, contre {num(all_cases['adapted_exact'])} "
+        "pour la graine 0 adaptée à 4 000 mises à jour. "
+        f"Le premier réussit seul dans {num(all_cases['gained'])} cas et le second dans "
+        f"{num(all_cases['lost'])} cas. La différence vaut {num(100 * float(all_cases['difference']), 2)} "
+        f"points de pourcentage [intervalle à 95 % de {num(100 * float(all_cases['lo']), 2)} à "
+        f"{num(100 * float(all_cases['hi']), 2)}]. La durée et la taille des lots changent ensemble.",
+        "",
+        f"Sur les 540 jeux C à 800 lignes, le standard trouve la paire d’interaction dans "
+        f"{num(c['both'])} cas. Il retrouve les six variables utiles sans erreur dans "
+        f"**{num(c['exact'])} cas**, soit {num(int(c['exact']) / 540, 4)}. "
+        "L’article donne 0,244 pour la graine 0 du tableau 11. "
+        "Les [18 groupes des tableaux 4 et 18](verification/panels/standard_support.csv) "
+        "détaillent les oublis, les fausses sélections et l’effet des probabilités égales à 0,5.",
+    ]
+
+
 def recovery_progress(rows, values):
     """Keep the repeated set decisions distinct from detection of the interaction alone."""
     data = {}
@@ -2393,6 +2461,8 @@ def build(out):
         read(proof / "panels/checkpoint_estimates.csv") if "checkpoint_estimates.csv" in files else []
     )
     guide.extend(recovery_progress(checkpoints, values))
+    if "standard_support.csv" in files:
+        guide.extend(recovery_final(read(proof / "panels/standard_support.csv"), primary_rows))
     guide.extend(interaction_table(values, extended, out, manifest))
     guide.extend(comparison_compact(out, manifest))
     guide.extend(figure3_guide(out, manifest))

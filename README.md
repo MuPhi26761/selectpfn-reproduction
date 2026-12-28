@@ -39,11 +39,13 @@ Le [carnet L4](output/colab/omega/SelectPFN-omega-L4-30ba695c1062.ipynb) s’ouv
 
 Chaque modèle produit un reçu JSON et une archive ZIP par bloc. Vérifier les deux fichiers avec `python -m scripts.omega_records archive.zip recu.json --sha256 EMPREINTE` depuis la racine du projet. Utiliser l’empreinte affichée dans Colab. Les blocs d’un même réseau se vérifient dans leur ordre d’exécution. Le rapport sépare les modèles à 40 000 étapes en petits lots des versions à 2 000 étapes et de l’entraînement standard.
 
-Le [protocole de secours sur GPU Apple](METHODOLOGY.md#apple-gpu-fallback-for-table-6) conserve le calendrier à 40 000 mises à jour et la cible de 16 000 cellules. Les deux variantes aux poids extrêmes ont commencé sur le Mac. Les archives locales indiquent leur matériel et restent distinctes des exports de Colab.
+Le [protocole de secours sur GPU Apple](METHODOLOGY.md#apple-gpu-fallback-for-table-6) conserve le calendrier à 40 000 mises à jour et la cible de 16 000 cellules. Les trois premières variantes ont commencé sur le Mac. Après 100 mises à jour, les archives des poids [0 %](output/verification/studies-compact-mlx-omega-00-0-100.json), [30 %](output/verification/studies-compact-mlx-omega-30-0-100.json) et [12 %](output/verification/studies-compact-mlx-omega-12-0-100.json) attestent du même nombre de tâches et de cellules. Les paramètres appris diffèrent. Les archives indiquent le matériel et restent distinctes des exports de Colab.
 
 ## Recalculer les résultats sauvegardés
 
 Pour la prédiction sur les données simulées, la [comparaison partielle du tableau 9](output/verification/prediction-720/README.md) utilise les 720 premiers jeux communs à TabPFN et au modèle à 80 000 étapes. Elle détaille les résultats par scénario.
+
+Sur les **9 720 cas du tableau 19**, la prédiction moyenne du standard adapté à 4 000 étapes présente une erreur 14,9 % plus élevée que celle des moindres carrés appliqués aux vraies variables actives. Le [détail par scénario](output/verification/panels/support_prediction_pairs.csv) indique les six groupes sur dix-huit où le rapport est inférieur à 1. La référence dispose ici d’une information que le modèle doit apprendre à retrouver.
 
 Pour le tableau 7, les [cinq mesures du premier jalon](output/compare/index.html#gp) comparent le réseau à 25 000 étapes aux probabilités exactes sur 2 000 jeux de test. Le [rapport des processus gaussiens](output/gp-compact/index.html) donne les intervalles et les effectifs. Les valeurs du [fichier de comparaison](output/gp-compact/comparison.csv) conservent leur précision numérique avant arrondi.
 

@@ -68,6 +68,17 @@ Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN 
 
 Avec les [poids finaux](output/verification/panels/design_D_paired.csv), le générateur initial donne une AUPRC de **0,8071** sur les mêmes 72 cas D, contre une moyenne de **0,7017** sur les 64 autres tirages. Deux tirages sur 64 le dépassent. En gardant aussi les 216 cas A, B et C des deux premières répétitions, l’AUPRC sur les quatre scénarios passe de 0,8028 avec le tirage initial à 0,7765 en moyenne sur les autres. Pour chacun de ces 64 tirages, le score global augmente entre les étapes 36 662 et 80 000. On retrouve donc l’effet de la poursuite de l’entraînement sur ce sous-ensemble, malgré la sensibilité du niveau du score au générateur.
 
+### La précision de calcul peut-elle expliquer l’écart ?
+
+On a réévalué les mêmes poids finaux sur les mêmes données en précision simple (FP32) et en précision réduite (BF16) sur le GPU Apple. Ce test isole le calcul des prédictions une fois l’entraînement terminé. Il ne mesure pas l’effet qu’aurait un nouvel entraînement en FP32.
+
+| Première répétition de chaque configuration | AUPRC FP32 | AUPRC BF16 | Décisions de sélection différentes |
+|---|---:|---:|---:|
+| 144 cas de l’étude principale | 0,810758 | 0,810700 | 14 / 36 000 |
+| 48 cas à 20 variables | 0,926585 | 0,926569 | 1 / 960 |
+
+Les [probabilités BF16](output/verification/precision/main-0-80000-mlx/summary.csv) correspondent exactement à celles du calcul initial pour ces 192 jeux. Sur les 48 petits jeux, la [comparaison FP32 entre le CPU et le GPU](output/verification/precision/main-0-80000-mlx/cpu.json) donne les mêmes 960 décisions. La différence moyenne d’AUPRC associée à la précision d’inférence est faible sur cet échantillon. La [manière de calculer l’aire sous la courbe](output/verification/precision/main-0-80000-mlx/integration.csv) a un effet plus visible. Sur les 144 cas, l’interpolation linéaire en BF16 donne 0,804942, contre 0,810700 avec la précision moyenne retenue pour toutes les comparaisons.
+
 ## Tableau 6 · Effet de la fréquence des interactions
 
 Le [standard à 80 000 étapes](output/verification/sweep-80000/README.md) fournit la ligne de référence de notre reproduction. Sur 100 jeux de 800 observations avec un rapport signal sur bruit de 5, il sélectionne les deux variables du terme sinusoïdal sur 94 jeux, une seule sur trois jeux et aucune sur trois jeux. Cela donne (2 × 94 + 3) / 200, soit 95,5 % de détections individuelles, contre 97 % dans l’article. Sur les 100 jeux à 1 000 observations avec un rapport signal sur bruit de 20, les deux variables sont toujours retrouvées.

@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `f5eb6cbb934d5977…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `d717965c5528554a…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -70,7 +70,7 @@ Avec les références déjà disponibles, 205 indicateurs peuvent être étudié
 | Comparaisons avec les autres méthodes | 42 | 42 |
 | Cas mesurés pour les comparaisons | 18 906 | 18 906 |
 
-**38 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 170 680 observations, dont 23 904 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
+**41 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 200 120 observations, dont 26 848 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -387,6 +387,7 @@ Les tableaux 8 et 17 regroupent les variables par probabilité prédite, en dix 
 |---|---:|---:|---:|---:|---:|---:|
 | Adapté · large | 6 000 | 1 000 | 0,00135 | 0,00381 | 0,5818 | 10 / 10 |
 | Adapté · main-0 | 4 000 | 1 000 | 0,00366 | 0,01310 | 0,5468 | 10 / 10 |
+| Adapté · large | 6 000 | 10 000 | 0,00108 | 0,00672 | 0,5626 | 10 / 10 |
 | Adapté · main-0 | 4 000 | 10 000 | 0,00446 | 0,01916 | 0,5317 | 10 / 10 |
 | Intermédiaire · main-0 | 36 662 | 10 000 | 0,00346 | 0,01691 | 0,6690 | 10 / 10 |
 | Principal · main-0 | 80 000 | 10 000 | 0,00067 | 0,00279 | 0,6869 | 10 / 10 |
@@ -486,7 +487,7 @@ La référence par moindres carrés connaît les variables actives. Nous avons r
 | Modèle | Étapes | Répétitions | Cas | RMSE SelectPFN / référence | Intervalle à 95 % |
 |---|---:|---:|---:|---:|---:|
 | Standard adapté | 4 000 | 1 | 324 | 1,1490 | 1,1236 à 1,1765 |
-| Standard adapté | 4 000 | 20 | 6 480 | 1,1496 | 1,1436 à 1,1559 |
+| Standard adapté | 4 000 | 30 | 9 720 | 1,1491 | 1,1442 à 1,1538 |
 | Grand adapté | 6 000 | 1 | 324 | 1,0836 | 1,0600 à 1,1077 |
 | Lots d’origine | 7 698 | 1 | 324 | 0,9814 | 0,9584 à 1,0045 |
 | Lots d’origine | 21 543 | 1 | 324 | 0,9315 | 0,9113 à 0,9525 |
