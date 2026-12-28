@@ -2,10 +2,10 @@
   "entries": 1465,
   "rounding_witnesses": 1,
   "statuses": {
-    "match": 130,
-    "different": 586,
+    "match": 148,
+    "different": 637,
     "missing": 615,
-    "partial": 134
+    "partial": 65
   },
   "bootstrap": 2000,
   "bins": 10,
@@ -16,10 +16,10 @@
     "different": 26
   },
   "metrics": {
-    "different": 560,
+    "different": 611,
     "missing": 573,
-    "match": 71,
-    "partial": 129
+    "match": 89,
+    "partial": 60
   },
   "by_table": {
     "1": {
@@ -38,12 +38,12 @@
       "partial": 8
     },
     "4": {
-      "partial": 12,
-      "missing": 12
+      "different": 11,
+      "missing": 12,
+      "match": 1
     },
     "5": {
-      "different": 5,
-      "partial": 2,
+      "different": 7,
       "missing": 7
     },
     "6": {
@@ -70,8 +70,7 @@
       "match": 25
     },
     "11": {
-      "different": 4,
-      "partial": 1,
+      "different": 5,
       "missing": 20
     },
     "12": {
@@ -102,7 +101,8 @@
       "missing": 26
     },
     "18": {
-      "partial": 54,
+      "different": 37,
+      "match": 17,
       "missing": 54
     },
     "19": {
@@ -120,24 +120,24 @@
   },
   "prose": {
     "missing": 90,
-    "different": 46,
+    "different": 48,
     "match": 10,
     "hardware": 4,
-    "partial": 6
+    "partial": 4
   },
   "figures": {
-    "complete": 41,
+    "complete": 44,
     "missing": 145,
-    "partial": 4
+    "partial": 1
   },
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "complete": 49,
-      "partial": 6,
+      "complete": 50,
+      "partial": 5,
       "missing": 35
     },
     "required_records": 510498,
-    "remaining_at_paper_scale": 209153
+    "remaining_at_paper_scale": 201053
   }
 }

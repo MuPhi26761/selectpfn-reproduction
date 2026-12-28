@@ -9,6 +9,44 @@ from scripts.bilan import response_change, response_networks
 from selectpfn.data import grid
 
 
+def test_recovery_draws_pair_exact_support_and_exclude_ties():
+    q = [0.6] * 8 + [0.5]
+    ref = dict(active=list(range(8)), key="d", design="D", n=300, p=9, q=q, fingerprint="a", exact=1)
+    draws = [dict(seed=i, q=q.copy(), fingerprint="a") for i in weight_draws.SEEDS]
+    draws[1]["q"][2] = 0.5
+    draws[2]["q"][8] = 0.501
+    row = dict(key="d", active=ref["active"], draws=draws)
+    result = draw_panel.exact_draws(row, ref)
+    assert result[:3].tolist() == [True, False, False] and result.sum() == 63
+    for bad in [
+        dict(n=800),
+        dict(exact=0),
+        dict(fingerprint="b"),
+        dict(q=q[:8]),
+        dict(active=list(range(7))),
+    ]:
+        with pytest.raises(ValueError):
+            draw_panel.exact_draws(row, dict(ref, **bad))
+    draws[1]["q"][3] = float("nan")
+    with pytest.raises(ValueError):
+        draw_panel.exact_draws(row, ref)
+
+
+def test_recovery_guide_counts_each_response_network_once():
+    from scripts.bilan import recovery_draws
+
+    raw = [
+        dict(n=n, seed=i, cases=36, exact=int(i == 0), rate=int(i == 0) / 36)
+        for n in (100, 300)
+        for i in range(65)
+    ]
+    text = "\n".join(recovery_draws(raw))
+    assert "300 | 1 / 36 | 0,0278 | 0,0000" in text
+    for bad in [raw[:-1], [*raw, *raw], [dict(raw[0], exact=4), *raw[1:]]]:
+        with pytest.raises(ValueError):
+            recovery_draws(bad)
+
+
 def test_draw_anchor_requires_actual_active_columns_and_all_fixed_generators():
     ref = dict(columns=10, q=[1.0] * 8 + [0.0] * 2, active=list(range(8)), fingerprint="0" * 24, auprc=1)
     row = dict(

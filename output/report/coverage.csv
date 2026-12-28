@@ -23,7 +23,7 @@ low,sparse,2400,2400,False,[],controls,,,,,,{},,,,
 low,tab_shap,48,960,False,['mlx'],controls,,,fp32,,8,{},,,,
 prediction,main-0,144,7200,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,64,,,True,True,10320375,27999116703
 prediction,tab_all,720,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
-support,main-0,1620,9720,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,,,,True,,10320375,27999116703
+support,main-0,9720,9720,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,,,,True,,10320375,27999116703
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
 support_predict,main-0,324,9720,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,64,,,True,True,10320375,27999116703
 sweep,main-0,3000,3000,False,['mlx'],primary,b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf,80000,bf16,,,,True,,10320375,27999116703

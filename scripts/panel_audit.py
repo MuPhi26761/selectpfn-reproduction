@@ -289,7 +289,10 @@ def recalculate(root, folder, dest, model_roots=()):
             if pair_plan.is_file():
                 from scripts import standard_support
 
-                lengths.extend(standard_support.evaluate(model_roots[0], extended, work))
+                completed = standard_support.evaluate(model_roots[0], extended, work)
+                lengths.extend(completed)
+                if completed and trajectory.is_dir():
+                    draw_panel.recovery(trajectory, model_roots[0], work)
             if trajectory.is_dir():
                 from scripts import checkpoint_grid
 

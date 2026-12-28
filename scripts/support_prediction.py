@@ -24,6 +24,7 @@ STUDY = "support_predict"
 REPEATS = (1, 5, 10, 20, 30)
 PER_REPEAT = 324
 FILENAME = "support_prediction_pairs.csv"
+TRAINING = "support_prediction_training.csv"
 SPEC = dict(repeats=list(REPEATS), rows=DEFAULT_TEST, draws=64, study=STUDY, table=19)
 OLS = dict(study="support", method="ols", options={})
 
@@ -111,8 +112,7 @@ def matched(model, baseline, case, method, step, weights):
     return model["ratio_noise"], model["oracle_noise"], baseline["ratio_noise"]
 
 
-def summarize(values, cases, key, draws):
-    """Geometric means per design and sample size, with a paired comparison against OLS."""
+def groups(cases):
     grouped = {"all": list(range(len(cases)))}
     for idx, c in enumerate(cases):
         grouped.setdefault(f"{c.design}-{c.n}", []).append(idx)
@@ -120,7 +120,12 @@ def summarize(values, cases, key, draws):
         18 * len(ids) != len(cases) for group, ids in grouped.items() if group != "all"
     ):
         raise ValueError("Unbalanced Table 19 groups")
-    for group, indices in grouped.items():
+    return grouped.items()
+
+
+def summarize(values, cases, key, draws):
+    """Geometric means per design and sample size, with a paired comparison against OLS."""
+    for group, indices in groups(cases):
         subset = values[indices]
         bma, oracle, ols = np.exp(np.log(subset).mean(axis=0))
         paired = bootstrap(subset[:, 0] / subset[:, 2], ("table19", key, group), draws, geo=True)
@@ -138,6 +143,46 @@ def summarize(values, cases, key, draws):
         )
 
 
+def training_pairs(profiles, cases, draws):
+    """Compare two fitted predictors on shared cases, also giving each the true active set."""
+    if not {4000, 80000} <= profiles.keys():
+        return
+    before, short, active = profiles[4000]
+    after, full, truth = profiles[80000]
+    size = min(len(short), len(full))
+    if any(len(x) != complete_size(len(x)) for x in (short, full)):
+        raise ValueError("Incomplete Table 19 grid")
+    if size < 5 * PER_REPEAT:
+        return
+    if (
+        before == after
+        or len(cases) < size
+        or len(active) != len(short)
+        or len(truth) != len(full)
+        or active[:size] != truth[:size]
+        or any(not columns for columns in truth[:size])
+        or not np.array_equal(short[:size, 2], full[:size, 2])
+    ):
+        raise ValueError("Table 19 needs distinct weights and identical supports and OLS references")
+    # Both matrices were matched against the same ordered train/test digests and noise levels.
+    # Within each group the bootstrap key stays fixed for all three contrasts.
+    for group, ids in groups(cases[:size]):
+        a, b = short[ids, :2], full[ids, :2]
+        bma, known = (b / a).T
+        key = ("table19-training", size, group)
+        row = dict(
+            group=group, cases=len(ids), replicates=size // PER_REPEAT, adapted=before, standard=after
+        )
+        for field, ratio in (("bma", bma), ("known", known), ("relative", bma / known)):
+            stats = bootstrap(ratio, key, draws, geo=True)
+            row[field] = stats["estimate"]
+            row[field + "_lo"] = stats["lo"]
+            row[field + "_hi"] = stats["hi"]
+        if not math.isclose(row["relative"], row["bma"] / row["known"], rel_tol=1e-12):
+            raise ValueError("Invalid training contrast")
+        yield row
+
+
 def evaluate(controls: Path, budget: Path, trajectory: Path, folder: Path, out: Path, draws=2000):
     if json.loads((folder / "design.json").read_text()) != SPEC:
         raise ValueError("Unexpected Table 19 design")
@@ -146,6 +191,7 @@ def evaluate(controls: Path, budget: Path, trajectory: Path, folder: Path, out: 
     results = []
     coverage = [dict(panel="ols_replay", cases=len(reference), planned=len(cases), complete=True)]
     seen = set()
+    profiles = {}
     for label, method, step, origin in candidates(budget, trajectory):
         base = selected(origin, STUDY, method, keys(1), strict=True)
         header, data = selected(folder / label, STUDY, method, tuple(reference), strict=True)
@@ -182,6 +228,9 @@ def evaluate(controls: Path, budget: Path, trajectory: Path, folder: Path, out: 
                 for c in cases[: len(data)]
             ]
         )
+        if method == "main-0" and step in (4000, 80000):
+            active = [tuple(json.loads(data[c.key])["active"]) for c in cases[: len(data)]]
+            profiles[step] = weights, values, active
         for reps in REPEATS:
             size = PER_REPEAT * reps
             if size > len(values):
@@ -200,4 +249,7 @@ def evaluate(controls: Path, budget: Path, trajectory: Path, folder: Path, out: 
         raise ValueError("Unrecognized support prediction archive")
     if results:
         write_csv(out / FILENAME, results)
+    comparisons = list(training_pairs(profiles, cases, draws))
+    if comparisons:
+        write_csv(out / TRAINING, comparisons)
     return coverage

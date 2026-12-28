@@ -110,3 +110,67 @@ def test_french_table_uses_the_largest_completed_prefix_and_one_rep():
         support_guide([dict(sample[-1], cases=1000)])
     with pytest.raises(ValueError):
         support_guide([dict(sample[-1], bma_vs_ols=0.95)])
+
+
+def paired_inputs():
+    cases = list(grid("support", 5))
+    n = len(cases)
+    weights = np.arange(n) + 1.0
+    before = np.column_stack([weights * 3, weights * 2, weights])
+    after = before * [0.6, 0.8, 1]
+    return cases, {4000: (HASH, before, [(0, 5)] * n), 80000: ("a" * 64, after, [(0, 5)] * n)}
+
+
+def test_paired_training_compares_the_same_cases_and_reconciles_both_reports():
+    from scripts.bilan import support_training
+
+    cases, profiles = paired_inputs()
+    comparisons = list(sp.training_pairs(profiles, cases, 60))
+    assert len(comparisons) == 19
+    for row in comparisons:
+        assert row["bma"] == pytest.approx(0.6)
+        assert row["known"] == pytest.approx(0.8)
+        assert row["relative"] == pytest.approx(0.75)
+        assert row["relative_lo"] == pytest.approx(row["relative_hi"])
+    rows = [
+        dict(model="main-0", step=str(k), sha256=sha, replicates=5, **r)
+        for k, (sha, values, _) in profiles.items()
+        for r in sp.summarize(values, cases, str(k), 60)
+    ]
+    text = "\n".join(support_training(rows, comparisons))
+    assert "1 620" in text and "0,6000" in text and "0,8000" in text
+    for bad in [dict(standard=HASH), dict(known=0.7), dict(relative=1.0), dict(cases=323)]:
+        with pytest.raises(ValueError):
+            support_training(rows, [dict(comparisons[0], **bad), *comparisons[1:]])
+    with pytest.raises(ValueError):
+        support_training(rows, comparisons[:-1])
+
+
+def test_training_contrast_excludes_pilots_and_mismatched_cases():
+    cases, profiles = paired_inputs()
+    assert not list(sp.training_pairs({4000: profiles[4000]}, cases, 10))
+    sha, after, truth = profiles[80000]
+    assert not list(sp.training_pairs({**profiles, 80000: (sha, after[:324], truth[:324])}, cases, 10))
+    for wrong in [
+        (HASH, after, truth),
+        (sha, after[:-1], truth[:-1]),
+        (sha, after, [(1, 5), *truth[1:]]),
+        (sha, after, truth[1:]),
+        (sha, after * [1, 1, 1.1], truth),
+    ]:
+        with pytest.raises(ValueError):
+            list(sp.training_pairs({**profiles, 80000: wrong}, cases, 10))
+
+
+def test_training_contrast_uses_common_prefix_and_keeps_correlation_within_a_case():
+    cases, profiles = paired_inputs()
+    old, before, masks = profiles[4000]
+    new, after, truth = profiles[80000]
+    profiles[4000] = old, np.vstack([before, 7 * before]), masks + masks
+    after[:, :2] *= np.linspace(0.7, 1.3, len(cases))[:, None]
+    profiles[80000] = new, after, truth
+    overall, *groups = sp.training_pairs(profiles, list(grid("support", 10)), 100)
+    assert overall["replicates"] == 5 and overall["cases"] == 1620
+    assert len(groups) == 18 and overall["bma_lo"] < overall["bma_hi"]
+    assert overall["relative_lo"] == pytest.approx(0.75)
+    assert overall["relative_hi"] == pytest.approx(0.75)

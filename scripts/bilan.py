@@ -1196,6 +1196,52 @@ def response_change(rows, by_seed):
     return lines
 
 
+def recovery_draws(rows):
+    """Keep the repeated responses distinct from independent feature samples."""
+    data = {(int(r["n"]), int(r["seed"])): r for r in rows}
+    if len(rows) != 130 or set(data) != {(n, i) for n in (100, 300) for i in range(65)}:
+        raise ValueError("Incomplete design D sensitivity grid")
+    lines = [
+        "",
+        "#### Scénario D · Effet du réseau qui génère la réponse",
+        "",
+        "Les poids du réseau qui simule les réponses du scénario D ne sont pas publiés. "
+        "Nous avons conservé le modèle à 80 000 étapes, les colonnes, les variables actives et le "
+        "bruit standardisé. Seul le réseau qui génère la réponse change. Chaque tirage est commun "
+        "aux 36 jeux par taille, issus des deux premières répétitions.",
+        "",
+        "| Lignes | Sélections exactes du tirage initial | Taux initial | Moyenne des 64 autres taux | "
+        "Étendue des autres taux |",
+        "|---:|---:|---:|---:|---:|",
+    ]
+    for n in (100, 300):
+        counts = []
+        for i in range(65):
+            r = data[n, i]
+            count = int(r["exact"])
+            if (
+                int(r["cases"]) != 36
+                or not 0 <= count <= 36
+                or not math.isclose(float(r["rate"]), count / 36, abs_tol=1e-14, rel_tol=0)
+            ):
+                raise ValueError("Inconsistent design D exact support rate")
+            counts.append(count)
+        first, *others = counts
+        lines.append(
+            f"| {n} | {first} / 36 | {num(first / 36, 4)} | {num(statistics.mean(others) / 36, 4)} | "
+            f"{num(min(others) / 36, 4)} à {num(max(others) / 36, 4)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Les [65 tirages](verification/panels/design_D_recovery.csv) réutilisent les mêmes jeux. "
+            "La dispersion décrit la sensibilité à ce choix. Le tirage initial reste celui du résultat "
+            "principal sur 540 jeux par taille. Ce contrôle ne couvre pas les jeux de 800 lignes.",
+        ]
+    )
+    return lines
+
+
 def recovery_final(rows, primary):
     """Reconcile the exact counts with every direct entry in Tables 4, 11 and 18."""
     data = {r["group"]: r for r in rows}
@@ -2076,6 +2122,74 @@ def support_guide(rows):
     return lines
 
 
+def support_training(rows, comparisons):
+    """Reconcile the direct ratios with both models' separately aggregated Table 19 errors."""
+    from scripts.support_prediction import REPEATS
+
+    lookup = {
+        (int(r["step"]), r["group"], int(r["replicates"])): r
+        for r in rows
+        if r["model"] == "main-0" and r["step"] in ("4000", "80000")
+    }
+    reps = max((k for s, g, k in lookup if s == 80000 and g == "all" and (4000, g, k) in lookup), default=0)
+    if reps not in REPEATS or reps < 5 or len(comparisons) != 19:
+        raise ValueError("Missing complete matched Table 19 grids")
+    by_group = {c["group"]: c for c in comparisons}
+    if set(by_group) != {g for s, g, k in lookup if s == 80000 and k == reps} or len(by_group) != 19:
+        raise ValueError("Wrong set of Table 19 groups")
+    for group, c in by_group.items():
+        short, full = (lookup[s, group, reps] for s in (4000, 80000))
+        if (
+            int(c["replicates"]) != reps
+            or int(c["cases"]) != (324 if group == "all" else 18) * reps
+            or short["cases"] != c["cases"]
+            or full["cases"] != c["cases"]
+            or c["adapted"] != short["sha256"]
+            or c["standard"] != full["sha256"]
+            or c["adapted"] == c["standard"]
+        ):
+            raise ValueError("Different weights or cases in the direct Table 19 comparison")
+        bma = float(full["bma"]) / float(short["bma"])
+        known = float(full["oracle"]) / float(short["oracle"])
+        for field, ratio in (("bma", bma), ("known", known), ("relative", bma / known)):
+            if not math.isclose(float(c[field]), ratio, rel_tol=1e-12) or not (
+                0 < float(c[field + "_lo"]) <= float(c[field + "_hi"]) < math.inf
+            ):
+                raise ValueError("Inconsistent paired Table 19 errors")
+    c = by_group["all"]
+    lines = [
+        "",
+        "#### Que change l’entraînement principal à données de test identiques ?",
+        "",
+        f"Les deux réseaux de graine 0 ont prédit les mêmes **{num(c['cases'])} cas** "
+        f"du tableau 19 ({reps} répétitions sur 30 par configuration). Le rapport divise l’erreur "
+        "du modèle à 80 000 étapes par celle du modèle adapté à 4 000 étapes. Un rapport inférieur "
+        "à 1 favorise le modèle à 80 000 étapes.",
+        "",
+        "| Variables utilisées pour prédire | Rapport des RMSE | Intervalle à 95 % |",
+        "|---|---:|---:|",
+    ]
+    for field, label in (
+        ("bma", "Chaque réseau combine 64 sélections tirées selon ses probabilités"),
+        ("known", "Les deux réseaux reçoivent les vraies variables actives"),
+    ):
+        lines.append(
+            f"| {label} | {num(c[field], 4)} | {num(c[field + '_lo'], 4)} à {num(c[field + '_hi'], 4)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "La seconde ligne mesure l’écart qui subsiste quand les deux réseaux connaissent les "
+            "variables utiles. La taille des lots et la durée de l’entraînement changent ensemble. "
+            "Ces résultats ne permettent donc pas d’isoler l’effet de chacune. Les deux lignes "
+            "utilisent les mêmes 2 000 rééchantillonnages appariés. "
+            "Ce [contrôle complémentaire par scénario](verification/panels/support_prediction_training.csv) "
+            "ne compte aucune nouvelle simulation.",
+        ]
+    )
+    return lines
+
+
 def gp_table(rows, measured):
     """Reconcile the five estimates of each long GP stage against the standalone report."""
     data = {(r["row"], r["metric"], r["statistic"]): r for r in measured if r["table"] == "7"}
@@ -2463,6 +2577,8 @@ def build(out):
     guide.extend(recovery_progress(checkpoints, values))
     if "standard_support.csv" in files:
         guide.extend(recovery_final(read(proof / "panels/standard_support.csv"), primary_rows))
+        if "design_D_recovery.csv" in files:
+            guide.extend(recovery_draws(read(proof / "panels/design_D_recovery.csv")))
     guide.extend(interaction_table(values, extended, out, manifest))
     guide.extend(comparison_compact(out, manifest))
     guide.extend(figure3_guide(out, manifest))
@@ -2495,7 +2611,14 @@ def build(out):
     elif "tab_prediction_pairs.csv" in files:
         guide.extend(prediction_panel(read(proof / "panels/tab_prediction_pairs.csv")))
     if "support_prediction_pairs.csv" in files:
-        guide.extend(support_guide(read(proof / "panels/support_prediction_pairs.csv")))
+        matched_predictions = read(proof / "panels/support_prediction_pairs.csv")
+        guide.extend(support_guide(matched_predictions))
+        if "support_prediction_training.csv" in files:
+            guide.extend(
+                support_training(
+                    matched_predictions, read(proof / "panels/support_prediction_training.csv")
+                )
+            )
     if "gp_schedules.csv" in files:
         guide.extend(
             [

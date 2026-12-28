@@ -1,7 +1,7 @@
 study,method,stage,model_run,required_step,observed_step,records,expected,remaining_at_paper_scale,status,cli_for_fresh_paper_run
 main,main-0,evaluate,main-0,80000,80000,7200,7200,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study main --draws 64 --packed --max-cells 320000
 low,main-0,evaluate,main-0,80000,80000,2400,2400,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study low --draws 64 --packed --max-cells 320000
-support,main-0,evaluate,main-0,80000,80000,1620,9720,8100,partial,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study support --draws 64 --packed --max-cells 320000
+support,main-0,evaluate,main-0,80000,80000,9720,9720,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study support --draws 64 --packed --max-cells 320000
 sweep,main-0,evaluate,main-0,80000,80000,3000,3000,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study sweep --draws 64 --packed --max-cells 320000
 calibration,main-0,evaluate,main-0,80000,80000,10000,10000,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study calibration --draws 64 --packed --max-cells 320000
 known,main-0,evaluate,main-0,80000,80000,1400,1400,0,complete,python -m selectpfn.evaluate --root runs/paper/results --checkpoint runs/paper/checkpoints/main-0/model-80000.pt --study known --draws 64 --packed --max-cells 320000

@@ -25,6 +25,7 @@ STEPS = (36662, 80000)
 RESULTS = "design_D_by_weight.csv"
 SUMMARY = "design_D_sensitivity.csv"
 MATCHED = "design_D_paired.csv"
+RECOVERY = "design_D_recovery.csv"
 FILES = ("config.json", "checks.json", "draws.jsonl")
 
 
@@ -182,6 +183,61 @@ def paired_progress(trajectory, per_seed):
                 )
             )
     return result
+
+
+def exact_draws(row, reference):
+    """Reconstruct the strict support rule on the 65 already audited response networks."""
+    truth = set(row["active"])
+    if (
+        row["key"] != reference["key"]
+        or reference["design"] != "D"
+        or reference["n"] not in (100, 300)
+        or reference["active"] != row["active"]
+        or reference["fingerprint"] != row["draws"][0]["fingerprint"]
+        or reference["q"] != row["draws"][0]["q"]
+        or len(truth) != 8
+        or not truth <= set(range(reference["p"]))
+        or tuple(x["seed"] for x in row["draws"]) != draws.SEEDS
+    ):
+        raise ValueError("Design D response panel does not match the final support study")
+    q = np.array([d["q"] for d in row["draws"]], dtype=float)
+    if q.shape != (len(draws.SEEDS), reference["p"]) or not np.all((q >= 0) & (q <= 1)):
+        raise ValueError("Invalid design D recovery probabilities")
+    mask = np.isin(np.arange(reference["p"]), row["active"])
+    success = np.all((q > 0.5) == mask, axis=1)
+    if success[0] != reference["exact"]:
+        raise ValueError("Design D support anchor changed")
+    return success
+
+
+def recovery(trajectory, primary, out):
+    """Reuse the two balanced main replicates that are also in Tables 4 and 18."""
+    from scripts.budget_panel import selected
+
+    folder = trajectory / "draws-80000"
+    if not folder.is_dir():
+        return
+    _, lines = read_audit(folder, trajectory / "step-80000", 80000)
+    data = {n: [] for n in (100, 300)}
+    keys = [c.key for study, c in draws.plan() if study == "main"]
+    header, records = selected(primary, "support", "main-0", keys)
+    identity = json.loads((trajectory / "step-80000/identity.json").read_text())
+    check_header(header, 80000, "support", identity)
+    if len(keys) != 72 or set(records) != set(keys):
+        raise ValueError("Incomplete design D overlap with the final support study")
+    for raw, (study, c) in zip(lines, draws.plan(), strict=True):
+        if study == "main":
+            ref = json.loads(records[c.key])
+            if ref["n"] != c.n or ref["p"] != c.p or ref["rep"] != c.rep:
+                raise ValueError("Wrong design D simulation parameters")
+            data[c.n].append(exact_draws(json.loads(raw), ref))
+    result = []
+    for n, tests in data.items():
+        if len(tests) != 36:
+            raise ValueError("Unbalanced design D overlap")
+        for seed, count in zip(draws.SEEDS, np.sum(tests, axis=0), strict=True):
+            result.append(dict(n=n, seed=seed, cases=len(tests), exact=int(count), rate=count / len(tests)))
+    write_csv(out / RECOVERY, result)
 
 
 def evaluate(trajectory, out):
