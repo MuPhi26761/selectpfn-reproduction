@@ -28,7 +28,13 @@ REPORT_FILES = (
     "training_plan.csv",
     "summary.json",
 )
-OMEGA_FILES = ("omega_diagnostic.csv", "omega_contrasts.csv", "omega_conditions.csv", "omega_pooled.csv")
+OMEGA_FILES = (
+    "omega_diagnostic.csv",
+    "omega_contrasts.csv",
+    "omega_conditions.csv",
+    "omega_pooled.csv",
+    "omega_sweep_counts.csv",
+)
 ZIP = OUT / "SelectPFN-records.zip"
 MANIFEST = OUT / "verification" / "record_manifest.json"
 

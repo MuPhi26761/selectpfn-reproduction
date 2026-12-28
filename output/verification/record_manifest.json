@@ -1,17 +1,17 @@
 {
   "format": 1,
   "records_archive": "SelectPFN-records.zip",
-  "archive_sha256": "287bbd578651db4416125f38b34a2283f44f5a58d0204bc7a04ad37f087ae63a",
+  "archive_sha256": "4eabdcc0788b6ecae3155c24961a2b0698272216e9e99dcffcaffc11f6a8f8ba",
   "supplemental": [
     "pilot/paper",
     "runs/colab/live-backup",
     "checkpoints/apple/main-0",
-    "runs/combined/r28-importance/supplements"
+    "runs/combined/r28-crossings/supplements"
   ],
   "secondary": [
     {
-      "root": "runs/combined/r28-importance/short-results",
-      "controls_root": "runs/combined/r28-importance/results",
+      "root": "runs/combined/r28-crossings/short-results",
+      "controls_root": "runs/combined/r28-crossings/results",
       "report": "output/short",
       "report_sha256": {
         "comparison.csv": "4492977c207dc1de31c0071ba8a76e753ebee906792e039b59642a4deed8699b",
@@ -26,12 +26,13 @@
         "omega_diagnostic.csv": "969ba3ff6e7b001e02c23e469b9ed148d40387bb3557ea208ee7bff91031ffa4",
         "omega_contrasts.csv": "178b6247d72374c8c3e28a4e32b84dd2c41f939c71c36827328f686924065f43",
         "omega_conditions.csv": "1b924d9b6cf9ec6fe90ba8a511c141c1ab21e4cc3b0774e26c2e68182645ad4d",
-        "omega_pooled.csv": "fdcd289550ea4a8d59deb8500207baac36d45c1289afe6150f895eb04333d425"
+        "omega_pooled.csv": "fdcd289550ea4a8d59deb8500207baac36d45c1289afe6150f895eb04333d425",
+        "omega_sweep_counts.csv": "8cd58c886d7507585ff1fda29a933e2c2aaeaa324825cbcd7c99a3d3f6b7967a"
       }
     },
     {
-      "root": "runs/combined/r28-importance/interim-results",
-      "controls_root": "runs/combined/r28-importance/results",
+      "root": "runs/combined/r28-crossings/interim-results",
+      "controls_root": "runs/combined/r28-crossings/results",
       "report": "output/interim",
       "report_sha256": {
         "comparison.csv": "14a6a4fe6765ffa31c3a716905a96dd184ca68b09701ec9acf15e9d330357199",
@@ -46,7 +47,7 @@
       }
     },
     {
-      "root": "runs/combined/r28-importance/budget-results",
+      "root": "runs/combined/r28-crossings/budget-results",
       "controls_root": null,
       "report": "output/budget/report",
       "report_sha256": {
@@ -72,15 +73,15 @@
       },
       "family_panel": "balanced",
       "paired_references": {
-        "short": "runs/combined/r28-importance/short-results",
-        "interim": "runs/combined/r28-importance/interim-results",
+        "short": "runs/combined/r28-crossings/short-results",
+        "interim": "runs/combined/r28-crossings/interim-results",
         "paper": "runs/colab/studies-paper-cb09625c1219/paper/results",
-        "colab": "runs/combined/r28-importance/supplements/budget-colab/results"
+        "colab": "runs/combined/r28-crossings/supplements/budget-colab/results"
       }
     },
     {
-      "root": "runs/combined/r28-importance/supplements/extended",
-      "controls_root": "runs/combined/r28-importance/results",
+      "root": "runs/combined/r28-crossings/supplements/extended",
+      "controls_root": "runs/combined/r28-crossings/results",
       "report": "output/extended",
       "report_sha256": {
         "comparison.csv": "701f4e0c620b30cc9958e5a0ae8329580644d2ea294b4208e807c3dd84c109ee",
@@ -96,11 +97,12 @@
         "omega_diagnostic.csv": "49f29a9e97647db4e6752c1697bac403dc2689351c6ccdd4647200d6b18749df",
         "omega_contrasts.csv": "440d5a02be8e47203c8e35b1923eb0b34c7451fe573ddb92fd7061c80f465d90",
         "omega_conditions.csv": "657a2faf4543382f17e408f448257626e7bc0608d99a0b12db63b16b855f3b04",
-        "omega_pooled.csv": "ad4a48cd49ce4ed7f2b95178f259e17b1be4e0c88841e5409a051ae2638ce9a4"
+        "omega_pooled.csv": "ad4a48cd49ce4ed7f2b95178f259e17b1be4e0c88841e5409a051ae2638ce9a4",
+        "omega_sweep_counts.csv": "57aa52b0efce230c1a578b963da84c75007e7246b30b4274e85e36dc8267896a"
       }
     },
     {
-      "root": "runs/combined/r28-importance/supplements/gp-compact",
+      "root": "runs/combined/r28-crossings/supplements/gp-compact",
       "controls_root": null,
       "report": "output/gp-compact",
       "report_sha256": {
@@ -115,7 +117,7 @@
     }
   ],
   "panels": {
-    "folder": "runs/combined/r28-importance/supplements/sensitivity",
+    "folder": "runs/combined/r28-crossings/supplements/sensitivity",
     "files": {
       "ablation_by_design.csv": "7cdcc0082c488115ec03b837e1a7bdb08b71ed049ee9aff1c536112d98b55d21",
       "ard_extended.csv": "ec2f7bfaad6c815bc00eab32dc1ca475455577bae14a60d6beee37fd5e185dbe",
@@ -172,7 +174,7 @@
     }
   },
   "root": "runs/colab/studies-paper-cb09625c1219/paper/results",
-  "controls_root": "runs/combined/r28-importance/results",
+  "controls_root": "runs/combined/r28-crossings/results",
   "report": "output/report",
   "report_sha256": {
     "comparison.csv": "e11a151e8a6066b7bcb556759e858e6c5db679c9d2dcd4eff13d3b20648b4b53",

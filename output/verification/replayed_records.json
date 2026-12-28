@@ -1,6 +1,6 @@
 {
   "verified_members": 730,
-  "records_sha256": "287bbd578651db4416125f38b34a2283f44f5a58d0204bc7a04ad37f087ae63a",
+  "records_sha256": "4eabdcc0788b6ecae3155c24961a2b0698272216e9e99dcffcaffc11f6a8f8ba",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -116,6 +116,12 @@
       "omega_pooled.csv": {
         "byte_identical": true,
         "rows": 60,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_sweep_counts.csv": {
+        "byte_identical": true,
+        "rows": 300,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -356,6 +362,12 @@
       "omega_pooled.csv": {
         "byte_identical": true,
         "rows": 100,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_sweep_counts.csv": {
+        "byte_identical": true,
+        "rows": 540,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },

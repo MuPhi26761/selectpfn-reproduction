@@ -1,4 +1,4 @@
-"""Reconstruct Table 6's standard-model row from the two individual interaction decisions."""
+"""Reconstruct Table 6 thresholds from the two individual interaction decisions."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def decisions(r):
     return tuple(int(h) for h in hits)
 
 
-def cells(records):
+def cells(records, *, model=MODEL, step=80000):
     """Keep x3 and x4 together and distinguish one detection from two."""
     for n, snr in product(SWEEP_N, (1, 2, 5, 10, 20)):
         group = [r for r in records if r["n"] == n and r["snr"] == snr]
@@ -46,8 +46,8 @@ def cells(records):
         for pair, hits in zip(PAIRS, zip(*(decisions(r) for r in group), strict=True), strict=True):
             neither, one, both = map(int, np.bincount(hits, minlength=3))
             yield dict(
-                model=MODEL,
-                step=80000,
+                model=model,
+                step=step,
                 n=n,
                 snr=snr,
                 pair=pair,
@@ -61,7 +61,7 @@ def cells(records):
             )
 
 
-def threshold(rows, pair):
+def threshold(rows, pair, *, model=MODEL, step=80000):
     """Rebuild the logistic crossing and bootstrap from the grouped hit counts."""
     if pair not in PAIRS:
         raise ValueError("Unknown interaction")
@@ -75,8 +75,8 @@ def threshold(rows, pair):
         counts = [int(r[k]) for k in ("neither", "one", "both")]
         hits = counts[1] + 2 * counts[2]
         if (
-            int(r["step"]) != 80000
-            or r["model"] != MODEL
+            int(r["step"]) != step
+            or r["model"] != model
             or float(r["information"]) != info
             or min(counts) < 0
             or sum(counts) != 100
@@ -87,7 +87,7 @@ def threshold(rows, pair):
             raise ValueError("Invalid hit counts or information index")
         x.extend([info] * 100)
         y.extend(np.repeat([0.0, 0.5, 1.0], counts))
-    point, lo, hi = t50_ci(x, y, seed("threshold", MODEL, pair))
+    point, lo, hi = t50_ci(x, y, seed("threshold", model, pair))
     if point == "below":
         return f"<{round(min(x))}", None, None
     if point == "not reached":

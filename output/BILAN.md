@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `287bbd578651db44…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `4eabdcc0788b6eca…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -344,6 +344,24 @@ L’AUPRC mesure le classement sur 3 000 cas par modèle. La détection mesure
 | 30 % | 1 | 0,6797 | 0,888 | 0,0000 | 1,00 |
 
 Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes 200 jeux de données. Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. La plus grande probabilité observée pour ces deux variables vaut 0,2465. Le [décompte par configuration](extended/omega_conditions.csv) indique combien de jeux conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.
+
+#### Seuils de détection à 2 000 étapes
+
+Chaque seuil indique la quantité d’information nécessaire pour atteindre 50 % de détection sur la courbe ajustée. Un seuil plus bas correspond à une détection plus facile. « Non atteint » situe le seuil au-dessus de la plage testée. Le signe « &lt; » le situe en dessous.
+
+| Poids | Graine | x₁, x₂ | Article | x₃, x₄ | Article |
+|---:|---:|---:|---:|---:|---:|
+| 0 % | 0 | non atteint | 91 | non atteint | non atteint |
+| 1 % | 0 | non atteint | 111 | non atteint | non atteint |
+| 1 % | 1 | non atteint | 96 | non atteint | non atteint |
+| 3 % | 0 | non atteint | 92 | non atteint | non atteint |
+| 3 % | 1 | non atteint | 86 | non atteint | non atteint |
+| 12 % | 0 | 5 076,3 | 60 | non atteint | 536 |
+| 12 % | 1 | non atteint | 61 | non atteint | 622 |
+| 30 % | 0 | 148,9 | &lt; 56 | non atteint | 275 |
+| 30 % | 1 | 3 758,3 | &lt; 56 | non atteint | 394 |
+
+Le [détail des 30 configurations](extended/omega_sweep_counts.csv) permet de retrouver ces seuils en comptant les deux décisions de chaque jeu ensemble.
 
 Les [contrastes appariés](extended/omega_contrasts.csv) comparent les poids à graine fixée et les graines à poids fixé. Leur mesure de détection agrège les 30 configurations. Le [tableau complet](extended/comparison.csv) détaille les autres mesures de l’article.
 

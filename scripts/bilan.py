@@ -1552,9 +1552,79 @@ def interaction_check(rows, scores, names, n, where, steps=2000):
     ]
 
 
+def compact_thresholds(names, results):
+    if not results:
+        return []
+
+    def format_point(value, precision):
+        if value == "not reached":
+            return "non atteint"
+        if isinstance(value, str) and value.startswith("<"):
+            return "&lt; " + value[1:]
+        return num(value, precision)
+
+    if (names[0], 40000, "34") not in results:
+        lines = [
+            "",
+            "#### Seuils de détection à 2 000 étapes",
+            "",
+            "Chaque seuil indique la quantité d’information nécessaire pour atteindre 50 % de "
+            "détection sur la courbe ajustée. Un seuil plus bas correspond à une détection plus facile. "
+            "« Non atteint » situe le seuil au-dessus de la plage testée. Le signe « &lt; » le situe en dessous.",
+            "",
+            "| Poids | Graine | x₁, x₂ | Article | x₃, x₄ | Article |",
+            "|---:|---:|---:|---:|---:|---:|",
+        ]
+        for name in names:
+            row = [f"{int(name[6:8])} %", name[-1]]
+            for pair in ("12", "34"):
+                row.extend(
+                    [
+                        format_point(results[name, 2000, pair][0], 1),
+                        format_point(results[name, "paper", pair], 0),
+                    ]
+                )
+            lines.append("| " + " | ".join(row) + " |")
+        return lines + [
+            "",
+            "Le [détail des 30 configurations](extended/omega_sweep_counts.csv) permet de retrouver "
+            "ces seuils en comptant les deux décisions de chaque jeu ensemble.",
+        ]
+
+    lines = [
+        "",
+        "#### Quelle quantité d’information suffit pour détecter les interactions ?",
+        "",
+        "Le seuil correspond au niveau d’information où la courbe ajustée atteint 50 % de "
+        "détection. Un seuil plus bas indique une détection plus facile. On compare les deux "
+        "durées pour le produit de x₁ et x₂ et pour le terme sinusoïdal qui dépend de x₃ et x₄.",
+        "",
+        "| Poids | Graine | Paire | 2 000 étapes | 40 000 étapes et IC à 95 % | Article |",
+        "|---:|---:|---|---:|---:|---:|",
+    ]
+    for name in names:
+        for pair, label in [("12", "x₁, x₂"), ("34", "x₃, x₄")]:
+            before = format_point(results[name, 2000, pair][0], 1)
+            point, lo, hi = results[name, 40000, pair]
+            after = format_point(point, 1)
+            if lo is not None and hi is not None:
+                after += f" [{num(lo, 1)} à {num(hi, 1)}]"
+            paper = format_point(results[name, "paper", pair], 0)
+            lines.append(f"| {int(name[6:8])} % | {name[-1]} | {label} | {before} | {after} | {paper} |")
+    return lines + [
+        "",
+        "« Non atteint » signifie que le seuil dépasse la plage testée. Le signe « &lt; » "
+        "indique un seuil en dessous de la grille. Les effectifs à [2 000 étapes]"
+        "(extended/omega_sweep_counts.csv) et à [40 000 étapes](omega-compact/omega_sweep_counts.csv) "
+        "distinguent zéro, une ou deux variables "
+        "détectées dans chaque paire. Les intervalles reposent sur 2 000 rééchantillonnages "
+        "de jeux entiers, ce qui conserve les deux décisions ensemble.",
+    ]
+
+
 def comparison_compact(out, manifest):
     """Keep long small-batch trials independent of the nine short Table 6 fits."""
-    from scripts.omega_summary import LONG, METRICS, duration_result
+    from scripts.omega_summary import LONG, METRICS, duration_result, threshold_results
 
     results = duration_result(out, manifest)
     if results is None:
@@ -1602,6 +1672,7 @@ def comparison_compact(out, manifest):
             "[rapport complet](omega-compact/index.html) détaillent les seuils de détection.",
         ]
     )
+    lines.extend(compact_thresholds(names, threshold_results(out, manifest, names, pairs)))
     return lines
 
 
@@ -1706,6 +1777,10 @@ def interaction_table(values, extended, out=None, manifest=None):
             if filehash(path) != digest:
                 raise ValueError("Unverified interaction counts")
             lines.extend(interaction_check(read(path), chosen, labels, n // 30, where))
+        if use_full and "output/omega-compact" not in spec:
+            from scripts.omega_summary import threshold_results
+
+            lines.extend(compact_thresholds(labels, threshold_results(out, manifest, labels)))
     lines.extend(
         [
             "",
@@ -2576,7 +2651,9 @@ def build(out):
     if "standard_pairs.csv" in files:
         guide.extend(standard_comparisons(read(proof / "panels/standard_pairs.csv"), primary_rows))
     if "importance_pairs.csv" in files:
-        guide.extend(importance_comparisons(read(proof / "panels/importance_pairs.csv"), primary_rows, comp))
+        guide.extend(
+            importance_comparisons(read(proof / "panels/importance_pairs.csv"), primary_rows, comp)
+        )
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [

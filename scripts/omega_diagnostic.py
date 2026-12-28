@@ -21,6 +21,7 @@ from selectpfn.statistics import bootstrap
 CELL_FILE = "omega_conditions.csv"
 CONDITIONS = ((800, 5), (1000, 20))
 PAIRED_FILE = "omega_training_pairs.csv"
+SWEEP_FILE = "omega_sweep_counts.csv"
 
 
 def schedule_deltas(before, after, key, draws=2000):
@@ -177,6 +178,8 @@ def measures(rows):
 
 
 def evaluate(root, dest, panel="paper"):
+    from scripts.standard_sweep import cells as sweep_cells
+
     folder = root / "sweep"
     expected = [c.key for c in grid("sweep", repetitions("sweep", panel))]
     by_name = {}
@@ -184,6 +187,7 @@ def evaluate(root, dest, panel="paper"):
     meta = {}
     saved = []
     cells = []
+    counts = []
     lower = None
     for src in sorted(folder.glob("omega-*.jsonl")):
         name = src.stem
@@ -230,12 +234,18 @@ def evaluate(root, dest, panel="paper"):
         )
         for cell in interaction_cells(rows, repetitions("sweep", panel)):
             cells.append({**meta[name], **cell})
+        if panel == "paper":
+            counts.extend(
+                dict(cell, sha256=obj["sha256"]) for cell in sweep_cells(rows, model=name, step=obj["step"])
+            )
     if not by_name:
         return []
     for name, stats in by_name.items():
         saved.append(dict(**meta[name], **{k: float(v.mean()) for k, v in stats.items()}))
     dest.mkdir(exist_ok=True, parents=True)
     write_csv(dest / "omega_diagnostic.csv", saved)
+    if counts:
+        write_csv(dest / SWEEP_FILE, counts)
     write_csv(dest / CELL_FILE, cells)
     if panel == "paper":
         from scripts.omega_curves import FILE, pooled

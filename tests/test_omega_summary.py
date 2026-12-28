@@ -116,6 +116,59 @@ def test_only_verified_pairs_and_fixed_order(tmp_path):
         comparison_compact(tmp_path, dict(manifest, panels=empty["panels"]))
 
 
+def test_rebuild_thresholds_from_paired_counts(tmp_path):
+    from selectpfn.data import SWEEP_N
+    from selectpfn.numerics import C_VAR, SIN_K2
+
+    name = summary.ORDER[0]
+    manifest = snapshot(tmp_path, [name])
+    rows = []
+    for step, one, digest in [(2000, 0, "0" * 64), (40000, 25, f"{1:064x}")]:
+        for n in SWEEP_N:
+            for snr in (1, 2, 5, 10, 20):
+                for pair, scale in (("12", 1.0), ("34", SIN_K2)):
+                    rows.append(
+                        dict(
+                            model=name,
+                            step=step,
+                            sha256=digest,
+                            n=n,
+                            snr=snr,
+                            pair=pair,
+                            information=n * snr * scale / C_VAR,
+                            cases=100,
+                            neither=100 - one,
+                            one=one,
+                            both=0,
+                            detected=one,
+                            proportion=one / 200,
+                        )
+                    )
+    for report, step in zip(manifest["secondary"], (2000, 40000), strict=True):
+        file = tmp_path / report["report"].split("/")[-1] / summary.SWEEP_FILE
+        write_csv(file, [r for r in rows if r["step"] == step])
+        report["report_sha256"][file.name] = filehash(file)
+    early = summary.threshold_results(tmp_path, manifest, [name])
+    assert early[name, 2000, "34"][0] == "not reached"
+    assert (name, 40000, "34") not in early
+    report = "\n".join(comparison_compact(tmp_path, manifest))
+    assert "| 0 % | 0 | x₃, x₄ | non atteint | non atteint | &lt; 56 |" in report
+    assert summary.SWEEP_FILE in report
+    for damage in (
+        {"sha256": "a" * 64},
+        {"model": "other"},
+        {"cases": 99},
+        {"one": 24},
+        {"proportion": 0.1},
+    ):
+        write_csv(file, [*rows[60:-1], dict(rows[-1], **damage)])
+        with pytest.raises(ValueError, match="Unverified"):
+            comparison_compact(tmp_path, manifest)
+        manifest["secondary"][-1]["report_sha256"][file.name] = filehash(file)
+        with pytest.raises(ValueError):
+            comparison_compact(tmp_path, manifest)
+
+
 @pytest.mark.parametrize(
     "damage",
     [

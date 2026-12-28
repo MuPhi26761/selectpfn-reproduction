@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from scripts.omega_diagnostic import CONDITIONS, PAIRED_FILE
+from scripts.omega_diagnostic import CONDITIONS, PAIRED_FILE, SWEEP_FILE
 from scripts.omega_fit import ORDER
 from scripts.release_status import filehash, read
 
@@ -107,3 +107,77 @@ def duration_result(out, manifest):
         ):
             raise ValueError("Inconsistent paired Table 6 estimates")
     return names, pairs, scores[40000], conditions[40000]
+
+
+def threshold_results(out, manifest, names, pairs=None):
+    """Reconstruct both crossings from counts and keep censored estimates as limits."""
+    from scripts.standard_sweep import PAIRS, threshold
+
+    schedules = [(SHORT, 2000)] + ([(LONG, 40000)] if pairs is not None else [])
+    reports = {s["report"]: s["report_sha256"] for s in manifest["secondary"]}
+    ready = [SWEEP_FILE in reports["output/" + folder] for folder, _ in schedules]
+    if not any(ready):
+        return {}
+    if not all(ready):
+        raise ValueError("Missing counts for one Table 6 schedule")
+    results = {}
+    for folder, step in schedules:
+        counts = verified(out, manifest, folder, SWEEP_FILE)
+        conditions = verified(out, manifest, folder, "omega_conditions.csv")
+        known = {r["model"] for r in conditions}
+        if (
+            not set(names) <= known
+            or len(counts) != 60 * len(known)
+            or {r["model"] for r in counts} != known
+        ):
+            raise ValueError("Expected 30 settings for each interaction and network")
+        metrics = [
+            r
+            for r in verified(out, manifest, folder, "comparison.csv")
+            if r["table"] == "6" and r["row"] in names
+        ]
+        scores = {(r["row"], r["metric"], r["statistic"]): r for r in metrics}
+        if len(scores) != len(metrics):
+            raise ValueError("Repeated Table 6 score")
+        for name in names:
+            data = [r for r in counts if r["model"] == name and int(r["step"]) == step]
+            weights = {r["model_sha256"] for r in conditions if r["model"] == name}
+            if pairs is not None:
+                weights.add(pairs[name, "auprc"][f"weights_{step}"])
+            if len(data) != 60 or len(weights) != 1 or any(r["sha256"] not in weights for r in data):
+                raise ValueError("Wrong weights or count in Table 6 sweep")
+            for n, snr in CONDITIONS:
+                (row,) = [
+                    r for r in data if r["pair"] == "34" and int(r["n"]) == n and int(r["snr"]) == snr
+                ]
+                trial = scores[name, f"det_{n}", "estimate"]
+                if float(row["proportion"]) != float(trial["measured"]):
+                    raise ValueError("Sweep and paired detection rates differ")
+            for pair in PAIRS:
+                key = "t50_" + pair
+                estimate = threshold(data, pair, model=name, step=step)
+                for field, value in zip(("estimate", "lo", "hi"), estimate, strict=True):
+                    r = scores.get((name, key, field))
+                    if field != "estimate" and (r is None or not r["measured"]):
+                        if r and value is not None:
+                            raise ValueError("Missing reported interval endpoint")
+                        continue
+                    if (
+                        not r
+                        or value is None
+                        or int(r["available"]) != 3000
+                        or r["reduced"] != "True"
+                        or not (
+                            r["measured"] == str(value)
+                            or (
+                                not isinstance(value, str)
+                                and math.isclose(float(r["measured"]), value, rel_tol=1e-11)
+                            )
+                        )
+                    ):
+                        raise ValueError("Reconstructed interaction threshold differs from Table 6")
+                results[name, step, pair] = estimate
+                published = scores[name, key, "estimate"]["published"]
+                if results.setdefault((name, "paper", pair), published) != published:
+                    raise ValueError("The two schedules have different paper references")
+    return results
