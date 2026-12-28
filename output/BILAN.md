@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `84621b72ed1ed46c…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `c7526fed3edc0eae…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -8,7 +8,7 @@ Cette version correspond à l’archive de mesures `84621b72ed1ed46c…`. Les ch
 
 ## Résultats du modèle entraîné sur Colab
 
-Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient **41 594 évaluations sur 50 990** et **8 séries complètes sur 9**. Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac sont présentés séparément plus bas.
+Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient **50 990 évaluations sur 50 990** et **9 séries complètes sur 9**. Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac sont présentés séparément plus bas.
 
 | Tableau | Mesure | Cas inclus / prévus | Modèle final | Article | Test |
 |---:|---|---:|---:|---:|---|
@@ -21,14 +21,12 @@ Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive
 | 11 | Sélection exacte dans le scénario C à 800 lignes | 540 / 540 | 0,3093 | 0,244 | Complet |
 | 12 | OpenML avec réponse simulée · AUPRC | 1 400 / 1 400 | 0,5658 | 0,517 | Complet |
 | 13 | OpenML avec réponse observée · RMSE / TabPFN | 350 / 350 | 1,2270 | 1,325 | Complet |
+| 19 | RMSE / bruit dans le scénario C à 800 lignes | 540 / 540 | 1,1721 | 1,219 | Complet |
 | 9 | Simulations · RMSE / TabPFN | 720 / 7 200 | 0,9515 | 0,946 | Partiel |
-| 19 | RMSE / bruit dans le scénario C à 800 lignes | 360 / 540 | 1,1753 | 1,219 | Partiel |
 
 Une AUPRC élevée indique un meilleur classement. Pour le rapport des erreurs de prédiction RMSE / TabPFN, un résultat inférieur à 1 donne l’avantage à SelectPFN. Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, y compris le nombre de comparaisons possibles avec TabPFN.
 
-Pour le tableau 19, les mesures utilisent les plus grandes séries appariées vérifiées. Ces extensions contiennent les premiers cas et restent distinctes du total du rapport principal tant qu’elles sont partielles.
-
-Sur les **169 indicateurs** du standard calculés avec les effectifs requis, **34** concordent à la précision publiée, bornes d’intervalle comprises. Parmi ces concordances, **13** portent sur des valeurs p. Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.
+Sur les **205 indicateurs** du standard calculés avec les effectifs requis, **34** concordent à la précision publiée, bornes d’intervalle comprises. Parmi ces concordances, **13** portent sur des valeurs p. Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.
 
 ## Entraînement principal et entraînements adaptés
 
@@ -48,7 +46,7 @@ Un entraînement est terminé lorsque les poids ont été vérifiés à la derni
 
 ## Quelle partie des tableaux dépend du modèle standard de graine 0 ?
 
-Les 9 séries de tests de ce modèle prévoient 50 990 évaluations en comptant séparément la sélection et la prédiction sur des jeux communs. Le [détail par indicateur](verification/standard_scope.csv) recense **230 indicateurs répartis sur 16 tableaux** où le modèle standard est le sujet principal. Les 848 indicateurs de l’article incluent des répétitions entre tableaux. Chaque estimation est regroupée avec son intervalle ou son erreur standard éventuels. Les effectifs et les paramètres du tableau 14 sont exclus.
+Les 9 séries de tests de ce modèle totalisent 50 990 évaluations en comptant séparément la sélection et la prédiction sur des jeux communs. Le [détail par indicateur](verification/standard_scope.csv) recense **230 indicateurs répartis sur 16 tableaux** où le modèle standard est le sujet principal. Les 848 indicateurs de l’article incluent des répétitions entre tableaux. Chaque estimation est regroupée avec son intervalle ou son erreur standard éventuels. Les effectifs et les paramètres du tableau 14 sont exclus.
 
 | Données nécessaires en plus des poids finaux et de leurs tests | Indicateurs |
 |---|---:|
@@ -57,7 +55,7 @@ Les 9 séries de tests de ce modèle prévoient 50 990 évaluations en comptan
 | Comparaison dont la méthode de référence a encore des cas manquants | 8 |
 | Correction de Holm sur toute la famille, y compris le grand réseau | 17 |
 
-Avec les références déjà disponibles, 205 indicateurs peuvent être étudiés dès que les évaluations correspondantes du standard sont complètes. Les comparaisons incomplètes concernent `tab_all`, `tab_perm`, `tab_shap`. Le rapport principal en contient actuellement **169** à l’échelle de référence, dont **34** concordent à la précision affichée, incertitude comprise. Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.
+Les neuf séries du modèle sont terminées. Sur les **205 indicateurs** calculés aux effectifs de référence, **34** concordent à la précision publiée, incertitude comprise. Il reste **25 indicateurs** à compléter. 8 indicateurs dépendent encore de comparaisons avec une méthode de référence sur tous les cas. 17 valeurs corrigées par la méthode de Holm demandent l’ensemble des tests de leur famille, y compris ceux du grand réseau. Les comparaisons incomplètes concernent `tab_all`, `tab_perm`, `tab_shap`. Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.
 
 ## Avancement du protocole adapté
 
@@ -513,18 +511,18 @@ La référence par moindres carrés connaît les variables actives. Nous avons r
 | Lots d’origine | 36 662 | 1 | 324 | 0,9092 | 0,8878 à 0,9299 |
 | Lots d’origine | 48 067 | 1 | 324 | 0,8994 | 0,8778 à 0,9203 |
 | Lots d’origine | 80 000 | 1 | 324 | 0,8898 | 0,8676 à 0,9114 |
-| Lots d’origine | 80 000 | 20 | 6 480 | 0,8927 | 0,8878 à 0,8976 |
+| Lots d’origine | 80 000 | 30 | 9 720 | 0,8928 | 0,8889 à 0,8965 |
 
 Cette synthèse complémentaire présente la moyenne géométrique des rapports et un intervalle obtenu par 2 000 rééchantillonnages des cas appariés à poids fixes. Le [détail par scénario et nombre de lignes](verification/panels/support_prediction_pairs.csv) donne aussi les erreurs divisées par l’écart type du bruit, comme dans le tableau 19. L’article prévoit 30 répétitions par configuration.
 
 #### Que change l’entraînement principal à données de test identiques ?
 
-Les deux réseaux de graine 0 ont prédit les mêmes **6 480 cas** du tableau 19 (20 répétitions sur 30 par configuration). Le rapport divise l’erreur du modèle à 80 000 étapes par celle du modèle adapté à 4 000 étapes. Un rapport inférieur à 1 favorise le modèle à 80 000 étapes.
+Les deux réseaux de graine 0 ont prédit les mêmes **9 720 cas** du tableau 19 (30 répétitions sur 30 par configuration). Le rapport divise l’erreur du modèle à 80 000 étapes par celle du modèle adapté à 4 000 étapes. Un rapport inférieur à 1 favorise le modèle à 80 000 étapes.
 
 | Variables utilisées pour prédire | Rapport des RMSE | Intervalle à 95 % |
 |---|---:|---:|
-| Chaque réseau combine 64 sélections tirées selon ses probabilités | 0,7765 | 0,7732 à 0,7800 |
-| Les deux réseaux reçoivent les vraies variables actives | 0,8007 | 0,7975 à 0,8038 |
+| Chaque réseau combine 64 sélections tirées selon ses probabilités | 0,7770 | 0,7744 à 0,7797 |
+| Les deux réseaux reçoivent les vraies variables actives | 0,8016 | 0,7991 à 0,8041 |
 
 La seconde ligne mesure l’écart qui subsiste quand les deux réseaux connaissent les variables utiles. La taille des lots et la durée de l’entraînement changent ensemble. Ces résultats ne permettent donc pas d’isoler l’effet de chacune. Les deux lignes utilisent les mêmes 2 000 rééchantillonnages appariés. Ce [contrôle complémentaire par scénario](verification/panels/support_prediction_training.csv) ne compte aucune nouvelle simulation.
 
@@ -566,7 +564,7 @@ La [comparaison avec l’article](compare/index.html#gp) et le [rapport du table
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
 - Le protocole adapté fournit **848 des 848 estimations**. 36 respectent l’arrondi ou l’inégalité publiée. Sur les 834 estimations avec toutes les statistiques associées, 30 satisfont aussi ces comparaisons.
-- À l’échelle d’origine, **49 des 400 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
+- À l’échelle d’origine, **49 des 436 estimations entièrement comparables** concordent avec toutes leurs statistiques associées. Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.
 - Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.
 - Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.
 

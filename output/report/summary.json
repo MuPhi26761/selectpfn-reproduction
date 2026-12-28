@@ -3,9 +3,9 @@
   "rounding_witnesses": 1,
   "statuses": {
     "match": 148,
-    "different": 639,
+    "different": 675,
     "missing": 615,
-    "partial": 63
+    "partial": 27
   },
   "bootstrap": 2000,
   "bins": 10,
@@ -16,10 +16,10 @@
     "different": 26
   },
   "metrics": {
-    "different": 613,
+    "different": 649,
     "missing": 573,
     "match": 89,
-    "partial": 58
+    "partial": 22
   },
   "by_table": {
     "1": {
@@ -107,9 +107,8 @@
       "missing": 54
     },
     "19": {
-      "partial": 36,
+      "different": 52,
       "missing": 36,
-      "different": 16,
       "match": 2
     },
     "20": {
@@ -134,11 +133,11 @@
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "complete": 51,
-      "partial": 4,
-      "missing": 35
+      "complete": 52,
+      "missing": 35,
+      "partial": 3
     },
     "required_records": 510498,
-    "remaining_at_paper_scale": 193997
+    "remaining_at_paper_scale": 184601
   }
 }

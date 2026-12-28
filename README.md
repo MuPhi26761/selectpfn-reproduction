@@ -4,11 +4,19 @@ Bin Luo, *SelectPFN: Amortized Bayesian Variable Selection for Sparse Nonlinear 
 
 This project separates the typeset paper, consistency checks on published figures, and new experiments. Only the last group can demonstrate an independent experimental replication.
 
+## Résultats du modèle principal
+
+**Le modèle standard de graine 0 a terminé ses 80 000 mises à jour et ses neuf séries de tests.** Le [bilan des résultats](output/BILAN.md) distingue les expériences complètes, les comparaisons partielles et les modèles entraînés avec des lots réduits. Les résultats expérimentaux diffèrent encore de ceux de l’article.
+
+Les [50 990 évaluations](output/verification/standard_overlap.csv) comprennent plusieurs usages des mêmes données. À partir des empreintes des données, nous avons identifié **19 490 jeux distincts** et **12 950 tests de prédiction distincts**. Les prédictions réutilisent des jeux du premier groupe. Les 10 000 tâches de calibration ont leur propre numérotation et sont comptées séparément.
+
+Une série complète ne garantit pas une comparaison complète. Au tableau 9, par exemple, les 7 200 prédictions du standard donnent une erreur supérieure de 8,87 % à celle du même réseau informé des vraies variables, contre 8,7 % dans l’article. Le [nombre de comparaisons avec TabPFN](output/verification/panels/table9_estimates.csv) dépend des prédictions disponibles des deux côtés.
+
 ## Quels calculs ont été lancés en parallèle ?
 
 Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypothèse chaque expérience vérifie, quel calcul se fait sur Colab ou sur le Mac, et comment interpréter une mesure avec un entraînement réduit.
 
-**Le modèle standard de graine 0 a terminé ses 80 000 mises à jour sur Colab.** Le [journal vérifié](output/verification/colab-main-0-paper-80000.json) compte 10 320 375 tableaux simulés et 27 999 116 703 cellules. Le [dernier bloc](output/verification/segments/main-78870-80000.json) confirme que les poids d’inférence sont identiques aux poids finaux de l’entraînement. Les évaluations de ces poids sont suivies séparément dans le [bilan](output/BILAN.md).
+Le [journal de l’entraînement sur Colab](output/verification/colab-main-0-paper-80000.json) compte 10 320 375 tableaux simulés et 27 999 116 703 cellules. Le [dernier bloc](output/verification/segments/main-78870-80000.json) confirme que les poids d’inférence sont identiques aux poids finaux de l’entraînement.
 
 Sur les **7 200 jeux du tableau 1**, l’AUPRC atteint **0,7975** [0,7921 à 0,8028] contre **0,754** [0,748 à 0,759] dans l’article. Le modèle retrouve exactement les bonnes variables dans 1 762 cas, soit 24,47 % contre 19,2 %. Le [détail des tableaux 1, 15 et 16](output/verification/main-80000/README.md) compare cinq étapes de l’entraînement sur les mêmes jeux et présente les résultats face à douze autres méthodes. Le scénario D explique environ trois quarts de l’écart d’AUPRC avec la figure 1. Les poids utilisés par l’auteur pour générer les réponses de ce scénario sont inconnus.
 
@@ -45,7 +53,7 @@ Le [protocole de secours sur GPU Apple](METHODOLOGY.md#apple-gpu-fallback-for-ta
 
 Pour la prédiction sur les données simulées, la [comparaison partielle du tableau 9](output/verification/prediction-720/README.md) utilise les 720 premiers jeux communs à TabPFN et au modèle à 80 000 étapes. Elle détaille les résultats par scénario.
 
-Sur les **9 720 cas du tableau 19**, la prédiction moyenne du standard adapté à 4 000 étapes présente une erreur 14,9 % plus élevée que celle des moindres carrés appliqués aux vraies variables actives. Le [détail par scénario](output/verification/panels/support_prediction_pairs.csv) indique les six groupes sur dix-huit où le rapport est inférieur à 1. La référence dispose ici d’une information que le modèle doit apprendre à retrouver.
+Sur les **9 720 cas du tableau 19**, nous avons comparé chaque réseau aux moindres carrés appliqués aux vraies variables actives. Le modèle adapté à 4 000 étapes présente une erreur 14,9 % plus élevée que cette référence. Le modèle principal a une erreur **10,7 % plus faible**. Le [détail par scénario](output/verification/panels/support_prediction_pairs.csv) donne l’avantage au modèle principal dans 11 groupes sur 18. Ces synthèses utilisent la moyenne géométrique des rapports d’erreur.
 
 Le [test apparié des deux entraînements](output/verification/panels/support_prediction_training.csv) compare directement les prédictions à 80 000 et à 4 000 étapes. La colonne `bma` donne le rapport des erreurs quand chaque modèle tire ses propres sélections. La colonne `known` donne ce rapport quand les deux modèles reçoivent les vraies variables actives. Les deux colonnes portent sur les mêmes cas, dont le nombre figure dans `cases`. Un rapport inférieur à 1 indique une erreur plus faible après l’entraînement principal.
 

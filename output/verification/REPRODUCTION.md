@@ -2,16 +2,16 @@
 
 This snapshot compares independent runs with the numerical entries in arXiv 2610.21950v1. Each link points to a file in the reproduction package.
 
-**49 of 848 reported estimates agree at printed precision along with every associated uncertainty statistic.** 400 have a complete comparison. The table counts repeated estimates separately. Agreement after rounding does not prove that the underlying numbers or random draws are identical.
+**49 of 848 reported estimates agree at printed precision along with every associated uncertainty statistic.** 436 have a complete comparison. The table counts repeated estimates separately. Agreement after rounding does not prove that the underlying numbers or random draws are identical.
 
-The [experiment checklist](../report/jobs.csv) contains 90 jobs. 51 are complete, 4 are partial and 35 have no records in the primary report. It includes 316,501 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
+The [experiment checklist](../report/jobs.csv) contains 90 jobs. 52 are complete, 3 are partial and 35 have no records in the primary report. It includes 325,897 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
 
 ## Comparison at three levels
 
 | Unit | Printed agreement | Different | Partial | Missing | Reduced | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Point estimates | 55 | 345 | 52 | 396 | 0 | 848 |
-| Performance entries including uncertainty | 89 | 613 | 58 | 573 | 0 | 1,333 |
+| Point estimates | 55 | 381 | 16 | 396 | 0 | 848 |
+| Performance entries including uncertainty | 89 | 649 | 22 | 573 | 0 | 1,333 |
 | Counts and denominators | 59 | 26 | 5 | 42 | 0 | 132 |
 
 The [comparison](../report/index.html) shows individual differences. The [group audit](metric_groups.csv) counts an estimate as fully matching only when every printed interval endpoint, standard error or seed standard deviation for that estimate also matches.
@@ -189,11 +189,11 @@ The [training plan](../report/training_plan.csv) covers all schedules. The [trai
 | 16 | 28 | 20 | 1 | 5 |
 | 17 | 52 | 26 | 0 | 0 |
 | 18 | 108 | 54 | 17 | 17 |
-| 19 | 90 | 18 | 2 | 2 |
+| 19 | 90 | 54 | 2 | 2 |
 | 20 | 24 | 6 | 1 | 2 |
 
 Table 14 specifies the task distribution. Its constants define the experiment and are not performance estimates.
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `84621b72ed1ed46ca3dbc2aaa6fc32d689915495a406e9bb6142a3c52b369faf`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `c7526fed3edc0eaec58207d926a89354d65692da2dc2f2013106237a94230f6b`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

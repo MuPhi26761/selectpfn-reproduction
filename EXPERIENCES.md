@@ -1,8 +1,29 @@
 # SelectPFN · Pourquoi utiliser Colab et le Mac ?
 
-**Le modèle standard de graine 0 a terminé les 80 000 mises à jour prévues.** Ses poids servent à réexaminer plusieurs questions de l’article. Pour chaque comparaison, le nombre de cas testés et les choix de simulation déterminent ce qu’on peut en conclure. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
+**Le modèle standard de graine 0 a terminé les 80 000 mises à jour et ses neuf séries d’évaluation.** Ses poids servent à réexaminer plusieurs questions de l’article. Pour chaque comparaison, le nombre de cas testés et les choix de simulation déterminent ce qu’on peut en conclure. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
 
 Ce guide explique les choix de calcul au 28 décembre 2026. Les [compteurs vérifiés](CHECKPOINT.md), le [bilan des résultats](output/BILAN.md) et les [écarts avec les tableaux du papier](output/compare/index.html) permettent de suivre les mises à jour.
+
+## Que comptent les 50 990 évaluations ?
+
+Une simulation peut servir à mesurer le classement, la sélection exacte et la prédiction. Le tableau compte une évaluation par usage dans une série. La troisième colonne indique combien de jeux apparaissent pour la première fois en lisant les lignes de haut en bas.
+
+| Série du standard | Évaluations | Nouveaux jeux avec empreinte | Nouveaux tests de prédiction |
+|---|---:|---:|---:|
+| Classement principal | 7 200 | 7 200 | — |
+| Classement avec 20 variables | 2 400 | 2 400 | — |
+| Sélection exacte sur six scénarios | 9 720 | 5 400 | — |
+| Détection des interactions | 3 000 | 2 740 | — |
+| Calibration des probabilités | 10 000 | Comptés séparément | — |
+| OpenML avec réponse simulée | 1 400 | 1 400 | — |
+| OpenML avec réponse observée | 350 | 350 | 350 |
+| Prédiction sur la grille principale | 7 200 | 0 | 7 200 |
+| Prédiction sur les six scénarios | 9 720 | 0 | 5 400 |
+| **Total** | **50 990** | **19 490** | **12 950** |
+
+Les 10 000 tâches de calibration portent des identifiants distincts et ne disposent pas des mêmes empreintes. Elles restent donc à part. Les 12 950 tests de prédiction se rapportent aux jeux déjà comptés dans la troisième colonne. En particulier, les tableaux 9 et 19 partagent 4 320 tests. Les erreurs enregistrées y sont identiques pour chaque méthode commune.
+
+Le [contrôle des recoupements](output/verification/standard_overlap.csv) vérifie que les entrées, les probabilités de sélection et les décisions concordent sur chaque jeu partagé. Sur les cas de prédiction communs, il vérifie aussi les empreintes des lignes de test et les erreurs. On peut le relancer depuis le dossier du projet avec `python -m scripts.standard_overlap chemin/vers/SelectPFN-records.zip`.
 
 ## Une étape, un entraînement et une évaluation
 

@@ -93,11 +93,44 @@ def note(rows, jobs, metrics):
             if r["requirement"] == "paired" and not r["reference_complete"]
         }
     )
+    finished = len(primary) == 9 and all(r["status"] == "complete" for r in primary)
+    verb = "totalisent" if finished else "prévoient"
+    if finished:
+        remaining = [r for r in rows if not r["result_complete"]]
+        missing = Counter(r["requirement"] for r in remaining)
+        details = []
+        if missing["paired"]:
+            details.append(
+                f"{missing['paired']} indicateurs dépendent encore de comparaisons "
+                "avec une méthode de référence sur tous les cas."
+            )
+        if missing["family"]:
+            details.append(
+                f"{missing['family']} valeurs corrigées par la méthode de Holm demandent "
+                "l’ensemble des tests de leur famille, y compris ceux du grand réseau."
+            )
+        if missing["standard"]:
+            details.append(f"{missing['standard']} mesures directes restent à vérifier.")
+        status = (
+            f"Les neuf séries du modèle sont terminées. Sur les **{complete} indicateurs** calculés aux "
+            f"effectifs de référence, **{matched}** concordent à la précision publiée, incertitude comprise."
+        )
+        if remaining:
+            status += f" Il reste **{len(remaining)} indicateurs** à compléter. " + " ".join(details)
+    else:
+        status = (
+            f"Avec les références déjà disponibles, {direct + paired} indicateurs peuvent être étudiés "
+            "dès que les évaluations correspondantes du standard sont complètes. "
+            f"Le rapport principal en contient actuellement **{complete}** à l’échelle de référence, "
+            f"dont **{matched}** concordent à la précision affichée, incertitude comprise."
+        )
+    if controls:
+        status += " Les comparaisons incomplètes concernent " + ", ".join(f"`{m}`" for m in controls) + "."
     return [
         "",
         "## Quelle partie des tableaux dépend du modèle standard de graine 0 ?",
         "",
-        f"Les {len(primary)} séries de tests de ce modèle prévoient {queries:,} évaluations en comptant ".replace(
+        f"Les {len(primary)} séries de tests de ce modèle {verb} {queries:,} évaluations en comptant ".replace(
             ",", " "
         )
         + "séparément la sélection et la prédiction sur des jeux communs. "
@@ -114,15 +147,6 @@ def note(rows, jobs, metrics):
         f"| Comparaison dont la méthode de référence a encore des cas manquants | {pending} |",
         f"| Correction de Holm sur toute la famille, y compris le grand réseau | {family} |",
         "",
-        f"Avec les références déjà disponibles, {direct + paired} indicateurs peuvent être étudiés "
-        "dès que les évaluations correspondantes du standard sont complètes. "
-        + (
-            "Les comparaisons incomplètes concernent " + ", ".join(f"`{m}`" for m in controls) + ". "
-            if controls
-            else ""
-        )
-        + f"Le rapport principal en contient actuellement **{complete}** à l’échelle de référence, "
-        f"dont **{matched}** concordent à la précision affichée, incertitude comprise. "
-        "Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.",
+        status + " Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.",
         "",
     ]
