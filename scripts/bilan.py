@@ -561,7 +561,41 @@ def final_change(initial, full, grid):
     return lines
 
 
-def standard_findings(primary, jobs, standard):
+def latest_prediction(table, records, base):
+    """Keep the largest verified, balanced extension visible without recounting its prefix."""
+    from scripts.support_prediction import REPEATS as SUPPORT
+    from scripts.tab_prediction import REPEATS
+
+    field, size, allowed = {
+        "9": ("bma_tab", 144, REPEATS),
+        "19": ("bma", 18, SUPPORT),
+    }[table]
+    sizes = {}
+    for r in records:
+        if r["model"] != "main-0" or r["step"] != "80000" or (table == "19" and r["group"] != "C-800"):
+            continue
+        n = int(r["cases"])
+        if (
+            n in sizes
+            or int(r["replicates"]) not in allowed
+            or n != size * int(r["replicates"])
+            or not 0 < float(r[field]) < math.inf
+            or n > int(base["expected"])
+        ):
+            raise ValueError("Check the prediction grid or the number of repeats")
+        sizes[n] = float(r[field])
+    n = int(base["available"])
+    if n in sizes and not math.isclose(sizes[n], float(base["measured"]), rel_tol=1e-12):
+        raise ValueError("The diagnostic and primary estimates disagree on identical cases")
+    if not sizes or max(sizes) <= n:
+        return base
+    count = max(sizes)
+    if count == int(base["expected"]):
+        raise ValueError("Include a completed extension in the primary report")
+    return dict(base, available=str(count), measured=str(sizes[count]))
+
+
+def standard_findings(primary, jobs, standard, prediction_panels=None):
     """Keep the first page focused on measurements at the final checkpoint."""
     plan = [r for r in jobs if r["method"] == "main-0"]
     if not any(r["study"] == "main" and r["status"] == "complete" for r in plan):
@@ -580,7 +614,7 @@ def standard_findings(primary, jobs, standard):
         for r in primary
         if r["statistic"] == "estimate" and r["kind"] == "performance"
     }
-    results = []
+    results, extra = [], []
     for table, method, metric, title, digits in (
         ("1", "main-0", "auprc", "Classement des variables utiles · AUPRC", 4),
         ("1", "main-0", "exact", "Sélection entièrement correcte", 4),
@@ -595,6 +629,11 @@ def standard_findings(primary, jobs, standard):
         ("19", "C-800", "main-0_bma", "RMSE / bruit dans le scénario C à 800 lignes", 4),
     ):
         row = estimates[table, method, metric]
+        if prediction_panels and table in prediction_panels:
+            later = latest_prediction(table, prediction_panels[table], row)
+            if later != row:
+                extra.append(table)
+                row = later
         n, expected = int(row["available"]), int(row["expected"])
         if not n:
             continue
@@ -614,6 +653,17 @@ def standard_findings(primary, jobs, standard):
             )
         )
     results.sort(key=lambda t: t[:2])
+    supplement = []
+    if extra:
+        supplement = [
+            "Pour "
+            + ("les tableaux " if len(extra) > 1 else "le tableau ")
+            + " et ".join(extra)
+            + ", les mesures utilisent les plus grandes séries "
+            "appariées vérifiées. Ces extensions contiennent les premiers cas et restent distinctes "
+            "du total du rapport principal tant qu’elles sont partielles.",
+            "",
+        ]
     return [
         "## Résultats du modèle entraîné sur Colab",
         "",
@@ -631,6 +681,7 @@ def standard_findings(primary, jobs, standard):
         "Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, "
         "y compris le nombre de comparaisons possibles avec TabPFN.",
         "",
+        *supplement,
         f"Sur les **{len(complete)} indicateurs** du standard calculés avec les effectifs requis, "
         f"**{len(same)}** concordent à la précision publiée, bornes d’intervalle comprises. "
         f"Parmi ces concordances, **{tests}** portent sur des valeurs p. "
@@ -1289,12 +1340,15 @@ def comparison_compact(out, manifest):
         "séparément avec la même cible de 16 000 cellules. Les colonnes de détection concernent "
         "les variables x₃ et x₄ pour les couples de taille d’échantillon et de rapport signal sur bruit indiqués.",
         "",
-        "| Poids | Graine | AUPRC à 2 000 | AUPRC à 40 000 | Article | Variation et IC à 95 % | "
+        "| Poids | Graine | Entraînement à 40 000 | AUPRC à 2 000 | AUPRC à 40 000 | Article | Variation et IC à 95 % | "
         "Détection à 40 000 / article (800, 5) | Détection à 40 000 / article (1 000, 20) |",
-        "|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "|---:|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name in names:
-        cells = [f"{int(name[6:8])} %", name[-1]]
+        hardware = {pairs[name, metric].get("training_40000", "") for metric in METRICS}
+        if len(hardware) != 1:
+            raise ValueError("Inconsistent training hardware for a Table 6 network")
+        cells = [f"{int(name[6:8])} %", name[-1], hardware.pop() or "—"]
         for metric in METRICS:
             trial = pairs[name, metric]
             row = scores["6", name, metric]
@@ -1312,8 +1366,10 @@ def comparison_compact(out, manifest):
             "",
             "Les [intervalles appariés](verification/panels/omega_training_pairs.csv) reposent sur 2 000 "
             "rééchantillonnages des jeux de test. Ils mesurent l’incertitude pour ces poids précis. "
-            "Le matériel, la précision d’entraînement et le calendrier d’apprentissage diffèrent aussi entre "
-            "les deux séries. La [comparaison avec l’article](compare/index.html#prior) et le "
+            "Le calendrier d’apprentissage diffère entre les deux séries. Les colonnes de matériel et de "
+            "précision du fichier apparié permettent de repérer les changements de GPU. Si le matériel "
+            "change, on ne peut pas attribuer toute la variation à la durée. "
+            "La [comparaison avec l’article](compare/index.html#prior) et le "
             "[rapport complet](omega-compact/index.html) détaillent les seuils de détection.",
         ]
     )
@@ -2055,7 +2111,16 @@ def build(out):
         "[Comparer les résultats](compare/index.html) · [Tableaux et figures en PDF](pdf/SelectPFN-comparison.pdf) "
         "· [Tableau de bord](budget/index.html) · [Rapport de recherche](pdf/SelectPFN-independent.pdf)",
         "",
-        *standard_findings(primary_rows, jobs, standard),
+        *standard_findings(
+            primary_rows,
+            jobs,
+            standard,
+            {
+                table: read(proof / "panels" / name)
+                for table, name in (("9", "table9_estimates.csv"), ("19", "support_prediction_pairs.csv"))
+                if name in files
+            },
+        ),
         *training_guide(training, saved),
         *scope_note(standard, jobs, len(primary)),
         "## Avancement du protocole adapté",

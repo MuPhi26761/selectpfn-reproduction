@@ -78,6 +78,22 @@ Every batch contains at least one full table. For seed 0, the 16,000-cell target
 
 The interaction weight controls sampling of the pure-interaction family. Each other family receives its original probability times (1 − ω) / 0.88. At ω = 0 the resulting six weights differ from the separately specified ablation, whose family generation rules also change. The execution order is fixed before scoring. The first five models use seed 0 with weights 0%, 30%, 12%, 3% and 1%. The remaining four use seed 1 with weights 30%, 12%, 3% and 1%. A time limit can truncate this list. Each completed model is tested on all 3,000 shared datasets. Comparisons across schedules resample whole matched datasets, keeping the two interaction positions together.
 
+### Apple GPU fallback for Table 6
+
+The two seed-zero endpoints with 0% and 30% interaction weight run in separate directories on Apple silicon. The compact profile uses the same feature curriculum and 40,000-update learning rate schedule as the Colab variant. The target batch size stays at 16,000 cells. In the first 100 updates, both models saw 858 tables and 1,655,878 cells. The [0%](output/verification/studies-compact-mlx-omega-00-0-100.json) and [30%](output/verification/studies-compact-mlx-omega-30-0-100.json) archives were restored before continuing. These early measurements describe throughput and state recovery only. The devices and precision of the two training schedules accompany every completed paired comparison.
+
+Use the following commands from the project root for the first endpoint. Substitute `omega-30-0` for the other. The first call stops after update 100 without shortening the optimization schedule. Resuming uses the saved model, optimizer and counters. The final archive command verifies the training state and the inference weights before the 3,000 test cases are scored.
+
+```sh
+python -m selectpfn.plan --work runs/omega-mlx --profile compact --device mlx --workers 0 --stage train --run omega-00-0 --save-every 100 --log-every 20 --micro-cells 30000 --checkpoint-cells 50000 --precision bf16 --stop-after 100
+python -m scripts.omega_local omega-00-0 --step 100
+python -m selectpfn.plan --work runs/omega-mlx --profile compact --device mlx --workers 0 --stage train --run omega-00-0 --save-every 100 --log-every 100 --micro-cells 30000 --checkpoint-cells 50000 --precision bf16 --stop-after 40000
+python -m scripts.omega_local omega-00-0
+python -m scripts.fast_eval --checkpoint runs/omega-mlx/compact/checkpoints/omega-00-0/model-40000.pt --root runs/omega-mlx/compact/results --study sweep --panel paper --precision bf16 --device mlx
+```
+
+The CPU replay only accepts a complete sweep when its weight hash, training schedule, provenance, counters and test fingerprints agree with the verified export and paired 2,000-update control. The local and Colab branches use separate sources. A duplicate weight and seed across branches requires resolving the two inputs before either enters the compact panel.
+
 ## Resource-limited replication
 
 The `budget` profile preserves the paper's hidden widths, attention heads, depth, binning, prior, seed IDs, curriculum limits, maximum training dimensions, optimizer and relative schedule. It uses one twentieth of the updates and targets 16,000 input cells per update. The curriculum advances by fraction of training completed. A full training table is always kept, even if it exceeds the target. A microbatch changes memory use by dividing a single update across backward passes. Reducing the **target** instead changes how many independent tasks enter that update. The smaller targets and fewer optimizer updates can affect both discrimination and calibration.

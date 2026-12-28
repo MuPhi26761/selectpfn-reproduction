@@ -10,6 +10,31 @@ from scripts.bilan import (
 )
 
 
+def test_summary_uses_longest_eligible_common_grid_without_adding_the_first_replicate():
+    from scripts.bilan import latest_prediction
+
+    before = dict(measured="0.92", expected="7200", available="144")
+    one = dict(model="main-0", step="80000", replicates="1", cases="144", bma_tab="0.92")
+    five = dict(one, replicates="5", cases="720", bma_tab="0.95")
+    other = dict(one, step="4000", cases="1440", replicates="10", bma_tab="1.25")
+    result = latest_prediction("9", [other, five, one], before)
+    assert result == dict(before, measured="0.95", available="720")
+    assert before["available"] == "144"
+    with pytest.raises(ValueError, match="disagree"):
+        latest_prediction("9", [dict(one, bma_tab="1.0")], before)
+    with pytest.raises(ValueError, match="grid"):
+        latest_prediction("9", [dict(five, cases="719")], before)
+    with pytest.raises(ValueError, match="grid"):
+        latest_prediction("9", [one, five, five], before)
+    initial = dict(measured="1.1", expected="540", available="18")
+    cells = [
+        dict(one, group="C-800", cases="18", bma="1.1"),
+        dict(one, group="all", cases="324", bma="1.6"),
+        dict(five, group="C-800", cases="90", bma="1.12"),
+    ]
+    assert latest_prediction("19", cells, initial) == dict(initial, available="90", measured="1.12")
+
+
 def test_final_summary_separates_partial_tests_and_counts_probability_matches():
     jobs = [
         dict(

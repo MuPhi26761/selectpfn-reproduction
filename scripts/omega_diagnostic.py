@@ -62,7 +62,7 @@ def pair_schedules(early, later, dest, draws=2000):
     for late in sorted((later / "sweep").glob("omega-*.jsonl")):
         name = late.stem
         inputs = [early / "sweep" / late.name, late]
-        data, signatures, hashes = [], [], []
+        data, signatures, hashes, devices = [], [], [], []
         for path, steps in zip(inputs, (2000, 40000), strict=True):
             meta = json.loads(path.with_suffix(".meta.json").read_bytes())
             config = meta["config"].copy()
@@ -81,12 +81,23 @@ def pair_schedules(early, later, dest, draws=2000):
             data.append(rows)
             hashes.append(meta["sha256"])
             signatures.append((config, meta["device"], meta["precision"]))
+            runs = dict.fromkeys((h["hardware"], h["precision"]) for h in meta.get("history", []))
+            devices.append(" + ".join(f"{h} ({p})" for h, p in runs))
         if signatures[0] != signatures[1] or hashes[0] == hashes[1]:
             raise ValueError("Expected distinct networks, same evaluation and same model configuration")
         for row in schedule_deltas(*data, name, draws):
             if row["cases"] != (3000 if row["metric"] == "auprc" else 100):
                 raise ValueError("Unexpected group size")
-            pairs.append(dict(model=name, weights_2000=hashes[0], weights_40000=hashes[1], **row))
+            pairs.append(
+                dict(
+                    model=name,
+                    weights_2000=hashes[0],
+                    weights_40000=hashes[1],
+                    training_2000=devices[0],
+                    training_40000=devices[1],
+                    **row,
+                )
+            )
         coverage.append(dict(panel="omega_duration_" + name, cases=3000, planned=3000, complete=True))
     if not pairs:
         raise ValueError("The compact comparison has no verified measurements")

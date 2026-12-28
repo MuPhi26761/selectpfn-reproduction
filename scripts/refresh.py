@@ -171,10 +171,15 @@ def freeze(label, export, resume):
                     from scripts.response_identity import PLAN
 
                     (hold / "response-pairs.json").write_text(json.dumps(PLAN, indent=2) + "\n")
-            if Path("runs/omega-compact/results/sweep").is_dir():
+            if (
+                Path("runs/omega-compact/results/sweep").is_dir()
+                or Path("runs/omega-mlx/compact/results/sweep").is_dir()
+            ):
                 from scripts.omega_records import freeze as freeze_omega
 
-                omega = freeze_omega(hold / "omega-compact", hold / "extended")
+                omega = freeze_omega(
+                    hold / "omega-compact", hold / "extended", local=Path("runs/omega-mlx")
+                )
                 if omega:
                     (host / "compact_omega_audit.json").write_text(json.dumps(omega, indent=2) + "\n")
             if Path("runs/compact/checkpoints/gp/config.json").is_file():

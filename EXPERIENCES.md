@@ -110,6 +110,8 @@ Ce diagnostic dépend de l’ordre des remplacements. Il indique que, sur ce mod
 
 ## Tableau 9 · Comment comparer les erreurs de prédiction ?
 
+Avec les [cinq premières répétitions du modèle final](output/verification/prediction-720/README.md), le rapport des erreurs de prédiction est de **0,9515** [0,9418 à 0,9606] contre 0,946 dans l’article. Le standard prédit mieux dans 123 des 144 configurations, dont les 36 du scénario C. Ce test partiel porte sur 720 jeux. Le papier utilise 7 200 jeux.
+
 Le papier compare SelectPFN et TabPFN dans 144 configurations. Une configuration fixe le scénario, le nombre de lignes, le nombre de variables, la corrélation et le rapport signal sur bruit. Pour chaque configuration, on calcule séparément la moyenne des erreurs de chaque méthode sur les répétitions. On divise la moyenne de SelectPFN par celle de TabPFN. La moyenne géométrique de ces **144 rapports** et son intervalle à 95 % se calculent sur les configurations. Un rapport inférieur à 1 favorise SelectPFN.
 
 Le calcul utilise les mêmes données d’entraînement et de test pour les deux méthodes. À chaque répétition complète correspondent 144 nouvelles paires. Le papier en utilise 50 par configuration, soit 7 200 paires. Les comparaisons intermédiaires gardent les 144 configurations et réduisent les répétitions. Le maximum et le nombre de rapports supérieurs à 1,05 sont particulièrement sensibles à cette réduction.

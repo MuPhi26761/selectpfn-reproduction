@@ -95,7 +95,7 @@ def ingest(archive, sidecar, sha256, *, proof=PROOF, work=WORK, backup=BACKUP):
     return computed
 
 
-def validate_metadata(meta, model, records):
+def validate_metadata(meta, model, records, *, local=False):
     """Tie an evaluation to the final inference state rather than a training log alone."""
     cfg = meta["config"]
     if (
@@ -125,12 +125,33 @@ def validate_metadata(meta, model, records):
         or meta["sha256"] != state["model"]
         or meta["history"] != state["history"]
         or not state["history"]
-        or any(h["hardware"] != "NVIDIA L4" or h["precision"] != "bf16" for h in state["history"])
+    ):
+        raise ValueError("Evaluation and verified training tensors differ")
+    if local:
+        from scripts.omega_local import inspect
+        from scripts.omega_plan import design
+
+        device = inspect(records, model, fit.TARGET)
+        if records.get("local_training") != device or cfg != design(model)[0]:
+            raise ValueError("Unexpected local provenance or schedule")
+    elif "local_training" in records or any(
+        h["hardware"] != "NVIDIA L4" or h["precision"] != "bf16" or h.get("device", "cuda") != "cuda"
+        for h in state["history"]
     ):
         raise ValueError("Evaluation and verified training tensors differ")
 
 
-def freeze(dest, references, *, src=SOURCE, proof=PROOF, work=WORK):
+def evaluation_source(model, src, local):
+    """Require one unambiguous training source for each weight and seed."""
+    relative = Path("sweep") / f"{model}.jsonl"
+    if local is not None and (local / "compact/results" / relative).is_file():
+        if (src / relative).exists():
+            raise ValueError(f"Two test sources for {model}. Keep both networks separate.")
+        return local / "compact/results", True
+    return src, False
+
+
+def freeze(dest, references, *, src=SOURCE, proof=PROOF, work=WORK, local=None):
     """Copy only complete 3,000-case sweeps with the same cases as the 2,000-step fits."""
     from scripts.budget_panel import put, selected
     from scripts.check_runs import audit
@@ -141,20 +162,30 @@ def freeze(dest, references, *, src=SOURCE, proof=PROOF, work=WORK):
         raise ValueError("Expected 30 cells and 100 repetitions")
     summary = {}
     for model in fit.ORDER:
-        if not (src / "sweep" / f"{model}.jsonl").is_file():
+        origin, apple = evaluation_source(model, src, local)
+        if not (origin / "sweep" / f"{model}.jsonl").is_file():
             continue
         # A concurrent evaluation can be in the middle of appending one case.
-        with (src / "sweep" / f"{model}.jsonl").open("rb") as f:
+        with (origin / "sweep" / f"{model}.jsonl").open("rb") as f:
             if sum(line.endswith(b"\n") for line in f) < len(keys):
                 continue
-        meta, rows = selected(src, "sweep", model, keys, strict=True)
+        meta, rows = selected(origin, "sweep", model, keys, strict=True)
         if list(rows) != keys[: len(rows)]:
             raise ValueError("Unexpected compact grid order")
         if len(rows) < len(keys):
             continue
         title = identity(model, fit.TARGET)
-        state = read(proof / f"studies-compact-{model}-{fit.TARGET}.json")
-        validate_metadata(meta, model, state)
+        if apple:
+            from scripts.omega_local import proof_file
+
+            state = read(proof / proof_file(model, fit.TARGET))
+            logroot = local
+            logs = ("training.jsonl",)
+        else:
+            state = read(proof / f"studies-compact-{model}-{fit.TARGET}.json")
+            logroot = work / title
+            logs = fit.LOGS
+        validate_metadata(meta, model, state, local=apple)
         other, reference = selected(references, "sweep", model, keys, strict=True)
         if other["step"] != 2000 or list(reference) != keys:
             raise ValueError("Expected the complete, separately trained 2,000-step reference")
@@ -170,12 +201,12 @@ def freeze(dest, references, *, src=SOURCE, proof=PROOF, work=WORK):
                 raise ValueError("Different test data or inference weights")
             digest.update(document([key, a["fingerprint"], a["active"]]))
         folder = Path(PROFILE) / "checkpoints" / model
-        config = read(work / title / folder / "config.json")
+        config = read(logroot / folder / "config.json")
         if config != meta["config"]:
             raise ValueError("Evaluation configuration differs from the checked run")
-        for filename in ("config.json", *fit.LOGS):
+        for filename in ("config.json", *logs):
             path = folder / filename
-            source = work / title / path
+            source = logroot / path
             if fit.digest(source) != state["files"][path.as_posix()]:
                 raise ValueError("A training log changed")
             output = dest.parent / "omega-training" / path
@@ -183,6 +214,7 @@ def freeze(dest, references, *, src=SOURCE, proof=PROOF, work=WORK):
             shutil.copyfile(source, output)
         put(dest, "sweep", model, meta, rows)
         summary[model] = dict(
+            hardware=meta["history"][0]["hardware"],
             cases=len(rows),
             model_sha256=meta["sha256"],
             grid_sha256=digest.hexdigest(),

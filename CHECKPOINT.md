@@ -12,7 +12,7 @@ La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[arch
 |---|---:|---|
 | Modèle principal, lots de 350 000 cellules | 80 000 / 80 000 | Entraînement terminé, poids et optimiseur vérifiés |
 | Tests du standard à 80 000 étapes intégrés à cette archive | 5 / 9 | 17 438 cas inclus sur 50 990, premiers groupes compris |
-| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 0 variantes évaluées sur 3 000 cas chacune |
+| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 2 commencées, 800 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
@@ -35,6 +35,7 @@ Au relevé du 28/12/2026 à 16 h 18 UTC, le [budget cumulé](output/verification
 - À **80 000 étapes**, l’AUPRC du [modèle standard](output/report/index.html) sur les 7 200 jeux de test vaut **0,7975**. La valeur de l’article, à la précision publiée, est 0,754.
 - Au [tableau 7](output/gp-compact/index.html), le réseau à 25 000 étapes avec lots réduits a une erreur absolue moyenne de 0,1502 et retrouve exactement la sélection de référence dans 58,85 % des 2 000 cas.
 - Au [tableau 9](output/verification/panels/table9_estimates.csv), le modèle terminé à 80 000 étapes donne un rapport de RMSE de **0,9468** par rapport à TabPFN avec huit composantes. La comparaison porte sur 1 répétition dans chacune des 144 configurations. L’article indique 0,946 sur 50 répétitions.
+- Au [tableau 9 sur les 720 premiers cas](output/verification/prediction-720/README.md), le standard à 80 000 étapes donne un rapport de RMSE de **0,9515**. Cette extension à cinq répétitions inclut les 144 premiers jeux. Elle reste hors du total de l’archive jusqu’à la prochaine intégration.
 - Au [tableau 20](output/verification/low-80000/table20.csv), l’écart d’AUPRC avec LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001.
 - Les [comparaisons avec l’article](output/compare/index.html) distinguent les résultats à l’échelle d’origine et ceux du protocole adapté. Les trois modèles standard adaptés ont une AUPRC moyenne de 0,6192 sur les 7 200 cas du test de sélection de variables.
 - Les quatre jalons à 7 698, 21 543, 36 662 et 48 067 étapes ont chacun leurs neuf évaluations sur 4 998 cas. Sur 720 cas communs, l’AUPRC passe successivement par 0,7120, 0,7333, 0,7754 et 0,7809. Sur les mêmes 7 200 cas, elle atteint respectivement 0,7149, 0,7394, 0,7805 et 0,7845.
