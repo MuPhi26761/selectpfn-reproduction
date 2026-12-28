@@ -713,6 +713,102 @@ def low_report(primary):
     return lines
 
 
+def standard_comparisons(rows, primary, studies=("main", "low")):
+    """Include only the final network paired with full 50-replicate controls."""
+    from scripts.standard_pairs import MODEL, STUDIES, N, methods
+
+    labels = {
+        "bart": "BART",
+        "dart": "DART",
+        "lasso": "Lasso",
+        "enet": "Elastic Net",
+        "scad": "SCAD",
+        "mcp": "MCP",
+        "dc": "DC-SIS",
+        "hsic": "HSIC-Lasso",
+        "gpard": "GP-ARD",
+        "group": "Group-MCP",
+        "lassonet": "LassoNet",
+        "sparse": "Réseau bayésien parcimonieux",
+        "linear": "LinearPFN",
+    }
+    ref = {
+        (int(r["table"]), r["row"], r["metric"], r["statistic"]): r
+        for r in primary
+        if r["coverage"] == "complete" and r["reduced"] == "False"
+    }
+    planned = {(s, m) for s in studies for m in methods(s)}
+    by_name = {(r["study"], r["reference"]): r for r in rows}
+    if set(by_name) != planned or len(rows) != len(planned):
+        raise ValueError("Missing or repeated matched comparison")
+    lines = [
+        "",
+        "### Sur combien de jeux le modèle standard classe-t-il mieux les variables utiles ?",
+        "",
+        "Chaque ligne compare le standard de graine 0 à une autre méthode sur les mêmes jeux. "
+        "Une victoire correspond à une AUPRC strictement supérieure. Les égalités sont comptées "
+        "séparément. L’écart moyen tient aussi compte de losses’ampleur de chaque gain ou perte. "
+        "Les intervalles à 95 % reposent sur 2 000 rééchantillonnages de paires entières.",
+    ]
+    for study in studies:
+        t, n = STUDIES[study], N[study]
+        lines += [
+            "",
+            f"**Tableau {t} · {num(n)} jeux par méthode**",
+            "",
+            "| Méthode | Victoires | Égalités | Défaites | Écart moyen et intervalle | Écart publié |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for m in methods(study):
+            r = by_name[study, m]
+            row = f"{MODEL}-vs-{m}"
+            wins, ties, losses = [int(r[k]) for k in ("wins", "ties", "losses")]
+            if (
+                int(r["table"]) != t
+                or int(r["step"]) != 80000
+                or int(r["cases"]) != n
+                or wins + ties + losses != n
+                or min(wins, ties, losses) < 0
+                or not math.isclose(
+                    float(r["standard_mean"]) - float(r["reference_mean"]),
+                    float(r["estimate"]),
+                    rel_tol=0,
+                    abs_tol=1e-12,
+                )
+            ):
+                raise ValueError(f"Different samples or means for {t}/{m}")
+            for key, stat, source in (
+                ("delta", "estimate", "estimate"),
+                ("delta", "lo", "lo"),
+                ("delta", "hi", "hi"),
+                ("count", "estimate", "cases"),
+                ("p", "estimate", "wilcoxon_p"),
+            ):
+                item = ref.get((t, row, key, stat))
+                if (
+                    not item
+                    or int(item["available"]) != n
+                    or int(item["expected"]) != n
+                    or float(item["measured"]) != float(r[source])
+                ):
+                    raise ValueError(f"Paired scores disagree with the primary report at {t}/{m}/{source}")
+            published = ref[t, row, "delta", "estimate"]["published"].replace(".", ",")
+            delta, lo, hi = (num(r[key], 4) for key in ("estimate", "lo", "hi"))
+            lines.append(
+                f"| {labels[m]} | {num(wins)} | {num(ties)} | {num(losses)} | {delta} [{lo} à {hi}] | {published} |"
+            )
+    lines += [
+        "",
+        "Les [différences par méthode](verification/panels/standard_pairs.csv) incluent aussi la valeur "
+        "p bilatérale du test de Wilcoxon et son logarithme décimal, qui reste lisible quand la valeur "
+        "calculée est trop petite pour être représentée directement. Les corrections de Holm demandent "
+        "la famille complète. Les comparaisons avec TabPFN ont leurs propres effectifs et le grand "
+        "réseau nécessite un entraînement distinct. Les choix de réimplémentation peuvent influencer "
+        "les écarts, notamment pour Group-MCP et le réseau bayésien parcimonieux.",
+    ]
+    return lines
+
+
 def design_progress(rows, grid):
     """Relate a signed total change to D without attributing it to a particular cause."""
     from scripts.design_contributions import checkpoint_designs
@@ -1728,6 +1824,8 @@ def build(out):
             )
         )
     guide.extend(low_report(primary_rows))
+    if "standard_pairs.csv" in files:
+        guide.extend(standard_comparisons(read(proof / "panels/standard_pairs.csv"), primary_rows))
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [

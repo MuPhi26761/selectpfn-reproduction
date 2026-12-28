@@ -10,7 +10,7 @@ Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypo
 
 **Le modèle standard de graine 0 a terminé ses 80 000 mises à jour sur Colab.** Le [journal vérifié](output/verification/colab-main-0-paper-80000.json) compte 10 320 375 tableaux simulés et 27 999 116 703 cellules. Le [dernier bloc](output/verification/segments/main-78870-80000.json) confirme que les poids d’inférence sont identiques aux poids finaux de l’entraînement. Les évaluations de ces poids sont suivies séparément dans le [bilan](output/BILAN.md).
 
-Sur les **2 400 jeux du tableau 3** reconstruits avec 20 variables, le standard obtient une AUPRC de **0,9329** contre **0,916** dans l’article. Le [détail par scénario](output/verification/low-80000/README.md) indique les intervalles et le rôle du scénario D dans cet écart. Cet extrait concerne la seule ligne du standard.
+Sur les **2 400 jeux du tableau 3** reconstruits avec 20 variables, le standard obtient une AUPRC de **0,9329** contre **0,916** dans l’article. Au tableau 20, le gain moyen par rapport à LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001. Le [détail des tableaux 3 et 20](output/verification/low-80000/README.md) présente les résultats par scénario et les comparaisons appariées avec LinearPFN, DART et Lasso.
 
 Seul ce modèle a suivi le calendrier standard à raison de 350 000 cellules visées par mise à jour. Le [plan détaillé](output/budget/training.csv) indique les durées, les graines et les tailles de réseau des autres entraînements. Le Mac mesure les performances des poids Colab et effectue aussi des expériences à budget réduit.
 

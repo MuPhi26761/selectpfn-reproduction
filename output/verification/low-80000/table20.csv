@@ -1,0 +1,16 @@
+table,page,row,metric,statistic,published,measured,display,difference,available,expected,coverage,reduced,printed_match,kind,status
+20,59,main-0-vs-linear,count,estimate,2400,2400,2400,0.0,2400,2400,complete,False,True,count,match
+20,59,main-0-vs-linear,delta,estimate,0.050,0.050323095885431816,0.050,0.0003230958854318136,2400,2400,complete,False,True,performance,match
+20,59,main-0-vs-linear,delta,lo,0.046,0.04663143582421494,0.047,0.000631435824214939,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-linear,delta,hi,0.054,0.05400921183964302,0.054,9.2118396430238e-06,2400,2400,complete,False,True,performance,match
+20,59,main-0-vs-linear,p,estimate,2.0e-123,1.2809997088492061e-135,1.3e-135,-1.999999999998719e-123,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-dart,count,estimate,2400,2400,2400,0.0,2400,2400,complete,False,True,count,match
+20,59,main-0-vs-dart,delta,estimate,0.173,0.17743614507017177,0.177,0.0044361450701717875,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-dart,delta,lo,0.166,0.17036279735658294,0.170,0.0043627973565829314,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-dart,delta,hi,0.181,0.18470077316824932,0.185,0.0037007731682493217,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-dart,p,estimate,2.0e-283,2.100228884814098e-288,2.1e-288,-1.9999789977111518e-283,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-lasso,count,estimate,2400,2400,2400,0.0,2400,2400,complete,False,True,count,match
+20,59,main-0-vs-lasso,delta,estimate,0.197,0.21799147932892127,0.218,0.02099147932892126,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-lasso,delta,lo,0.191,0.2097487856774114,0.210,0.018748785677411395,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-lasso,delta,hi,0.204,0.22579719227707354,0.226,0.02179719227707355,2400,2400,complete,False,False,performance,different
+20,59,main-0-vs-lasso,p,estimate,<1e-300,0.0,<1e-300,,2400,2400,complete,False,True,performance,match

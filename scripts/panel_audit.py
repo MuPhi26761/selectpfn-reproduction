@@ -219,6 +219,15 @@ def recalculate(root, folder, dest, model_roots=()):
                 raise ValueError("Response panel does not cover the expected grid")
             response_ranges.influence(root / "response", work, ranges)
         trajectory = folder.parent / "trajectory"
+        # A training-only export has no final measurements. Older archives
+        # must keep their original inventory of replay tables.
+        pair_plan = folder.parent / "standard-pairs.json"
+        if pair_plan.is_file():
+            from scripts import standard_pairs
+
+            if not model_roots or json.loads(pair_plan.read_text()) != standard_pairs.plan():
+                raise ValueError("Missing or different final comparison plan")
+            lengths.extend(standard_pairs.evaluate(model_roots[0], root, work))
         if trajectory.is_dir():
             from scripts import draw_panel, learning_curve
 

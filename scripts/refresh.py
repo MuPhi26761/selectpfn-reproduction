@@ -241,6 +241,11 @@ def freeze(label, export, resume):
                     (host / "support_prediction_audit.json").write_text(
                         json.dumps(support, indent=2) + "\n"
                     )
+        if has_models:
+            from scripts.standard_pairs import eligible_final, plan
+
+            if eligible_final(primary):
+                (hold / "standard-pairs.json").write_text(json.dumps(plan(), indent=2) + "\n")
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")
