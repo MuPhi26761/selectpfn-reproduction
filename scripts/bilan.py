@@ -351,6 +351,319 @@ def knockoff_table(values, extended):
     return lines
 
 
+def large_comparison(snapshots):
+    """Compare the two reduced architectures on common grids without assuming equal training lengths."""
+    data = []
+    for n, folder, records in snapshots:
+        totals = [
+            r
+            for r in records
+            if r["table"] == "1"
+            and r["row"] in ("main-0", "large")
+            and r["metric"] == "auprc"
+            and r["statistic"] == "estimate"
+        ]
+        if len(totals) != 2 or any(r["available"] != str(n) or not r["measured"] for r in totals):
+            continue
+        comparison = [
+            r
+            for r in records
+            if r["table"] in ("2", "15") and r["row"] == "large-vs-main-0" and r["metric"] == "delta"
+        ]
+        pairs = {(r["table"], r["statistic"]): r["measured"] for r in comparison}
+        if (
+            n not in (720, 7200)
+            or len(pairs) != 6
+            or len(comparison) != 6
+            or any(
+                r["available"] != str(n) or r["expected"] != "7200" or r["reduced"] != "True"
+                for r in [*totals, *comparison]
+            )
+            or any(pairs["2", s] != pairs["15", s] for s in ("estimate", "lo", "hi"))
+        ):
+            raise ValueError("Invalid reduced comparison in Tables 1, 2 and 15")
+        base = {r["row"]: float(r["measured"]) for r in totals}
+        diff, lo, hi = (float(pairs["2", s]) for s in ("estimate", "lo", "hi"))
+        if not lo <= diff <= hi or not math.isclose(diff, base["large"] - base["main-0"], abs_tol=1e-12):
+            raise ValueError("Inconsistent change with the larger model")
+        data.append(
+            f"| [{num(n)}]({folder}/comparison.csv) | {num(base['main-0'], 4)} | {num(base['large'], 4)} | "
+            f"{num(diff, 4)} [{num(lo, 4)} à {num(hi, 4)}] |"
+        )
+    if not data:
+        return []
+    return [
+        "",
+        "### Que gagne le grand modèle adapté sur les mêmes jeux ?",
+        "",
+        "Le standard adapté utilise 4 000 étapes et le grand réseau 6 000. La différence d’AUPRC "
+        "compare deux entraînements qui diffèrent à la fois par leur architecture et leur durée. "
+        "Chaque jeu de test compte une fois dans l’intervalle apparié à 95 %.",
+        "",
+        "| Jeux communs | Standard | Grand réseau | Grand moins standard |",
+        "|---:|---:|---:|---:|",
+        *data,
+        "| Article · 7 200 | 0,754 | 0,771 | 0,017 [0,016 à 0,018] |",
+        "",
+        "Les tableaux 2 et 15 reprennent le même contraste. Le papier utilise 80 000 et 120 000 étapes.",
+    ]
+
+
+def main_report(rows, grid, primary):
+    """Compare one model at the latest complete test grid with the five published triples."""
+    titles = dict(
+        auprc="Aire sous la courbe précision-rappel",
+        auroc="Aire sous la courbe ROC",
+        tpr="Part des variables utiles retrouvées",
+        fdp="Part de fausses découvertes",
+        exact="Récupération exacte",
+    )
+    index = {
+        (r["method"], r["metric"]): r
+        for r in grid
+        if r["group"] == "all" and (r["method"] == "main-0" or r["method"].startswith("paper-"))
+    }
+    data = {}
+    for r in rows:
+        step, metric = int(r["step"]), r["metric"]
+        key = r["method"], metric
+        lo, point, hi = (float(r[k]) for k in ("lo", "estimate", "hi"))
+        if (
+            key not in index
+            or key in data
+            or metric not in titles
+            or r["method"] != ("main-0" if step == 4000 else f"paper-{step}")
+            or r["final"] != str(step == 80000)
+            or r["cases"] != "7200"
+            or r["draws"] != "2000"
+            or r["step"] != index[key]["step"]
+            or index[key]["full_cases"] != "7200"
+            or not math.isclose(point, float(index[key]["full"]), rel_tol=0, abs_tol=1e-12)
+            or not 0 <= lo <= point <= hi <= 1
+        ):
+            raise ValueError(f"Inconsistent Table 1 estimate at {key}")
+        data[key] = r
+    latest = max(int(r["step"]) for r in rows)
+    if (
+        set(index) != set(data)
+        or latest <= 4000
+        or len(data) != len(titles) * len({r["step"] for r in rows})
+    ):
+        raise ValueError("Incomplete Table 1 checkpoint comparison")
+    ref = {
+        (r["metric"], r["statistic"]): r
+        for r in primary
+        if r["table"] == "1" and r["row"] == "main-0" and r["kind"] == "performance"
+    }
+    stage = "final" if latest == 80000 else "intermédiaire"
+    lines = [
+        "",
+        f"### Tableau 1 · Modèle {stage} à {num(latest)} étapes",
+        "",
+        "Sur les 7 200 jeux de test, chaque estimation est suivie de son intervalle à 95 %. "
+        "L’écart est la mesure moins la valeur publiée. Une valeur plus faible est préférable "
+        "pour la part de fausses découvertes et plus élevée pour les quatre autres mesures.",
+        "",
+        "| Mesure | Modèle Colab | Article · 80 000 étapes | Écart |",
+        "|---|---:|---:|---:|",
+    ]
+    for metric, title in titles.items():
+        value = data[f"paper-{latest}", metric]
+        stats = ("estimate", "lo", "hi")
+        observed, lo, hi = (num(value[s], 4) for s in stats)
+        paper, a, b = (ref[metric, s]["published"].replace(".", ",") for s in stats)
+        for s in stats:
+            r = ref[metric, s]
+            if r["coverage"] == "complete" and (
+                latest != 80000
+                or r["reduced"] != "False"
+                or r["available"] != "7200"
+                or float(r["measured"]) != float(value[s])
+            ):
+                raise ValueError(f"Different primary Table 1 result for {metric}/{s}")
+        delta = float(value["estimate"]) - float(ref[metric, "estimate"]["published"])
+        lines.append(f"| {title} | {observed} [{lo} à {hi}] | {paper} [{a} à {b}] | {num(delta, 4)} |")
+    lines.extend(
+        [
+            "",
+            "Les [intervalles par étape](verification/panels/main_intervals.csv) proviennent de 2 000 "
+            "rééchantillonnages de jeux entiers à poids fixes. Ils décrivent la variabilité sur les "
+            "jeux de test. L’incertitude entre entraînements demande plusieurs graines.",
+        ]
+    )
+    return lines
+
+
+def design_progress(rows, grid):
+    """Relate a signed total change to D without attributing it to a particular cause."""
+    from scripts.design_contributions import checkpoint_designs
+
+    rebuilt = checkpoint_designs(grid)
+    if not rebuilt or rows != [{k: str(v) for k, v in r.items()} for r in rebuilt]:
+        raise ValueError("Inconsistent decomposition of the main grid")
+    values = {(r["step"], r["designs"]): r for r in rebuilt}
+    steps = sorted({r["step"] for r in rebuilt})
+    k = steps[-1]
+    abc, d, all_four = (values[k, g] for g in ("ABC", "D", "ABCD"))
+    lines = [
+        "",
+        "### Quelle part de l’écart d’AUPRC vient du scénario D ?",
+        "",
+        "Chacun des quatre scénarios pèse un quart de la moyenne. La colonne A, B et C regroupe les "
+        "5 400 cas des trois premiers scénarios. D comprend 1 800 cas. La contribution de D vaut le "
+        "quart de son écart à la figure 1 du papier. Les contributions s’additionnent avec leur signe.",
+        "",
+        "| Étapes | A, B et C | D | Ensemble | Écart global | Contribution de D |",
+        "|---:|---:|---:|---:|---:|---:|",
+        f"| Figure 1 ≈ | {num(abc['figure_mean'], 4)} | {num(d['figure_mean'], 4)} "
+        f"| {num(all_four['figure_mean'], 4)} | — | — |",
+    ]
+    for step in steps:
+        part, fourth, total = (values[step, g] for g in ("ABC", "D", "ABCD"))
+        lines.append(
+            f"| {num(step)} | {num(part['measured'], 4)} | {num(fourth['measured'], 4)} | "
+            f"{num(total['measured'], 4)} | {num(total['contribution_figure'], 4)} | "
+            f"{num(fourth['contribution_figure'], 4)} |"
+        )
+    lines.extend(
+        [
+            "",
+            "La figure donne des lectures approximatives. En tenant compte des arrondis des tableaux, "
+            f"la contribution de D à {num(k)} étapes se situe entre {num(d['contribution_min'], 4)} "
+            f"et {num(d['contribution_max'], 4)}. Ces [bornes d’arrondi](verification/panels/main_designs.csv) "
+            "décrivent la précision du texte publié. Elles ne mesurent pas la variabilité statistique.",
+            "",
+            "Les poids fixes du réseau qui génère les réponses de D sont inconnus. La décomposition "
+            "localise les écarts sans en établir la cause. Les quatre scénarios restent dans le résultat principal.",
+        ]
+    )
+    return lines
+
+
+def response_networks(summary, by_seed):
+    """Keep distinct the generator's fixed weights, the test cases and the learned model."""
+    from scripts.draw_panel import STEPS
+
+    sizes = {"main": 72, "low": 24, "known": 28}
+    labels = {"main": "Principale", "low": "20 variables", "known": "Variables réelles"}
+    values = {}
+    for r in by_seed:
+        step, study, seed = int(r["step"]), r["study"], int(r["seed"])
+        part = values.setdefault((step, study), {})
+        v = float(r["auprc"])
+        if (
+            step not in STEPS
+            or study not in sizes
+            or int(r["cases"]) != sizes[study]
+            or seed in part
+            or seed not in range(65)
+            or not 0 <= v <= 1
+        ):
+            raise ValueError("Invalid design D weight comparison")
+        part[seed] = v
+    expected = {(step, s) for step, _ in values for s in sizes}
+    if not values or set(values) != expected or len(summary) != len(expected):
+        raise ValueError("Incomplete design D weight panel")
+    lines = [
+        "",
+        "### Que change le choix des poids du scénario D ?",
+        "",
+        "Ce diagnostic reprend deux répétitions de chaque configuration de D. Pour chaque réseau "
+        "qui génère les réponses, les mêmes poids servent sur tous les jeux. Les variables, les "
+        "indices actifs, le bruit standardisé, le rapport signal sur bruit et le modèle SelectPFN "
+        "restent fixes à chaque étape. Seul le réseau générateur change.",
+        "",
+        "| Étapes | Étude | Jeux | AUPRC initiale | Moyenne des 64 autres tirages | Tirages au-dessus du premier |",
+        "|---:|---|---:|---:|---:|---:|",
+    ]
+    for r in summary:
+        step, study = int(r["step"]), r["study"]
+        part = values.pop((step, study), {})
+        if set(part) != set(range(65)):
+            raise ValueError("Expected the original and 64 other weight draws")
+        a = [part[i] for i in range(1, 65)]
+        avg = statistics.mean(a)
+        above = sum(v > part[0] for v in a)
+        if (
+            int(r["cases"]) != sizes[study]
+            or int(r["alternatives"]) != 64
+            or float(r["original"]) != part[0]
+            or int(r["higher"]) != above
+            or not math.isclose(float(r["mean"]), avg, abs_tol=1e-12)
+        ):
+            raise ValueError("Inconsistent design D seed summary")
+        lines.append(
+            f"| {num(step)} | {labels[study]} | {sizes[study]} | {num(part[0], 4)} "
+            f"| {num(avg, 4)} | {above} / 64 |"
+        )
+    lines.extend(
+        [
+            "",
+            "Le [détail par tirage](verification/panels/design_D_by_weight.csv) et la "
+            "[dispersion](verification/panels/design_D_sensitivity.csv) mesurent la sensibilité à ce "
+            "choix. Pour toutes les comparaisons principales, on conserve le tirage initial de graine 0. "
+            "Aucun de ces tirages ne permet d’identifier les poids de l’auteur.",
+        ]
+    )
+    return lines
+
+
+def recovery_progress(rows, values):
+    """Keep the repeated set decisions distinct from detection of the interaction alone."""
+    data = {}
+    measures = {"exact", "fnr", "fpr"}
+    for r in rows:
+        if r["study"] != "support" or r["group"] != "C-800" or r["metric"] not in measures:
+            continue
+        step, key, v = int(r["step"]), r["metric"], float(r["estimate"])
+        part = data.setdefault(step, {})
+        if int(r["cases"]) != 90 or key in part or not 0 <= v <= 1 or r["statistic"] != "mean":
+            raise ValueError(f"Invalid Table 11 C-800 estimate at {step}/{key}")
+        if key == "exact" and not math.isclose(90 * v, round(90 * v), rel_tol=0, abs_tol=1e-10):
+            raise ValueError(f"Noninteger Table 11 C-800 count at {step}")
+        part[key] = v
+    if not data:
+        return []
+    ref = values["11", "main-0", "exact_C800"]
+    if (
+        4000 not in data
+        or any(set(part) != measures for part in data.values())
+        or ref["available"] != "90"
+        or ref["expected"] != "540"
+        or not math.isclose(float(ref["measured"]), data[4000]["exact"], abs_tol=1e-12)
+    ):
+        raise ValueError("Incomplete Table 11 C-800 panel or inconsistent reference")
+    lines = [
+        "",
+        "### Le modèle retrouve-t-il les six variables utiles du scénario C à 800 lignes ?",
+        "",
+        "La sélection est exacte si les six variables utiles dépassent le seuil de 0,5 et si aucune "
+        "autre ne le dépasse. Ces mesures portent sur les [mêmes 90 jeux](verification/panels/checkpoint_estimates.csv) "
+        "à chaque étape, avec cinq répétitions dans chacune des 18 configurations. Les deux dernières "
+        "colonnes donnent les taux moyens d’oubli parmi les variables utiles et de sélection parmi les "
+        "variables inutiles.",
+        "",
+        "| Entraînement | Étapes | Sélections exactes | Taux exact | Oublis | Fausses sélections |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for step, part in sorted(data.items()):
+        title = "Adapté" if step == 4000 else "Principal"
+        lines.append(
+            f"| {title} | {num(step)} | {round(90 * part['exact'])} / 90 | {num(part['exact'], 4)} "
+            f"| {num(part['fnr'], 4)} | {num(part['fpr'], 5)} |"
+        )
+    lines.extend(
+        [
+            "",
+            f"Pour la graine 0, le tableau 11 du papier donne {ref['published'].replace('.', ',')} sur "
+            "540 jeux après 80 000 étapes. Les [écarts appariés](verification/panels/checkpoint_pairs.csv) "
+            "portent sur les 90 jeux communs à nos mesures. Plusieurs étapes d’un même entraînement "
+            "ne constituent qu’une seule graine.",
+        ]
+    )
+    return lines
+
+
 def interaction_progress(rows):
     """Keep the repeated checkpoint comparison distinct from the different trained priors."""
     data = {}
@@ -465,6 +778,50 @@ def comparison_compact(out, manifest):
         ]
     )
     return lines
+
+
+def figure3_guide(out, manifest):
+    """Describe the pooled curves separately from the two individual Table 6 cells."""
+    from scripts.omega_curves import FILE, summaries
+    from scripts.omega_summary import LONG, SHORT, verified
+
+    specs = {s["report"]: s for s in manifest["secondary"]}
+    lines, links = [], []
+    for label, step in ((SHORT, 2000), (LONG, 40000)):
+        if FILE not in specs.get("output/" + label, {}).get("report_sha256", {}):
+            continue
+        rows = verified(out, manifest, label, FILE)
+        models = [r["model"] for r in verified(out, manifest, label, "omega_diagnostic.csv")]
+        for point in summaries(rows, models, step):
+            same = "En attente" if point["equal"] is None else f"{point['equal']} / 20"
+            lines.append(
+                f"| {num(step)} | {point['weight']} % | {point['seeds']} / {point['required']} | "
+                f"{num(point['hits'])} / {num(point['slots'])} | "
+                f"{num(point['inferred_paper_hits'])} / {num(point['paper_slots'])} | {same} |"
+            )
+        links.append(f"[{num(step)} étapes]({label}/{FILE})")
+    if not lines:
+        return []
+    return [
+        "",
+        "### Figure 3 · Détection sur toute la grille du scénario C",
+        "",
+        "Le panneau de gauche regroupe les 30 configurations en 20 points selon le produit de la "
+        "taille d’échantillon et du rapport signal sur bruit. Chaque jeu fournit deux décisions, "
+        "une pour x₃ et une pour x₄. Les totaux ci-dessous réunissent tous les points de la courbe. "
+        "Les colonnes du tableau 6 se limitent à deux configurations.",
+        "",
+        "| Étapes | Poids | Graines | Détections mesurées | Détections déduites du graphique | Points de même effectif détecté |",
+        "|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+        "Les [effectifs de référence](../reference/figure3_counts.csv) sont reconstitués à partir "
+        "des ordonnées du graphique et du nombre de décisions. On compare les nombres de détections "
+        "uniquement quand toutes les graines prévues sont présentes. Un même nombre peut correspondre "
+        "à des jeux différents. Les mesures à "
+        + " et à ".join(links)
+        + " conservent les deux valeurs de l’indice d’information, celle du graphique et celle du calcul analytique.",
+    ]
 
 
 def interaction_table(values, extended, out=None, manifest=None):
@@ -816,6 +1173,49 @@ def budget_note(cloud):
     )
 
 
+def check_panels(proof, manifest):
+    """Keep live training counters separate from the most recent validated test grids."""
+    for name, digest in manifest["panels"]["files"].items():
+        if Path(name).name != name or filehash(proof / "panels" / name) != digest:
+            raise ValueError(f"Different evaluation file {name}")
+
+
+def training_notebooks(out, step):
+    """Identify the requested training schedule and flag the older separate branch."""
+    notes = []
+    if step < 80000:
+        notes.append(
+            f"3. Pour poursuivre le modèle principal à l’étape {num(step)} avec ses lots d’origine, "
+            f"la commande `python -m scripts.l4_fit notebook {step}` prépare un carnet inactif "
+            "à partir de la sauvegarde locale vérifiée."
+        )
+    else:
+        notes.append(
+            "3. L’entraînement du modèle standard est terminé. Les poids de l’étape 80 000 "
+            "servent aux évaluations finales."
+        )
+    notes[-1] += (
+        " Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée "
+        "issue de l’étape 48 067. Les poids sont archivés séparément des mesures."
+    )
+    if (out / "colab/omega").is_dir():
+        from scripts.build_omega import cell
+
+        identity, source = cell()
+        book = Path("colab/omega") / f"SelectPFN-omega-L4-{identity[:12]}.ipynb"
+        if (out / book).is_file():
+            form = load(out / book)["cells"][-1]
+            if form["outputs"] or form["execution_count"] is not None or "".join(form["source"]) != source:
+                raise ValueError("Check the inactive Table 6 notebook")
+            notes.append(
+                f"4. Le [carnet L4 du tableau 6]({book}) entraîne les variantes dans l’ordre "
+                "prévu avec le profil `compact`. Le nombre de modèles, la durée maximale et le "
+                "plafond commun à la session sont réglables avant le lancement. Déconnectez le GPU "
+                "après avoir récupéré les sauvegardes."
+            )
+    return notes
+
+
 def build(out):
     proof = out / "verification"
     panel = out / "budget/report"
@@ -829,6 +1229,7 @@ def build(out):
     manifest = load(proof / "record_manifest.json")
     if not replay["byte_identical"] or replay["records_sha256"] != manifest["archive_sha256"]:
         raise ValueError("Rebuild and verify the measured reports first")
+    check_panels(proof, manifest)
     precision = {r["report"]: r for r in read(proof / "precision_by_schedule.csv") if r["table"] == "all"}
     complete = precision["output/report"]
     reduced = precision["output/budget/report"]
@@ -852,7 +1253,8 @@ def build(out):
     for name in ("comparison.csv", "jobs.csv"):
         if filehash(out / "report" / name) != manifest["report_sha256"][name]:
             raise ValueError(f"Different primary report for {name}")
-    primary = summarize_metrics(read(out / "report/comparison.csv"))
+    primary_rows = read(out / "report/comparison.csv")
+    primary = summarize_metrics(primary_rows)
     jobs = read(out / "report/jobs.csv")
     standard = scope(primary, jobs)
     write_csv(proof / "standard_scope.csv", standard)
@@ -935,6 +1337,19 @@ def build(out):
             ),
         ]
     )
+    if "main_intervals.csv" in files:
+        guide.extend(main_report(read(proof / "panels/main_intervals.csv"), case_table, primary_rows))
+    if "main_designs.csv" in files:
+        guide.extend(design_progress(read(proof / "panels/main_designs.csv"), case_table))
+    if "design_D_sensitivity.csv" in files:
+        if "design_D_by_weight.csv" not in files:
+            raise ValueError("Missing design D weight audit")
+        guide.extend(
+            response_networks(
+                read(proof / "panels/design_D_sensitivity.csv"),
+                read(proof / "panels/design_D_by_weight.csv"),
+            )
+        )
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [
@@ -1018,18 +1433,30 @@ def build(out):
             ]
         )
     extended = {}
+    sizes = [(720, "budget/report", comp)]
     if "extended_results.csv" in files:
         all_comparisons = read(out / "extended/comparison.csv")
+        sizes.append((7200, "extended", all_comparisons))
         extended = {
             (r["table"], r["row"], r["metric"]): r
             for r in all_comparisons
             if r["statistic"] == "estimate" and r["kind"] == "performance"
         }
+    for _, folder, _ in sizes:
+        (proof_entry,) = [e for e in manifest["secondary"] if e["report"] == "output/" + folder]
+        if filehash(out / folder / "comparison.csv") != proof_entry["report_sha256"]["comparison.csv"]:
+            raise ValueError(f"Different comparison in {folder}")
+    guide.extend(large_comparison(sizes))
+    if "extended_results.csv" in files:
         guide.extend(seed_table(all_comparisons))
+    checkpoints = (
+        read(proof / "panels/checkpoint_estimates.csv") if "checkpoint_estimates.csv" in files else []
+    )
+    guide.extend(recovery_progress(checkpoints, values))
     guide.extend(interaction_table(values, extended, out, manifest))
     guide.extend(comparison_compact(out, manifest))
-    if "checkpoint_estimates.csv" in files:
-        guide.extend(interaction_progress(read(proof / "panels/checkpoint_estimates.csv")))
+    guide.extend(figure3_guide(out, manifest))
+    guide.extend(interaction_progress(checkpoints))
     guide.extend(knockoff_table(values, extended))
     guide.extend(calibration_table(out, manifest))
     if "extended_results.csv" in files:
@@ -1133,8 +1560,7 @@ def build(out):
             "dans Colab avec le fichier **SelectPFN-records.zip** de la même version.",
             "2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). "
             "Vérifiez le tarif et le temps restant avant toute utilisation payante.",
-            "3. Pour reprendre le modèle principal avec des lots plus petits, ouvrez [le notebook de reprise](colab/SelectPFN_Continue.ipynb). "
-            "Les archives de poids sont indépendantes du ZIP de mesures.",
+            *training_notebooks(out, int(paper["step"])),
             "",
             "## Couverture détaillée",
             "",

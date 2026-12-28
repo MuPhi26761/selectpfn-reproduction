@@ -1,8 +1,8 @@
 {
   "released_sessions": 15,
   "estimated_units_for_released_sessions": 65.1856,
-  "observed_training_counters": 103,
-  "confirmed": 102,
+  "observed_training_counters": 105,
+  "confirmed": 104,
   "pending": 1,
   "different": 0,
   "not_logged": 0,
@@ -10,11 +10,11 @@
   "counters_reconstructed_after_interruption": 9,
   "multiple_sessions_observed": false,
   "last_time_estimate": {
-    "observed_utc": "2026-12-28T11:58:59Z",
+    "observed_utc": "2026-12-28T13:56:51Z",
     "active_run": "main-0",
-    "step": "64450",
-    "connected_time_units": 73.7722,
-    "display_decrease": 70.82,
-    "estimate_minus_display": 2.9522
+    "step": "71600",
+    "connected_time_units": 79.1352,
+    "display_decrease": 76.06,
+    "estimate_minus_display": 3.0752
   }
 }

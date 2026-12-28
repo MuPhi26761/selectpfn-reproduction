@@ -40,7 +40,23 @@ Le standard utilise 6 couches de largeur 128 et 4 têtes d’attention. Le grand
 
 Le [plan de référence](output/budget/training.csv) retient 350 000 cellules dans la plage de 300 000 à 400 000 de l’annexe et 60 000 étapes pour knockoff+. Il représente **1 040 000 mises à jour** selon ces choix. Les 17 versions réduites totalisent 52 000 mises à jour avec une cible de 16 000 cellules chacune. Pour le standard de graine 0, les simulations planifiées représentent 110 467 899 cellules contre 27 999 116 703, soit **0,395 %** du volume de référence. Le coût en secondes dépend aussi de la forme des tableaux et du matériel.
 
+Les [17 modèles adaptés](output/verification/models-budget.json) ont atteint leur objectif de 52 000 mises à jour au total. Leurs journaux comptent 346 651 tâches simulées et 1 377 802 804 cellules, selon les compteurs propres à chaque expérience. Le [contrôle de restauration](output/verification/resume-budget.json) couvre les 17 états sauvegardés. Les tests de performance suivent un calendrier séparé.
+
 Une série supplémentaire sur les processus gaussiens conserve les 100 000 étapes avec des lots de 16 000 cellules pour examiner l’effet d’un calendrier plus long. Les deux jalons d’un même réseau ne comptent qu’une fois dans les entraînements. Les essais de vitesse sur GPU, les anciens essais avec des dimensions plafonnées et la branche à petits lots issue de l’étape 48 067 restent aussi distincts.
+
+## Tableaux 1 à 3 et 15 · Quel gain mesure-t-on avec le grand réseau ?
+
+Dans la [première comparaison adaptée](output/budget/report/comparison.csv), la graine 0 du standard donne une AUPRC de **0,6104**, contre **0,6445** pour le grand réseau, sur les mêmes 720 jeux. Le gain de 0,0341 a un intervalle apparié à 95 % de 0,0294 à 0,0389. Le papier rapporte 0,017 sur 7 200 jeux. Les deux réseaux diffèrent par leur taille et leur durée d’entraînement. Cette comparaison ne permet donc pas d’isoler l’effet de la taille.
+
+Sur les 240 premiers jeux à 20 variables du tableau 3, les modèles adaptés donnent respectivement 0,8259 et 0,8551. L’article indique 0,916 et 0,923 sur 2 400 jeux. Les deux [extensions de test](output/extended/coverage.csv) utilisent les poids déjà entraînés et conservent les observations initiales.
+
+## Tableaux 1 et 16 · Pourquoi regarder le scénario D séparément ?
+
+Dans le scénario D, un réseau fixé avant la simulation transforme huit variables en signal. Ses poids font partie du générateur des données, indépendamment des poids que SelectPFN apprend ensuite à l’entraînement. Les poids utilisés par l’auteur pour D manquent dans les sources publiques.
+
+Au jalon intermédiaire de 48 067 étapes, les 5 400 cas des scénarios A, B et C donnent ensemble une AUPRC de **0,7799**, proche des **0,7790** lus sur la figure 1. Les 1 800 cas du scénario D donnent **0,7982** contre environ **0,6774**. Comme chaque scénario pèse un quart, D contribue pour environ **0,0302** à l’écart global de **0,0309**. Le [calcul par scénario et par étape](output/verification/panels/main_designs.csv) sépare les lectures graphiques des bornes déduites des arrondis du papier.
+
+Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN avec **65 réseaux générateurs**. Dans l’étude principale, chaque générateur sert à produire les réponses de 72 jeux, à variables et bruit standardisé identiques. À 36 662 étapes, l’AUPRC vaut 0,7946 avec le générateur initial et 0,6886 en moyenne pour les 64 autres. Deux tirages sur 64 dépassent le premier. Le [diagnostic de sensibilité](output/verification/panels/design_D_sensitivity.csv) suit ce protocole séparément pour chaque jalon étudié. La comparaison principale garde le générateur de départ et les quatre scénarios.
 
 ## Tableau 6 · Effet de la fréquence des interactions
 
@@ -92,7 +108,7 @@ Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.c
 
 ## Que fait la L4 dans le carnet Colab ?
 
-Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 67 912](output/verification/colab-main-0-paper-67912.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
+Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 71 573](output/verification/colab-main-0-paper-71573.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
 
 Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 600 étapes jusqu’à 0,0003 puis une décroissance en cosinus. Le plafond de variables passe de 50 à 200 puis à 500. Sur L4, cinq processus préparent les données en avance. Un lot volumineux peut être traité par morceaux avant une seule mise à jour des poids. Chaque reprise restaure aussi les informations accumulées par l’optimiseur.
 
@@ -100,7 +116,7 @@ Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 
 |---|---|---|---:|
 | 1 à 36 662 | A100 | BF16 | 36 662 |
 | 36 663 à 48 067 | T4 | FP16 | 11 405 |
-| 48 068 à 67 912 | L4 | BF16 | 19 845 |
+| 48 068 à 71 573 | L4 | BF16 | 23 506 |
 
 L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) prolongent ce relevé au fil des exports.
 

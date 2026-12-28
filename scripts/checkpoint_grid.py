@@ -53,6 +53,10 @@ ESTIMATES = "full_main_grid.csv"
 CONTRASTS = "full_main_contrasts.csv"
 BLOCKS = "full_main_blocks.csv"
 ABLATION = "ablation_by_design.csv"
+DESIGN_PLAN = "main_designs.json"
+DESIGN_GROUPS = ["ABCD", "ABC", "A", "B", "C", "D"]
+DESIGN_REPORT = "main_designs.csv"
+TABLE1 = "main_intervals.csv"
 
 
 def check_nested(anchor, grid, *, completed=False):
@@ -161,6 +165,9 @@ def freeze(live, frozen):
         put(target, STUDY, MODEL, spec, rows)
         check_nested(anchor, target, completed=True)
         checked[k] = audit(target, verify_rounding=True)
+    if checked:
+        # Older archives predate the post hoc decomposition and keep their original inventory.
+        (frozen / DESIGN_PLAN).write_text(json.dumps(DESIGN_GROUPS) + "\n")
     return checked
 
 
@@ -212,6 +219,39 @@ def estimates(measures, is_initial, designs):
                 additional=extra,
                 full=whole,
                 change=whole - prior,
+            )
+
+
+def main_intervals(models, keys, draws):
+    """Rebuild the five Table 1 intervals with the same case order and RNG keys as Ledger."""
+    if len(keys) != 7200 or len(set(keys)) != len(keys) or draws < 2:
+        raise ValueError("Table 1 requires all 7,200 unique datasets and resampling")
+    order = np.asarray(sorted(range(len(keys)), key=keys.__getitem__))
+    for step in (4000, *STEPS):
+        label = MODEL if step == 4000 else f"paper-{step}"
+        if label not in models:
+            continue
+        series = models[label]
+        if set(series) != set(MEASURES):
+            raise ValueError(f"Missing Table 1 measures at {step}")
+        for metric in MEASURES:
+            values = np.asarray(series[metric], dtype=float)
+            if (
+                values.shape != (7200,)
+                or not np.isfinite(values).all()
+                or np.any((values < 0) | (values > 1 + 1e-12))
+            ):
+                raise ValueError(f"Invalid Table 1 sample at {step}/{metric}")
+            if metric == "exact" and not np.isin(values, [0, 1]).all():
+                raise ValueError("Exact recovery must be binary per dataset")
+            yield dict(
+                method=label,
+                step=step,
+                metric=metric,
+                cases=len(keys),
+                draws=draws,
+                final=step == 80000,
+                **bootstrap(values[order], (1, MODEL, metric), draws),
             )
 
 
@@ -348,6 +388,16 @@ def evaluate(budget, extended, trajectory, controls, out, draws=2000, interim=No
             pairs.append((label, f"paper-{STEPS[i - 1]}"))
         panels.append(dict(panel=f"full_main_{k}", cases=len(group), planned=len(keys), complete=True))
     write_csv(out / ESTIMATES, rows)
+    if (trajectory / DESIGN_PLAN).is_file():
+        from scripts.design_contributions import checkpoint_designs
+
+        if json.loads((trajectory / DESIGN_PLAN).read_text()) != DESIGN_GROUPS:
+            raise ValueError("Unexpected group definitions for the Table 1 comparison")
+        decomposition = checkpoint_designs(rows)
+        if not decomposition or [r["designs"] for r in decomposition] != DESIGN_GROUPS * len(panels):
+            raise ValueError("Missing or repeated main grid in the Table 1 comparison")
+        write_csv(out / DESIGN_REPORT, decomposition)
+        write_csv(out / TABLE1, list(main_intervals(models, keys, draws)))
     write_csv(out / BLOCKS, list(replicate_blocks(ref, initial, models, pairs)))
     if "ablation" in models:
         matched = [r for r in rows if r["method"] in (MODEL, "ablation") and r["group"] == "all"]

@@ -355,6 +355,8 @@ The first two replicates of every design D setting give 72 simulated main cases,
 
 The audit reproduces all dataset fingerprints and rechecks covariates, active supports and standardized errors across the 65 draws. It recalculates metrics using the archived inclusion probabilities. The average over alternate response networks is a diagnostic. The primary analysis always retains seed 0.
 
+After verifying the 80,000-step training archive and completing the balanced `main`, `low` and `known` evaluations, repeat the same diagnostic with `python -m scripts.weight_draws --step 80000` and `python -m scripts.weight_draws --step 80000 --audit`. Each checkpoint has a separate directory. The next report freeze includes only audited draws. The [replay summary](output/verification/panels/design_D_sensitivity.csv) separates the sensitivity measurements from the [main comparison](output/verification/panels/main_designs.csv) over all 7,200 cases.
+
 ## Statistical and numerical checks
 
 Run these commands from the project directory once the corresponding data files are present. They cover published values, numerical benchmarks, probability laws, precision and the consistency of saved records.

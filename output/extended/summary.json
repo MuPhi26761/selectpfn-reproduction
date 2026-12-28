@@ -2,8 +2,8 @@
   "entries": 1465,
   "rounding_witnesses": 1,
   "statuses": {
-    "reduced": 371,
-    "missing": 542,
+    "reduced": 372,
+    "missing": 541,
     "match": 90,
     "different": 442,
     "partial": 20
@@ -18,8 +18,8 @@
     "different": 26
   },
   "metrics": {
-    "reduced": 351,
-    "missing": 499,
+    "reduced": 352,
+    "missing": 498,
     "different": 416,
     "match": 51,
     "partial": 16
@@ -71,8 +71,8 @@
       "match": 25
     },
     "11": {
-      "reduced": 21,
-      "missing": 4
+      "reduced": 22,
+      "missing": 3
     },
     "12": {
       "reduced": 11,
@@ -136,8 +136,8 @@
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "reduced": 29,
-      "missing": 15,
+      "reduced": 30,
+      "missing": 14,
       "complete": 43,
       "partial": 3
     },

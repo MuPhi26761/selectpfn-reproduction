@@ -1,4 +1,4 @@
-"""Paired design D diagnostic on the saved 36,662-step model.
+"""Paired design D diagnostic on the saved 36,662- and 80,000-step models.
 
 Hold every feature, active column, standardized error and model weight fixed.
 Replace only the unknown response network and rescale the noise for the same SNR.
@@ -66,19 +66,46 @@ def compare(original, other):
     return difference
 
 
-def evidence(source):
+def identity_for(step):
+    if step == 36662:
+        return dict(step=step, weights=HASH)
+    if step != 80000:
+        raise ValueError("Choose one of the two planned design D checkpoints")
+    from scripts.learning_curve import verified_model
+
+    return verified_model(step)
+
+
+def valid_model(settings, identity):
+    step = identity["step"]
+    return (
+        step in (36662, 80000)
+        and (step != 36662 or identity["weights"] == HASH)
+        and settings["method"] == "main-0"
+        and settings["step"] == step
+        and settings["sha256"] == identity["weights"]
+        and settings["device"] == "mlx"
+        and settings["precision"] == "bf16"
+        and settings["full_schedule"] is (step == 80000)
+        and all(settings[k] == identity[k] for k in ("tasks", "cells", "history") if k in identity)
+    )
+
+
+def evidence(source, identity=None):
+    if identity is None:
+        identity = identity_for(36662)
     refs = {}
     keys = {(s, c.key) for s, c in plan()}
     for study in STUDIES:
         path = source / study / "main-0.jsonl"
         settings = json.loads(path.with_suffix(".meta.json").read_text())
-        if settings["step"] != 36662 or settings["sha256"] != HASH or settings["precision"] != "bf16":
+        if settings["study"] != study or not valid_model(settings, identity):
             raise ValueError("Unexpected reference checkpoint")
         for r in parts(path):
             key = (study, r["key"])
             if key in keys:
-                if key in refs:
-                    raise ValueError("Duplicate primary result")
+                if key in refs or r["model"] != identity["weights"][:16] or r["step"] != identity["step"]:
+                    raise ValueError("Duplicate or mismatched primary result")
                 refs[key] = r
     if set(refs) != keys:
         raise ValueError("Missing reference predictions")
@@ -89,14 +116,15 @@ def anchor(d, q, ref):
     if d.fingerprint() != ref["fingerprint"] or not np.array_equal(d.active, ref["active"]):
         raise ValueError("The original dataset differs")
     if not np.array_equal(q, ref["q"]):
-        raise ValueError("Original draw probabilities differ from the intermediate evaluation")
+        raise ValueError("Original draw probabilities differ from the matching evaluation")
 
 
-def run(out, source, checkpoint):
-    refs = evidence(source)
+def run(out, source, checkpoint, step=36662):
+    identity = identity_for(step)
+    refs = evidence(source, identity)
     net = Predictor(checkpoint, device="mlx", precision="bf16")
     info = source_info(net)[1]
-    if info["step"] != 36662 or info["sha256"] != HASH or info["full_schedule"]:
+    if not valid_model(info, identity):
         raise ValueError("Unexpected weights")
     out.mkdir(parents=True, exist_ok=True)
     config = out / "config.json"
@@ -135,11 +163,17 @@ def run(out, source, checkpoint):
             )
 
 
-def audit(out, source):
+def audit(out, source, step=36662):
     meta = json.loads((out / "config.json").read_text())
-    if meta["model"]["sha256"] != HASH or meta["model"]["step"] != 36662 or meta["seeds"] != list(SEEDS):
+    identity = identity_for(step)
+    if (
+        not valid_model(meta["model"], identity)
+        or meta["seeds"] != list(SEEDS)
+        or meta["first_replicates"] != 2
+        or meta["studies"] != list(STUDIES)
+    ):
         raise ValueError("Model or design network mismatch")
-    refs = evidence(source)
+    refs = evidence(source, identity)
     records = out / "draws.jsonl"
     observed = {s: [] for s in STUDIES}
     max_diff = 0.0
@@ -157,7 +191,7 @@ def audit(out, source):
             err = compare(original, check)
             if (
                 err > 1e-12
-                or z["max_error"] > 1e-12
+                or not 0 <= z["max_error"] <= 1e-12
                 or z["seed"] != seed
                 or z["fingerprint"] != d.fingerprint()
             ):
@@ -167,7 +201,7 @@ def audit(out, source):
             if not seed:
                 anchor(d, q, refs[study, c.key])
                 pairs += len(q)
-            if q.shape != (d.X.shape[1],) or np.any((q < 0) | (q > 1)):
+            if q.shape != (d.X.shape[1],) or not np.isfinite(q).all() or np.any((q < 0) | (q > 1)):
                 raise ValueError("Invalid probability")
             metrics = score(d, q, q > 0.5)
             scores.append([metrics[k] for k in MEASURES])
@@ -211,9 +245,11 @@ def audit(out, source):
     write_csv(out / "by_seed.csv", by_seed)
     write_csv(out / "variation.csv", variation)
     proof = dict(
-        scope="Paired response-network sensitivity for the intermediate checkpoint only",
-        model=HASH,
-        step=36662,
+        scope="Paired response-network sensitivity for the intermediate checkpoint only"
+        if step == 36662
+        else "Paired response-network sensitivity for the final standard model",
+        model=identity["weights"],
+        step=step,
         cases=len(plan()),
         fits=len(plan()) * len(SEEDS),
         same_draw_probability_checks=pairs,
@@ -227,12 +263,19 @@ def audit(out, source):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, default=WORK)
-    p.add_argument("--source", type=Path, default=SOURCE)
-    p.add_argument("--checkpoint", type=Path, default=MODEL)
+    p.add_argument("--step", type=int, choices=(36662, 80000), default=36662)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--source", type=Path)
+    p.add_argument("--checkpoint", type=Path)
     p.add_argument("--audit", action="store_true")
     args = p.parse_args()
+    step = args.step
+    work = args.out or (WORK if step == 36662 else Path("runs/draws-80000"))
+    source = args.source or (SOURCE if step == 36662 else Path("runs/trajectory/step-80000/results"))
+    model = args.checkpoint or (
+        MODEL if step == 36662 else Path("runs/colab/main-0-paper-80000/paper/checkpoints/main-0/latest.pt")
+    )
     if args.audit:
-        audit(args.out, args.source)
+        audit(work, source, step)
     else:
-        run(args.out, args.source, args.checkpoint)
+        run(work, source, model, step)

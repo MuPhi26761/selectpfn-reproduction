@@ -11,8 +11,8 @@
   },
   {
     "page": 3,
-    "words": 331,
-    "bottom_pt": 147.6
+    "words": 345,
+    "bottom_pt": 113.6
   },
   {
     "page": 4,
@@ -46,191 +46,201 @@
   },
   {
     "page": 10,
+    "words": 345,
+    "bottom_pt": 133.9
+  },
+  {
+    "page": 11,
     "words": 363,
     "bottom_pt": 189.1
   },
   {
-    "page": 11,
+    "page": 12,
+    "words": 325,
+    "bottom_pt": 207.8
+  },
+  {
+    "page": 13,
     "words": 277,
     "bottom_pt": 141.5
   },
   {
-    "page": 12,
+    "page": 14,
     "words": 247,
-    "bottom_pt": 99.3
+    "bottom_pt": 111.3
   },
   {
-    "page": 13,
+    "page": 15,
     "words": 269,
     "bottom_pt": 64.9
   },
   {
-    "page": 14,
+    "page": 16,
     "words": 322,
     "bottom_pt": 77.8
   },
   {
-    "page": 15,
+    "page": 17,
     "words": 353,
     "bottom_pt": 138.5
   },
   {
-    "page": 16,
+    "page": 18,
     "words": 361,
     "bottom_pt": 124.4
   },
   {
-    "page": 17,
+    "page": 19,
     "words": 265,
     "bottom_pt": 134.5
   },
   {
-    "page": 18,
+    "page": 20,
     "words": 360,
     "bottom_pt": 146.3
   },
   {
-    "page": 19,
+    "page": 21,
     "words": 229,
     "bottom_pt": 189.2
   },
   {
-    "page": 20,
+    "page": 22,
     "words": 396,
     "bottom_pt": 67.5
   },
   {
-    "page": 21,
+    "page": 23,
     "words": 223,
     "bottom_pt": 121.5
   },
   {
-    "page": 22,
+    "page": 24,
     "words": 346,
     "bottom_pt": 79.9
   },
   {
-    "page": 23,
+    "page": 25,
     "words": 307,
     "bottom_pt": 154.6
   },
   {
-    "page": 24,
+    "page": 26,
     "words": 344,
     "bottom_pt": 185.8
   },
   {
-    "page": 25,
+    "page": 27,
     "words": 336,
     "bottom_pt": 108.5
   },
   {
-    "page": 26,
+    "page": 28,
     "words": 351,
     "bottom_pt": 109.8
   },
   {
-    "page": 27,
+    "page": 29,
     "words": 331,
     "bottom_pt": 145.5
   },
   {
-    "page": 28,
+    "page": 30,
     "words": 365,
     "bottom_pt": 143.7
   },
   {
-    "page": 29,
+    "page": 31,
     "words": 335,
     "bottom_pt": 116.7
   },
   {
-    "page": 30,
+    "page": 32,
     "words": 319,
     "bottom_pt": 143.6
   },
   {
-    "page": 31,
+    "page": 33,
     "words": 283,
     "bottom_pt": 181.4
   },
   {
-    "page": 32,
+    "page": 34,
     "words": 287,
     "bottom_pt": 197.4
   },
   {
-    "page": 33,
+    "page": 35,
     "words": 338,
     "bottom_pt": 188.3
   },
   {
-    "page": 34,
+    "page": 36,
     "words": 338,
     "bottom_pt": 176.4
   },
   {
-    "page": 35,
+    "page": 37,
     "words": 323,
     "bottom_pt": 144.5
   },
   {
-    "page": 36,
+    "page": 38,
     "words": 310,
     "bottom_pt": 106.5
   },
   {
-    "page": 37,
+    "page": 39,
     "words": 328,
     "bottom_pt": 153.1
   },
   {
-    "page": 38,
+    "page": 40,
     "words": 353,
     "bottom_pt": 105.4
   },
   {
-    "page": 39,
+    "page": 41,
     "words": 346,
     "bottom_pt": 172.2
   },
   {
-    "page": 40,
+    "page": 42,
     "words": 296,
     "bottom_pt": 193.0
   },
   {
-    "page": 41,
+    "page": 43,
     "words": 391,
     "bottom_pt": 127.0
   },
   {
-    "page": 42,
+    "page": 44,
     "words": 397,
     "bottom_pt": 56.7
   },
   {
-    "page": 43,
+    "page": 45,
     "words": 349,
     "bottom_pt": 137.0
   },
   {
-    "page": 44,
+    "page": 46,
     "words": 363,
     "bottom_pt": 137.2
   },
   {
-    "page": 45,
+    "page": 47,
     "words": 381,
     "bottom_pt": 88.8
   },
   {
-    "page": 46,
+    "page": 48,
     "words": 358,
     "bottom_pt": 87.4
   },
   {
-    "page": 47,
+    "page": 49,
     "words": 357,
     "bottom_pt": 59.6
   }

@@ -6,6 +6,41 @@ import pytest
 from scripts.learning_curve import cfg_at, check_header, match_cases, paired_rows
 
 
+def test_exact_support_uses_the_thresholded_set_and_complete_cells():
+    from itertools import product
+
+    from scripts.learning_curve import recovery_cases
+
+    rows = [
+        dict(
+            n=800,
+            design="C",
+            p=p,
+            rho=rho,
+            snr=snr,
+            rep=i,
+            q=[0.6] * 6 + [0.5] * (p - 6),
+            active=[1, 0, 3, 5, 2, 4],
+            indices=list(range(6)),
+            exact=1,
+            fnr=0.0,
+            fpr=0.0,
+        )
+        for p, rho, snr, i in product((50, 200, 500), (0.0, 0.5, 0.8), (1, 5), range(5))
+    ]
+    assert len(recovery_cases([*rows, dict(n=300, design="C")])) == 90
+    with pytest.raises(ValueError, match="Incomplete"):
+        recovery_cases([*rows[1:], rows[-1]])
+    rows[0]["q"][6] = 0.50001
+    with pytest.raises(ValueError, match="Inconsistent"):
+        recovery_cases(rows)
+    rows[0].update(indices=list(range(7)), exact=0, fpr=1 / 44)
+    assert sum(r["exact"] for r in recovery_cases(rows)) == 89
+    rows[0]["q"][0] = float("nan")
+    with pytest.raises(ValueError, match="Invalid"):
+        recovery_cases(rows)
+
+
 def test_sweep_conditions_verify_pair_from_the_actual_column_order():
     from scripts.learning_curve import groups
 

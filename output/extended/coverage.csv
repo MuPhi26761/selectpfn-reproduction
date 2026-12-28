@@ -27,6 +27,7 @@ low,sparse,2400,2400,False,[],controls,,,,,,{},,,,
 low,tab_shap,48,960,False,['mlx'],controls,,,fp32,,8,{},,,,
 prediction,tab_all,144,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
 support,main-0,9720,9720,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
+support,main-1,9720,9720,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
 sweep,ablation,3000,3000,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
 sweep,main-0,3000,3000,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899

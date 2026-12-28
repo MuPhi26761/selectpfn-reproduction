@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from decimal import Decimal
 from pathlib import Path
 
-from scripts.rounding_audit import bounds
+from scripts.rounding_audit import bounds, intersection
 
 
 def rows(p):
@@ -74,6 +75,95 @@ def project(table, low, high, group):
     if lo > hi:
         raise ValueError(f"No feasible rounding for group {group}")
     return lo, hi
+
+
+def standard_reference(folder=Path("reference")):
+    """Keep vector-figure readings separate from bounds implied by rounded tables."""
+    tables = {t["table"]: t for t in json.loads((folder / "tables.json").read_text())}
+    first = tables[1]["rows"][0]
+    designs = tables[16]
+    if first[:2] != ["SelectPFN", "7200"] or designs["header"][1] != "SelectPFN":
+        raise ValueError("Unexpected SelectPFN column in Tables 1 or 16")
+    ranges = {r[0]: bounds(r[1].split()[0]) for r in designs["rows"]}
+    if set(ranges) != set("ABCD") or len(designs["rows"]) != 4:
+        raise ValueError("Expected four design means")
+    # Table 5 has an extra decimal on C. Table 1 and the paired comparisons
+    # constrain the possible average across the four equally sized designs.
+    ranges["C"] = intersection(ranges["C"], bounds(tables[5]["rows"][0][2]))
+    (reported,) = [
+        r for r in rows(folder / "implied_auprc.csv") if r["table"] == "1" and r["method"] == "main-0"
+    ]
+    if reported["printed"] != first[2].split()[0]:
+        raise ValueError("Inconsistent source for the standard AUPRC")
+    limit = (reported["lower"], reported["upper"])
+    markers = [
+        r
+        for r in rows(folder / "markers.csv")
+        if r["figure"] == "1" and r["series"] == "main-0" and r["panel"] == "main"
+    ]
+    points = {r["x"]: Decimal(r["y"]) for r in markers}
+    if len(markers) != 4 or set(points) != set(ranges):
+        raise ValueError("Incomplete or duplicated Figure 1 readings")
+    targets = {}
+    for group in ("ABCD", "ABC", "A", "B", "C", "D"):
+        lower, upper = project(ranges, *limit, group)
+        total = sum(points[k] for k in group)
+        if not lower <= total <= upper:
+            raise ValueError(f"Figure 1 incompatible with printed rounding for {group}")
+        targets[group] = total, lower, upper
+    return targets
+
+
+def checkpoint_designs(grid):
+    """Decompose a signed difference of averages. The figure is only an approximate reference."""
+    from scripts.learning_curve import STEPS
+
+    by_step = {}
+    for r in grid:
+        if r["metric"] != "auprc" or not r["method"].startswith("paper-"):
+            continue
+        step, group = int(r["step"]), r["group"]
+        counts = tuple(int(r[k]) for k in ("initial_cases", "additional_cases", "full_cases"))
+        actual = Decimal(str(r["full"]))
+        values = by_step.setdefault(step, {})
+        if (
+            step not in STEPS
+            or r["method"] != f"paper-{step}"
+            or r["origin"] != ("final" if step == 80000 else "interim")
+            or group not in ("all", "A", "B", "C", "D")
+            or counts != ((720, 6480, 7200) if group == "all" else (180, 1620, 1800))
+            or group in values
+            or not actual.is_finite()
+            or not 0 <= actual <= 1
+        ):
+            raise ValueError(f"Invalid Table 1 grid at {step}/{group}")
+        values[group] = actual
+    targets = standard_reference()
+    result = []
+    for step, values in sorted(by_step.items()):
+        if set(values) != {"all", *"ABCD"} or abs(
+            sum(values[k] for k in "ABCD") - 4 * values["all"]
+        ) > Decimal("1e-12"):
+            raise ValueError(f"Designs do not reconstruct Table 1 at {step}")
+        for group, (source, lo, hi) in targets.items():
+            total = sum(values[d] for d in group)
+            n = len(group)
+            result.append(
+                dict(
+                    step=step,
+                    final=step == 80000,
+                    designs=group,
+                    cases=n * 1800,
+                    measured=float(total / n),
+                    figure_mean=float(source / n),
+                    paper_min=float(lo / n),
+                    paper_max=float(hi / n),
+                    contribution_figure=float((total - source) / 4),
+                    contribution_min=float((total - hi) / 4),
+                    contribution_max=float((total - lo) / 4),
+                )
+            )
+    return result
 
 
 def calculate(source, *, low=False):

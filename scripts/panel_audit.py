@@ -1,7 +1,7 @@
 """Recompute sensitivity estimates on a frozen set of records.
 
-No model is trained and no paper value enters this check. Unlike the primary
-reports, many of these studies deliberately use a small paired panel.
+No model is trained. Figure 1 readings enter only the decomposition of the
+gap after estimating AUPRCs. Many diagnostics use a small paired panel.
 """
 
 from __future__ import annotations
@@ -220,10 +220,11 @@ def recalculate(root, folder, dest, model_roots=()):
             response_ranges.influence(root / "response", work, ranges)
         trajectory = folder.parent / "trajectory"
         if trajectory.is_dir():
-            from scripts import learning_curve
+            from scripts import draw_panel, learning_curve
 
             (budget,) = [p for p in model_roots if p.name == "budget-results"]
             lengths.extend(learning_curve.evaluate(budget, trajectory, work))
+            lengths.extend(draw_panel.evaluate(trajectory, work))
             tab = folder.parent / "tab-prediction"
             if (tab / "design.json").is_file():
                 from scripts import tab_prediction

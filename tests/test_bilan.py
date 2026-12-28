@@ -200,6 +200,99 @@ def test_sweep_uses_one_common_panel_and_the_right_cell_denominator():
         interaction_table(initial, expanded)
 
 
+def test_large_and_standard_use_the_same_interval_in_tables_two_and_fifteen():
+    from scripts.bilan import large_comparison
+
+    def make(n):
+        fixed = dict(available=str(n), expected="7200", reduced="True")
+        rows = [
+            dict(table="1", row=name, metric="auprc", statistic="estimate", measured=x, **fixed)
+            for name, x in [("main-0", "0.61"), ("large", "0.64")]
+        ]
+        return rows + [
+            dict(table=t, row="large-vs-main-0", metric="delta", statistic=s, measured=x, **fixed)
+            for t in ("2", "15")
+            for s, x in [("estimate", "0.03"), ("lo", "0.02"), ("hi", "0.04")]
+        ]
+
+    initial, expanded = make(720), make(7200)
+    trials = [(720, "budget/report", initial), (7200, "extended", expanded)]
+    assert large_comparison([]) == []
+    assert "\n".join(large_comparison(trials)).count("0,0300 [0,0200 à 0,0400]") == 2
+    expanded[1]["available"] = "7100"
+    assert "extended/comparison.csv" not in "\n".join(large_comparison(trials))
+    initial[-1]["measured"] = "0.041"
+    with pytest.raises(ValueError, match="Invalid reduced"):
+        large_comparison(trials)
+
+
+def test_table_one_final_results_are_consistent_with_grid_and_primary_ledger():
+    from scripts.bilan import main_report
+
+    stats = dict(estimate="0.5", lo="0.4", hi="0.6")
+    metrics = ("auprc", "auroc", "tpr", "fdp", "exact")
+    rows = [
+        dict(
+            step="80000", method="paper-80000", metric=k, final="True", cases="7200", draws="2000", **stats
+        )
+        for k in metrics
+    ]
+    grid = [
+        dict(step="80000", method="paper-80000", metric=k, group="all", full="0.5", full_cases="7200")
+        for k in metrics
+    ]
+    paper = [
+        dict(
+            table="1",
+            row="main-0",
+            metric=k,
+            statistic=s,
+            kind="performance",
+            coverage="complete",
+            reduced="False",
+            available="7200",
+            measured=v,
+            published=v,
+        )
+        for k in metrics
+        for s, v in stats.items()
+    ]
+    assert "Modèle final à 80 000 étapes" in "\n".join(main_report(rows, grid, paper))
+    with pytest.raises(ValueError, match="Incomplete"):
+        main_report(rows[1:], grid, paper)
+    with pytest.raises(ValueError, match="Inconsistent"):
+        main_report([*rows, rows[0]], grid, paper)
+    paper[1]["measured"] = "0.401"
+    with pytest.raises(ValueError, match="Different primary"):
+        main_report(rows, grid, paper)
+
+
+def test_table11_uses_matched_support_counts_with_a_separate_published_denominator():
+    from scripts.bilan import recovery_progress
+
+    ref = {
+        ("11", "main-0", "exact_C800"): dict(
+            available="90", expected="540", measured="0", published="0.244"
+        )
+    }
+    rows = [
+        dict(study="support", group="C-800", step=k, cases="90", metric=m, estimate=v, statistic="mean")
+        for k, count in [(4000, 0), (48067, 24)]
+        for m, v in (("exact", count / 90), ("fnr", 0.25), ("fpr", 0.005))
+    ]
+    assert recovery_progress([], {}) == []
+    txt = "\n".join(recovery_progress(rows, ref))
+    assert "| Principal | 48 067 | 24 / 90 | 0,2667 | 0,2500 | 0,00500 |" in txt
+    assert "0,244 sur 540 jeux" in txt
+    with pytest.raises(ValueError, match="Incomplete"):
+        recovery_progress(rows[:-1], ref)
+    with pytest.raises(ValueError, match="Invalid"):
+        recovery_progress([*rows, rows[-1]], ref)
+    for bad in (dict(cases=540), dict(estimate=0.23), dict(estimate=1.1)):
+        with pytest.raises(ValueError, match="Table 11"):
+            recovery_progress([dict(rows[0], **bad), *rows[1:]], ref)
+
+
 def test_paired_detection_counts_keep_datasets_as_the_unit_of_observation():
     from scripts.bilan import interaction_progress
 
@@ -383,3 +476,25 @@ def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
     for change in (dict(available=500), dict(reduced="False"), dict(coverage="full")):
         with pytest.raises(ValueError):
             gp_table([row], [dict(observations[0], **change), *observations[1:]])
+
+
+def test_training_guide_uses_final_weights_after_training(tmp_path):
+    from scripts.bilan import training_notebooks
+
+    text = " ".join(training_notebooks(tmp_path, 56789))
+    assert "l4_fit notebook 56789" in text and "branche séparée" in text
+    text = " ".join(training_notebooks(tmp_path, 80000))
+    assert "80 000" in text and "l4_fit" not in text
+
+
+def test_reject_panel_that_changed_after_replay(tmp_path):
+    from scripts.bilan import check_panels, filehash
+
+    where = tmp_path / "panels" / "summary.csv"
+    where.parent.mkdir()
+    where.write_text("test")
+    manifest = {"panels": {"files": {"summary.csv": filehash(where)}}}
+    check_panels(tmp_path, manifest)
+    where.write_text("changed")
+    with pytest.raises(ValueError, match="Different evaluation"):
+        check_panels(tmp_path, manifest)

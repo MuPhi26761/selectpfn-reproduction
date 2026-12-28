@@ -710,7 +710,7 @@ table,page,row,metric,statistic,published,measured,display,difference,available,
 11,31,main-1,exact,estimate,0.179,0.014305555555555556,0.014,-0.16469444444444445,7200,7200,reduced,True,False,performance,reduced
 11,31,main-1,C,estimate,0.589,0.3771897536374635,0.377,-0.21181024636253648,1800,1800,reduced,True,False,performance,reduced
 11,31,main-1,ece,estimate,0.0007,0.0011444737158898138,0.0011,0.0004444737158898138,10000,10000,reduced,True,False,performance,reduced
-11,31,main-1,exact_C800,estimate,0.187,,,,,,missing,,,performance,missing
+11,31,main-1,exact_C800,estimate,0.187,0.0,0.000,-0.187,540,540,reduced,True,False,performance,reduced
 11,31,main-2,auprc,estimate,0.749,0.6239103750898485,0.624,-0.12508962491015152,7200,7200,reduced,True,False,performance,reduced
 11,31,main-2,exact,estimate,0.185,0.010972222222222222,0.011,-0.17402777777777778,7200,7200,reduced,True,False,performance,reduced
 11,31,main-2,C,estimate,0.594,0.371531844152837,0.372,-0.22246815584716295,1800,1800,reduced,True,False,performance,reduced

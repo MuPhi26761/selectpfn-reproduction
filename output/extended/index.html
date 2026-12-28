@@ -28,11 +28,11 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <p>Each row compares a new measurement with the value printed in the paper. Records may share a dataset across methods, seeds and tables. The paper’s original plots and their digitized values are excluded from the new measurements.</p></div></header><main>
 <nav class="jump"><a href="#tables">Search all tables</a><a href="#runs">Run coverage</a><a href="#toy">Prior sensitivity</a><a href="#plots">Figures</a></nav>
 <div class="cards">
-<div class="card"><small>Raw records</small><b>394,421</b></div>
+<div class="card"><small>Raw records</small><b>404,141</b></div>
 <div class="card"><small>Published entries</small><b>1,465</b></div>
 <div class="card"><small>Full metric entries</small><b>467</b></div>
 <div class="card"><small>Metric matches</small><b>51</b></div>
-<div class="card"><small>Unmeasured entries</small><b>542</b></div>
+<div class="card"><small>Unmeasured entries</small><b>541</b></div>
 </div>
 <p><b>Reading the comparison</b> &nbsp; Full metric entries exclude dataset counts and denominators. A match means agreement at the printed precision on a complete grid. The original seed hash and design D weights are unavailable. A match cannot establish identical raw results.</p>
 <p class="muted">Partial rows use fewer observations than specified. Reduced rows use a smaller training budget or evaluation setting. Both remain outside the match count. A dash means no estimate is available. Interval endpoints, standard errors and repeated cells are tracked separately.</p>
@@ -99,6 +99,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr><td>response</td><td class="l">tab_all</td><td>350</td><td>350</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>sign</td><td class="l">knockoff</td><td>20</td><td>20</td><td>3000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr><td>support</td><td class="l">main-0</td><td>9,720</td><td>9,720</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
+<tr><td>support</td><td class="l">main-1</td><td>9,720</td><td>9,720</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr><td>support</td><td class="l">ols</td><td>9,720</td><td>9,720</td><td>—</td><td>—</td><td><span class="tag complete">complete</span></td></tr>
 <tr><td>sweep</td><td class="l">ablation</td><td>3,000</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr><td>sweep</td><td class="l">main-0</td><td>3,000</td><td>3,000</td><td>4000</td><td>Reduced</td><td><span class="tag reduced">reduced</span></td></tr>
@@ -883,7 +884,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="different"><td>big-second-rf</td><td class="l">power_20</td><td>estimate</td><td>0.38</td><td title="0.34163">0.34</td><td>-0.038375</td><td>1,600 / 1,600</td><td><span class="tag different">different</span></td></tr>
 <tr data-kind="count" data-status="match"><td>big-second-rf</td><td class="l">count</td><td>estimate</td><td>1600</td><td title="1600">1600</td><td>0</td><td>1,600 / 1,600</td><td><span class="tag match">match</span></td></tr>
 </table></div></details>
-<details class="targets" id="t11"><summary>11 &nbsp; Training seeds <small><span class="found"></span>21 of 25 available · 0 metric matches</small></summary>
+<details class="targets" id="t11"><summary>11 &nbsp; Training seeds <small><span class="found"></span>22 of 25 available · 0 metric matches</small></summary>
 <div class="scroll"><table><tr><th>Row</th><th class="l">Metric</th><th>Statistic</th><th>Paper</th><th>New</th><th>Difference</th><th>Coverage</th><th>Status</th></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">auprc</td><td>estimate</td><td>0.754</td><td title="0.61228">0.612</td><td>-0.14172</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-0</td><td class="l">exact</td><td>estimate</td><td>0.192</td><td title="0.0083333">0.008</td><td>-0.18367</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
@@ -894,7 +895,7 @@ th{background:#f0f5f6;font-weight:560}tr:hover td{background:#f5faf9}td.l,th.l{t
 <tr data-kind="performance" data-status="reduced"><td>main-1</td><td class="l">exact</td><td>estimate</td><td>0.179</td><td title="0.014306">0.014</td><td>-0.16469</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-1</td><td class="l">C</td><td>estimate</td><td>0.589</td><td title="0.37719">0.377</td><td>-0.21181</td><td>1,800 / 1,800</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-1</td><td class="l">ece</td><td>estimate</td><td>0.0007</td><td title="0.0011445">0.0011</td><td>0.00044447</td><td>10,000 / 10,000</td><td><span class="tag reduced">reduced</span></td></tr>
-<tr data-kind="performance" data-status="missing"><td>main-1</td><td class="l">exact_C800</td><td>estimate</td><td>0.187</td><td title="—">—</td><td>—</td><td>—</td><td><span class="tag missing">missing</span></td></tr>
+<tr data-kind="performance" data-status="reduced"><td>main-1</td><td class="l">exact_C800</td><td>estimate</td><td>0.187</td><td title="0">0.000</td><td>-0.187</td><td>540 / 540</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-2</td><td class="l">auprc</td><td>estimate</td><td>0.749</td><td title="0.62391">0.624</td><td>-0.12509</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-2</td><td class="l">exact</td><td>estimate</td><td>0.185</td><td title="0.010972">0.011</td><td>-0.17403</td><td>7,200 / 7,200</td><td><span class="tag reduced">reduced</span></td></tr>
 <tr data-kind="performance" data-status="reduced"><td>main-2</td><td class="l">C</td><td>estimate</td><td>0.594</td><td title="0.37153">0.372</td><td>-0.22247</td><td>1,800 / 1,800</td><td><span class="tag reduced">reduced</span></td></tr>

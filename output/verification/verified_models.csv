@@ -1,5 +1,5 @@
 profile,model,step,tasks,cells,steps,complete,proof
-paper,main-0,67912,9176384,23768863859,80000,False,colab-main-0-paper-67912.json
+paper,main-0,71573,9523215,25049908692,80000,False,colab-main-0-paper-71573.json
 short,gp,5000,13377,20283344,5000,True,models-short.json
 short,omega-00-0,2000,5058,12414192,2000,True,models-short.json
 short,omega-01-0,2000,5058,12414192,2000,True,models-short.json
@@ -10,7 +10,7 @@ budget,ablation,4000,24332,110467899,4000,True,models-budget.json
 budget,gp,5000,52407,79979328,5000,True,models-budget.json
 budget,gp-large,4000,41681,63982803,4000,True,models-budget.json
 budget,knockoff,3000,9512,133020636,3000,True,models-budget.json
-budget,large,4500,29476,101169945,6000,False,models-budget.json
+budget,large,6000,36415,159875631,6000,True,models-budget.json
 budget,main-0,4000,24332,110467899,4000,True,models-budget.json
 budget,main-1,4000,24435,108488458,4000,True,models-budget.json
 budget,main-2,4000,24452,108798216,4000,True,models-budget.json

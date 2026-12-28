@@ -226,6 +226,10 @@ def evaluate(root, dest, panel="paper"):
     dest.mkdir(exist_ok=True, parents=True)
     write_csv(dest / "omega_diagnostic.csv", saved)
     write_csv(dest / CELL_FILE, cells)
+    if panel == "paper":
+        from scripts.omega_curves import FILE, pooled
+
+        write_csv(dest / FILE, pooled(by_name, meta))
     contrasts = []
     for name, stats in by_name.items():
         # A seed-zero fit at weight zero is the only corresponding zero-weight run.

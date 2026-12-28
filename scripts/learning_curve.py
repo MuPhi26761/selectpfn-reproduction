@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -175,6 +176,38 @@ def match_cases(study, first, second):
             raise ValueError(f"Input identity is absent at {a['key']}")
 
 
+def recovery_cases(rows):
+    """Reconstruct the 90 exact-set decisions from the seed-zero probability vectors."""
+    subset = [r for r in rows if r["design"] == "C" and r["n"] == 800]
+    wanted = set(product((50, 200, 500), (0.0, 0.5, 0.8), (1, 5), range(5)))
+    got = {(r["p"], r["rho"], r["snr"], r["rep"]) for r in subset}
+    if got != wanted or len(subset) != len(wanted):
+        raise ValueError("Incomplete or duplicated Table 11 C-800 settings")
+    for r in subset:
+        p, q = r["p"], np.asarray(r["q"], dtype=float)
+        active = set(r["active"])
+        if (
+            q.shape != (p,)
+            or not np.isfinite(q).all()
+            or (q < 0).any()
+            or (q > 1).any()
+            or len(active) != 6
+            or len(r["active"]) != 6
+            or not all(type(j) is int and 0 <= j < p for j in active)
+        ):
+            raise ValueError("Invalid Table 11 C-800 probabilities or active columns")
+        selected = np.flatnonzero(q > 0.5).tolist()
+        chosen = set(selected)
+        if (
+            selected != r["indices"]
+            or (active == chosen) != r["exact"]
+            or not np.isclose(len(active - chosen) / 6, r["fnr"], atol=1e-12, rtol=0)
+            or not np.isclose(len(chosen - active) / (p - 6), r["fpr"], atol=1e-12, rtol=0)
+        ):
+            raise ValueError("Inconsistent Table 11 C-800 selection")
+    return subset
+
+
 def groups(study, rows, *, sweep_cells=False):
     yield "all", rows
     if study in ("main", "low"):
@@ -184,7 +217,7 @@ def groups(study, rows, *, sweep_cells=False):
         for p in [50, 200, 500]:
             yield f"p={p}", [r for r in rows if r["p"] == p]
     if study == "support":
-        yield "C-800", [r for r in rows if r["design"] == "C" and r["n"] == 800]
+        yield "C-800", recovery_cases(rows)
     if study == "sweep" and sweep_cells:
         for n, snr in SWEEP_CELLS:
             portion = [r for r in rows if r["n"] == n and r["snr"] == snr]

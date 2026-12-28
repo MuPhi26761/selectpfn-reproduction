@@ -336,6 +336,116 @@ def full(r):
     )
 
 
+def design_weights(r):
+    """Compare equal-weight contributions, then vary D on the smaller paired sample."""
+    from scripts.bilan import design_progress, response_networks
+    from scripts.release_status import filehash, load
+
+    manifest = load(PANELS.parent / "record_manifest.json")
+    for stem in ("full_main_grid", "main_designs", "design_D_sensitivity", "design_D_by_weight"):
+        filename = stem + ".csv"
+        if filehash(PANELS / filename) != manifest["panels"]["files"][filename]:
+            raise ValueError(f"Unverified design comparison in {filename}")
+    parts = records("main_designs")
+    design_progress(parts, records("full_main_grid"))
+    sensitivity = records("design_D_sensitivity")
+    response_networks(sensitivity, records("design_D_by_weight"))
+    latest = max(int(v["step"]) for v in parts)
+    series = {v["designs"]: v for v in parts if int(v["step"]) == latest}
+    status = "final" if latest == 80000 else "intermediate"
+    r.start(
+        "Main study   /   Tables 1 and 16",
+        "Where does the AUPRC gap arise?",
+        f"Each design accounts for 1,800 of the 7,200 test cases. The chart compares our {status} "
+        f"model at {latest:,} updates with approximate values read from Figure 1 of the paper.",
+    )
+    d = series["D"]
+    r.box(
+        f"Design D contributes {float(d['contribution_figure']):+.4f} to the overall gap "
+        f"of {float(series['ABCD']['contribution_figure']):+.4f}",
+        f"Allowing for rounding in the tables, the contribution of D ranges from "
+        f"{float(d['contribution_min']):+.4f} to {float(d['contribution_max']):+.4f}. "
+        "These bounds reflect the precision of the published numbers. They do not measure sampling error.",
+    )
+    r.heading("Mean AUPRC by design")
+    left = M + 59
+    width = WIDTH - 245
+    offsets = (M + WIDTH - 124, M + WIDTH - 65, M + WIDTH - 4)
+    lower = min(0.5, min(float(v[key]) for v in series.values() for key in ("measured", "figure_mean")))
+    lower = int(lower * 10) / 10
+
+    def x(t):
+        return left + width * (t - lower) / (1 - lower)
+
+    for i in range(6):
+        v = lower + (1 - lower) * i / 5
+        r.text(x(v), r.y, f"{v:.2f}", 7.6, "Body", MUTED, "center")
+        r.rect(x(v), r.y - 141, 0.45, 136, LINE)
+    for xx, label, colour in zip(
+        offsets, ("Figure 1", "Measured", "Contrib."), (RUST, TEAL, INK), strict=True
+    ):
+        r.text(xx, r.y, label, 8.3, "Bold", colour, "right")
+    for i, group in enumerate(("A", "B", "C", "D", "ABC", "ABCD")):
+        y = r.y - 19 - 22 * i - (4 if i >= 4 else 0)
+        if i == 4:
+            r.rule(y + 13)
+        item = series[group]
+        a, b = float(item["figure_mean"]), float(item["measured"])
+        r.text(M, y - 3, {"ABCD": "All", "ABC": "A, B, C"}.get(group, group), 8.6, "Bold", INK)
+        r.rect(min(x(a), x(b)), y - 0.8, abs(x(b) - x(a)), 1.6, MUTED)
+        r.rect(x(a) - 0.95, y - 6, 1.9, 12, RUST)
+        r.ink(TEAL)
+        r.c.circle(x(b), y, 3.2, stroke=0, fill=1)
+        r.text(offsets[0], y - 3, f"{a:.4f}", 8.6, "Body", RUST, "right")
+        r.text(offsets[1], y - 3, f"{b:.4f}", 8.6, "Bold", TEAL, "right")
+        r.text(offsets[2], y - 3, f"{float(item['contribution_figure']):+.4f}", 8.6, "Body", INK, "right")
+    r.y -= 158
+    r.note(
+        "Ticks mark the paper and dots show our measurements. Each contribution equals the difference "
+        "times the group's share of cases. The bottom two rows summarize the four individual designs."
+    )
+    r.heading("Changing the network that generates the response in D")
+    r.para(
+        "The original generator weights are unavailable. We vary them while holding the SelectPFN model, "
+        "covariates, active variables, signal-to-noise ratio and standardized noise fixed. Each generator "
+        "is shared across all cases. These smaller samples use two repetitions of every setting."
+    )
+    titles = {"main": "Main", "low": "20 variables", "known": "Real covariates"}
+    r.table(
+        ["Updates", "Study", "Cases", "Initial", "Other 64", "5th to 95th pct.", "Above initial"],
+        [
+            [
+                f"{int(s['step']):,}",
+                titles[s["study"]],
+                s["cases"],
+                f"{float(s['original']):.4f}",
+                f"{float(s['mean']):.4f}",
+                f"{float(s['p05']):.3f} to {float(s['p95']):.3f}",
+                f"{s['higher']} / 64",
+            ]
+            for s in sensitivity
+        ],
+        [62, 94, 47, 56, 61, 110, 82],
+        align=["left", "left", "right", "right", "right", "right", "right"],
+        size=8.1,
+        dy=18,
+        accent=(3, 4),
+    )
+    r.note(
+        "Initial is the mean AUPRC for generator seed 0. The remaining columns summarize seeds 1 through 64. "
+        "The percentiles describe variation among generators. The primary comparison retains seed 0 throughout."
+    )
+    primary = max((s for s in sensitivity if s["study"] == "main"), key=lambda s: int(s["step"]))
+    delta = float(primary["mean"]) - float(primary["original"])
+    r.heading("What can the sensitivity test explain?")
+    r.para(
+        f"At {int(primary['step']):,} updates, changing the generator shifts mean AUPRC by {delta:+.4f} "
+        f"across the 72 paired cases. With the one-quarter weight of D, this corresponds to {delta / 4:+.4f} "
+        "on the overall scale. The effect comes from a smaller sample. It cannot identify the original "
+        "generator or determine how much of the observed gap it caused."
+    )
+
+
 def gp_profiles(r):
     data = records("gp_schedules")
 
@@ -499,4 +609,108 @@ def compact_interactions(r):
         "The weight sets how often a pure-interaction task is drawn during training. At zero, "
         "the six remaining families retain their relative frequencies. The separate prior "
         "ablation also changes how some of those families generate a response.",
+    )
+
+
+def prediction_settings(r):
+    """Use one matched estimate per network and keep all repeat counts in the CSV."""
+    from scripts.bilan import table9_panel
+    from scripts.release_status import filehash, load
+
+    manifest = load(PANELS.parent / "record_manifest.json")
+    for filename in ("table9_estimates.csv", "table9_settings.csv", "tab_prediction_pairs.csv"):
+        if filehash(PANELS / filename) != manifest["panels"]["files"][filename]:
+            raise ValueError(f"Unverified prediction results in {filename}")
+    rows = records("table9_estimates")
+    table9_panel(rows, records("tab_prediction_pairs"))
+    first = [a for a in rows if a["replicates"] == "1"]
+    latest = {}
+    for a in rows:
+        k = a["model"], int(a["step"])
+        if k not in latest or int(a["replicates"]) > int(latest[k]["replicates"]):
+            latest[k] = a
+    if len(first) != len(latest) or len(latest) > 7:
+        raise ValueError("Check the matched prediction models")
+
+    def fit(a):
+        if a["model"] == "large":
+            return "Large, reduced"
+        step = int(a["step"])
+        if step == SHORT:
+            return "Std, reduced"
+        if step == 80000:
+            return "Std, final"
+        return f"Std at {step:,}"
+
+    def row(a):
+        return [
+            fit(a),
+            a["replicates"],
+            f"{float(a['bma_tab']):.4f}",
+            f"[{float(a['lo']):.4f},  {float(a['hi']):.4f}]",
+            a["exceed"],
+            f"{float(a['worst']):.4f}",
+        ]
+
+    r.start(
+        "Table 9   /   Matched simulations",
+        "Prediction relative to TabPFN",
+        "Each run compares the same 144 settings. Within a setting, we divide mean root "
+        "mean squared errors for SelectPFN and the eight-member TabPFN ensemble. Values "
+        "below one favor SelectPFN. The geometric mean gives equal weight to all settings.",
+    )
+    r.heading("All networks on the same first 144 datasets")
+    r.table(
+        ["Network", "Repeats", "Ratio", "95% interval", "Over 1.05", "Maximum"],
+        [row(a) for a in first],
+        [111, 58, 68, 120, 71, 72],
+        dy=16,
+        accent=(2,),
+    )
+    r.note(
+        "The interval resamples 144 settings 2,000 times at fixed model weights. Over 1.05 "
+        "counts settings where the model-averaged error exceeds the TabPFN error by more "
+        "than 5%. The maximum is sensitive to the number of repeats."
+    )
+    r.heading("Largest matched grid for each network")
+    body = []
+    for model, label in (("main-0", "Paper, standard"), ("large", "Paper, large")):
+        body.append(
+            [
+                label,
+                "50",
+                *[
+                    r.value(9, model, key, reference=True)
+                    for key in ("bma_tab", "exceed", "worst", "mpm_oracle", "oracle_tab_s0", "crps")
+                ],
+            ]
+        )
+    for a in latest.values():
+        body.append(
+            [
+                fit(a),
+                a["replicates"],
+                f"{float(a['bma_tab']):.3f}",
+                a["exceed"],
+                *[f"{float(a[k]):.3f}" for k in ("worst", "mpm_oracle", "oracle_tab_s0", "crps")],
+            ]
+        )
+    r.table(
+        ["Network", "Repeats", "Ratio", "Over 1.05", "Max", "MPM", "Oracle", "CRPS"],
+        body,
+        [109, 57, 51, 67, 53, 53, 57, 53],
+        dy=16,
+        accent=(2,),
+    )
+    r.note(
+        "Ratio uses 64 subset draws. MPM compares the median probability model with the "
+        "same network given the true active set. Oracle gives both methods the true set. "
+        "CRPS scores the model-averaged predictive distribution. Lower scores are better."
+    )
+    r.box(
+        "What varies across rows",
+        "Repeated evaluations include the first dataset in each setting. The reduced standard "
+        "and large networks use 4,000 and 6,000 updates with smaller batches. The other "
+        "standard checkpoints belong to one trajectory with a target of 350,000 input cells "
+        "per update. The paper reports 50 repeats and the final models.",
     )

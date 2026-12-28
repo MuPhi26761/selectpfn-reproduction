@@ -436,6 +436,11 @@ def add_pages(pages):
             from scripts.omega_diagnostic import PAIRED_FILE
 
             manifest = read(p.parent / "record_manifest.json")
+            panel_files = manifest.get("panels", {}).get("files", {})
+            if {"main_designs.csv", "design_D_sensitivity.csv"} <= set(panel_files):
+                additional.insert(3, checkpoint_pages.design_weights)
             if PAIRED_FILE in manifest.get("panels", {}).get("files", {}):
                 additional.append(checkpoint_pages.compact_interactions)
+            if "table9_estimates.csv" in manifest.get("panels", {}).get("files", {}):
+                additional.append(checkpoint_pages.prediction_settings)
             pages[6:6] = additional

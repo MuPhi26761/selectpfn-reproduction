@@ -1,7 +1,7 @@
 section,number,label,points_requested,points_observed,uncertainty_requested,uncertainty_observed,counts_requested,counts_observed,thresholds_outside_grid,unavailable_bounds
-table,1,Selection,63,58,126,116,15,14,0,0
-table,2,Paired comparisons,42,0,28,0,14,0,0,0
-table,3,Low dimension,61,54,50,44,9,8,0,0
+table,1,Selection,63,63,126,126,15,15,0,0
+table,2,Paired comparisons,42,42,28,28,14,14,0,0
+table,3,Low dimension,61,61,50,50,9,9,0,0
 table,4,Support highlights,24,12,0,0,0,0,0,0
 table,5,Ablation,10,10,4,4,0,0,0,0
 table,6,Prior weight,70,65,28,0,0,0,20,26
@@ -13,16 +13,16 @@ table,11,Training seeds,20,20,5,5,0,0,0,0
 table,12,Real covariates,53,47,34,30,9,8,0,0
 table,13,Real responses,32,28,32,28,8,7,0,0
 table,14,Meta-prior,0,0,0,0,0,0,0,0
-table,15,Full paired comparisons,81,26,54,26,27,13,0,0
-table,16,AUPRC by design,28,24,56,48,0,0,0,0
+table,15,Full paired comparisons,81,81,54,54,27,27,0,0
+table,16,AUPRC by design,28,28,56,56,0,0,0,0
 table,17,Calibration strata,52,26,0,0,26,26,0,0
-table,18,Full support recovery,108,54,0,0,0,0,0,0
+table,18,Full support recovery,108,63,0,0,0,0,0,0
 table,19,Prediction vs noise,90,54,0,0,0,0,0,0
-table,20,Low-dimensional comparisons,24,8,16,8,8,4,0,0
-figure,1,AUPRC by design,24,20,48,40,0,0,0,0
+table,20,Low-dimensional comparisons,24,24,16,16,8,8,0,0
+figure,1,AUPRC by design,24,24,48,48,0,0,0,0
 figure,2,Interaction detection,9,6,18,12,0,0,0,0
 figure,3,Prior weights,118,118,0,0,0,0,0,0
 figure,4,Calibration,20,10,40,20,0,0,0,0
 figure,5,Knockoffs,12,12,12,12,0,0,0,0
 figure,6,Toy prior,7,7,0,0,0,0,0,0
-text,,Additional text and appendix claims,156,123,0,0,0,0,0,0
+text,,Additional text and appendix claims,156,140,0,0,0,0,0,0

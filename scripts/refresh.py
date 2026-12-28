@@ -190,10 +190,13 @@ def freeze(label, export, resume):
                     (host / "compact_gp_audit.json").write_text(json.dumps(small_gp, indent=2) + "\n")
             if Path("runs/trajectory").is_dir():
                 from scripts.checkpoint_grid import freeze as freeze_grid
+                from scripts.draw_panel import freeze as freeze_draws
                 from scripts.learning_curve import freeze as freeze_steps
 
                 stages = freeze_steps(Path("runs/trajectory"), hold / "trajectory")
                 extra_grid = freeze_grid(Path("runs/trajectory"), hold / "trajectory")
+                if stages:
+                    freeze_draws(hold / "trajectory")
                 if extra_grid:
                     (host / "full_grid_audit.json").write_text(json.dumps(extra_grid, indent=2) + "\n")
                 if stages:
