@@ -1094,6 +1094,84 @@ def interaction_progress(rows):
     return lines
 
 
+def final_sweep(cells, primary):
+    """Keep the original-sized seed-zero row separate from the omega-specific networks."""
+    from scripts.standard_sweep import threshold
+
+    ref = {
+        (r["metric"], r["statistic"]): r
+        for r in primary
+        if r["table"] == "6"
+        and r["row"] == "main-0"
+        and r["coverage"] == "complete"
+        and r["reduced"] == "False"
+    }
+    if len(cells) != 60 or len(ref) != 7:
+        raise ValueError("Check all 30 settings and the complete standard row in Table 6")
+    for pair in ("12", "34"):
+        estimates = threshold(cells, pair)
+        for field, value in zip(("estimate", "lo", "hi"), estimates, strict=True):
+            entry = ref.get(("t50_" + pair, field))
+            if entry is None and value is None:
+                continue
+            if not entry or int(entry["available"]) != 3000 or value is None:
+                raise ValueError("Inconsistent threshold coverage")
+            measured = entry["measured"]
+            if not (
+                measured == str(value)
+                or (
+                    not isinstance(value, str)
+                    and math.isclose(float(measured), value, rel_tol=0, abs_tol=1e-10)
+                )
+            ):
+                raise ValueError("Inconsistent threshold estimate")
+    lines = [
+        "",
+        "### Tableau 6 · Détection des interactions par le standard à 80 000 étapes",
+        "",
+        "Cette ligne utilise 3 000 jeux reconstruits, soit 100 répétitions des 30 configurations. "
+        "Les 20 premières répétitions de chaque configuration font partie de ce total. On examine "
+        "ici les variables x₃ et x₄ du terme sinusoïdal. Le tableau distingue le nombre de jeux où "
+        "les deux variables sont retenues et la part de variables retrouvées parmi les 200 possibles.",
+        "",
+        "| Lignes | Signal/bruit | Aucune | Une seule | Les deux | Détections | Taux | Article |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for n, snr in ((800, 5), (1000, 20)):
+        (r,) = [v for v in cells if int(v["n"]) == n and int(v["snr"]) == snr and str(v["pair"]) == "34"]
+        row = ref[f"det_{n}", "estimate"]
+        if int(row["available"]) != 100 or not math.isclose(
+            float(r["proportion"]), float(row["measured"]), abs_tol=1e-14
+        ):
+            raise ValueError("Different headline detection rate")
+        lines.append(
+            f"| {num(n)} | {snr} | {r['neither']} | {r['one']} | {r['both']} | "
+            f"{r['detected']} / 200 | {num(r['proportion'], 3)} | {row['published'].replace('.', ',')} |"
+        )
+    a = ref["auprc", "estimate"]
+    if int(a["available"]) != 3000:
+        raise ValueError("Incomplete Table 6 AUPRC")
+    observed, published = [
+        [ref["t50_34", key][column] for key in ("estimate", "lo", "hi")]
+        for column in ("measured", "published")
+    ]
+    t, lo, hi = [num(x, 1) for x in observed]
+    product = ref["t50_12", "estimate"]
+    lines += [
+        "",
+        f"L’AUPRC moyenne est de **{num(a['measured'], 4)}** contre {num(a['published'], 3)} "
+        "dans l’article. Le seuil d’information auquel la probabilité ajustée de détection atteint "
+        f"50 % vaut **{t}** [{lo} à {hi}], contre {published[0]} [{published[1]} à {published[2]}]. "
+        "Chaque rééchantillonnage garde les deux variables du même jeu ensemble. "
+        f"Pour le produit x₁x₂, les seuils sont `{product['measured']}` dans nos calculs et "
+        f"`{product['published']}` dans l’article.",
+        "",
+        "Les [effectifs par configuration](verification/panels/standard_sweep.csv) permettent de "
+        "retrouver chaque taux. Les variations du poids d’interaction ω demandent des entraînements distincts.",
+    ]
+    return lines
+
+
 def interaction_check(rows, scores, names, n, where, steps=2000):
     """Reconcile both detection columns with direct counts for the permuted predictors."""
     from scripts.omega_summary import interaction_totals
@@ -1318,6 +1396,97 @@ def real_data(rows, values):
         "Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) "
         "séparent les cas initiaux des cas supplémentaires.",
     ]
+
+
+def response_overview(rows, primary):
+    """Verify that the source-specific results recover the full mean log ratio."""
+    titles = {
+        4000: "Standard adapté",
+        6000: "Grand adapté",
+        36662: "Standard intermédiaire",
+        80000: "Standard final",
+    }
+    data = {(int(r["step"]), r["source"]): r for r in rows}
+    sources = {"superconduct": 100, "tecator": 50, "topo_2_1": 100, "us_crime": 100}
+    steps = sorted({n for n, _ in data})
+    if (
+        not steps
+        or len(data) != len(rows)
+        or set(data) != {(n, src) for n in steps for src in ("all", *sources)}
+    ):
+        raise ValueError("Check each real-response model and its four data sources")
+    repeated = {int(data[n, "all"]["historical_rechecks"]) for n in steps}
+    if len(repeated) != 1:
+        raise ValueError("Different TabPFN replay source")
+    lines = [
+        "",
+        "### Tableau 13 · Sur quels jeux les prédictions sont-elles plus précises ?",
+        "",
+        f"Chaque modèle est testé sur les mêmes 350 découpages de quatre jeux OpenML. "
+        f"Pour les {repeated.pop()} anciens résultats de TabPFN sans empreinte de test, une seconde "
+        "exécution a retrouvé les mêmes erreurs et permis de vérifier les observations réservées au test. "
+        "Chaque découpage est compté une seule fois. La prédiction est une moyenne sur 64 tirages. "
+        "La sélection au seuil de 0,5 peut être vide même si cette moyenne utilise plusieurs variables.",
+        "",
+        "| Modèle | Étapes | RMSE inférieure à TabPFN | Sélection vide | RMSE / TabPFN et intervalle à 95 % |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for step in steps:
+        total = data[step, "all"]
+        details = [data[step, name] for name in sources]
+        for name, count in {"all": 350, **sources}.items():
+            r = data[step, name]
+            if (
+                step not in titles
+                or r["model"] != ("large" if step == 6000 else "main-0")
+                or int(r["cases"]) != count
+                or not 0 < float(r["lo"]) <= float(r["estimate"]) <= float(r["hi"])
+                or any(
+                    not 0 <= int(r[k]) <= count
+                    for k in ("empty", "lower_rmse", "tied_rmse", "historical_rechecks")
+                )
+                or int(r["lower_rmse"]) + int(r["tied_rmse"]) > count
+            ):
+                raise ValueError("Invalid response panel")
+        for k in ("lower_rmse", "tied_rmse", "empty", "historical_rechecks"):
+            if sum(int(r[k]) for r in details) != int(total[k]):
+                raise ValueError("Response counts disagree by data source")
+        for k in ("selected", "nulls", "null_share", "estimate"):
+            trans = math.log if k == "estimate" else float
+            avg = sum(int(r["cases"]) * trans(float(r[k])) for r in details) / 350
+            if not math.isclose(trans(float(total[k])), avg, rel_tol=0, abs_tol=1e-12):
+                raise ValueError("Response estimates disagree by data source")
+        if step == 80000:
+            ref = {
+                (r["metric"], r["statistic"]): r
+                for r in primary
+                if r["table"] == "13" and r["row"] == "main-0" and r["coverage"] == "complete"
+            }
+            for key in ("selected", "nulls", "null_share", "estimate", "lo", "hi"):
+                item = ref.get(("tab_ratio", key) if key in ("estimate", "lo", "hi") else (key, "estimate"))
+                if not item or item["available"] != "350" or float(item["measured"]) != float(total[key]):
+                    raise ValueError("Table 13 and the verified response samples differ")
+        point, lo, hi = [num(total[s], 4) for s in ("estimate", "lo", "hi")]
+        lines.append(
+            f"| {titles[step]} | {num(step)} | {total['lower_rmse']} / 350 | {total['empty']} / 350 | "
+            f"{point} [{lo} à {hi}] |"
+        )
+    lines += [
+        "",
+        "| Jeu de données | Découpages | " + " | ".join(f"{num(n)} étapes" for n in steps) + " |",
+        "|---|---:|" + "---:|" * len(steps),
+    ]
+    for name, n in sources.items():
+        ratios = " | ".join(num(data[k, name]["estimate"], 4) for k in steps)
+        lines.append(f"| {name} | {n} | {ratios} |")
+    lines += [
+        "",
+        "Les colonnes indiquent le rapport des erreurs pour chaque source. "
+        "Les [valeurs par jeu](verification/panels/response_pairs.csv) incluent les erreurs, le nombre de "
+        "variables retenues et les variables ajoutées par permutation. Les découpages d’une même source "
+        "se recoupent. Ces intervalles décrivent les découpages testés à poids fixes.",
+    ]
+    return lines
 
 
 def table9_panel(rows, pairs):
@@ -1933,10 +2102,14 @@ def build(out):
     guide.extend(comparison_compact(out, manifest))
     guide.extend(figure3_guide(out, manifest))
     guide.extend(interaction_progress(checkpoints))
+    if "standard_sweep.csv" in files:
+        guide.extend(final_sweep(read(proof / "panels/standard_sweep.csv"), primary_rows))
     guide.extend(knockoff_table(values, extended, out, manifest))
     guide.extend(calibration_table(out, manifest))
     if "extended_results.csv" in files:
         guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))
+    if "response_pairs.csv" in files:
+        guide.extend(response_overview(read(proof / "panels/response_pairs.csv"), primary_rows))
     if "table9_estimates.csv" in files:
         if "table9_settings.csv" not in files or "tab_prediction_pairs.csv" not in files:
             raise ValueError("Missing Table 9 settings or matched pairs")

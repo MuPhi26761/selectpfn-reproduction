@@ -163,6 +163,14 @@ def freeze(label, export, resume):
                 extended = extend(budget, Path("runs/extended/results"), hold / "extended")
                 if extended:
                     (host / "extended_audit.json").write_text(json.dumps(extended, indent=2) + "\n")
+                if (
+                    (hold / "extended/response/main-0.jsonl").is_file()
+                    and (hold / "tab-replay/response/tab_all.jsonl").is_file()
+                    and (hold / "sensitivity/response_ranges.csv").is_file()
+                ):
+                    from scripts.response_identity import PLAN
+
+                    (hold / "response-pairs.json").write_text(json.dumps(PLAN, indent=2) + "\n")
             if Path("runs/omega-compact/results/sweep").is_dir():
                 from scripts.omega_records import freeze as freeze_omega
 

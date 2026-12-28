@@ -60,6 +60,10 @@ Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN 
 
 ## Tableau 6 · Effet de la fréquence des interactions
 
+Le [standard à 80 000 étapes](output/verification/sweep-80000/README.md) fournit la ligne de référence de notre reproduction. Sur 100 jeux de 800 observations avec un rapport signal sur bruit de 5, il sélectionne les deux variables du terme sinusoïdal sur 94 jeux, une seule sur trois jeux et aucune sur trois jeux. Cela donne (2 × 94 + 3) / 200, soit 95,5 % de détections individuelles, contre 97 % dans l’article. Sur les 100 jeux à 1 000 observations avec un rapport signal sur bruit de 20, les deux variables sont toujours retrouvées.
+
+Les deux configurations ci-dessus ont un signal fort. Pour le seuil de détection, on ajuste une courbe aux 30 configurations. Le seuil correspond au niveau d’information auquel une variable du couple a une chance sur deux d’être retenue. Il vaut **197,6 contre 249** dans l’article. La différence de graduation de l’axe explique peu cet écart. Avec le coefficient moyen déduit des [abscisses de la figure 3](reference/figure3_counts.csv), le seuil passerait à 198,3. L’estimation principale conserve le coefficient théorique.
+
 Dans le simulateur d’entraînement, une famille de tâches demande de reconnaître des variables qui n’agissent que par leur interaction. Le paramètre ω donne le poids de cette famille dans le mélange. Les neuf variantes entraînées en 2 000 étapes chacune n’ont sélectionné ni x₃ ni x₄ dans les deux configurations phares du tableau, même après extension à 100 répétitions par configuration. Cela motive une nouvelle série à 40 000 étapes, avec la même cible réduite de 16 000 cellules. Les deux calendriers restent distincts.
 
 L’ordre est fixé avant de lire les résultats de cette nouvelle série. Pour la graine 0, on commence par 0 % et 30 % afin de comparer les extrêmes, puis on ajoute 12 %, 3 % et 1 %. Pour la graine 1, l’ordre prévu est 30 %, 12 %, 3 % puis 1 %. Chaque entraînement repart d’une initialisation indépendante des poids des autres réseaux. À graine fixée, les poids initiaux sont identiques. La limite de calcul peut laisser des modèles inachevés.
@@ -109,6 +113,25 @@ Les [résultats par réseau et par nombre de répétitions](output/verification/
 Le [contrôle des simulations régénérées](output/verification/prediction_identity.json) couvre les 7 200 jeux du standard adapté, soit 1 843 200 lignes de test. Pour chaque jeu, la sélection et la prédiction utilisent les mêmes probabilités d’inclusion. Les 1 800 000 valeurs ont été comparées une à une. Cette vérification porte sur nos données et nos graines. Les empreintes des simulations de l’auteur restent inconnues.
 
 Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.csv), au jalon de 48 067 étapes, le [rapport global](output/verification/prediction-144/table9_estimates.csv) atteint 0,9590, avec un intervalle à 95 % de 0,9452 à 0,9707. Sept configurations sur 144 dépassent 1,05, avec un maximum de 1,0943. Le papier rapporte 0,946, zéro dépassement et un maximum de 1,039 après 80 000 étapes et 50 répétitions. Le bilan distingue ce jalon des évaluations à 80 000 étapes et indique le nombre de répétitions terminées.
+
+## Tableaux 12 et 13 · Que nous apprennent les quatre jeux OpenML ?
+
+Le tableau 12 garde les corrélations entre les variables de quatre jeux réels et simule la réponse à partir de variables choisies à l’avance. On connaît donc la bonne sélection pour chacun des 1 400 jeux. On peut mesurer la qualité du classement et la proportion de fausses découvertes.
+
+Le tableau 13 garde aussi les réponses réelles. On ajoute des copies de colonnes dont les lignes ont été permutées. On peut compter les copies retenues, mais on ignore quelles variables d’origine sont réellement utiles. Une sélection vide donne une part de copies égale à zéro. Un modèle très prudent peut donc afficher un bon résultat sur ce critère et manquer des variables utiles.
+
+Sur les 350 découpages, les deux réseaux adaptés donnent les résultats suivants.
+
+| Modèle | Étapes | Sélections vides | Part moyenne des copies retenues dans la sélection | RMSE / TabPFN |
+|---|---:|---:|---:|---:|
+| Standard adapté, graine 0 | 4 000 | 119 / 350 | 2,67 % | 1,3859 |
+| Grand réseau adapté | 6 000 | 112 / 350 | 2,93 % | 1,3421 |
+| Standard de l’article | 80 000 | — | 11,6 % | 1,325 |
+| Grand réseau de l’article | 120 000 | — | 11,0 % | 1,299 |
+
+Un rapport de 1,3421 correspond à une erreur de prédiction supérieure de 34,21 % à celle de TabPFN en moyenne géométrique. Les résultats varient selon la source. Pour le grand réseau adapté, ce rapport est de 4,1844 sur Tecator et de 0,9977 sur Topo 2.1. Le calcul conserve les quatre sources. La sélection à 0,5 et la prédiction moyenne sur 64 tirages répondent à deux questions différentes.
+
+Le [contrôle des observations de test](scripts/response_identity.py) compare les empreintes des données d’apprentissage et de test avant de former les rapports d’erreur. Parmi les 350 résultats de TabPFN, 232 avaient déjà les deux empreintes. Les 118 autres ont été recalculés à huit composantes. Les erreurs sont identiques aux valeurs sauvegardées. Ces vérifications n’ajoutent aucun cas aux effectifs annoncés.
 
 ## Comment le modèle standard a-t-il été entraîné sur Colab ?
 

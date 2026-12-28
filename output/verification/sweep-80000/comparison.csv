@@ -1,0 +1,8 @@
+table,page,row,metric,statistic,published,measured,display,difference,available,expected,coverage,reduced,printed_match,kind,status
+6,28,main-0,t50_34,estimate,249,197.6050234590368,198,-51.3949765409632,3000,3000,complete,False,False,performance,different
+6,28,main-0,t50_34,lo,236,186.92148631375025,187,-49.07851368624975,3000,3000,complete,False,False,performance,different
+6,28,main-0,t50_34,hi,262,208.28196306931397,208,-53.718036930686026,3000,3000,complete,False,False,performance,different
+6,28,main-0,t50_12,estimate,<56,<56,<56,,3000,3000,complete,False,True,performance,match
+6,28,main-0,det_800,estimate,0.97,0.955,0.95,-0.015000000000000013,100,100,complete,False,False,performance,different
+6,28,main-0,det_1000,estimate,1.00,1.0,1.00,0.0,100,100,complete,False,True,performance,match
+6,28,main-0,auprc,estimate,0.905,0.9201904878616175,0.920,0.015190487861617474,3000,3000,complete,False,False,performance,different

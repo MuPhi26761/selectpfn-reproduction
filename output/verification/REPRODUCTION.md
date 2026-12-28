@@ -20,7 +20,7 @@ The [comparison](../report/index.html) shows individual differences. The [group 
 
 [Explore 1,929 entries across schedules](../compare/index.html) or use the [combined CSV](../compare/results.csv). This includes the table cells, plot coordinates and text comparisons. Plot endpoints have separate rows.
 
-The reduced panel supplies 761 of 848 table estimates. Of those, 35 agree at the published precision or meet the printed inequality. Among 748 estimates with every associated uncertainty entry available, 29 satisfy every printed comparison. These counts include duplicated rows and comparisons on smaller samples.
+The reduced panel supplies 848 of 848 table estimates. Of those, 36 agree at the published precision or meet the printed inequality. Among 834 estimates with every associated uncertainty entry available, 30 satisfy every printed comparison. These counts include duplicated rows and comparisons on smaller samples.
 
 The [breakdown by table and training schedule](precision_by_schedule.csv) separates numerical agreement from full-scale agreement. Reports share control data and cannot be summed. Counts and the training distribution in Table 14 are excluded.
 
@@ -30,12 +30,12 @@ The [budget notebook](../../SelectPFN_Budget.ipynb) keeps the original model dim
 
 | Adapted panel | Finished jobs | Planned jobs | Recorded cases | Planned cases |
 |---|---:|---:|---:|---:|
-| Neural models | 37 | 44 | 26,191 | 28,936 |
+| Neural models | 44 | 44 | 28,936 | 28,936 |
 | Comparisons | 42 | 42 | 18,906 | 18,906 |
 
 Another 116,168 records from 4 full numerical checks appear in both reports. They are counted only once in the original experiment inventory.
 
-The [table and figure comparison](../pdf/SelectPFN-comparison.pdf) pairs published and measured results. It includes all 20 table layouts and 180 of the 190 measured points requested across six figures. Missing values and thresholds beyond the test grid are marked separately.
+The [table and figure comparison](../pdf/SelectPFN-comparison.pdf) pairs published and measured results. It includes all 20 table layouts and 190 of the 190 measured points requested across six figures. Missing values and thresholds beyond the test grid are marked separately.
 
 The [training seed analysis](../budget/report/training_seeds.csv) counts datasets shared across fits once. It separates variability among the fits from the variation across simulation replicates.
 
@@ -47,7 +47,7 @@ The [paired contrasts](../budget/report/paired_effects.csv) use shared cases onl
 
 ## Testing the reduced models on all replicates
 
-The [expanded evaluation](../extended/index.html) includes 31 of 44 neural evaluations at the paper’s original sample counts, covering 137,010 model–case pairs. The weights still come from reduced training. The sign check already has its full sample in the balanced panel when available.
+The [expanded evaluation](../extended/index.html) includes 36 of 44 neural evaluations at the paper’s original sample counts, covering 161,080 model–case pairs. The weights still come from reduced training. The sign check already has its full sample in the balanced panel when available.
 
 The [sample-size check](panels/extended_results.csv) separates the initial observations from the added replicates. Both groups use identical model weights. The expanded sample includes the initial observations, so adding both counts would overstate the number of experiments. The comparison methods have their own sample counts.
 
@@ -162,4 +162,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `d7dc640f244b65157150b48fd8b19238338cd977a793b0019e1d29a34e6e2160`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `69150f18dff1ec7872bc4990428f2d80ba0da7f6f85705014c652ab2ccf76381`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

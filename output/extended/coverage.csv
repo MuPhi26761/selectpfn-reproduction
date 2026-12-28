@@ -29,8 +29,10 @@ prediction,main-0,7200,7200,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12
 prediction,tab_all,720,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
 support,main-0,9720,9720,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 support,main-1,9720,9720,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
+support,main-2,9720,9720,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
 sweep,ablation,3000,3000,True,['mlx'],primary,72be16f76863d95f42f0f1221e3de2e6846773ddcf35973763c3b459595ede9e,4000,bf16,,,,False,,24332,110467899
+sweep,large,3000,3000,True,['mlx'],primary,826a2db8bcf14e9f21efa7ccfa3c4b8d4c2b0e350e2d7db6cd625bab21a9be77,6000,bf16,,,,False,,36415,159875631
 sweep,main-0,3000,3000,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 sweep,main-1,3000,3000,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 sweep,main-2,3000,3000,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216
@@ -43,6 +45,7 @@ sweep,omega-12-0,3000,3000,True,['mlx'],primary,c211289535a445048f1692493fe6e83c
 sweep,omega-12-1,3000,3000,True,['mlx'],primary,10a170a1240f98b3dd1380a66934b82bc2df8e2c2914051e3f3348d99fd2e052,2000,bf16,,,,False,,12095,52819061
 sweep,omega-30-0,3000,3000,True,['mlx'],primary,7507ec18048acae0f3851734b94445e172a4abe661603921fe8c2ff34a9f4c8a,2000,bf16,,,,False,,12141,58289138
 sweep,omega-30-1,3000,3000,True,['mlx'],primary,d32ed6529a77267abf0b6b67a9f24a7b5079249d8d614aa9a81bdc56382a6014,2000,bf16,,,,False,,12095,52819061
+response,large,350,350,True,['mlx'],primary,826a2db8bcf14e9f21efa7ccfa3c4b8d4c2b0e350e2d7db6cd625bab21a9be77,6000,bf16,64,,,False,True,36415,159875631
 response,main-0,350,350,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,64,,,False,True,24332,110467899
 response,bart,350,350,False,[],controls,,,,,,{},,,,
 response,dart,350,350,False,[],controls,,,,,,{},,,,
@@ -51,6 +54,7 @@ response,lasso,350,350,False,[],controls,,,,,,{},,,,
 response,lassonet,350,350,False,[],controls,,,,,,{},,,,
 response,scad,350,350,False,[],controls,,,,,,{},,,,
 response,tab_all,350,350,False,['mlx'],controls,,,fp32,,8,{},,,,
+known,large,1400,1400,True,['mlx'],primary,826a2db8bcf14e9f21efa7ccfa3c4b8d4c2b0e350e2d7db6cd625bab21a9be77,6000,bf16,,,,False,,36415,159875631
 known,main-0,1400,1400,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 known,bart,1400,1400,False,[],controls,,,,,,{},,,,
 known,dart,1400,1400,False,[],controls,,,,,,{},,,,
@@ -62,6 +66,7 @@ known,scad,1400,1400,False,[],controls,,,,,,{},,,,
 calibration,main-0,10000,10000,True,['mlx'],primary,f9b6ca40fa7e5799f89461b3d2afa12dbca67f3ef654cd7e792c0785947a93e4,4000,bf16,,,,False,,24332,110467899
 calibration,main-1,10000,10000,True,['mlx'],primary,16e6349b89c985cc82c9c2e2c9176582f8b66dd6d34f4bc8f62c6b35d53b04db,4000,bf16,,,,False,,24435,108488458
 calibration,main-2,10000,10000,True,['mlx'],primary,49bb98d3ce8e7bbadf3d2e3d28ad2ca115580f0340fab839e1cabdc93bd957b7,4000,bf16,,,,False,,24452,108798216
+knockoff,knockoff,9600,9600,True,['mlx'],primary,b10e3d6dcc496892226f59437ce8fb55a44f4d68626cb15efec953fea1d9e40f,3000,bf16,,,,False,,9512,133020636
 knockoff,lasso,9600,9600,False,[],controls,,,,,,,,,,
 knockoff,rf,9600,9600,False,[],controls,,,,,,,,,,
 sign,knockoff,20,20,True,['mlx'],primary,b10e3d6dcc496892226f59437ce8fb55a44f4d68626cb15efec953fea1d9e40f,3000,bf16,,,,False,,9512,133020636

@@ -4,13 +4,13 @@
   "bookmarks": 32,
   "contents_links": 29,
   "numerical_entries": 1465,
-  "measured_entries": 1336,
-  "checked_cell_strings": 1863,
+  "measured_entries": 1437,
+  "checked_cell_strings": 1952,
   "smallest_table_font": 7.66,
   "plots": 6,
-  "plot_points": 180,
-  "source_sha256": "253743ee251bf22fb129189d4b65fab4351ce96beec695d48b5f0847f0fcd95e",
-  "pdf_sha256": "c9dc9810f58c13ac18336531265c65173138862cf10cb6edfcb800a08bf2f489",
+  "plot_points": 190,
+  "source_sha256": "7b9e9834b30f939feec220d673154f800d9ab73682c21419e1cc39559611447e",
+  "pdf_sha256": "87242d918a80d3f790c7cc50c73ae87fcb9555e3dd8c4d35882b729371d5da69",
   "sections": [
     {
       "page": 1,

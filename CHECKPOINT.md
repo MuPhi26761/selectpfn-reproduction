@@ -6,7 +6,7 @@ Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différent
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `d7dc640f244b` a reconstruit 6 rapports et 36 figures à partir de 612 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `69150f18dff1` a reconstruit 6 rapports et 36 figures à partir de 669 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé. Les résultats indépendants déjà vérifiés pour les tableaux 3, 6 figurent plus bas. Ils restent hors des compteurs de l’archive jusqu’à la prochaine intégration des tests finaux.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
@@ -15,21 +15,24 @@ La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[arch
 | Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 0 variantes évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
-| Évaluations adaptées | 37 / 44 | 26 191 cas mesurés sur 28 936 |
+| Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
 | Méthodes de comparaison du panel adapté | 42 / 42 | 18 906 cas mesurés sur 18 906 |
-| Évaluations adaptées à l’effectif de test de l’article | 31 / 44 | 137 010 cas en comptant chaque modèle séparément |
+| Évaluations adaptées à l’effectif de test de l’article | 36 / 44 | 161 080 cas en comptant chaque modèle séparément |
 | Processus gaussien, lots de 16 000 cellules | 25 000 / 100 000 | Évaluations à 25 000 et à 100 000 |
 
 Un modèle adapté terminé a atteint le nombre d’étapes prévu pour son calendrier réduit. Son évaluation sur des données de test et la comparaison avec l’article sont comptées séparément. Les tests étendus incluent leurs premiers cas. Les lignes du tableau ne s’additionnent pas. Le [bilan](output/BILAN.md) détaille les calendriers et les résultats.
 
 Le [dernier export vérifié](output/verification/colab-main-0-paper-80000.json) contient les poids et l’état de l’optimiseur après 10 320 375 tâches et 27 999 116 703 cellules. Le [contrôle de continuité](output/verification/segments/main-78870-80000.json) couvre les 1 130 nouvelles mises à jour sur L4, soit 111 500 tâches en 1 119 secondes. Les [mesures de débit](output/verification/a100/production.csv) et les [essais d’optimisation](output/verification/a100/index.html) séparent entraînement et tests de vitesse.
 
-Au relevé du 28/12/2026 à 16 h 18 UTC, le [budget cumulé](output/verification/a100/allowance.json) était estimé à 85,65 unités sur les 150 autorisées. Après réserve de 8 unités, **56,35 unités** restaient disponibles. Aucune session Colab n’était active au dernier relevé.
+Au relevé du 28/12/2026 à 16 h 18 UTC, le [budget cumulé](output/verification/a100/allowance.json) était estimé à 85,65 unités sur les 150 autorisées. Après réserve de 8 unités, **56,35 unités** restaient disponibles. Aucune session Colab n’était active au dernier relevé. La demande de machine pour les variantes du tableau 6 à 16 h 21 UTC est postérieure à ce relevé. Son éventuel coût reste à vérifier.
 
 ## Résultats déjà disponibles
 
+- [Tableau 6](output/verification/sweep-80000/README.md) · AUPRC sur les interactions pures à 80 000 étapes, **0,9202** sur 3 000 jeux. La valeur publiée est de 0,905.
+- [Tableau 3](output/verification/low-80000/README.md) · AUPRC à 20 variables à 80 000 étapes, **0,9329** sur 2 400 jeux. La valeur publiée est de 0,916.
 - Au [tableau 7](output/gp-compact/index.html), le réseau à 25 000 étapes avec lots réduits a une erreur absolue moyenne de 0,1502 et retrouve exactement la sélection de référence dans 58,85 % des 2 000 cas.
 - Au [tableau 9](output/verification/panels/table9_estimates.csv), le jalon intermédiaire à 48 067 étapes donne un rapport de RMSE de **0,9590** par rapport à TabPFN avec huit composantes. La comparaison porte sur 1 répétition dans chacune des 144 configurations. L’article indique 0,946 sur 50 répétitions.
+- Au [tableau 20](output/verification/low-80000/table20.csv), l’écart d’AUPRC avec LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001.
 - Les [comparaisons avec l’article](output/compare/index.html) distinguent les résultats à l’échelle d’origine et ceux du protocole adapté. Les trois modèles standard adaptés ont une AUPRC moyenne de 0,6192 sur les 7 200 cas du test de sélection de variables.
 - Les quatre jalons à 7 698, 21 543, 36 662 et 48 067 étapes ont chacun leurs neuf évaluations sur 4 998 cas. Sur 720 cas communs, l’AUPRC passe successivement par 0,7120, 0,7333, 0,7754 et 0,7809. Sur les mêmes 7 200 cas, elle atteint respectivement 0,7149, 0,7394, 0,7805 et 0,7845.
 - Le [diagnostic complémentaire](output/verification/interim-51039/paired.csv) sur 7 200 cas donne une AUPRC de 0,787086 à 51 039, contre 0,784454 à 48 067. Ce diagnostic laisse inchangés les cinq jalons de la courbe. Les tests du modèle arrivé à 80 000 étapes ont leur propre décompte.
@@ -40,8 +43,8 @@ Les expériences indépendantes donnent des résultats différents de ceux de l�
 
 ## Étapes en cours et à venir
 
-1. Conserver les archives de l’étape 80 000 et le journal complet pour vérifier la continuité de la trajectoire. Compléter les neuf évaluations du modèle standard en commençant par les 7 200 cas du tableau 1. La branche issue de l’étape 48 067 et entraînée avec des petits lots reste séparée.
-2. Les neuf variantes de pondération ont chacune atteint 2 000 étapes et 3 000 cas. Le modèle knockoff a atteint 3 000 étapes et passé les 20 contrôles d’échange ainsi que le test initial sur 960 cas. Vérifier séparément les neuf évaluations du grand réseau.
+1. Conserver les archives de l’étape 80 000 et le journal complet pour vérifier la continuité de la trajectoire. Intégrer les neuf études du standard sur les 50 990 cas de test. Les premiers cas restent inclus dans chaque série étendue. La branche issue de l’étape 48 067 et entraînée avec des petits lots reste séparée.
+2. Les neuf variantes de pondération ont chacune atteint 2 000 étapes et 3 000 cas. Le modèle knockoff a atteint 3 000 étapes et passé les 20 contrôles d’échange ainsi que le test initial sur 960 cas. Les neuf évaluations initiales du grand réseau sont vérifiées.
 3. Vérifier les extensions de récupération exacte et de contrôle des fausses découvertes. La comparaison la plus étendue avec TabPFN couvre 720 cas sur 7 200. Vérifier les nouvelles répétitions en conservant les cas initiaux à l’identique.
 4. Comparer les poids aux jalons de 25 000 et de 100 000 étapes sur les mêmes 2 000 tâches.
 5. Le [protocole du tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions) commence par les poids 0 % et 30 % à graine fixée. Les rapports distinguent les entraînements à lots réduits et le modèle standard.

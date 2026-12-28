@@ -26,11 +26,11 @@ Different hardware,RuntimeSpeedTwol,363,1.8903599291447781,2,-361.1096400708552,
 "Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,4.9598250000000075,5.0,-10.440174999999993,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,0.699183022539728,0.70,0.489183022539728,hardware
 Table 9,EfourGMTwos,0.946,1.1930277702961631,1.193,0.24702777029616318,partial
-Table 9,EfourGMTwol,0.950,,,,missing
+Table 9,EfourGMTwol,0.950,1.1459106690070697,1.146,0.19591066900706977,partial
 Table 5,ExactCeightOne,0.01,0.0,0.00,-0.01,partial
 Table 5,ExactCeightTwos,0.24,0.0,0.00,-0.24,partial
 Table 18,ExactCeightTwol,0.41,0.0,0.00,-0.41,partial
-Table 18 maximum,FPRmaxTwol,0.012,0.03862217655941094,0.039,0.026622176559410942,partial
+Table 18 maximum,FPRmaxTwol,0.012,0.03782790309106099,0.038,0.025827903091060988,partial
 Table 10,EfiveFDRbig,0.061,0.02864502684815185,0.029,-0.03235497315184815,partial
 Table 10,EfivePowbig,0.47,0.07718749999999999,0.08,-0.3928125,partial
 Table 10,EfiveFDRbigTwo,0.163,0.14441538929372713,0.144,-0.018584610706272875,partial
@@ -45,15 +45,15 @@ Table 3,LowAUPRCTwos,0.916,0.8258814702636379,0.826,-0.09011852973636214,partial
 Table 3,LowAUPRCCTwos,0.892,0.7010245205836666,0.701,-0.19097547941633342,partial
 Table 3,LowAUPRCTwol,0.923,0.8551346489797372,0.855,-0.06786535102026281,partial
 Table 3,LowAUPRCCTwol,0.910,0.7634771142862603,0.763,-0.14652288571373973,partial
-Paired margins,EsevenMinGap,0.17,,,,missing
-Paired margins,EsevenMaxGap,0.26,,,,missing
-Section 6 · seven Holm tests,EsevenMaxP,8.0e-174,,,,missing
+Paired margins,EsevenMinGap,0.17,0.04123452855283407,0.04,-0.12876547144716594,partial
+Paired margins,EsevenMaxGap,0.26,0.1583160814255822,0.16,-0.1016839185744178,partial
+Section 6 · seven Holm tests,EsevenMaxP,8.0e-174,2.094589156920999e-05,2.1e-05,2.094589156920999e-05,partial
 Section 6 · strongest competitor,EsevenBest,LassoNet,BART,BART,,partial
 Section 6 · strongest competitor,EsevenBestAUPRC,0.365,0.3764916535899448,0.376,0.011491653589944806,partial
-Table 12,EsevenAUPRCTwol,0.535,,,,missing
-Table 12,EsevenFDRTwol,0.23,,,,missing
-Table 13,EsevenbNullTwol,0.110,,,,missing
-Table 13,EsevenbSelTwol,2.0,,,,missing
+Table 12,EsevenAUPRCTwol,0.535,0.41772618214277885,0.418,-0.11727381785722119,partial
+Table 12,EsevenFDRTwol,0.23,0.3030881519274376,0.30,0.07308815192743759,partial
+Table 13,EsevenbNullTwol,0.110,0.04642857142857143,0.046,-0.06357142857142857,partial
+Table 13,EsevenbSelTwol,2.0,1.2857142857142858,1.3,-0.7142857142857142,partial
 Table 13,EsevenbNullLasso,0.390,0.294417940270388,0.294,-0.09558205972961203,partial
 Table 13,EsevenbNullLassoNet,0.276,0.38998388583179605,0.390,0.11398388583179603,partial
 Table 13,EsevenbSelLassoNet,28.2,73.7,73.7,45.5,partial
@@ -71,7 +71,7 @@ Appendix B.5,spurious_below_half,0.78,0.7876190476190477,0.79,0.0076190476190476
 Appendix B.5,t50 over L [0],7.4,8.068045379927154,8.1,0.668045379927154,different
 Appendix B.5,t50 over L [6],4.0,3.9818323160498537,4.0,-0.01816768395014634,match
 Section 5.4,"main-0 detection x3,x4 at n=800",0.36,0.011111111111111112,0.01,-0.34888888888888886,partial
-Section 5.4,"large detection x3,x4 at n=800",0.52,0.027777777777777776,0.03,-0.4922222222222222,partial
+Section 5.4,"large detection x3,x4 at n=800",0.52,0.022222222222222223,0.02,-0.4977777777777778,partial
 Section 5.4,"ablation detection x3,x4 at n=800",0.06,0.011111111111111112,0.01,-0.048888888888888885,partial
 Appendix B.5,"x5 detection at SNR=1, n=800",0.98,0.0,0.00,-0.98,partial
 Appendix B.5,"x3,x4 detection at SNR=1, n=800",0.00,0.011111111111111112,0.01,0.011111111111111112,partial
@@ -132,7 +132,7 @@ Section 5.4,linear fdp in prose,0.113,0.12031307812557812,0.120,0.00731307812557
 Section 5.4,tab_shap auprc in prose,0.825,0.8878531817050505,0.888,0.0628531817050505,partial
 Section 5.4,gp-25k mae in prose,0.047,0.3994897397425209,0.399,0.3524897397425209,partial
 Section 5.4,main-0 ece in prose,0.0005,0.003656871320653827,0.0037,0.003156871320653827,partial
-Section 5.4,large ece in prose,0.0009,,,,missing
+Section 5.4,large ece in prose,0.0009,0.0013476254912982268,0.0013,0.0004476254912982268,partial
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,0.07681113739201975,0.08,-0.00318886260798025,partial
 Section 5.4,Main competing selectors fdp minimum,0.38,0.3649068335894316,0.36,-0.015093166410568404,partial
 Section 5.4,Main competing selectors fdp maximum,0.92,0.9135916748327658,0.91,-0.006408325167234219,partial
@@ -144,14 +144,14 @@ Section 5.4,Prior weight FPR minimum,0.003,0.0009469696969696971,0.001,-0.002053
 Section 5.4,Prior weight FPR maximum,0.005,0.0026515151515151512,0.003,-0.002348484848484849,partial
 Section 5.4,Prior weight 0.0 seed-mean AUPRC,0.795,0.6036352741243809,0.604,-0.19136472587561915,partial
 Section 5.4,Prior weight 0.3 seed-mean AUPRC,0.895,0.6719976761476172,0.672,-0.22300232385238283,partial
-Section 6.2,Superconduct large RMSE,0.59,,,,missing
+Section 6.2,Superconduct large RMSE,0.59,0.6226550278699837,0.62,0.032655027869983755,partial
 Section 6.2,Superconduct penalized and neural RMSE minimum,0.64,0.652340563427628,0.65,0.012340563427628015,partial
 Section 6.2,Superconduct penalized and neural RMSE maximum,0.67,0.6829372875834574,0.68,0.012937287583457358,partial
-Section 6.2,Superconduct large mean selection size across n minimum,1,,,,missing
-Section 6.2,Superconduct large mean selection size across n maximum,4,,,,missing
+Section 6.2,Superconduct large mean selection size across n minimum,1,1.2,1,0.19999999999999996,partial
+Section 6.2,Superconduct large mean selection size across n maximum,4,2.1,2,-1.9,partial
 Section 6.2,Superconduct lasso mean selection size across n minimum,15,9.0,9,-6.0,partial
 Section 6.2,Superconduct lasso mean selection size across n maximum,35,32.8,33,-2.200000000000003,partial
-Section 6.2,SelectPFN excess RMSE (%) minimum,30,,,,missing
-Section 6.2,SelectPFN excess RMSE (%) maximum,33,,,,missing
+Section 6.2,SelectPFN excess RMSE (%) minimum,30,38.6727437973569,39,8.672743797356901,partial
+Section 6.2,SelectPFN excess RMSE (%) maximum,33,43.38955852627615,43,10.389558526276147,partial
 Section 6.2,"Lasso, SCAD and LassoNet excess RMSE (%) minimum",22,17.84434032156803,18,-4.15565967843197,partial
 Section 6.2,"Lasso, SCAD and LassoNet excess RMSE (%) maximum",25,58.71479612656123,59,33.71479612656123,partial

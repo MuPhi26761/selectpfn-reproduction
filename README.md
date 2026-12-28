@@ -12,6 +12,8 @@ Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypo
 
 Sur les **2 400 jeux du tableau 3** reconstruits avec 20 variables, le standard obtient une AUPRC de **0,9329** contre **0,916** dans l’article. Au tableau 20, le gain moyen par rapport à LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001. Le [détail des tableaux 3 et 20](output/verification/low-80000/README.md) présente les résultats par scénario et les comparaisons appariées avec LinearPFN, DART et Lasso.
 
+Sur les **3 000 jeux du tableau 6**, les deux variables d’interaction sont détectées dans 95,5 % et 100 % des décisions des deux configurations présentées. Le [seuil de détection à 50 %](output/verification/sweep-80000/README.md) se situe à 197,6 contre 249 dans l’article. Cette mesure concerne le standard à 80 000 étapes. L’effet du poids d’interaction demande ses propres entraînements.
+
 Seul ce modèle a suivi le calendrier standard à raison de 350 000 cellules visées par mise à jour. Le [plan détaillé](output/budget/training.csv) indique les durées, les graines et les tailles de réseau des autres entraînements. Le Mac mesure les performances des poids Colab et effectue aussi des expériences à budget réduit.
 
 | Série | Nombre de mises à jour prévu | Cellules visées par lot | Objectif |
