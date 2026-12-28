@@ -17,12 +17,14 @@ import numpy as np
 from sklearn.metrics import average_precision_score
 
 from scripts import weight_draws as draws
-from scripts.learning_curve import check_header
+from scripts.learning_curve import check_header, data_rows, match_cases
+from selectpfn.data import grid
 from selectpfn.report import write_csv
 
 STEPS = (36662, 80000)
 RESULTS = "design_D_by_weight.csv"
 SUMMARY = "design_D_sensitivity.csv"
+MATCHED = "design_D_paired.csv"
 FILES = ("config.json", "checks.json", "draws.jsonl")
 
 
@@ -107,6 +109,81 @@ def read_audit(folder, anchor, k):
     return refs, records.splitlines()
 
 
+def four_designs(study, rows, means):
+    """Recombine D and the unchanged designs on exactly the first two repeats."""
+    plan = {c.key: c.metadata() for c in grid(study, reps=2)}
+    by_id = {}
+    for row in rows:
+        if row["key"] not in plan:
+            continue
+        key = row["key"]
+        if key in by_id or any(row[k] != v for k, v in plan[key].items()):
+            raise ValueError("Repeated or inconsistent evaluation case")
+        if not 0 <= row["auprc"] <= 1:
+            raise ValueError("Invalid average precision")
+        by_id[key] = row
+    if set(by_id) != set(plan) or set(means) != set(draws.SEEDS):
+        raise ValueError("Missing designs or response functions")
+    values = {d: [by_id[key]["auprc"] for key, spec in plan.items() if spec["design"] == d] for d in "ABCD"}
+    if any(len(part) * 4 != len(plan) for part in values.values()) or not np.isclose(
+        np.mean(values["D"]), means[0], atol=1e-12, rtol=0
+    ):
+        raise ValueError("The fixed D network does not match the two-repeat panel")
+    abc = np.mean([values[d] for d in "ABC"])
+    combined = {}
+    for seed, point in means.items():
+        if not 0 <= point <= 1:
+            raise ValueError("Invalid D estimate")
+        combined[seed] = (3 * abc + point) / 4
+    if not np.isclose(np.mean([r["auprc"] for r in by_id.values()]), combined[0], atol=1e-12, rtol=0):
+        raise ValueError("Original average precision cannot be recovered")
+    return combined
+
+
+def paired_progress(trajectory, per_seed):
+    """A fixed response function defines a pair across the two training steps."""
+    contexts = {}
+    for row in per_seed:
+        key = row["step"], row["study"]
+        seed = row["seed"]
+        seeds = contexts.setdefault(key, {})
+        if seed in seeds:
+            raise ValueError("Repeated response network")
+        seeds[seed] = row["auprc"]
+    if set(contexts) != {(k, study) for k in STEPS for study in draws.STUDIES}:
+        raise ValueError("Both checkpoints must cover all three studies")
+    result = []
+    for study in draws.STUDIES:
+        inputs, scores = [], []
+        for k in STEPS:
+            anchor = trajectory / f"step-{k}"
+            identity = json.loads((anchor / "identity.json").read_text())
+            sample = data_rows(anchor, k, study, identity)
+            inputs.append(sample)
+            scores.append(four_designs(study, sample, contexts[k, study]))
+        match_cases(study, *inputs)
+        first, last = STEPS
+        for seed in draws.SEEDS:
+            a, b = [contexts[k, study][seed] for k in STEPS]
+            x, y = [s[seed] for s in scores]
+            result.append(
+                dict(
+                    study=study,
+                    seed=seed,
+                    cases=sum(1 for _ in grid(study, reps=2)),
+                    baseline=first,
+                    step=last,
+                    d_before=a,
+                    d_after=b,
+                    d_change=b - a,
+                    all_before=x,
+                    all_after=y,
+                    all_change=y - x,
+                )
+            )
+    return result
+
+
 def evaluate(trajectory, out):
     """Condition on a single response network across all cases for each seed."""
     per_seed, summary, panels = [], [], []
@@ -156,4 +233,6 @@ def evaluate(trajectory, out):
     if summary:
         write_csv(out / RESULTS, per_seed)
         write_csv(out / SUMMARY, summary)
+        if len(panels) == len(STEPS):
+            write_csv(out / MATCHED, paired_progress(trajectory, per_seed))
     return panels

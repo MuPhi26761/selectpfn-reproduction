@@ -10,6 +10,8 @@ Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypo
 
 **Le modèle standard de graine 0 a terminé ses 80 000 mises à jour sur Colab.** Le [journal vérifié](output/verification/colab-main-0-paper-80000.json) compte 10 320 375 tableaux simulés et 27 999 116 703 cellules. Le [dernier bloc](output/verification/segments/main-78870-80000.json) confirme que les poids d’inférence sont identiques aux poids finaux de l’entraînement. Les évaluations de ces poids sont suivies séparément dans le [bilan](output/BILAN.md).
 
+Sur les **2 400 jeux du tableau 3** reconstruits avec 20 variables, le standard obtient une AUPRC de **0,9329** contre **0,916** dans l’article. Le [détail par scénario](output/verification/low-80000/README.md) indique les intervalles et le rôle du scénario D dans cet écart. Cet extrait concerne la seule ligne du standard.
+
 Seul ce modèle a suivi le calendrier standard à raison de 350 000 cellules visées par mise à jour. Le [plan détaillé](output/budget/training.csv) indique les durées, les graines et les tailles de réseau des autres entraînements. Le Mac mesure les performances des poids Colab et effectue aussi des expériences à budget réduit.
 
 | Série | Nombre de mises à jour prévu | Cellules visées par lot | Objectif |
@@ -369,6 +371,8 @@ The audit reproduces all dataset fingerprints and rechecks covariates, active su
 
 After verifying the 80,000-step training archive and completing the balanced `main`, `low` and `known` evaluations, repeat the same diagnostic with `python -m scripts.weight_draws --step 80000` and `python -m scripts.weight_draws --step 80000 --audit`. Each checkpoint has a separate directory. The next report freeze includes only audited draws. The [replay summary](output/verification/panels/design_D_sensitivity.csv) separates the sensitivity measurements from the [main comparison](output/verification/panels/main_designs.csv) over all 7,200 cases.
 
+When both audits are complete, the replay adds `design_D_paired.csv`. The two checkpoints share a generator for each seed. The calculation uses exactly two replicates of each setting from all four designs, so the main, low-dimensional and real-covariate samples contain 288, 96 and 112 cases per seed. The mean over the 64 alternative generators describes sensitivity on those cases. The primary result keeps the initial generator and all planned cases.
+
 ## Statistical and numerical checks
 
 Run these commands from the project directory once the corresponding data files are present. They cover published values, numerical benchmarks, probability laws, precision and the consistency of saved records.
@@ -475,6 +479,10 @@ python -m scripts.final_panel --freeze
 ```
 
 Repeat time-limited commands as needed. Extension starts with the main grid and preserves each original observation. Freezing requires all 7,200 main cases and the initial panel for the other eight studies. A partially extended study contributes only its complete initial panel until all additional replicates are present. The command prints the local study identifier for `scripts.refresh --export`. Intermediate training states and the reduced-batch continuation cannot populate this report.
+
+To extend studies independently, use `python -m scripts.final_panel --extend 90 --studies main low` once the corresponding initial panels are complete. Each study has its own output files. Run only one writer at a time per study. For example, after `main` is complete, `--studies prediction --through-reps 10` covers the first 1,440 prediction cases. Then `--studies support_predict --through-reps 10` reuses those cases wherever the input, test rows, inference settings and weights agree. The number of draws stays at 64.
+
+The [FP32 check on CPU](output/verification/paper/progress.csv) tracks 48 low-dimensional cases at 23 checkpoints from step 744 through 80,000. The [training logs](output/verification/paper/training.csv) and [curves](output/verification/paper/progress.png) use all 1,166 reporting windows. This independent check is separate from the Table 3 results on 2,400 cases. Regenerate it with `python -m scripts.progression --root pilot/paper --model runs/colab/main-0-paper-80000/paper/checkpoints/main-0 --out output/verification/paper` after evaluating each checkpoint with `--study low --device cpu --precision fp32 --reps 1` under `pilot/paper/step-STEP`.
 
 ## Transfer several models to Colab
 

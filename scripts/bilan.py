@@ -471,6 +471,96 @@ def large_comparison(snapshots):
     ]
 
 
+def final_change(initial, full, grid):
+    """Compare two checkpoints from one fit on the same held-out cases."""
+    titles = {
+        "auprc": "AUPRC",
+        "auroc": "AUROC",
+        "tpr": "Variables utiles retrouvées",
+        "fdp": "Part de fausses découvertes",
+        "exact": "Sélection exacte",
+    }
+    initial = [
+        row
+        for row in initial
+        if row["study"] == "main"
+        and row["group"] == "all"
+        and row["step"] == "80000"
+        and row["baseline"] == "48067"
+    ]
+    full = [row for row in full if row["method"] == "paper-80000" and row["baseline"] == "paper-48067"]
+    lookup = {
+        (row["method"], row["metric"]): row
+        for row in grid
+        if row["group"] == "all" and row["method"] in {"paper-80000", "paper-48067"}
+    }
+    if not initial and not full:
+        if ("paper-80000", "auprc") in lookup and ("paper-48067", "auprc") in lookup:
+            raise ValueError("Missing paired training comparison")
+        return []
+    if not initial or bool(full) != (("paper-80000", "auprc") in lookup):
+        raise ValueError("Final comparison does not match the available cases")
+    for group, n, column in ((initial, 720, "initial"), (full, 7200, "full")):
+        if not group:
+            continue
+        if len(group) != len(titles) or {r["metric"] for r in group} != set(titles):
+            raise ValueError("Missing or repeated final metric")
+        for r in group:
+            base, value, delta, lo, hi = (
+                float(r[key]) for key in ("baseline_value", "value", "estimate", "lo", "hi")
+            )
+            if (
+                int(r["cases"]) != n
+                or r.get("effect", "difference") != "difference"
+                or not (0 <= base <= 1 and 0 <= value <= 1 and -1 <= lo <= delta <= hi <= 1)
+                or not math.isclose(value - base, delta, abs_tol=1e-12, rel_tol=0)
+            ):
+                raise ValueError("Invalid paired final estimate")
+            for name, point in (("paper-80000", value), ("paper-48067", base)):
+                ref = lookup.get((name, r["metric"]))
+                if ref is None and name == "paper-80000" and not full:
+                    continue
+                if (
+                    ref is None
+                    or int(ref[column + "_cases"]) != n
+                    or not math.isclose(float(ref[column]), point, abs_tol=1e-12, rel_tol=0)
+                ):
+                    raise ValueError("Paired estimates differ from the main grid")
+    source = "full_main_contrasts" if full else "checkpoint_pairs"
+    n = 7200 if full else 720
+    records = {r["metric"]: r for r in (full or initial)}
+    note = (
+        "Les 720 premiers cas sont inclus dans ces 7 200 jeux."
+        if full
+        else "Ce premier échantillon couvre cinq des cinquante répétitions par configuration."
+    )
+    lines = [
+        "",
+        "### Que changent les 31 933 dernières mises à jour ?",
+        "",
+        f"Les deux étapes du même entraînement sont évaluées sur les mêmes {num(n)} jeux. {note} "
+        "On soustrait la valeur à 48 067 étapes de la valeur finale. Une baisse est favorable "
+        "pour la part de fausses découvertes. Les quatre autres mesures s’améliorent quand elles augmentent.",
+        "",
+        "| Mesure | 48 067 étapes | 80 000 étapes | Écart apparié et intervalle à 95 % |",
+        "|---|---:|---:|---:|",
+    ]
+    for metric, title in titles.items():
+        r = records[metric]
+        a, b, d, lo, hi = (num(r[k], 4) for k in ("baseline_value", "value", "estimate", "lo", "hi"))
+        lines.append(f"| {title} | {a} | {b} | {d} [{lo} à {hi}] |")
+    lines.extend(
+        [
+            "",
+            f"Les [intervalles appariés](verification/panels/{source}.csv) utilisent les mêmes jeux "
+            "dans les deux colonnes à chaque rééchantillonnage. Ils décrivent les écarts entre "
+            "ces deux jeux de poids sur les simulations reconstruites. La variabilité entre graines "
+            "d’entraînement reste à mesurer à cette échelle.",
+        ]
+    )
+    return lines
+
+
 def main_report(rows, grid, primary):
     """Compare one model at the latest complete test grid with the five published triples."""
     titles = dict(
@@ -551,6 +641,73 @@ def main_report(rows, grid, primary):
             "Les [intervalles par étape](verification/panels/main_intervals.csv) proviennent de 2 000 "
             "rééchantillonnages de jeux entiers à poids fixes. Ils décrivent la variabilité sur les "
             "jeux de test. L’incertitude entre entraînements demande plusieurs graines.",
+        ]
+    )
+    return lines
+
+
+def low_report(primary):
+    """Table 3 at full training and test size, retaining the four reported designs."""
+    titles = dict(auprc="AUPRC", tpr="Variables utiles retrouvées", fdp="Part de fausses découvertes")
+    selected = [
+        r for r in primary if r["table"] == "3" and r["row"] == "main-0" and r["kind"] == "performance"
+    ]
+    if not any(r["coverage"] == "complete" and r["reduced"] == "False" for r in selected):
+        return []
+    entries = {(r["metric"], r["statistic"]): r for r in selected}
+    expected = {(m, s) for m in titles for s in ("estimate", "lo", "hi")}
+    expected.update((d, "estimate") for d in "ABCD")
+    if set(entries) != expected or len(entries) != len(selected):
+        raise ValueError("Incomplete or repeated Table 3 values")
+    for (m, _), r in entries.items():
+        n = 2400 if m in titles else 600
+        if (
+            r["coverage"] != "complete"
+            or r["reduced"] != "False"
+            or r["available"] != str(n)
+            or r["expected"] != str(n)
+            or not 0 <= float(r["measured"]) <= 1
+            or not 0 <= float(r["published"]) <= 1
+        ):
+            raise ValueError("Inconsistent sample size or score for Table 3")
+    lines = [
+        "",
+        "### Tableau 3 · Sélection parmi 20 variables",
+        "",
+        "Le standard de graine 0 à 80 000 étapes est évalué sur les 2 400 jeux reconstruits. "
+        "Les intervalles à 95 % portent sur les jeux de test à poids fixes. La dernière colonne "
+        "soustrait la valeur publiée de la valeur obtenue.",
+        "",
+        "| Mesure | Modèle Colab | Article | Écart |",
+        "|---|---:|---:|---:|",
+    ]
+    for m, label in titles.items():
+        fields = [entries[m, key] for key in ("estimate", "lo", "hi")]
+        a, b = [[float(item[key]) for item in fields] for key in ("measured", "published")]
+        if any(not (x[1] <= x[0] <= x[2]) for x in (a, b)):
+            raise ValueError("Invalid Table 3 interval")
+        x, y = [[num(v, p) for v in group] for group, p in ((a, 4), (b, 3))]
+        lines.append(
+            f"| {label} | {x[0]} [{x[1]} à {x[2]}] | {y[0]} [{y[1]} à {y[2]}] | {num(a[0] - b[0], 4)} |"
+        )
+    a = [float(entries[d, "estimate"]["measured"]) for d in "ABCD"]
+    b = [float(entries[d, "estimate"]["published"]) for d in "ABCD"]
+    if (
+        not math.isclose(
+            statistics.mean(a), float(entries["auprc", "estimate"]["measured"]), rel_tol=0, abs_tol=1e-12
+        )
+        or abs(statistics.mean(b) - float(entries["auprc", "estimate"]["published"])) > 0.00100001
+    ):
+        raise ValueError("Design means do not reproduce the Table 3 average")
+    lines.extend(["", "| Scénario | Jeux | AUPRC obtenue | Article | Écart |", "|---|---:|---:|---:|---:|"])
+    for label, x, y in zip("ABCD", a, b, strict=True):
+        lines.append(f"| {label} | 600 | {num(x, 4)} | {num(y, 3)} | {num(x - y, 4)} |")
+    lines.extend(
+        [
+            "",
+            f"Chaque scénario pèse un quart du résultat. L’écart de D contribue donc pour "
+            f"{num((a[3] - b[3]) / 4, 4)} à l’écart global d’AUPRC, à l’arrondi près des valeurs publiées. "
+            "Cette décomposition décrit où se trouve l’écart. Elle ne suffit pas à en déterminer la cause.",
         ]
     )
     return lines
@@ -665,6 +822,74 @@ def response_networks(summary, by_seed):
             "[dispersion](verification/panels/design_D_sensitivity.csv) mesurent la sensibilité à ce "
             "choix. Pour toutes les comparaisons principales, on conserve le tirage initial de graine 0. "
             "Aucun de ces tirages ne permet d’identifier les poids de l’auteur.",
+        ]
+    )
+    return lines
+
+
+def response_change(rows, by_seed):
+    """Keep A, B and C fixed while comparing all predeclared generators of D."""
+    names = {"main": "Principale", "low": "20 variables", "known": "Variables réelles"}
+    sizes = {"main": 288, "low": 96, "known": 112}
+    original = {(int(r["step"]), r["study"], int(r["seed"])): float(r["auprc"]) for r in by_seed}
+    if len(original) != 390 or len(by_seed) != len(original):
+        raise ValueError("Both original response studies are required")
+    points = {k: {} for k in names}
+    fixed = {}
+    for r in rows:
+        study, seed = r["study"], int(r["seed"])
+        if (
+            study not in names
+            or seed not in range(65)
+            or seed in points[study]
+            or int(r["cases"]) != sizes[study]
+            or (int(r["baseline"]), int(r["step"])) != (36662, 80000)
+        ):
+            raise ValueError("Unexpected response comparison")
+        for key in ("d", "all"):
+            a, b, d = (float(r[f"{key}_{field}"]) for field in ("before", "after", "change"))
+            if not (0 <= a <= 1 and 0 <= b <= 1 and math.isclose(b - a, d, abs_tol=1e-12, rel_tol=0)):
+                raise ValueError("Inconsistent paired gain")
+        for k, field in ((36662, "before"), (80000, "after")):
+            d, total = float(r[f"d_{field}"]), float(r[f"all_{field}"])
+            abc = (4 * total - d) / 3
+            if (
+                original.get((k, study, seed)) != d
+                or not -1e-12 <= abc <= 1 + 1e-12
+                or not math.isclose(fixed.setdefault((k, study), abc), abc, abs_tol=1e-12, rel_tol=0)
+            ):
+                raise ValueError("The fixed designs or D averages changed")
+        points[study][seed] = r
+    lines = [
+        "",
+        "### Le progrès du modèle dépend-il du réseau générateur de D ?",
+        "",
+        "Pour chacune des deux premières répétitions de chaque configuration, les quatre scénarios "
+        "A, B, C et D ont le même poids. On garde les réponses de A, B et C et on remplace "
+        "le générateur de D. Chaque tirage est identique aux deux étapes. La dernière colonne "
+        "compte les tirages alternatifs pour lesquels l’AUPRC globale augmente entre les deux étapes.",
+        "",
+        "| Étude | Jeux par tirage | 80 000 étapes, tirage initial | 80 000 étapes, moyenne des 64 autres | "
+        "Gain moyen depuis 36 662, autres tirages | Tirages en hausse |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for study, label in names.items():
+        drawn = points[study]
+        if set(drawn) != set(range(65)):
+            raise ValueError("Missing paired response network")
+        initial = float(drawn[0]["all_after"])
+        alt = [float(drawn[i]["all_after"]) for i in range(1, 65)]
+        delta = [float(drawn[i]["all_change"]) for i in range(1, 65)]
+        lines.append(
+            f"| {label} | {sizes[study]} | {num(initial, 4)} | {num(statistics.mean(alt), 4)} | "
+            f"{num(statistics.mean(delta), 4)} | {sum(d > 0 for d in delta)} / 64 |"
+        )
+    lines.extend(
+        [
+            "",
+            "Ces [comparaisons par tirage](verification/panels/design_D_paired.csv) partagent les mêmes "
+            "données. Leur moyenne mesure la sensibilité au générateur sur ce sous-ensemble. "
+            "Le résultat du tableau 1 conserve ses 7 200 jeux et son générateur initial.",
         ]
     )
     return lines
@@ -1476,6 +1701,14 @@ def build(out):
     )
     if "main_intervals.csv" in files:
         guide.extend(main_report(read(proof / "panels/main_intervals.csv"), case_table, primary_rows))
+    if "checkpoint_pairs.csv" in files and "full_main_contrasts.csv" in files:
+        guide.extend(
+            final_change(
+                read(proof / "panels/checkpoint_pairs.csv"),
+                read(proof / "panels/full_main_contrasts.csv"),
+                case_table,
+            )
+        )
     if "main_designs.csv" in files:
         guide.extend(design_progress(read(proof / "panels/main_designs.csv"), case_table))
     if "design_D_sensitivity.csv" in files:
@@ -1487,6 +1720,14 @@ def build(out):
                 read(proof / "panels/design_D_by_weight.csv"),
             )
         )
+    if "design_D_paired.csv" in files:
+        guide.extend(
+            response_change(
+                read(proof / "panels/design_D_paired.csv"),
+                read(proof / "panels/design_D_by_weight.csv"),
+            )
+        )
+    guide.extend(low_report(primary_rows))
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [

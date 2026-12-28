@@ -275,6 +275,49 @@ class Report:
         print(self.page, "pages, remaining bottom margins", self.bottoms)
 
 
+def main_finding(points, intervals, estimates):
+    """Prefer the largest common completed test set at the latest checkpoint."""
+    latest = max(points)
+    if latest == 80000:
+        grid = {r["method"]: r for r in intervals if r["metric"] == "auprc"}
+        if "paper-80000" in grid:
+            short, final = grid["main-0"], grid["paper-80000"]
+            if (
+                short["step"] != "4000"
+                or short["final"] != "False"
+                or final["step"] != "80000"
+                or final["final"] != "True"
+                or short["cases"] != "7200"
+                or final["cases"] != "7200"
+                or final["draws"] != "2000"
+            ):
+                raise ValueError("Unexpected evaluation size in the final comparison")
+            for key in ("estimate", "lo", "hi"):
+                item = estimates[1, "main-0", "auprc", key]
+                if item["coverage"] == "complete" and (
+                    item["reduced"] != "False"
+                    or item["available"] != final["cases"]
+                    or float(item["measured"]) != float(final[key])
+                ):
+                    raise ValueError("Table 1 and the final AUPRC comparison differ")
+            published = estimates[1, "main-0", "auprc", "estimate"]["published"]
+            return (
+                f"On 7,200 reconstructed datasets, mean AUPRC was {float(short['estimate']):.4f} "
+                f"for the reduced fit and {float(final['estimate']):.4f} for the final model "
+                f"at 80,000 updates (95% interval {float(final['lo']):.4f} to {float(final['hi']):.4f}). "
+                f"Table 1 reports {published}. Both fits used seed zero."
+            )
+    status = "final" if latest == 80000 else "intermediate"
+    if points[latest]["cases"] != points[4000]["cases"]:
+        raise ValueError("Different initial sample sizes")
+    return (
+        f"On the same {int(points[latest]['cases']):,} simulated datasets, the reduced seed-zero fit reached "
+        f"{float(points[4000]['estimate']):.4f} mean AUPRC. The {status} Colab checkpoint at {latest:,} updates "
+        f"reached {float(points[latest]['estimate']):.4f}. The paper reports 0.754 on 7,200 cases. "
+        "The next pages cover the reduced experiment and the effect of sample size."
+    )
+
+
 def overview(r):
     a = load(REF / "render_audit.json")
     assert len(a["pages"]) == 59 and all(p["text_equal"] and not p["changed_pixels"] for p in a["pages"])
@@ -300,14 +343,8 @@ def overview(r):
             if q["study"] == "main" and q["group"] == "all" and q["metric"] == "auprc"
         }
         if 4000 in points and len(points) > 1:
-            latest = max(points)
-            status = "final" if latest == 80000 else "intermediate"
-            r.para(
-                f"On the same {int(points[latest]['cases']):,} simulated datasets, the reduced seed-zero fit reached "
-                f"{float(points[4000]['estimate']):.4f} mean AUPRC. The {status} Colab checkpoint at {latest:,} updates "
-                f"reached {float(points[latest]['estimate']):.4f}. The paper reports 0.754 on 7,200 cases. "
-                "The next pages cover the reduced experiment and the effect of sample size.",
-            )
+            path = positions.with_name("main_intervals.csv")
+            r.para(main_finding(points, read(path) if path.is_file() else [], r.lookup))
     r.heading("Three types of evidence")
     r.table(
         ["Evidence", "Extent", "What it establishes"],

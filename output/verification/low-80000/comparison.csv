@@ -1,0 +1,15 @@
+table,page,row,metric,statistic,published,measured,display,difference,available,expected,coverage,reduced,printed_match,kind,status
+3,24,main-0,count,estimate,2400,2400,2400,0.0,2400,2400,complete,False,True,count,match
+3,24,main-0,auprc,estimate,0.916,0.9328724434095037,0.933,0.016872443409503668,2400,2400,complete,False,False,performance,different
+3,24,main-0,auprc,lo,0.911,0.9286662394725723,0.929,0.017666239472572287,2400,2400,complete,False,False,performance,different
+3,24,main-0,auprc,hi,0.920,0.937054099349548,0.937,0.017054099349547935,2400,2400,complete,False,False,performance,different
+3,24,main-0,tpr,estimate,0.756,0.8144722222222223,0.814,0.05847222222222226,2400,2400,complete,False,False,performance,different
+3,24,main-0,tpr,lo,0.747,0.8060571180555555,0.806,0.05905711805555547,2400,2400,complete,False,False,performance,different
+3,24,main-0,tpr,hi,0.766,0.8233442708333334,0.823,0.05734427083333338,2400,2400,complete,False,False,performance,different
+3,24,main-0,fdp,estimate,0.070,0.07698221801346801,0.077,0.006982218013468003,2400,2400,complete,False,False,performance,different
+3,24,main-0,fdp,lo,0.065,0.0715011848394661,0.072,0.006501184839466101,2400,2400,complete,False,False,performance,different
+3,24,main-0,fdp,hi,0.075,0.08268664396945646,0.083,0.0076866439694564664,2400,2400,complete,False,False,performance,different
+3,24,main-0,A,estimate,0.956,0.9468621207696672,0.947,-0.009137879230332713,600,600,complete,False,False,performance,different
+3,24,main-0,B,estimate,0.934,0.9400479961687779,0.940,0.006047996168777825,600,600,complete,False,False,performance,different
+3,24,main-0,C,estimate,0.892,0.9046525841242044,0.905,0.012652584124204336,600,600,complete,False,False,performance,different
+3,24,main-0,D,estimate,0.881,0.9399270725753649,0.940,0.05892707257536489,600,600,complete,False,False,performance,different

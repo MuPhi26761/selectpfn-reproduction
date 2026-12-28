@@ -184,7 +184,10 @@ def training(r):
         "TPR is the share of active predictors recovered. Exact recovery requires the whole selected set to be correct. Table 1 of the paper uses 7,200 cases after 80,000 updates. The paper values are shown for context."
     )
     r.note(
-        "All checkpoints were evaluated locally with the same BF16 implementation. An interim score can exceed the published value before training finishes. The final score cannot be inferred by extrapolating these points."
+        "All checkpoints were evaluated locally with the same BF16 implementation. The last point uses the "
+        "completed training schedule. The 720 cases are included in the larger 7,200-case grid."
+        if latest == 80000
+        else "All checkpoints were evaluated locally with the same BF16 implementation. An interim score can exceed the published value before training finishes. The final score cannot be inferred by extrapolating these points."
     )
 
 

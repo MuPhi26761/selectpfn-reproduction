@@ -1,6 +1,122 @@
 import pytest
 
-from scripts.bilan import calibration_row, extension_guide, real_data
+from scripts.bilan import calibration_row, extension_guide, final_change, low_report, real_data
+
+
+def test_low_report_requires_all_four_designs_and_full_test_size():
+    rows = []
+    for metric in ("auprc", "tpr", "fdp", *"ABCD"):
+        size = "600" if metric in "ABCD" else "2400"
+        for field in ["estimate"] if size == "600" else ["estimate", "lo", "hi"]:
+            point = dict(estimate="0.5", lo="0.4", hi="0.6")[field]
+            rows.append(
+                dict(
+                    table="3",
+                    row="main-0",
+                    metric=metric,
+                    statistic=field,
+                    available=size,
+                    expected=size,
+                    coverage="complete",
+                    reduced="False",
+                    kind="performance",
+                    published=point,
+                    measured=point,
+                )
+            )
+    text = " ".join(low_report(rows))
+    assert "2 400 jeux" in text and "| D | 600" in text
+    for wrong in ("missing", "partial", "reduced"):
+        assert not low_report([dict(r, coverage=wrong) for r in rows])
+    for bad in (
+        rows[:-1],
+        [*rows, rows[-1]],
+        [*rows[:-1], dict(rows[-1], measured="0.6")],
+        [dict(rows[0], available="240"), *rows[1:]],
+        [dict(rows[0], measured="nan"), *rows[1:]],
+    ):
+        with pytest.raises(ValueError):
+            low_report(bad)
+
+
+def _two_steps():
+    first, full, grid = [], [], []
+    for metric in ("auprc", "auroc", "tpr", "fdp", "exact"):
+        first.append(
+            dict(
+                metric=metric,
+                study="main",
+                group="all",
+                step="80000",
+                baseline="48067",
+                cases="720",
+                effect="difference",
+                baseline_value="0.36",
+                value="0.38",
+                estimate="0.02",
+                lo="-0.01",
+                hi="0.04",
+            )
+        )
+        full.append(
+            dict(
+                metric=metric,
+                method="paper-80000",
+                baseline="paper-48067",
+                cases="7200",
+                baseline_value="0.35",
+                value="0.39",
+                estimate="0.04",
+                lo="0.03",
+                hi="0.05",
+            )
+        )
+        for label, small, large in (("paper-48067", "0.36", "0.35"), ("paper-80000", "0.38", "0.39")):
+            grid.append(
+                dict(
+                    metric=metric,
+                    method=label,
+                    group="all",
+                    initial=small,
+                    full=large,
+                    initial_cases="720",
+                    full_cases="7200",
+                )
+            )
+    return first, full, grid
+
+
+def test_final_change_uses_only_completed_paired_samples():
+    initial, full, grid = _two_steps()
+    before = [r for r in grid if r["method"] == "paper-48067"]
+    assert not final_change([], [], before)
+    sample = " ".join(final_change(initial, [], before))
+    assert "720 jeux" in sample and "0,0200" in sample and "checkpoint_pairs.csv" in sample
+    result = " ".join(final_change(initial, full, grid))
+    assert "7 200 jeux" in result and "0,0400" in result and "full_main_contrasts.csv" in result
+    assert "0,0200" not in result
+    for data in ((initial, full, before), (initial, [], grid), ([], [], grid), ([], full, grid)):
+        with pytest.raises(ValueError):
+            final_change(*data)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"cases": "720"},
+        {"metric": "auroc"},
+        {"value": "0.43"},
+        {"lo": "0.06"},
+        {"hi": "nan"},
+        {"baseline": "36662"},
+        {"baseline_value": "0.34", "value": "0.38"},
+    ],
+)
+def test_final_change_rejects_mixed_grids_and_contrasts(changes):
+    initial, full, grid = _two_steps()
+    full[0].update(changes)
+    with pytest.raises(ValueError):
+        final_change(initial, full, grid)
 
 
 def test_extended_counts_use_only_paired_trained_results():

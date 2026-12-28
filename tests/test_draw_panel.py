@@ -5,7 +5,8 @@ import copy
 import pytest
 
 from scripts import draw_panel, weight_draws
-from scripts.bilan import response_networks
+from scripts.bilan import response_change, response_networks
+from selectpfn.data import grid
 
 
 def test_draw_anchor_requires_actual_active_columns_and_all_fixed_generators():
@@ -74,3 +75,57 @@ def test_d_sensitivity_is_a_complete_separate_comparison():
             response_networks(summary, broken)
     with pytest.raises(ValueError):
         response_networks([dict(summary[0], mean=0.71), *summary[1:]], raw)
+
+
+@pytest.mark.parametrize(("study", "size"), [("main", 288), ("low", 96), ("known", 112)])
+def test_response_panel_replaces_only_the_fourth_design(study, size):
+    rows = [dict(**c.metadata(), auprc=0.5 if c.design == "D" else 0.8) for c in grid(study, 3)]
+    assert len(rows) == size * 3 // 2
+    means = {i: 0.1 if i else 0.5 for i in weight_draws.SEEDS}
+    out = draw_panel.four_designs(study, rows, means)
+    assert out[0] == pytest.approx(0.725) and out[64] == pytest.approx(0.625)
+    for bad in (rows[1:], [rows[0], *rows], [dict(rows[0], rep=1), *rows[1:]]):
+        with pytest.raises(ValueError):
+            draw_panel.four_designs(study, bad, means)
+    with pytest.raises(ValueError):
+        draw_panel.four_designs(study, rows, {**means, 0: 0.6})
+
+
+def test_response_change_is_paired_by_seed_and_checkpoints():
+    rows, raw = [], []
+    for study, size in (("main", 288), ("low", 96), ("known", 112)):
+        for seed in range(65):
+            a, b = (0.5, 0.7) if seed == 0 else (0.3, 0.2)
+            x, y = (0.6 * 3 + a) / 4, (0.62 * 3 + b) / 4
+            for k, value in ((36662, a), (80000, b)):
+                raw.append(dict(study=study, step=k, seed=seed, auprc=value))
+            rows.append(
+                dict(
+                    study=study,
+                    seed=seed,
+                    cases=size,
+                    baseline=36662,
+                    step=80000,
+                    d_before=a,
+                    d_after=b,
+                    d_change=b - a,
+                    all_before=x,
+                    all_after=y,
+                    all_change=y - x,
+                )
+            )
+    text = " ".join(response_change(rows, raw))
+    assert "Principale | 288 | 0,6400 | 0,5150 | -0,0100 | 0 / 64" in text
+    for change in (
+        dict(cases=720),
+        dict(seed=64),
+        dict(all_change=0),
+        dict(all_before=0.5, all_after=0.6, all_change=0.1),
+        dict(step=48067),
+    ):
+        with pytest.raises(ValueError):
+            response_change([dict(rows[0], **change), *rows[1:]], raw)
+    with pytest.raises(ValueError):
+        response_change(rows[:-1], raw)
+    with pytest.raises(ValueError):
+        response_change(rows, [dict(raw[0], auprc=0.3), *raw[1:]])
