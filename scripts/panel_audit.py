@@ -230,6 +230,14 @@ def recalculate(root, folder, dest, model_roots=()):
             lengths.extend(standard_pairs.evaluate(model_roots[0], root, work))
             lengths.extend(standard_sweep.evaluate(model_roots[0], work))
             lengths.extend(calibration_panel.evaluate(model_roots[0], root, trajectory, work))
+        importance = folder.parent / "importance-pairs.json"
+        if importance.is_file():
+            from scripts import importance_pairs
+
+            if not pair_plan.is_file() or json.loads(importance.read_text()) != importance_pairs.plan():
+                raise ValueError("Missing or different balanced TabPFN comparison plan")
+            (budget,) = [p for p in model_roots if p.name == "budget-results"]
+            lengths.extend(importance_pairs.evaluate(model_roots[0], budget, work))
         if trajectory.is_dir():
             from scripts import draw_panel, learning_curve
 

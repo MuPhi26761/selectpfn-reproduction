@@ -77,6 +77,17 @@ Le standard à 80 000 étapes a une AUPRC moyenne supérieure à celles des do
 
 On peut [borner les valeurs corrigées](output/verification/holm-80000/README.md) en laissant les résultats encore inconnus prendre toutes les valeurs possibles. Sur 15 tests du standard, 13 doivent donner la même mention `<1e-300` que l’article. Pour LinearPFN et DART à 20 variables, même la borne supérieure est inférieure à la valeur publiée. Les deux tests qui comparent le standard à TabPFN par permutation ou SHAP restent à compléter. Le décompte des résultats reproduits exclut ces bornes.
 
+### Que donnent les comparaisons partielles avec les classements de TabPFN ?
+
+Le tableau 9 évalue les prédictions. Aux tableaux 15 et 20, on demande à TabPFN de classer les variables. Pour la permutation, on mesure la hausse de l’erreur quand on mélange les valeurs d’une colonne. Pour SHAP, on estime la contribution de chaque variable aux prédictions. On soustrait ensuite l’AUPRC de ce classement à celle de SelectPFN pour chaque jeu de données. Le [fichier des différences appariées](output/verification/panels/importance_pairs.csv) détaille les quatre scénarios.
+
+| Méthode de classement | Jeux utilisés / article | Composantes de TabPFN | Écart à 4 000 étapes | Écart à 80 000 étapes et IC à 95 % | Écart du papier |
+|---|---:|---:|---:|---:|---:|
+| Permutation | 144 / 1 440 | 1 sur 8 | −0,0163 | +0,1696 [0,1409 à 0,1978] | +0,147 |
+| SHAP | 48 / 960 | 8 sur 8 | −0,0595 | +0,0387 [0,0196 à 0,0590] | +0,090 |
+
+Le modèle final fait mieux dans 111 cas sur 144 pour la permutation et 28 sur 48 pour SHAP. Il fait jeu égal dans 28 et 16 cas respectivement. Chaque test couvre une seule répétition de toutes les configurations. Les intervalles reposent sur 2 000 rééchantillonnages des paires et ne mesurent pas l’effet de passer d’une à huit composantes. Ces estimations restent séparées des corrections de Holm du papier.
+
 ## Tableaux 1 et 16 · Pourquoi regarder le scénario D séparément ?
 
 Dans le scénario D, un réseau fixé avant la simulation transforme huit variables en signal. Ses poids font partie du générateur des données, indépendamment des poids que SelectPFN apprend ensuite à l’entraînement. Les poids utilisés par l’auteur pour D manquent dans les sources publiques.

@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `10988400cd932dd3…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `287bbd578651db44…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -230,6 +230,19 @@ Chaque ligne compare le standard de graine 0 à une autre méthode sur les même
 | Lasso | 1 947 | 268 | 185 | 0,2180 [0,2097 à 0,2258] | 0,197 |
 
 Les [différences par méthode](verification/panels/standard_pairs.csv) incluent aussi la valeur p bilatérale du test de Wilcoxon et son logarithme décimal, qui reste lisible quand la valeur calculée est trop petite pour être représentée directement. Les corrections de Holm demandent la famille complète. Les comparaisons avec TabPFN ont leurs propres effectifs et le grand réseau nécessite un entraînement distinct. Les choix de réimplémentation peuvent influencer les écarts, notamment pour Group-MCP et le réseau bayésien parcimonieux.
+
+### Tableaux 15 et 20 · Que montre la première répétition face à TabPFN ?
+
+Ici, TabPFN classe les variables. On compare les AUPRC de sélection sur les mêmes jeux à 4 000 et à 80 000 étapes. Un écart positif favorise SelectPFN. Chaque ligne couvre une répétition de toutes les configurations. Les deux lignes d’une méthode réutilisent les mêmes jeux.
+
+| Méthode | Étapes | Jeux / prévus | AUPRC de SelectPFN | AUPRC de TabPFN | Écart et IC à 95 % | Écart du papier | Victoires / égalités / défaites |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Permutation | 4 000 | 144 / 1 440 | 0,6248 | 0,6411 | -0,0163 [-0,0413 à 0,0090] | 0,147 | 61 / 10 / 73 |
+| Permutation | 80 000 | 144 / 1 440 | 0,8107 | 0,6411 | 0,1696 [0,1409 à 0,1978] | 0,147 | 111 / 28 / 5 |
+| SHAP | 4 000 | 48 / 960 | 0,8284 | 0,8879 | -0,0595 [-0,0788 à -0,0398] | 0,090 | 6 / 6 / 36 |
+| SHAP | 80 000 | 48 / 960 | 0,9266 | 0,8879 | 0,0387 [0,0196 à 0,0590] | 0,090 | 28 / 16 / 4 |
+
+La permutation utilise **une composante de TabPFN sur huit** et 144 jeux sur 1 440. SHAP garde les huit composantes, avec 48 jeux sur 960. Les intervalles proviennent de 2 000 rééchantillonnages des paires de scores. Les [résultats par scénario](verification/panels/importance_pairs.csv) restent exploratoires. Les tests à effectif complet et les corrections de Holm des deux tableaux restent à terminer.
 
 Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
 

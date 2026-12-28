@@ -918,6 +918,40 @@ def low_report(primary):
     return lines
 
 
+def importance_comparisons(rows, primary, budget):
+    """Keep first-replicate comparisons outside the full Wilcoxon families."""
+    from scripts.importance_pairs import summaries
+
+    labels = {"tab_perm": "Permutation", "tab_shap": "SHAP"}
+    lines = [
+        "",
+        "### Tableaux 15 et 20 · Que montre la première répétition face à TabPFN ?",
+        "",
+        "Ici, TabPFN classe les variables. On compare les AUPRC de sélection sur les mêmes jeux "
+        "à 4 000 et à 80 000 étapes. Un écart positif favorise SelectPFN. Chaque ligne couvre une "
+        "répétition de toutes les configurations. Les deux lignes d’une méthode réutilisent les mêmes jeux.",
+        "",
+        "| Méthode | Étapes | Jeux / prévus | AUPRC de SelectPFN | AUPRC de TabPFN | Écart et IC à 95 % | "
+        "Écart du papier | Victoires / égalités / défaites |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r, published in summaries(rows, primary, budget):
+        x, y, d, lo, hi = [num(r[k], 4) for k in ("selectpfn", "tabpfn", "estimate", "lo", "hi")]
+        lines.append(
+            f"| {labels[r['method']]} | {num(r['step'])} | {num(r['cases'])} / {num(r['target'])} | "
+            f"{x} | {y} | {d} [{lo} à {hi}] | {num(published, 3)} | "
+            f"{r['wins']} / {r['ties']} / {r['losses']} |"
+        )
+    return lines + [
+        "",
+        "La permutation utilise **une composante de TabPFN sur huit** et 144 jeux sur 1 440. "
+        "SHAP garde les huit composantes, avec 48 jeux sur 960. Les intervalles proviennent de "
+        "2 000 rééchantillonnages des paires de scores. Les [résultats par scénario]"
+        "(verification/panels/importance_pairs.csv) restent exploratoires. Les tests à effectif complet "
+        "et les corrections de Holm des deux tableaux restent à terminer.",
+    ]
+
+
 def standard_comparisons(rows, primary, studies=("main", "low")):
     """Include only the final network paired with full 50-replicate controls."""
     from scripts.standard_pairs import MODEL, STUDIES, N, methods
@@ -2541,6 +2575,8 @@ def build(out):
     guide.extend(low_report(primary_rows))
     if "standard_pairs.csv" in files:
         guide.extend(standard_comparisons(read(proof / "panels/standard_pairs.csv"), primary_rows))
+    if "importance_pairs.csv" in files:
+        guide.extend(importance_comparisons(read(proof / "panels/importance_pairs.csv"), primary_rows, comp))
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [

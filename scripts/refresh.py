@@ -259,6 +259,15 @@ def freeze(label, export, resume):
 
             if eligible_final(primary):
                 (hold / "standard-pairs.json").write_text(json.dumps(plan(), indent=2) + "\n")
+                from scripts import importance_pairs
+
+                if all(
+                    (budget / study / (spec["method"] + ".jsonl")).is_file()
+                    for study, spec in importance_pairs.plan().items()
+                ):
+                    (hold / "importance-pairs.json").write_text(
+                        json.dumps(importance_pairs.plan(), indent=2) + "\n"
+                    )
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")

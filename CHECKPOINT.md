@@ -6,13 +6,13 @@ Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différent
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `10988400cd93` a reconstruit 6 rapports et 36 figures à partir de 728 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `287bbd578651` a reconstruit 6 rapports et 36 figures à partir de 730 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
 | Modèle principal, lots de 350 000 cellules | 80 000 / 80 000 | Entraînement terminé, poids et optimiseur vérifiés |
 | Tests du standard à 80 000 étapes intégrés à cette archive | 9 / 9 | 50 990 cas inclus sur 50 990, premiers groupes compris |
-| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 61 000 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
+| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 62 000 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
@@ -58,6 +58,6 @@ Les expériences indépendantes donnent des résultats différents de ceux de l�
 2. Les neuf variantes de pondération ont chacune atteint 2 000 étapes et 3 000 cas. Le modèle knockoff a atteint 3 000 étapes et passé les 20 contrôles d’échange ainsi que le test initial sur 960 cas. Les neuf évaluations initiales du grand réseau sont vérifiées.
 3. Vérifier les extensions de récupération exacte et de contrôle des fausses découvertes. La comparaison la plus étendue avec TabPFN couvre 1 440 cas sur 7 200. Vérifier les nouvelles répétitions en conservant les cas initiaux à l’identique.
 4. Comparer les poids aux jalons de 25 000 et de 100 000 étapes sur les mêmes 2 000 tâches.
-5. Le [protocole du tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions) a commencé sur le GPU Apple par les poids 0 %, 30 % puis 12 % à graine fixée. Les 100 premières mises à jour ont porté sur 858 tâches et 1 655 878 cellules pour chacune des trois variantes. Les rapports distinguent les entraînements à lots réduits et le modèle standard.
+5. Pour le [tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions), les quatre premiers réseaux de graine 0 ont suivi le même calendrier sur le GPU Apple. À 1 000 étapes, chacun avait traité 7 821 tâches et 16 737 503 cellules. Les vérifications à 20 000 étapes pour les poids 0 %, 30 % et 12 % confirment 143 238 tâches et 385 533 145 cellules par réseau. Les rapports séparent ces entraînements à lots réduits et le modèle standard.
 
 La [relecture CPU](README.md) utilise le carnet et les mesures de la même version. Les poids récents, l’état d’AdamW, le carnet de session et les relevés détaillés du compte sont conservés dans la sauvegarde privée locale.
