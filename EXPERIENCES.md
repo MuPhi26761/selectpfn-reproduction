@@ -50,9 +50,17 @@ Dans la [première comparaison adaptée](output/budget/report/comparison.csv), l
 
 Sur les 240 premiers jeux à 20 variables du tableau 3, les modèles adaptés donnent respectivement 0,8259 et 0,8551. L’article indique 0,916 et 0,923 sur 2 400 jeux. Les deux [extensions de test](output/extended/coverage.csv) utilisent les poids déjà entraînés et conservent les observations initiales.
 
+## Tableaux 15 et 20 · Quelles différences restent significatives ?
+
+Le standard à 80 000 étapes a une AUPRC moyenne supérieure à celles des douze méthodes comparées sur les mêmes 7 200 jeux et des trois méthodes comparées sur les mêmes 2 400 jeux. Les corrections de Holm portent sur des groupes plus larges de 27 et 8 tests, dont certains nécessitent le grand réseau au calendrier d’origine.
+
+On peut [borner les valeurs corrigées](output/verification/holm-80000/README.md) en laissant les résultats encore inconnus prendre toutes les valeurs possibles. Sur 15 tests du standard, 13 doivent donner la même mention `<1e-300` que l’article. Pour LinearPFN et DART à 20 variables, même la borne supérieure est inférieure à la valeur publiée. Les deux tests qui comparent le standard à TabPFN par permutation ou SHAP restent à compléter. Le décompte des résultats reproduits exclut ces bornes.
+
 ## Tableaux 1 et 16 · Pourquoi regarder le scénario D séparément ?
 
 Dans le scénario D, un réseau fixé avant la simulation transforme huit variables en signal. Ses poids font partie du générateur des données, indépendamment des poids que SelectPFN apprend ensuite à l’entraînement. Les poids utilisés par l’auteur pour D manquent dans les sources publiques.
+
+Au [terme des 80 000 mises à jour](output/verification/main-80000/README.md), les 7 200 jeux donnent une AUPRC de **0,7975** [0,7921 à 0,8028] contre **0,754** [0,748 à 0,759] dans le tableau 1. Les scénarios A, B et C donnent 0,7933 ensemble. Le scénario D donne 0,8100. Sur l’écart de 0,0439 calculé à partir de la figure 1, D contribue pour environ **0,0331**. Le calcul à partir des chiffres arrondis des tableaux place cette contribution entre 0,0312 et 0,0337.
 
 Au jalon intermédiaire de 48 067 étapes, les 5 400 cas des scénarios A, B et C donnent ensemble une AUPRC de **0,7799**, proche des **0,7790** lus sur la figure 1. Les 1 800 cas du scénario D donnent **0,7982** contre environ **0,6774**. Comme chaque scénario pèse un quart, D contribue pour environ **0,0302** à l’écart global de **0,0309**. Le [calcul par scénario et par étape](output/verification/panels/main_designs.csv) sépare les lectures graphiques des bornes déduites des arrondis du papier.
 
@@ -118,18 +126,22 @@ Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.c
 
 Le tableau 12 garde les corrélations entre les variables de quatre jeux réels et simule la réponse à partir de variables choisies à l’avance. On connaît donc la bonne sélection pour chacun des 1 400 jeux. On peut mesurer la qualité du classement et la proportion de fausses découvertes.
 
+Les [résultats du modèle standard](output/verification/openml-80000/README.md) donnent une AUPRC de 0,5658 contre 0,517 dans le tableau 12 et une part de fausses découvertes de 24,35 % contre 21 %. Sur les mêmes 1 400 jeux, le passage de 36 662 à 80 000 étapes augmente l’AUPRC de 0,0238 [0,0203 à 0,0273] et réduit la part de fausses découvertes de 2,58 points.
+
 Le tableau 13 garde aussi les réponses réelles. On ajoute des copies de colonnes dont les lignes ont été permutées. On peut compter les copies retenues, mais on ignore quelles variables d’origine sont réellement utiles. Une sélection vide donne une part de copies égale à zéro. Un modèle très prudent peut donc afficher un bon résultat sur ce critère et manquer des variables utiles.
 
-Sur les 350 découpages, les deux réseaux adaptés donnent les résultats suivants.
+Chaque évaluation ci-dessous porte sur 350 découpages. Les quatre premières lignes réutilisent les mêmes découpages reconstruits.
 
 | Modèle | Étapes | Sélections vides | Part moyenne des copies retenues dans la sélection | RMSE / TabPFN |
 |---|---:|---:|---:|---:|
 | Standard adapté, graine 0 | 4 000 | 119 / 350 | 2,67 % | 1,3859 |
 | Grand réseau adapté | 6 000 | 112 / 350 | 2,93 % | 1,3421 |
+| Standard intermédiaire | 36 662 | 86 / 350 | 3,50 % | 1,2411 |
+| Standard final | 80 000 | 48 / 350 | 9,12 % | 1,2270 |
 | Standard de l’article | 80 000 | — | 11,6 % | 1,325 |
 | Grand réseau de l’article | 120 000 | — | 11,0 % | 1,299 |
 
-Un rapport de 1,3421 correspond à une erreur de prédiction supérieure de 34,21 % à celle de TabPFN en moyenne géométrique. Les résultats varient selon la source. Pour le grand réseau adapté, ce rapport est de 4,1844 sur Tecator et de 0,9977 sur Topo 2.1. Le calcul conserve les quatre sources. La sélection à 0,5 et la prédiction moyenne sur 64 tirages répondent à deux questions différentes.
+Le rapport de 1,2270 [1,1825 à 1,2738] correspond à une erreur de prédiction supérieure de 22,70 % à celle de TabPFN en moyenne géométrique. Le standard final obtient une erreur plus faible que TabPFN sur 66 découpages. Son rapport d’erreur est de 2,8164 sur Tecator et de 1,0065 sur Topo 2.1. Le calcul conserve les quatre sources. La sélection à 0,5 et la prédiction moyenne sur 64 tirages répondent à deux questions différentes.
 
 Le [contrôle des observations de test](scripts/response_identity.py) compare les empreintes des données d’apprentissage et de test avant de former les rapports d’erreur. Parmi les 350 résultats de TabPFN, 232 avaient déjà les deux empreintes. Les 118 autres ont été recalculés à huit composantes. Les erreurs sont identiques aux valeurs sauvegardées. Ces vérifications n’ajoutent aucun cas aux effectifs annoncés.
 
@@ -184,6 +196,7 @@ L’AUPRC mesure la qualité du classement des variables utiles. Une valeur plus
 | Standard réduit, graine 0, 4 000 étapes | 0,6123 | Expérience à faible budget |
 | Standard à lots d’origine, 48 067 étapes | 0,7845 | Jalon intermédiaire |
 | Même réseau, 51 039 étapes | 0,7871 | Mesure intermédiaire complémentaire |
+| [Standard final à lots d’origine](output/verification/main-80000/README.md), 80 000 étapes | 0,7975 | Entraînement et 7 200 cas terminés |
 | Standard publié, tableau 1 | 0,754 | Référence de l’article sur ses propres jeux |
 
 Le [détail par scénario](output/verification/panels/full_main_grid.csv) et la [comparaison entre les deux jalons](output/verification/interim-51039/paired.csv) montrent que les performances évoluent encore. On conserve les étapes finales prévues, même si une étape intermédiaire donne un chiffre plus proche de celui de l’article. La différence entre le standard réduit et le standard à lots d’origine combine les effets de la taille des lots, du calendrier, des données rencontrées et du matériel.

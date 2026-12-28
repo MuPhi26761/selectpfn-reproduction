@@ -1,6 +1,6 @@
 {
-  "verified_members": 669,
-  "records_sha256": "69150f18dff1ec7872bc4990428f2d80ba0da7f6f85705014c652ab2ccf76381",
+  "verified_members": 697,
+  "records_sha256": "c5613c23eea314212f3c5d1b4d4959f8b9f8f1b266a03b328f64c0b040bee12f",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -22,7 +22,7 @@
     },
     "coverage.csv": {
       "byte_identical": true,
-      "rows": 46,
+      "rows": 55,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -43,13 +43,13 @@
     },
     "response_breakdown.csv": {
       "byte_identical": true,
-      "rows": 72,
+      "rows": 84,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "response_components.csv": {
       "byte_identical": true,
-      "rows": 24,
+      "rows": 28,
       "numerical_deltas": 0,
       "max_abs": 0.0
     }
@@ -284,7 +284,7 @@
       },
       "paired_effects.csv": {
         "byte_identical": true,
-        "rows": 1464,
+        "rows": 1532,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -441,19 +441,19 @@
     },
     "checkpoint_cases.csv": {
       "byte_identical": true,
-      "rows": 52,
+      "rows": 54,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "checkpoint_estimates.csv": {
       "byte_identical": true,
-      "rows": 522,
+      "rows": 528,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "checkpoint_pairs.csv": {
       "byte_identical": true,
-      "rows": 780,
+      "rows": 792,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -501,19 +501,19 @@
     },
     "full_main_blocks.csv": {
       "byte_identical": true,
-      "rows": 396,
+      "rows": 462,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_contrasts.csv": {
       "byte_identical": true,
-      "rows": 305,
+      "rows": 366,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_grid.csv": {
       "byte_identical": true,
-      "rows": 455,
+      "rows": 480,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -555,13 +555,13 @@
     },
     "main_designs.csv": {
       "byte_identical": true,
-      "rows": 24,
+      "rows": 30,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "main_intervals.csv": {
       "byte_identical": true,
-      "rows": 25,
+      "rows": 30,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -607,6 +607,12 @@
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
+    "openml_changes.csv": {
+      "byte_identical": true,
+      "rows": 20,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
     "response_influence.csv": {
       "byte_identical": true,
       "rows": 6,
@@ -615,37 +621,49 @@
     },
     "response_pairs.csv": {
       "byte_identical": true,
-      "rows": 15,
+      "rows": 20,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 79,
+      "rows": 88,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "standard_pairs.csv": {
+      "byte_identical": true,
+      "rows": 15,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "standard_sweep.csv": {
+      "byte_identical": true,
+      "rows": 60,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "support_prediction_pairs.csv": {
       "byte_identical": true,
-      "rows": 171,
+      "rows": 190,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "tab_prediction_pairs.csv": {
       "byte_identical": true,
-      "rows": 70,
+      "rows": 80,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_estimates.csv": {
       "byte_identical": true,
-      "rows": 7,
+      "rows": 8,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_settings.csv": {
       "byte_identical": true,
-      "rows": 1008,
+      "rows": 1152,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

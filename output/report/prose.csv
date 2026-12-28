@@ -18,17 +18,17 @@ Table 15,EthreeSizeGainlo,0.016,,,,missing
 Table 15,EthreeSizeGainhi,0.018,,,,missing
 Paired margins,EthreeMinGap,0.16,,,,missing
 Paired margins,EthreeMaxGap,0.41,,,,missing
-Correlated settings only,EthreeCorrFrac,100,,,,missing
-"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwos,0.037,,,,missing
-Different hardware,RuntimeSpeedTwos,416,,,,missing
+Correlated settings only,EthreeCorrFrac,100,100.0,100,0.0,match
+"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwos,0.037,1.1960076825104307,1.196,1.1590076825104307,hardware
+Different hardware,RuntimeSpeedTwos,416,7.2609493876928015,7,-408.7390506123072,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeSPTwol,0.042,,,,missing
 Different hardware,RuntimeSpeedTwol,363,,,,missing
 "Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,8.684151249999998,8.7,-6.715848750000003,hardware
-"Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,,,,missing
-Table 9,EfourGMTwos,0.946,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,2.008885234416615,2.01,1.7988852344166149,hardware
+Table 9,EfourGMTwos,0.946,0.9468149450484911,0.947,0.0008149450484911114,partial
 Table 9,EfourGMTwol,0.950,,,,missing
 Table 5,ExactCeightOne,0.01,,,,missing
-Table 5,ExactCeightTwos,0.24,,,,missing
+Table 5,ExactCeightTwos,0.24,0.3,0.30,0.06,partial
 Table 18,ExactCeightTwol,0.41,,,,missing
 Table 18 maximum,FPRmaxTwol,0.012,,,,missing
 Table 10,EfiveFDRbig,0.061,,,,missing
@@ -41,8 +41,8 @@ Table 10,EfivePowLassosmallTwo,0.18,0.2572317708333333,0.26,0.07723177083333332,
 Table 11,SeedSD,0.0033,,,,missing
 Table 3,LowAUPRCLinearPFN,0.866,0.8825493475240719,0.883,0.01654934752407189,different
 Table 3,LowAUPRCCLinearPFN,0.895,0.9012695193201191,0.901,0.006269519320119099,different
-Table 3,LowAUPRCTwos,0.916,,,,missing
-Table 3,LowAUPRCCTwos,0.892,,,,missing
+Table 3,LowAUPRCTwos,0.916,0.9328724434095037,0.933,0.016872443409503668,different
+Table 3,LowAUPRCCTwos,0.892,0.9046525841242044,0.905,0.012652584124204336,different
 Table 3,LowAUPRCTwol,0.923,,,,missing
 Table 3,LowAUPRCCTwol,0.910,,,,missing
 Paired margins,EsevenMinGap,0.17,,,,missing
@@ -70,7 +70,7 @@ Appendix B.5,straight_rmse,0.99,0.4236603390246424,0.42,-0.5663396609753576,diff
 Appendix B.5,spurious_below_half,0.78,0.7876190476190477,0.79,0.007619047619047636,different
 Appendix B.5,t50 over L [0],7.4,8.068045379927154,8.1,0.668045379927154,different
 Appendix B.5,t50 over L [6],4.0,3.9818323160498537,4.0,-0.01816768395014634,match
-Section 5.4,"main-0 detection x3,x4 at n=800",0.36,,,,missing
+Section 5.4,"main-0 detection x3,x4 at n=800",0.36,0.46111111111111114,0.46,0.10111111111111115,partial
 Section 5.4,"large detection x3,x4 at n=800",0.52,,,,missing
 Section 5.4,"ablation detection x3,x4 at n=800",0.06,,,,missing
 Appendix B.5,"x5 detection at SNR=1, n=800",0.98,,,,missing
@@ -110,9 +110,9 @@ Appendix B.3,gp-25k misclassification_bound_holds,1,,,,missing
 Appendix B.3,gp-100k misclassification_bound_holds,1,,,,missing
 Section 5.4,Individual variable agreement,95.8,,,,missing
 Section 5.4,Near-ties (%),5,4.436157185795391,4,-0.5638428142046088,different
-Section 5.4,mpm_oracle excess RMSE (%),8.7,,,,missing
-Section 5.4,bma_oracle excess RMSE (%),7.3,,,,missing
-Section 5.4,main-0-vs-linear lower CI in prose,0.046,,,,missing
+Section 5.4,mpm_oracle excess RMSE (%),8.7,7.93834258720727,7.9,-0.7616574127927294,partial
+Section 5.4,bma_oracle excess RMSE (%),7.3,7.189066070889738,7.2,-0.11093392911026179,partial
+Section 5.4,main-0-vs-linear lower CI in prose,0.046,0.04663143582421494,0.047,0.000631435824214939,different
 Section 5.4,large-vs-linear lower CI in prose,0.054,,,,missing
 Appendix B.5,Design C sine gap,0.275,0.2769103453697449,0.277,0.0019103453697448813,different
 Appendix B.5,Design C threshold gap,0.249,0.24969809312181102,0.250,0.0006980931218110165,different
@@ -124,14 +124,14 @@ Section 6.1,tecator median maximum absolute correlation,0.70,0.6956614909994869,
 Section 6.1,topo_2_1 retained predictors,189,189,189,0.0,match
 Section 6.1,topo_2_1 median maximum absolute correlation,0.95,0.9492366226189736,0.95,-0.0007633773810263866,match
 Section 5.4,large auprc in prose,0.771,,,,missing
-Section 5.4,main-0 auprc in prose,0.754,,,,missing
+Section 5.4,main-0 auprc in prose,0.754,0.7974616334955899,0.797,0.043461633495589846,different
 Section 5.4,lassonet auprc in prose,0.543,0.5108084988289041,0.511,-0.032191501171095926,different
 Section 5.4,large exact in prose,0.215,,,,missing
 Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
 Section 5.4,linear fdp in prose,0.113,0.11992036204536205,0.120,0.006920362045362047,different
 Section 5.4,tab_shap auprc in prose,0.825,0.8878531817050505,0.888,0.0628531817050505,partial
 Section 5.4,gp-25k mae in prose,0.047,,,,missing
-Section 5.4,main-0 ece in prose,0.0005,,,,missing
+Section 5.4,main-0 ece in prose,0.0005,0.0029068261377188363,0.0029,0.0024068261377188363,partial
 Section 5.4,large ece in prose,0.0009,,,,missing
 Section 5.4,big-second-knockoff fdr_10 in prose,0.08,,,,missing
 Section 5.4,Main competing selectors fdp minimum,0.38,0.36304272995347686,0.36,-0.016957270046523143,different

@@ -1,16 +1,16 @@
 table,row,metric,requirement,reference_study,reference_method,reference_complete,result_complete,matches_at_print_precision
-1,main-0,auprc,standard,,,True,False,False
-1,main-0,auroc,standard,,,True,False,False
-1,main-0,exact,standard,,,True,False,False
-1,main-0,fdp,standard,,,True,False,False
-1,main-0,tpr,standard,,,True,False,False
-3,main-0,A,standard,,,True,False,False
-3,main-0,B,standard,,,True,False,False
-3,main-0,C,standard,,,True,False,False
-3,main-0,D,standard,,,True,False,False
-3,main-0,auprc,standard,,,True,False,False
-3,main-0,fdp,standard,,,True,False,False
-3,main-0,tpr,standard,,,True,False,False
+1,main-0,auprc,standard,,,True,True,False
+1,main-0,auroc,standard,,,True,True,False
+1,main-0,exact,standard,,,True,True,False
+1,main-0,fdp,standard,,,True,True,False
+1,main-0,tpr,standard,,,True,True,False
+3,main-0,A,standard,,,True,True,False
+3,main-0,B,standard,,,True,True,False
+3,main-0,C,standard,,,True,True,False
+3,main-0,D,standard,,,True,True,False
+3,main-0,auprc,standard,,,True,True,False
+3,main-0,fdp,standard,,,True,True,False
+3,main-0,tpr,standard,,,True,True,False
 4,C-300,main-0_exact,standard,,,True,False,False
 4,C-300,main-0_fnr,standard,,,True,False,False
 4,C-800,main-0_exact,standard,,,True,False,False
@@ -23,16 +23,16 @@ table,row,metric,requirement,reference_study,reference_method,reference_complete
 4,L10-300,main-0_fnr,standard,,,True,False,False
 4,L10-800,main-0_exact,standard,,,True,False,False
 4,L10-800,main-0_fnr,standard,,,True,False,False
-5,main-0,C,standard,,,True,False,False
-5,main-0,auprc,standard,,,True,False,False
+5,main-0,C,standard,,,True,True,False
+5,main-0,auprc,standard,,,True,True,False
 5,main-0,exact,standard,,,True,False,False
 5,main-0,hit34,standard,,,True,False,False
-5,main-0,low_C,standard,,,True,False,False
-6,main-0,auprc,standard,,,True,False,False
-6,main-0,det_1000,standard,,,True,False,False
-6,main-0,det_800,standard,,,True,False,False
-6,main-0,t50_12,standard,,,True,False,False
-6,main-0,t50_34,standard,,,True,False,False
+5,main-0,low_C,standard,,,True,True,False
+6,main-0,auprc,standard,,,True,True,False
+6,main-0,det_1000,standard,,,True,True,True
+6,main-0,det_800,standard,,,True,True,False
+6,main-0,t50_12,standard,,,True,True,True
+6,main-0,t50_34,standard,,,True,True,False
 8,main-0,auprc,standard,,,True,False,False
 8,main-0,deviation,standard,,,True,False,False
 8,main-0,ece,standard,,,True,False,False
@@ -43,64 +43,64 @@ table,row,metric,requirement,reference_study,reference_method,reference_complete
 9,main-0,mpm_oracle,standard,,,True,False,False
 9,main-0,oracle_tab_s0,paired,prediction,tab_all,False,False,False
 9,main-0,worst,paired,prediction,tab_all,False,False,False
-11,main-0,C,standard,,,True,False,False
-11,main-0,auprc,standard,,,True,False,False
+11,main-0,C,standard,,,True,True,False
+11,main-0,auprc,standard,,,True,True,False
 11,main-0,ece,standard,,,True,False,False
-11,main-0,exact,standard,,,True,False,False
+11,main-0,exact,standard,,,True,True,False
 11,main-0,exact_C800,standard,,,True,False,False
-12,main-0,auprc,standard,,,True,False,False
-12,main-0,fdp,standard,,,True,False,False
-12,main-0,superconduct,standard,,,True,False,False
-12,main-0,tecator,standard,,,True,False,False
-12,main-0,topo_2_1,standard,,,True,False,False
-12,main-0,us_crime,standard,,,True,False,False
-13,main-0,null_share,standard,,,True,False,False
-13,main-0,nulls,standard,,,True,False,False
-13,main-0,selected,standard,,,True,False,False
-13,main-0,tab_ratio,paired,response,tab_all,True,False,False
-15,main-0-vs-bart,delta,paired,main,bart,True,False,False
+12,main-0,auprc,standard,,,True,True,False
+12,main-0,fdp,standard,,,True,True,False
+12,main-0,superconduct,standard,,,True,True,False
+12,main-0,tecator,standard,,,True,True,False
+12,main-0,topo_2_1,standard,,,True,True,False
+12,main-0,us_crime,standard,,,True,True,False
+13,main-0,null_share,standard,,,True,True,False
+13,main-0,nulls,standard,,,True,True,False
+13,main-0,selected,standard,,,True,True,False
+13,main-0,tab_ratio,paired,response,tab_all,True,True,False
+15,main-0-vs-bart,delta,paired,main,bart,True,True,False
 15,main-0-vs-bart,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-bart,p,paired,main,bart,True,False,False
-15,main-0-vs-dart,delta,paired,main,dart,True,False,False
+15,main-0-vs-bart,p,paired,main,bart,True,True,True
+15,main-0-vs-dart,delta,paired,main,dart,True,True,False
 15,main-0-vs-dart,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-dart,p,paired,main,dart,True,False,False
-15,main-0-vs-dc,delta,paired,main,dc,True,False,False
+15,main-0-vs-dart,p,paired,main,dart,True,True,True
+15,main-0-vs-dc,delta,paired,main,dc,True,True,False
 15,main-0-vs-dc,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-dc,p,paired,main,dc,True,False,False
-15,main-0-vs-enet,delta,paired,main,enet,True,False,False
+15,main-0-vs-dc,p,paired,main,dc,True,True,True
+15,main-0-vs-enet,delta,paired,main,enet,True,True,False
 15,main-0-vs-enet,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-enet,p,paired,main,enet,True,False,False
-15,main-0-vs-gpard,delta,paired,main,gpard,True,False,False
+15,main-0-vs-enet,p,paired,main,enet,True,True,True
+15,main-0-vs-gpard,delta,paired,main,gpard,True,True,False
 15,main-0-vs-gpard,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-gpard,p,paired,main,gpard,True,False,False
-15,main-0-vs-group,delta,paired,main,group,True,False,False
+15,main-0-vs-gpard,p,paired,main,gpard,True,True,True
+15,main-0-vs-group,delta,paired,main,group,True,True,False
 15,main-0-vs-group,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-group,p,paired,main,group,True,False,False
-15,main-0-vs-hsic,delta,paired,main,hsic,True,False,False
+15,main-0-vs-group,p,paired,main,group,True,True,True
+15,main-0-vs-hsic,delta,paired,main,hsic,True,True,False
 15,main-0-vs-hsic,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-hsic,p,paired,main,hsic,True,False,False
-15,main-0-vs-lasso,delta,paired,main,lasso,True,False,False
+15,main-0-vs-hsic,p,paired,main,hsic,True,True,True
+15,main-0-vs-lasso,delta,paired,main,lasso,True,True,False
 15,main-0-vs-lasso,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-lasso,p,paired,main,lasso,True,False,False
-15,main-0-vs-lassonet,delta,paired,main,lassonet,True,False,False
+15,main-0-vs-lasso,p,paired,main,lasso,True,True,True
+15,main-0-vs-lassonet,delta,paired,main,lassonet,True,True,False
 15,main-0-vs-lassonet,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-lassonet,p,paired,main,lassonet,True,False,False
-15,main-0-vs-mcp,delta,paired,main,mcp,True,False,False
+15,main-0-vs-lassonet,p,paired,main,lassonet,True,True,True
+15,main-0-vs-mcp,delta,paired,main,mcp,True,True,False
 15,main-0-vs-mcp,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-mcp,p,paired,main,mcp,True,False,False
-15,main-0-vs-scad,delta,paired,main,scad,True,False,False
+15,main-0-vs-mcp,p,paired,main,mcp,True,True,True
+15,main-0-vs-scad,delta,paired,main,scad,True,True,False
 15,main-0-vs-scad,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-scad,p,paired,main,scad,True,False,False
-15,main-0-vs-sparse,delta,paired,main,sparse,True,False,False
+15,main-0-vs-scad,p,paired,main,scad,True,True,True
+15,main-0-vs-sparse,delta,paired,main,sparse,True,True,False
 15,main-0-vs-sparse,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
-15,main-0-vs-sparse,p,paired,main,sparse,True,False,False
+15,main-0-vs-sparse,p,paired,main,sparse,True,True,True
 15,main-0-vs-tab_perm,delta,paired,main,tab_perm,False,False,False
 15,main-0-vs-tab_perm,holm,family,main,bart dart dc enet gpard group hsic large lasso lassonet mcp scad sparse tab_perm,False,False,False
 15,main-0-vs-tab_perm,p,paired,main,tab_perm,False,False,False
-16,A,main-0,standard,,,True,False,False
-16,B,main-0,standard,,,True,False,False
-16,C,main-0,standard,,,True,False,False
-16,D,main-0,standard,,,True,False,False
+16,A,main-0,standard,,,True,True,False
+16,B,main-0,standard,,,True,True,False
+16,C,main-0,standard,,,True,True,False
+16,D,main-0,standard,,,True,True,False
 17,SNR=1-5,main-0,standard,,,True,False,False
 17,SNR=<1,main-0,standard,,,True,False,False
 17,SNR=>=5,main-0,standard,,,True,False,False
@@ -217,15 +217,15 @@ table,row,metric,requirement,reference_study,reference_method,reference_complete
 19,L10-300,main-0_oracle,standard,,,True,False,False
 19,L10-800,main-0_bma,standard,,,True,False,False
 19,L10-800,main-0_oracle,standard,,,True,False,False
-20,main-0-vs-dart,delta,paired,low,dart,True,False,False
+20,main-0-vs-dart,delta,paired,low,dart,True,True,False
 20,main-0-vs-dart,holm,family,low,dart large lasso linear tab_shap,False,False,False
-20,main-0-vs-dart,p,paired,low,dart,True,False,False
-20,main-0-vs-lasso,delta,paired,low,lasso,True,False,False
+20,main-0-vs-dart,p,paired,low,dart,True,True,False
+20,main-0-vs-lasso,delta,paired,low,lasso,True,True,False
 20,main-0-vs-lasso,holm,family,low,dart large lasso linear tab_shap,False,False,False
-20,main-0-vs-lasso,p,paired,low,lasso,True,False,False
-20,main-0-vs-linear,delta,paired,low,linear,True,False,False
+20,main-0-vs-lasso,p,paired,low,lasso,True,True,True
+20,main-0-vs-linear,delta,paired,low,linear,True,True,False
 20,main-0-vs-linear,holm,family,low,dart large lasso linear tab_shap,False,False,False
-20,main-0-vs-linear,p,paired,low,linear,True,False,False
+20,main-0-vs-linear,p,paired,low,linear,True,True,False
 20,main-0-vs-tab_shap,delta,paired,low,tab_shap,False,False,False
 20,main-0-vs-tab_shap,holm,family,low,dart large lasso linear tab_shap,False,False,False
 20,main-0-vs-tab_shap,p,paired,low,tab_shap,False,False,False

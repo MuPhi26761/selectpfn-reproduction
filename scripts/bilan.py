@@ -561,6 +561,85 @@ def final_change(initial, full, grid):
     return lines
 
 
+def standard_findings(primary, jobs, standard):
+    """Keep the first page focused on measurements at the final checkpoint."""
+    plan = [r for r in jobs if r["method"] == "main-0"]
+    if not any(r["study"] == "main" and r["status"] == "complete" for r in plan):
+        return []
+    if len(plan) != 9 or any(r["observed_step"] != "80000" for r in plan):
+        raise ValueError("Check the nine standard-model evaluations")
+    total = sum(int(r["records"]) for r in plan)
+    if sum(int(r["expected"]) for r in plan) != 50990 or total > 50990:
+        raise ValueError("Unexpected size for the final model test sets")
+    done = sum(r["status"] == "complete" for r in plan)
+    complete = [r for r in standard if r["result_complete"]]
+    same = [r for r in complete if r["matches_at_print_precision"]]
+    tests = sum(r["metric"] in ("p", "holm") for r in same)
+    estimates = {
+        (r["table"], r["row"], r["metric"]): r
+        for r in primary
+        if r["statistic"] == "estimate" and r["kind"] == "performance"
+    }
+    results = []
+    for table, method, metric, title, digits in (
+        ("1", "main-0", "auprc", "Classement des variables utiles · AUPRC", 4),
+        ("1", "main-0", "exact", "Sélection entièrement correcte", 4),
+        ("1", "main-0", "fdp", "Part de fausses découvertes", 4),
+        ("3", "main-0", "auprc", "Classement parmi 20 variables · AUPRC", 4),
+        ("6", "main-0", "t50_34", "Seuil de détection à 50 % pour la deuxième interaction", 1),
+        ("12", "main-0", "auprc", "OpenML avec réponse simulée · AUPRC", 4),
+        ("13", "main-0", "tab_ratio", "OpenML avec réponse observée · RMSE / TabPFN", 4),
+        ("8", "main-0", "ece", "Erreur de calibration moyenne", 5),
+        ("9", "main-0", "bma_tab", "Simulations · RMSE / TabPFN", 4),
+        ("11", "main-0", "exact_C800", "Sélection exacte dans le scénario C à 800 lignes", 4),
+        ("19", "C-800", "main-0_bma", "RMSE / bruit dans le scénario C à 800 lignes", 4),
+    ):
+        row = estimates[table, method, metric]
+        n, expected = int(row["available"]), int(row["expected"])
+        if not n:
+            continue
+        if not 0 < n <= expected or row["reduced"] != "False":
+            raise ValueError("Invalid standard model comparison")
+        full = n == expected
+        if full != (row["status"] in ("match", "different")):
+            raise ValueError("Inconsistent status of final comparison")
+        val = row["measured"]
+        point = val.replace(".", ",") if val.startswith(("<", ">")) else num(val, digits)
+        results.append(
+            (
+                not full,
+                int(table),
+                f"| {table} | {title} | {num(n)} / {num(expected)} | "
+                f"{point} | {row['published'].replace('.', ',')} | {'Complet' if full else 'Partiel'} |",
+            )
+        )
+    results.sort(key=lambda t: t[:2])
+    return [
+        "## Résultats du modèle entraîné sur Colab",
+        "",
+        f"Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient "
+        f"**{num(total)} évaluations sur 50 990** et **{done} séries complètes sur 9**. "
+        "Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac "
+        "sont présentés séparément plus bas.",
+        "",
+        "| Tableau | Mesure | Cas inclus / prévus | Modèle final | Article | Test |",
+        "|---:|---|---:|---:|---:|---|",
+        *(text for _, _, text in results),
+        "",
+        "Une AUPRC élevée indique un meilleur classement. Pour le rapport des erreurs de prédiction "
+        "RMSE / TabPFN, un résultat inférieur à 1 donne l’avantage à SelectPFN. "
+        "Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, "
+        "y compris le nombre de comparaisons possibles avec TabPFN.",
+        "",
+        f"Sur les **{len(complete)} indicateurs** du standard calculés avec les effectifs requis, "
+        f"**{len(same)}** concordent à la précision publiée, bornes d’intervalle comprises. "
+        f"Parmi ces concordances, **{tests}** portent sur des valeurs p. "
+        "Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions "
+        "d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.",
+        "",
+    ]
+
+
 def main_report(rows, grid, primary):
     """Compare one model at the latest complete test grid with the five published triples."""
     titles = dict(
@@ -1398,6 +1477,81 @@ def real_data(rows, values):
     ]
 
 
+def openml_change(rows):
+    """Report within-case changes between the two complete OpenML measurements."""
+    from scripts.openml_changes import MEASURES, SOURCES
+
+    titles = {
+        "auprc": "AUPRC",
+        "fdp": "Part de fausses découvertes",
+        "null_share": "Part de copies retenues",
+        "rmse": "RMSE finale / intermédiaire",
+    }
+    data = {(r["study"], r["source"], r["metric"]): r for r in rows}
+    studies = {s for s, _, _ in data}
+    if (
+        not studies
+        or not studies.issubset(MEASURES)
+        or len(data) != len(rows)
+        or set(data) != {(s, src, m) for s in studies for src in ("all", *SOURCES) for m in MEASURES[s]}
+    ):
+        raise ValueError("Check all four OpenML sources and the aggregate")
+    lines = [
+        "",
+        "### Que changent les dernières étapes sur OpenML ?",
+        "",
+        "Les mêmes données et découpages servent à évaluer les poids de la graine 0 à 36 662 et "
+        "80 000 étapes. La colonne « Variation » donne la valeur finale moins la valeur intermédiaire. "
+        "Pour la RMSE, elle donne le rapport des erreurs en moyenne géométrique. Un rapport inférieur "
+        "à 1 indique une erreur plus faible à la fin de l’entraînement.",
+        "",
+        "| Tableau | Mesure | Cas | Variation et intervalle à 95 % | Baisses | Égalités | Hausses |",
+        "|---:|---|---:|---:|---:|---:|---:|",
+    ]
+    for study, metrics in MEASURES.items():
+        if study not in studies:
+            continue
+        table = 12 if study == "known" else 13
+        for metric in metrics:
+            ratio = metric == "rmse"
+            trans = math.log if ratio else float
+            all_cases = data[study, "all", metric]
+            parts = [data[study, src, metric] for src in SOURCES]
+            counts = ("decreases", "ties", "increases")
+            for src, n in {"all": 350, **SOURCES}.items():
+                row = data[study, src, metric]
+                if (
+                    int(row["cases"]) != n * (4 if table == 12 else 1)
+                    or row["earlier"] != "36662"
+                    or row["later"] != "80000"
+                    or row["contrast"] != ("ratio" if ratio else "difference")
+                    or sum(int(row[k]) for k in counts) != int(row["cases"])
+                    or any(int(row[k]) < 0 for k in counts)
+                    or not float(row["lo"]) <= float(row["estimate"]) <= float(row["hi"])
+                    or (ratio and float(row["lo"]) <= 0)
+                ):
+                    raise ValueError("Invalid OpenML comparison")
+            value = sum(int(r["cases"]) * trans(float(r["estimate"])) for r in parts) / int(
+                all_cases["cases"]
+            )
+            if not math.isclose(
+                value, trans(float(all_cases["estimate"])), abs_tol=1e-12, rel_tol=0
+            ) or any(sum(int(r[k]) for r in parts) != int(all_cases[k]) for k in counts):
+                raise ValueError("OpenML totals disagree")
+            p, lo, hi = [num(all_cases[k], 4) for k in ("estimate", "lo", "hi")]
+            lines.append(
+                f"| {table} | {titles[metric]} | {num(all_cases['cases'])} | {p} [{lo} à {hi}] | "
+                f"{all_cases['decreases']} | {all_cases['ties']} | {all_cases['increases']} |"
+            )
+    return lines + [
+        "",
+        "Les [variations par jeu](verification/panels/openml_changes.csv) utilisent 2 000 rééchantillonnages "
+        "appariés. Les intervalles décrivent ces découpages pour une seule trajectoire d’entraînement. "
+        "Une hausse de l’AUPRC améliore le classement. Une baisse de la part de copies peut aussi "
+        "refléter des sélections plus souvent vides.",
+    ]
+
+
 def response_overview(rows, primary):
     """Verify that the source-specific results recover the full mean log ratio."""
     titles = {
@@ -1901,6 +2055,7 @@ def build(out):
         "[Comparer les résultats](compare/index.html) · [Tableaux et figures en PDF](pdf/SelectPFN-comparison.pdf) "
         "· [Tableau de bord](budget/index.html) · [Rapport de recherche](pdf/SelectPFN-independent.pdf)",
         "",
+        *standard_findings(primary_rows, jobs, standard),
         *training_guide(training, saved),
         *scope_note(standard, jobs, len(primary)),
         "## Avancement du protocole adapté",
@@ -2110,6 +2265,8 @@ def build(out):
         guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))
     if "response_pairs.csv" in files:
         guide.extend(response_overview(read(proof / "panels/response_pairs.csv"), primary_rows))
+    if "openml_changes.csv" in files:
+        guide.extend(openml_change(read(proof / "panels/openml_changes.csv")))
     if "table9_estimates.csv" in files:
         if "table9_settings.csv" not in files or "tab_prediction_pairs.csv" not in files:
             raise ValueError("Missing Table 9 settings or matched pairs")

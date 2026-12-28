@@ -1,0 +1,38 @@
+{
+  "control": {
+    "counters": {
+      "test_fingerprints_present": 9720,
+      "grids_audited": 1,
+      "complete_grids": 1,
+      "records": 9720
+    },
+    "unique_benchmark_datasets": 9720,
+    "files": [
+      {
+        "file": "support/ols.jsonl",
+        "records": 9720,
+        "sha256": "6bee447ffba6b6e66691446b9ee6f272c1a0c241b95646ee99bb26b85a778ec5"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "adapted": {
+    "counters": {
+      "test_fingerprints_present": 6480,
+      "selections_recomputed": 6480,
+      "rankings_recomputed": 6480,
+      "grids_audited": 1,
+      "complete_grids": 0,
+      "records": 6480
+    },
+    "unique_benchmark_datasets": 6480,
+    "files": [
+      {
+        "file": "support_predict/main-0.jsonl",
+        "records": 6480,
+        "sha256": "7f3e3fa1820fd0502e8dcddee8cd7c1e3909b3d4b74aaae58a4260dfdc8288b6"
+      }
+    ],
+    "rounding_witnesses": []
+  }
+}

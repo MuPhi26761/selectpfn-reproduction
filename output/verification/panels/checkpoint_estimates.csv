@@ -511,6 +511,10 @@ prediction,all,48067,144,bma_rmse,1.6271665360436829,geometric mean
 prediction,all,48067,144,mpm_rmse,1.6454837827629414,geometric mean
 prediction,all,48067,144,oracle_rmse,1.50955937749919,geometric mean
 prediction,all,48067,144,crps,1.2347946803459808,mean
+prediction,all,80000,144,bma_rmse,1.606574822876234,geometric mean
+prediction,all,80000,144,mpm_rmse,1.6178051547618768,geometric mean
+prediction,all,80000,144,oracle_rmse,1.498823417132604,geometric mean
+prediction,all,80000,144,crps,1.222439910496397,mean
 support_predict,all,4000,324,ratio_noise,1.4986244326769749,geometric mean
 support_predict,all,4000,324,oracle_noise,1.3822222840405982,geometric mean
 support_predict,all,7698,324,ratio_noise,1.2800246967627473,geometric mean
@@ -521,3 +525,5 @@ support_predict,all,36662,324,ratio_noise,1.1859266772858863,geometric mean
 support_predict,all,36662,324,oracle_noise,1.1201004081773294,geometric mean
 support_predict,all,48067,324,ratio_noise,1.1730887758612167,geometric mean
 support_predict,all,48067,324,oracle_noise,1.1118037363462494,geometric mean
+support_predict,all,80000,324,ratio_noise,1.1606312224128486,geometric mean
+support_predict,all,80000,324,oracle_noise,1.1051005869602706,geometric mean

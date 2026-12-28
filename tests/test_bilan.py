@@ -1,6 +1,80 @@
 import pytest
 
-from scripts.bilan import calibration_row, extension_guide, final_change, low_report, real_data
+from scripts.bilan import (
+    calibration_row,
+    extension_guide,
+    final_change,
+    low_report,
+    real_data,
+    standard_findings,
+)
+
+
+def test_final_summary_separates_partial_tests_and_counts_probability_matches():
+    jobs = [
+        dict(
+            study=name,
+            method="main-0",
+            observed_step="80000",
+            records=str(size),
+            expected=str(size),
+            status="complete",
+        )
+        for name, size in [
+            ("main", 7200),
+            ("low", 2400),
+            ("sweep", 3000),
+            ("known", 1400),
+            ("response", 350),
+            ("calibration", 10000),
+            ("prediction", 7200),
+            ("support", 9720),
+            ("support_predict", 9720),
+        ]
+    ]
+    standard = [
+        dict(metric=metric, result_complete=True, matches_at_print_precision=metric != "exact")
+        for metric in ("p", "exact", "auprc")
+    ]
+    rows = []
+    for t, metrics in [
+        (1, "auprc exact fdp"),
+        (3, "auprc"),
+        (6, "t50_34"),
+        (12, "auprc"),
+        (13, "tab_ratio"),
+        (8, "ece"),
+        (9, "bma_tab"),
+        (11, "exact_C800"),
+        (19, "main-0_bma"),
+    ]:
+        for metric in metrics.split():
+            rows.append(
+                dict(
+                    table=str(t),
+                    row="C-800" if t == 19 else "main-0",
+                    metric=metric,
+                    kind="performance",
+                    statistic="estimate",
+                    measured="0.5",
+                    published="0.5",
+                    expected="7200",
+                    available="144" if t == 9 else "7200",
+                    reduced="False",
+                    status="partial" if t == 9 else "match",
+                )
+            )
+    text = "\n".join(standard_findings(rows, jobs, standard))
+    assert "9 séries complètes sur 9" in text
+    assert "144 / 7 200 | 0,5000 | 0,5 | Partiel" in text
+    assert "**2** concordent" in text and "**1** portent sur des valeurs p" in text
+    rows[0]["status"] = "partial"
+    with pytest.raises(ValueError, match="status"):
+        standard_findings(rows, jobs, standard)
+    jobs[0]["observed_step"] = "48067"
+    with pytest.raises(ValueError, match="nine"):
+        standard_findings(rows, jobs, standard)
+    assert standard_findings([], [], []) == []
 
 
 def test_low_report_requires_all_four_designs_and_full_test_size():

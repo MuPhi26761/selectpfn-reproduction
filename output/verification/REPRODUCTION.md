@@ -2,17 +2,17 @@
 
 This snapshot compares independent runs with the numerical entries in arXiv 2610.21950v1. Each link points to a file in the reproduction package.
 
-**15 of 848 reported estimates agree at printed precision along with every associated uncertainty statistic.** 231 have a complete comparison. The table counts repeated estimates separately. Agreement after rounding does not prove that the underlying numbers or random draws are identical.
+**30 of 848 reported estimates agree at printed precision along with every associated uncertainty statistic.** 298 have a complete comparison. The table counts repeated estimates separately. Agreement after rounding does not prove that the underlying numbers or random draws are identical.
 
-The [experiment checklist](../report/jobs.csv) contains 90 jobs. 43 are complete, 3 are partial and 44 have no records in the primary report. It includes 274,907 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
+The [experiment checklist](../report/jobs.csv) contains 90 jobs. 48 are complete, 7 are partial and 35 have no records in the primary report. It includes 292,345 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
 
 ## Comparison at three levels
 
 | Unit | Printed agreement | Different | Partial | Missing | Reduced | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Point estimates | 19 | 212 | 8 | 609 | 0 | 848 |
-| Performance entries including uncertainty | 51 | 416 | 10 | 856 | 0 | 1,333 |
-| Counts and denominators | 39 | 26 | 2 | 65 | 0 | 132 |
+| Point estimates | 36 | 262 | 154 | 396 | 0 | 848 |
+| Performance entries including uncertainty | 70 | 530 | 160 | 573 | 0 | 1,333 |
+| Counts and denominators | 58 | 26 | 6 | 42 | 0 | 132 |
 
 The [comparison](../report/index.html) shows individual differences. The [group audit](metric_groups.csv) counts an estimate as fully matching only when every printed interval endpoint, standard error or seed standard deviation for that estimate also matches.
 
@@ -124,42 +124,57 @@ The [training plan](../report/training_plan.csv) covers all schedules. The [trai
 | 1 | lassonet | exact | 0.000 | 0.000 | 3 |
 | 1 | sparse | exact | 0.000 | 0.000 | 3 |
 | 3 | bart | tpr | 1.000 | 1.000 | 3 |
+| 6 | main-0 | det_1000 | 1.00 | 1.00 | 1 |
+| 6 | main-0 | t50_12 | <56 | <56 | 1 |
 | 10 | big-exact-lasso | power_10 | 0.33 | 0.33 | 1 |
 | 10 | big-exact-rf | power_20 | 0.29 | 0.29 | 1 |
 | 10 | big-second-lasso | power_10 | 0.36 | 0.36 | 1 |
 | 10 | small-exact-rf | power_10 | 0.02 | 0.02 | 1 |
 | 10 | small-second-rf | power_10 | 0.05 | 0.05 | 1 |
 | 12 | bart | fdp | 0.92 | 0.92 | 3 |
+| 15 | main-0-vs-bart | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-dart | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-dc | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-enet | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-gpard | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-group | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-hsic | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-lasso | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-lassonet | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-mcp | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-scad | p | <1e-300 | <1e-300 | 1 |
+| 15 | main-0-vs-sparse | p | <1e-300 | <1e-300 | 1 |
 | 16 | D | group | 0.57 | 0.57 | 3 |
 | 19 | C-800 | ols | 1.785 | 1.785 | 1 |
 | 19 | L10-300 | ols | 1.019 | 1.019 | 1 |
+| 20 | main-0-vs-lasso | p | <1e-300 | <1e-300 | 1 |
 
 ## Coverage by table
 
 | Table | All estimates | Complete | All statistics agree | Point estimates agree |
 |---:|---:|---:|---:|---:|
-| 1 | 63 | 51 | 5 | 5 |
+| 1 | 63 | 56 | 5 | 5 |
 | 2 | 42 | 0 | 0 | 0 |
-| 3 | 61 | 42 | 1 | 2 |
+| 3 | 61 | 49 | 1 | 2 |
 | 4 | 24 | 0 | 0 | 0 |
-| 5 | 10 | 0 | 0 | 0 |
-| 6 | 70 | 0 | 0 | 0 |
+| 5 | 10 | 3 | 0 | 0 |
+| 6 | 70 | 5 | 2 | 2 |
 | 7 | 22 | 7 | 0 | 0 |
 | 8 | 8 | 0 | 0 | 0 |
 | 9 | 12 | 0 | 0 | 0 |
 | 10 | 48 | 32 | 5 | 5 |
-| 11 | 20 | 0 | 0 | 0 |
-| 12 | 53 | 41 | 1 | 1 |
-| 13 | 32 | 24 | 0 | 0 |
-| 15 | 81 | 0 | 0 | 0 |
-| 16 | 28 | 16 | 1 | 4 |
+| 11 | 20 | 3 | 0 | 0 |
+| 12 | 53 | 47 | 1 | 1 |
+| 13 | 32 | 28 | 0 | 0 |
+| 15 | 81 | 24 | 12 | 12 |
+| 16 | 28 | 20 | 1 | 5 |
 | 17 | 52 | 0 | 0 | 0 |
 | 18 | 108 | 0 | 0 | 0 |
 | 19 | 90 | 18 | 2 | 2 |
-| 20 | 24 | 0 | 0 | 0 |
+| 20 | 24 | 6 | 1 | 2 |
 
 Table 14 specifies the task distribution. Its constants define the experiment and are not performance estimates.
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `69150f18dff1ec7872bc4990428f2d80ba0da7f6f85705014c652ab2ccf76381`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `c5613c23eea314212f3c5d1b4d4959f8b9f8f1b266a03b328f64c0b040bee12f`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

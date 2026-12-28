@@ -14,11 +14,14 @@ mixture_short_25k,2000,2000,True
 neural_low,48,48,True
 neural_main,144,144,True
 design_c_moments,5680,5680,True
+standard_pairs_main,7200,7200,True
+standard_pairs_low,2400,2400,True
+standard_sweep,3000,3000,True
 balanced_main_7698,4998,4998,True
 balanced_main_21543,4998,4998,True
 balanced_main_36662,4998,4998,True
 balanced_main_48067,4998,4998,True
-balanced_main_80000,4530,4998,False
+balanced_main_80000,4998,4998,True
 response_weights_36662,124,124,True
 tab_prediction_adapted_main-0_1,144,144,True
 tab_prediction_adapted_large_1,144,144,True
@@ -26,6 +29,7 @@ tab_prediction_step-7698_main-0_1,144,144,True
 tab_prediction_step-21543_main-0_1,144,144,True
 tab_prediction_step-36662_main-0_1,144,144,True
 tab_prediction_step-48067_main-0_1,144,144,True
+tab_prediction_step-80000_main-0_1,144,144,True
 tab_prediction_adapted_main-0_5,720,720,True
 ols_replay,9720,9720,True
 support_prediction_main-0_4000,6480,9720,False
@@ -34,9 +38,13 @@ support_prediction_main-0_7698,324,9720,False
 support_prediction_main-0_21543,324,9720,False
 support_prediction_main-0_36662,324,9720,False
 support_prediction_main-0_48067,324,9720,False
+support_prediction_main-0_80000,324,9720,False
+openml_changes_known,1400,1400,True
+openml_changes_response,350,350,True
 response_main-0_4000,350,350,True
 response_large_6000,350,350,True
 response_main-0_36662,350,350,True
+response_main-0_80000,350,350,True
 replicates_main_main-0,7200,7200,True
 replicates_main_main-1,7200,7200,True
 replicates_main_main-2,7200,7200,True
@@ -76,5 +84,6 @@ full_main_7698,7200,7200,True
 full_main_21543,7200,7200,True
 full_main_36662,7200,7200,True
 full_main_48067,7200,7200,True
+full_main_80000,7200,7200,True
 compact_gp-25k,2000,2000,True
 tree_replay,9502,9502,True

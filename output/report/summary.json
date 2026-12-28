@@ -1,60 +1,67 @@
 {
   "entries": 1465,
-  "rounding_witnesses": 0,
+  "rounding_witnesses": 1,
   "statuses": {
-    "missing": 921,
-    "match": 90,
-    "different": 442,
-    "partial": 12
+    "match": 128,
+    "different": 556,
+    "missing": 615,
+    "partial": 166
   },
   "bootstrap": 2000,
   "bins": 10,
   "counts": {
-    "missing": 65,
-    "match": 39,
-    "partial": 2,
+    "match": 58,
+    "missing": 42,
+    "partial": 6,
     "different": 26
   },
   "metrics": {
-    "missing": 856,
-    "different": 416,
-    "match": 51,
-    "partial": 10
+    "different": 530,
+    "missing": 573,
+    "match": 70,
+    "partial": 160
   },
   "by_table": {
     "1": {
-      "missing": 36,
-      "match": 28,
-      "different": 137,
+      "match": 29,
+      "different": 152,
+      "missing": 20,
       "partial": 3
     },
     "2": {
       "missing": 84
     },
     "3": {
-      "missing": 28,
-      "match": 10,
-      "different": 74,
+      "match": 11,
+      "different": 87,
+      "missing": 14,
       "partial": 8
     },
     "4": {
-      "missing": 24
+      "partial": 12,
+      "missing": 12
     },
     "5": {
-      "missing": 14
+      "different": 5,
+      "partial": 2,
+      "missing": 7
     },
     "6": {
-      "missing": 98
+      "missing": 91,
+      "different": 5,
+      "match": 2
     },
     "7": {
       "missing": 39,
       "different": 7
     },
     "8": {
-      "missing": 10
+      "partial": 5,
+      "missing": 5
     },
     "9": {
-      "missing": 18
+      "partial": 9,
+      "missing": 9
     },
     "10": {
       "missing": 28,
@@ -62,64 +69,75 @@
       "match": 25
     },
     "11": {
-      "missing": 25
+      "different": 3,
+      "partial": 2,
+      "missing": 20
     },
     "12": {
-      "missing": 22,
-      "match": 10,
-      "different": 64
+      "match": 11,
+      "different": 74,
+      "missing": 11
     },
     "13": {
-      "missing": 18,
-      "match": 6,
-      "different": 48
+      "match": 7,
+      "different": 56,
+      "missing": 9
     },
     "14": {},
     "15": {
-      "missing": 162
+      "match": 24,
+      "different": 36,
+      "missing": 99,
+      "partial": 3
     },
     "16": {
-      "missing": 35,
-      "different": 39,
-      "match": 9,
+      "match": 11,
+      "different": 49,
+      "missing": 23,
       "partial": 1
     },
     "17": {
       "different": 26,
-      "missing": 52
+      "partial": 26,
+      "missing": 26
     },
     "18": {
-      "missing": 108
+      "partial": 54,
+      "missing": 54
     },
     "19": {
-      "missing": 72,
+      "partial": 36,
+      "missing": 36,
       "different": 16,
       "match": 2
     },
     "20": {
-      "missing": 48
+      "match": 6,
+      "different": 9,
+      "missing": 28,
+      "partial": 5
     }
   },
   "prose": {
-    "missing": 104,
-    "different": 41,
-    "hardware": 1,
-    "match": 9,
-    "partial": 1
+    "missing": 90,
+    "different": 45,
+    "match": 10,
+    "hardware": 4,
+    "partial": 7
   },
   "figures": {
-    "missing": 162,
-    "partial": 1,
-    "complete": 27
+    "complete": 31,
+    "missing": 145,
+    "partial": 14
   },
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "missing": 44,
-      "complete": 43,
-      "partial": 3
+      "complete": 48,
+      "partial": 7,
+      "missing": 35
     },
     "required_records": 510498,
-    "remaining_at_paper_scale": 235591
+    "remaining_at_paper_scale": 218153
   }
 }

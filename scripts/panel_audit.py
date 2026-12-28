@@ -264,6 +264,19 @@ def recalculate(root, folder, dest, model_roots=()):
             ]
             if model_roots[0] != root:
                 sources.append((model_roots[0], "main-0", 80000))
+                from scripts import openml_changes
+
+                changes = openml_changes.evaluate(root.parent / "interim-results", model_roots[0], work)
+                for record in changes:
+                    if record["source"] == "all" and record["metric"] in ("auprc", "rmse"):
+                        lengths.append(
+                            dict(
+                                panel="openml_changes_" + record["study"],
+                                cases=record["cases"],
+                                planned=1400 if record["study"] == "known" else 350,
+                                complete=True,
+                            )
+                        )
             lengths.extend(
                 response_identity.evaluate(root, folder.parent / "tab-replay", ranges, sources, work)
             )
