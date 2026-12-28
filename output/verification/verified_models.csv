@@ -1,5 +1,5 @@
 profile,model,step,tasks,cells,steps,complete,proof
-paper,main-0,53330,7777339,18666800832,80000,False,colab-main-0-paper-53330.json
+paper,main-0,64234,8825532,22482041806,80000,False,colab-main-0-paper-64234.json
 short,gp,5000,13377,20283344,5000,True,models-short.json
 short,omega-00-0,2000,5058,12414192,2000,True,models-short.json
 short,omega-01-0,2000,5058,12414192,2000,True,models-short.json
@@ -9,7 +9,8 @@ short,omega-30-1,2000,5043,11963064,2000,True,models-short.json
 budget,ablation,4000,24332,110467899,4000,True,models-budget.json
 budget,gp,5000,52407,79979328,5000,True,models-budget.json
 budget,gp-large,4000,41681,63982803,4000,True,models-budget.json
-budget,knockoff,2793,8976,118406820,3000,False,models-budget.json
+budget,knockoff,3000,9512,133020636,3000,True,models-budget.json
+budget,large,2700,19847,50887538,6000,False,models-budget.json
 budget,main-0,4000,24332,110467899,4000,True,models-budget.json
 budget,main-1,4000,24435,108488458,4000,True,models-budget.json
 budget,main-2,4000,24452,108798216,4000,True,models-budget.json
@@ -19,7 +20,7 @@ budget,omega-01-1,2000,12095,52819061,2000,True,models-budget.json
 budget,omega-03-0,2000,12141,58289138,2000,True,models-budget.json
 budget,omega-03-1,2000,12095,52819061,2000,True,models-budget.json
 budget,omega-12-0,2000,12141,58289138,2000,True,models-budget.json
-budget,omega-12-1,1913,11654,49567923,2000,False,models-budget.json
-budget,omega-30-0,1732,10890,45744506,2000,False,models-budget.json
-budget,omega-30-1,1756,10935,43697164,2000,False,models-budget.json
-compact,gp,4738,49592,75790993,100000,False,models-compact-gp.json
+budget,omega-12-1,2000,12095,52819061,2000,True,models-budget.json
+budget,omega-30-0,2000,12141,58289138,2000,True,models-budget.json
+budget,omega-30-1,2000,12095,52819061,2000,True,models-budget.json
+compact,gp,9927,104058,158727666,100000,False,studies-compact-gp-9927.json

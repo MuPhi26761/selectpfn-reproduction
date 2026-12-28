@@ -80,7 +80,9 @@ def main():
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(json.dumps(checked, indent=2) + "\n")
     print("Archive", archive, digest)
-    print("Checkpoint", source / "latest.pt")
+    print("Checkpoint", source / "latest.pt", checked["checkpoint_sha256"])
+    if args.bundle:
+        print("Recovery bundle", bundle, checked["bundle_sha256"])
     print("Measured", checked["last"])
 
 

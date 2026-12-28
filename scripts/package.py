@@ -13,6 +13,7 @@ OUT = BASE / "output"
 ROOT_FILES = (
     "README.md",
     "CHECKPOINT.md",
+    "EXPERIENCES.md",
     "METHODOLOGY.md",
     "THEORY.md",
     "pyproject.toml",
@@ -69,9 +70,24 @@ def project():
                     # Test results from an earlier archive do not speak for this notebook.
                     continue
             yield entry
-    for folder in ("short", "full", "interim", "budget", "extended", "compare"):
+    for folder in ("short", "full", "interim", "budget", "extended", "omega-compact", "compare"):
         if (OUT / folder).is_dir():
             yield from collect(OUT / folder, EVIDENCE)
+    if (OUT / "colab/omega").is_dir():
+        from scripts.build_omega import cell
+
+        identity, source = cell()
+        notebook = OUT / "colab/omega" / f"SelectPFN-omega-L4-{identity[:12]}.ipynb"
+        if notebook.is_file():
+            cells = json.loads(notebook.read_bytes())["cells"]
+            if (
+                [c["cell_type"] for c in cells] != ["markdown", "code"]
+                or "".join(cells[-1]["source"]) != source
+                or cells[-1]["outputs"]
+                or cells[-1]["execution_count"] is not None
+            ):
+                raise ValueError("Check the inert Table 6 notebook")
+            yield notebook
     for name in (
         "SelectPFN_Continue.ipynb",
         "SelectPFN_Colab.submitted.ipynb",

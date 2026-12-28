@@ -1,0 +1,110 @@
+# SelectPFN · Pourquoi utiliser Colab et le Mac ?
+
+**La réponse la plus directe au papier viendra des poids entraînés à l’échelle publiée, puis testés sur les effectifs publiés.** Un seul entraînement standard à 80 000 étapes permet d’aborder plusieurs questions de l’article. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
+
+Ce guide explique les choix de calcul au 28 décembre 2026. Les [compteurs vérifiés](CHECKPOINT.md), le [bilan des résultats](output/BILAN.md) et les [écarts avec les tableaux du papier](output/compare/index.html) permettent de suivre les mises à jour.
+
+## Une étape, un entraînement et une évaluation
+
+Imaginons un tableau de 100 lignes et 50 variables, dont cinq influencent la réponse. Le simulateur connaît ces cinq variables. Le réseau doit apprendre à les repérer et à prédire la réponse sur de nouvelles lignes. Une étape rassemble plusieurs tableaux simulés, combine les erreurs sur ces deux objectifs et met à jour une fois les paramètres du réseau.
+
+Sur cet exemple de 5 000 cellules par tableau, une cible de 350 000 correspond à 70 tableaux par étape, contre environ 3 avec une cible de 16 000. Le nombre varie selon les dimensions simulées. Quand un seul tableau dépasse la cible, il est conservé entier.
+
+Après l’entraînement, on fige les poids. Pour chaque nouveau tableau, le réseau produit une probabilité d’inclusion par variable. On retient les probabilités **strictement supérieures à 0,5**. On peut aussi tirer 64 ensembles de variables suivant ces probabilités et moyenner les prédictions. Ces opérations d’évaluation n’ajoutent aucune étape d’entraînement.
+
+## Quels calculs ont un lien direct avec le résultat publié ?
+
+| Opération | Apport à la reproduction |
+|---|---|
+| Entraîner le modèle standard de graine 0 sur Colab | Viser 80 000 mises à jour sur des lots de taille comparable à celle du papier. Une seule session GPU est utilisée pour ce calcul. |
+| Tester les poids Colab sur le Mac | Mesurer les performances du modèle Colab sans modifier ses poids. L’appareil de test peut modifier légèrement les arrondis numériques. |
+| Calculer les méthodes de comparaison et les références exactes | Réutiliser ces mesures pour les modèles qui ont les mêmes jeux de test. Par exemple, la référence de moindres carrés du tableau 19 est indépendante du réseau. |
+| Entraîner de petites versions sur le Mac | Vérifier le déroulement des expériences, explorer la sensibilité à un entraînement réduit et couvrir les variantes qui coûteraient trop cher à leur taille initiale. Ces poids restent séparés de ceux de Colab. |
+| Ajouter des jeux de test aux versions réduites | Réduire l’incertitude de la mesure pour ces poids. Cela ne corrige pas le manque d’entraînement du réseau. |
+
+Le Mac consomme de l’électricité, de la mémoire, du temps processeur et du temps GPU. Il n’utilise aucune unité Colab. En cas de concurrence pour les ressources locales, les tests des poids entraînés à l’échelle du papier et les méthodes de comparaison sont prioritaires.
+
+## Les entraînements reconstruits
+
+Le standard utilise 6 couches de largeur 128 et 4 têtes d’attention. Le grand réseau utilise 8 couches de largeur 256 et 8 têtes. La taille du réseau est conservée dans les versions réduites. La graine détermine notamment l’initialisation et les simulations. Changer de graine donne un autre entraînement.
+
+| Famille | Nombre de réseaux | Étapes de référence pour chacun | Étapes réduites pour chacun |
+|---|---:|---:|---:|
+| Standard, graines 0, 1, 2 | 3 | 80 000 | 4 000 |
+| Grand réseau | 1 | 120 000 | 6 000 |
+| Mélange modifié sans la famille d’interactions pures | 1 | 80 000 par hypothèse | 4 000 |
+| Fréquence des interactions pures | 9 | 40 000 | 2 000 |
+| Sélection avec variables témoins, dite knockoff+ | 1 | 50 000 à 60 000 | 3 000 |
+| Processus gaussiens, réseau standard | 1 | 25 000 puis 75 000 de plus | 1 250 puis 3 750 de plus |
+| Processus gaussiens, grand réseau | 1 | 80 000 | 4 000 |
+
+Le [plan de référence](output/budget/training.csv) retient 350 000 cellules dans la plage de 300 000 à 400 000 de l’annexe et 60 000 étapes pour knockoff+. Il représente **1 040 000 mises à jour** selon ces choix. Les 17 versions réduites totalisent 52 000 mises à jour avec une cible de 16 000 cellules chacune. Pour le standard de graine 0, les simulations planifiées représentent 110 467 899 cellules contre 27 999 116 703, soit **0,395 %** du volume de référence. Le coût en secondes dépend aussi de la forme des tableaux et du matériel.
+
+Une série supplémentaire sur les processus gaussiens conserve les 100 000 étapes avec des lots de 16 000 cellules pour examiner l’effet d’un calendrier plus long. Les deux jalons d’un même réseau ne comptent qu’une fois dans les entraînements. Les essais de vitesse sur GPU, les anciens essais avec des dimensions plafonnées et la branche à petits lots issue de l’étape 48 067 restent aussi distincts.
+
+## Tableau 6 · Effet de la fréquence des interactions
+
+Dans le simulateur d’entraînement, une famille de tâches demande de reconnaître des variables qui n’agissent que par leur interaction. Le paramètre ω donne le poids de cette famille dans le mélange. Les neuf variantes entraînées en 2 000 étapes chacune n’ont sélectionné ni x₃ ni x₄ dans les deux configurations phares du tableau, même après extension à 100 répétitions par configuration. Cela motive une nouvelle série à 40 000 étapes, avec la même cible réduite de 16 000 cellules. Les deux calendriers restent distincts.
+
+L’ordre est fixé avant de lire les résultats de cette nouvelle série. Pour la graine 0, on commence par 0 % et 30 % afin de comparer les extrêmes, puis on ajoute 12 %, 3 % et 1 %. Pour la graine 1, l’ordre prévu est 30 %, 12 %, 3 % puis 1 %. Chaque entraînement repart d’une initialisation indépendante des poids des autres réseaux. À graine fixée, les poids initiaux sont identiques. La limite de calcul peut laisser des modèles inachevés.
+
+Chaque réseau terminé doit être testé sur les mêmes 3 000 jeux de données, soit 30 configurations et 100 répétitions par configuration. Les comparaisons portent sur le classement des variables par AUPRC, les deux seuils de détection à 50 % et la proportion de x₃ et x₄ retenues pour les couples (800, 5) et (1 000, 20) de taille d’échantillon et de rapport signal sur bruit. Pour ces dernières mesures, on compte séparément les cas où aucune, une ou les deux variables dépassent 0,5. Les empreintes des données et les indices actifs doivent coïncider avant la comparaison.
+
+Conserver 40 000 étapes permet de tester le rôle de la durée d’entraînement. La diminution de la taille des lots réduit le nombre de tâches simulées. Les différences observées avec l’article pourront aussi refléter les choix du simulateur et de la précision numérique.
+
+## Que fait la L4 dans le carnet Colab ?
+
+Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 64 234](output/verification/colab-main-0-paper-64234.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
+
+Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 600 étapes jusqu’à 0,0003 puis une décroissance en cosinus. Le plafond de variables passe de 50 à 200 puis à 500. Sur L4, cinq processus préparent les données en avance. Un lot volumineux peut être traité par morceaux avant une seule mise à jour des poids. Chaque reprise restaure aussi les informations accumulées par l’optimiseur.
+
+| Étapes incluses dans cet export | GPU | Précision mixte | Mises à jour |
+|---|---|---|---:|
+| 1 à 36 662 | A100 | BF16 | 36 662 |
+| 36 663 à 48 067 | T4 | FP16 | 11 405 |
+| 48 068 à 64 234 | L4 | BF16 | 16 167 |
+
+L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) prolongent ce relevé au fil des exports.
+
+Les [230 indicateurs centrés sur le standard](output/verification/standard_scope.csv) se répartissent sur 16 tableaux. Parmi eux, 174 peuvent être calculés sans méthode concurrente, 39 utilisent des comparaisons par paire et 17 demandent aussi l’ensemble des tests de la famille statistique pour la correction de Holm. Ces nombres incluent les indicateurs répétés d’un tableau à l’autre. Ils décrivent le périmètre des tests et ne mesurent aucun degré d’accord numérique.
+
+## Les 20 tableaux du papier
+
+Les effectifs ci-dessous sont les **cibles par modèle**, sauf mention contraire. Le [détail des tests](output/budget/jobs.csv) et la [couverture étendue](output/extended/coverage.csv) indiquent quels effectifs ont réellement été atteints. Des tableaux différents partagent les mêmes observations.
+
+| Tableaux | Question de l’article | Expérience reconstruite |
+|---|---|---|
+| 1, 2, 15, 16 · figure 1 | Les variables utiles sont-elles mieux classées qu’avec les autres méthodes ? | 144 configurations × 50 simulations, soit 7 200 jeux. Classement, proportion de variables utiles retrouvées, proportion d’erreurs parmi les sélections et récupération exacte. Comparaisons sur les mêmes jeux, intervalles à 95 %, test de Wilcoxon et correction de Holm. Le tableau 2 reprend une partie du 15. |
+| 3 et 20 | Quel avantage reste-t-il avec 20 variables ? | 48 configurations × 50, soit 2 400 jeux, dont une comparaison avec LinearPFN. Pour TabPFN avec SHAP, l’article limite la comparaison à 960 jeux. |
+| 4 et 18 · figure 2 | Retrouve-t-on **toutes** les bonnes variables sans sélectionner les autres ? | Six scénarios, 100, 300 ou 800 lignes, trois dimensions, trois corrélations, deux rapports signal sur bruit et 30 répétitions, soit 9 720 jeux. Le tableau 4 résume des lignes du 18. |
+| 5 | Le mélange de simulations utilisé à l’entraînement est-il important ? | Réentraîner le standard sans la famille des interactions pures, sans le régime d’effets faibles et avec des effets principaux systématiques dans la famille des interactions par paires. Comparer les classements et la détection dans le scénario C. Plusieurs changements sont simultanés. |
+| 6 · figure 3 | Quelle fréquence d’interactions pures faut-il à l’entraînement pour les reconnaître ? | Poids de 0, 1, 3, 12 et 30 %. Une graine à 0 %, deux pour chaque autre poids. Pour chacun des neuf modèles, 6 nombres de lignes × 5 rapports signal sur bruit × 100 jeux, soit 3 000. Mesurer aussi le niveau d’information auquel la détection atteint 50 %. |
+| 7 | Les probabilités du réseau approchent-elles celles d’un calcul bayésien exact ? | 2 000 problèmes de processus gaussiens à 6 à 12 variables. Énumérer les sous-ensembles possibles, comparer les probabilités, les sélections au seuil de 0,5 et la qualité des distributions prédictives. |
+| 8 et 17 · figure 4 | Une probabilité annoncée de 70 % correspond-elle à environ 70 % de variables réellement utiles ? | 10 000 simulations tenues à l’écart de l’entraînement. Regrouper les probabilités en dix classes de même effectif, mesurer l’écart moyen pondéré (ECE), le plus grand écart et la calibration par sous-groupe. |
+| 9 | Que perd-on ou gagne-t-on en prédiction par rapport à TabPFN ? | Réutiliser les 144 configurations principales. Comparer les erreurs sur de nouvelles lignes, en utilisant 64 tirages de sous-ensembles, le seuil de 0,5 et les véritables variables. La comparaison par paire exige les mêmes données de test pour les deux méthodes. |
+| 10 · figure 5 | La procédure knockoff+ respecte-t-elle les seuils de 10 % et 20 % de fausses découvertes ? | 4 800 jeux avec deux constructions de témoins par jeu, covariance connue et covariance estimée. Mesurer le taux de fausses découvertes et la puissance. Les 20 contrôles d’échange de colonnes servent à vérifier l’implémentation. |
+| 11 | Les conclusions changent-elles avec l’initialisation ? | Comparer les trois entraînements standard indépendants sur les mêmes tests. Une seule graine en taille originale ne permet pas de retrouver leur écart-type. |
+| 12 | Les résultats tiennent-ils avec des variables réelles quand la vérité est connue ? | Superconductivité, criminalité aux États-Unis, Tecator et Topo 2.1. Simuler les réponses sur ces matrices. Sept combinaisons de source et taille × quatre scénarios × deux niveaux de bruit × 25, soit 1 400 jeux. |
+| 13 | Avec de vraies réponses, le réseau sélectionne-t-il des variables ajoutées sans information utile ? | Sur 350 partitions des mêmes quatre sources, ajouter des colonnes permutées. Mesurer leur part dans la sélection et l’erreur prédictive relative à TabPFN. On ignore quelles variables réelles sont causalement utiles. |
+| 14 | De quelles simulations le réseau apprend-il ? | Reconstituer la loi de génération, les dépendances, les effets utiles et le bruit. Cette table décrit des paramètres. Les contrôles de la distribution utilisent notamment 114 000 tâches. |
+| 19 | Quelle part de l’erreur dépasse le bruit irréductible ? | Sur les 9 720 jeux de récupération exacte, comparer les erreurs rapportées à l’écart-type du bruit. Utiliser les prédictions moyennées, les prédictions avec les véritables variables et les moindres carrés sur ces mêmes variables. |
+| Annexe C · figure 6 | Comment le seuil de détection change-t-il avec la fréquence d’une structure rare ? | Calcul bayésien exact sur un exemple simplifié. 35 configurations × 60 répétitions donnent 2 100 jeux, avec 304 structures candidates et sept poids. Cette expérience est indépendante du réseau. |
+
+Les quatre scénarios principaux combinent une fonction de Friedman avec interactions (A), une somme non linéaire (B), des effets qui dépendent d’autres variables (C) et un réseau fixe (D). Pour le tableau 1, les 144 configurations viennent de 4 scénarios, 2 nombres de lignes (100 et 300), 3 nombres de variables (50, 200 et 500), 3 corrélations (0, 0,5 et 0,8) et 2 rapports signal sur bruit (1 et 5). Les scénarios linéaires à 5 et 10 variables utiles complètent le test de récupération exacte.
+
+Les méthodes de comparaison comprennent notamment Lasso, Elastic Net, SCAD, MCP, BART, DART, GP-ARD, LassoNet et TabPFN. La comparaison par importance de permutation de TabPFN au tableau 1 porte sur 1 440 jeux dans l’article. Les petits essais de cette méthode à une seule composante restent signalés à part. Les variantes des méthodes et les choix d’implémentation figurent dans la [méthodologie](METHODOLOGY.md).
+
+## Un exemple qui montre la limite d’une version réduite
+
+L’AUPRC mesure la qualité du classement des variables utiles. Une valeur plus élevée indique un meilleur classement. Pour le tableau 1, les poids ci-dessous ont tous été évalués sur les **mêmes 7 200 jeux reconstruits**. Ils ne correspondent pas forcément aux tirages privés de l’auteur.
+
+| Poids évalués | AUPRC | Interprétation |
+|---|---:|---|
+| Standard réduit, graine 0, 4 000 étapes | 0,6123 | Expérience à faible budget |
+| Standard à lots d’origine, 48 067 étapes | 0,7845 | Jalon intermédiaire |
+| Même réseau, 51 039 étapes | 0,7871 | Mesure intermédiaire complémentaire |
+| Standard publié, tableau 1 | 0,754 | Référence de l’article sur ses propres jeux |
+
+Le [détail par scénario](output/verification/panels/full_main_grid.csv) et la [comparaison entre les deux jalons](output/verification/interim-51039/paired.csv) montrent que les performances évoluent encore. On conserve les étapes finales prévues, même si une étape intermédiaire donne un chiffre plus proche de celui de l’article. La différence entre le standard réduit et le standard à lots d’origine combine les effets de la taille des lots, du calendrier, des données rencontrées et du matériel.
+
+**Portée du résultat.** Le public dispose du [papier et de ses sources de composition](https://arxiv.org/abs/2610.21950). L’identifiant déterministe exact de chaque simulation et les poids fixes du scénario D ne sont pas fournis. Notre reconstruction fixe la graine 0 pour D et utilise 256 lignes de test synthétiques quand la taille est absente. La conformité d’un calendrier et le recalcul à l’identique de nos propres fichiers ne garantissent donc pas les valeurs publiées.

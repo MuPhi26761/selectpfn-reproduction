@@ -1,0 +1,60 @@
+{
+  "header": {
+    "study": "prediction",
+    "method": "tab_all",
+    "options": {},
+    "ensemble": 8,
+    "device": "mlx",
+    "precision": "fp32"
+  },
+  "limits": [
+    60000,
+    200000
+  ],
+  "comparisons": [
+    {
+      "key": "simulation/C/100/500/0.5/5/1",
+      "fingerprint": "d1a6637389a01f15111fdce1",
+      "test_fingerprint": "8f2b6b41286f8d64841ccebd",
+      "values": {
+        "all": {
+          "length": 256,
+          "dtype": "float32",
+          "sha256": "1c50da0bb9f130c1acb6aaaea3d856e4b51bea7adfeb57c2ded868ac1c17581f"
+        },
+        "oracle": {
+          "length": 256,
+          "dtype": "float32",
+          "sha256": "73e1e89d43e167482b4a1171f958393dabac6fd2cb0d4a164f9e882f5a720a04"
+        }
+      },
+      "rmse": 1.4326580286279078,
+      "oracle_rmse": 1.1016782563252865,
+      "original_seconds": 63.784254000000146,
+      "grouped_seconds": 39.81275437499971
+    },
+    {
+      "key": "simulation/D/300/500/0.8/1/1",
+      "fingerprint": "d04745e2661016368fd6f7e7",
+      "test_fingerprint": "7626655b04f8a32bc4be2730",
+      "values": {
+        "all": {
+          "length": 256,
+          "dtype": "float32",
+          "sha256": "16ab3150b03bb1083039257aab21559dc4d9822b2f5d36dbd6d69ebdf0b4b7e9"
+        },
+        "oracle": {
+          "length": 256,
+          "dtype": "float32",
+          "sha256": "b884e865cc99e4421fca97a4919f71813d0a556a159df07e16eadf82f5a42383"
+        }
+      },
+      "rmse": 0.7476914220500066,
+      "oracle_rmse": 0.710431229394451,
+      "original_seconds": 150.85067287499987,
+      "grouped_seconds": 76.6109059169994
+    }
+  ],
+  "identical": true,
+  "speedup": 1.843567934015129
+}

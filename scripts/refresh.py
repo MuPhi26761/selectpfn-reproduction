@@ -150,6 +150,12 @@ def freeze(label, export, resume):
                 extended = extend(budget, Path("runs/extended/results"), hold / "extended")
                 if extended:
                     (host / "extended_audit.json").write_text(json.dumps(extended, indent=2) + "\n")
+            if Path("runs/omega-compact/results/sweep").is_dir():
+                from scripts.omega_records import freeze as freeze_omega
+
+                omega = freeze_omega(hold / "omega-compact", hold / "extended")
+                if omega:
+                    (host / "compact_omega_audit.json").write_text(json.dumps(omega, indent=2) + "\n")
             if Path("runs/compact/checkpoints/gp/config.json").is_file():
                 from scripts.gp_stages import freeze_compact
 
@@ -196,6 +202,19 @@ def freeze(label, export, resume):
                 )
                 if prediction:
                     (host / "tab_prediction_audit.json").write_text(json.dumps(prediction, indent=2) + "\n")
+                from scripts.support_prediction import freeze as freeze_support_prediction
+
+                support = freeze_support_prediction(
+                    control,
+                    Path("runs/ols-replay/results"),
+                    budget,
+                    hold / "trajectory",
+                    hold / "support-prediction",
+                    Path("runs/extended/results"),
+                    Path("runs/trajectory/step-80000/main-grid"),
+                )
+                if support:
+                    (host / "support_prediction_audit.json").write_text(json.dumps(support, indent=2) + "\n")
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")
@@ -308,6 +327,11 @@ def rebuild(label, export, resume, package):
                 dest,
             )
             extra.extend(["--secondary", dest, extended, control])
+        omega = hold / "omega-compact"
+        if omega.is_dir():
+            dest = OUTPUT / "omega-compact"
+            run("selectpfn.report", "--root", omega, "--verify-rounding", "--out", dest)
+            extra.extend(["--secondary", dest, omega, "-"])
     run(
         "scripts.replay_records",
         "--assemble",

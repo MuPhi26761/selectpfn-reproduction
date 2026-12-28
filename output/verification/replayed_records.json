@@ -1,6 +1,6 @@
 {
-  "verified_members": 522,
-  "records_sha256": "20e6dd71a6f02bb3304cb4dd9636e9417ff0d0ea0578267327c4403a7739866b",
+  "verified_members": 581,
+  "records_sha256": "ed7c1db22564780a27e77fd179d2bda5a11d4b58e3370a2f2d7d22f37f15cf99",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -107,6 +107,12 @@
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
+      "omega_conditions.csv": {
+        "byte_identical": true,
+        "rows": 10,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
       "response_breakdown.csv": {
         "byte_identical": true,
         "rows": 72,
@@ -194,7 +200,7 @@
       },
       "coverage.csv": {
         "byte_identical": true,
-        "rows": 76,
+        "rows": 81,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -215,13 +221,19 @@
       },
       "omega_diagnostic.csv": {
         "byte_identical": true,
-        "rows": 6,
+        "rows": 9,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
       "omega_contrasts.csv": {
         "byte_identical": true,
-        "rows": 50,
+        "rows": 80,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_conditions.csv": {
+        "byte_identical": true,
+        "rows": 18,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -254,13 +266,13 @@
       },
       "panel_estimates.csv": {
         "byte_identical": true,
-        "rows": 333,
+        "rows": 363,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
       "paired_effects.csv": {
         "byte_identical": true,
-        "rows": 833,
+        "rows": 893,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -292,7 +304,7 @@
       },
       "coverage.csv": {
         "byte_identical": true,
-        "rows": 56,
+        "rows": 75,
         "numerical_deltas": 0,
         "max_abs": 0.0
       },
@@ -310,6 +322,24 @@
       },
       "summary.json": {
         "byte_identical": true
+      },
+      "omega_diagnostic.csv": {
+        "byte_identical": true,
+        "rows": 9,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_contrasts.csv": {
+        "byte_identical": true,
+        "rows": 80,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_conditions.csv": {
+        "byte_identical": true,
+        "rows": 18,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
       },
       "response_breakdown.csv": {
         "byte_identical": true,
@@ -352,13 +382,13 @@
     },
     "checkpoint_estimates.csv": {
       "byte_identical": true,
-      "rows": 400,
+      "rows": 440,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "checkpoint_pairs.csv": {
       "byte_identical": true,
-      "rows": 560,
+      "rows": 616,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -388,25 +418,25 @@
     },
     "extended_results.csv": {
       "byte_identical": true,
-      "rows": 32,
+      "rows": 83,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_blocks.csv": {
       "byte_identical": true,
-      "rows": 264,
+      "rows": 396,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_contrasts.csv": {
       "byte_identical": true,
-      "rows": 183,
+      "rows": 305,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "full_main_grid.csv": {
       "byte_identical": true,
-      "rows": 405,
+      "rows": 455,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -490,7 +520,13 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 36,
+      "rows": 62,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "support_prediction_pairs.csv": {
+      "byte_identical": true,
+      "rows": 95,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

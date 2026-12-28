@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "49c080d160e3d787269451ad95bec67872bc04799a646ff212cc1518c8149e6b",
+  "archive_sha256": "552b9cf227c40a3fd715881c3b78284834432c0f861921b64eb48cd3a3be3b04",
   "profile": "budget",
   "results": {
     "ablation": {
@@ -18,15 +18,20 @@
       "original_verified": true
     },
     "knockoff": {
-      "step": 2793,
+      "step": 3000,
+      "complete": true,
+      "original_verified": true
+    },
+    "large": {
+      "step": 2700,
       "complete": false,
       "source_device": "mlx",
       "test_device": "cpu",
       "changed_tensors": 168,
       "parameters": 170,
-      "test_step": 2794,
-      "tasks_added": 1,
-      "cells_added": 36400,
+      "test_step": 2701,
+      "tasks_added": 3,
+      "cells_added": 17784,
       "schedule_verified": true
     },
     "main-0": {
@@ -75,40 +80,19 @@
       "original_verified": true
     },
     "omega-12-1": {
-      "step": 1913,
-      "complete": false,
-      "source_device": "cpu",
-      "test_device": "cpu",
-      "changed_tensors": 131,
-      "parameters": 134,
-      "test_step": 1914,
-      "tasks_added": 1,
-      "cells_added": 56726,
-      "schedule_verified": true
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
     },
     "omega-30-0": {
-      "step": 1732,
-      "complete": false,
-      "source_device": "cpu",
-      "test_device": "cpu",
-      "changed_tensors": 132,
-      "parameters": 134,
-      "test_step": 1733,
-      "tasks_added": 3,
-      "cells_added": 17550,
-      "schedule_verified": true
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
     },
     "omega-30-1": {
-      "step": 1756,
-      "complete": false,
-      "source_device": "cpu",
-      "test_device": "cpu",
-      "changed_tensors": 132,
-      "parameters": 134,
-      "test_step": 1757,
-      "tasks_added": 1,
-      "cells_added": 12218,
-      "schedule_verified": true
+      "step": 2000,
+      "complete": true,
+      "original_verified": true
     }
   },
   "temporary_updates_discarded": true,

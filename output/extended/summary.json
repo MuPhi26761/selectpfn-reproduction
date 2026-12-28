@@ -1,28 +1,28 @@
 {
   "entries": 1465,
-  "rounding_witnesses": 0,
+  "rounding_witnesses": 1,
   "statuses": {
-    "reduced": 175,
-    "missing": 743,
+    "reduced": 371,
+    "missing": 542,
     "match": 90,
     "different": 442,
-    "partial": 15
+    "partial": 20
   },
   "bootstrap": 2000,
   "bins": 10,
   "counts": {
-    "reduced": 15,
-    "missing": 49,
+    "reduced": 20,
+    "missing": 43,
     "match": 39,
-    "partial": 3,
+    "partial": 4,
     "different": 26
   },
   "metrics": {
-    "reduced": 160,
-    "missing": 694,
+    "reduced": 351,
+    "missing": 499,
     "different": 416,
     "match": 51,
-    "partial": 12
+    "partial": 16
   },
   "by_table": {
     "1": {
@@ -36,28 +36,31 @@
       "missing": 84
     },
     "3": {
-      "missing": 28,
+      "reduced": 14,
+      "missing": 14,
       "match": 10,
       "different": 74,
       "partial": 8
     },
     "4": {
-      "missing": 24
+      "reduced": 12,
+      "missing": 12
     },
     "5": {
-      "reduced": 8,
-      "missing": 6
+      "reduced": 12,
+      "missing": 2
     },
     "6": {
-      "missing": 93,
-      "reduced": 5
+      "reduced": 65,
+      "missing": 33
     },
     "7": {
       "reduced": 39,
       "different": 7
     },
     "8": {
-      "missing": 10
+      "reduced": 5,
+      "missing": 5
     },
     "9": {
       "missing": 18
@@ -68,8 +71,8 @@
       "match": 25
     },
     "11": {
-      "reduced": 15,
-      "missing": 10
+      "reduced": 21,
+      "missing": 4
     },
     "12": {
       "reduced": 11,
@@ -98,10 +101,12 @@
     },
     "17": {
       "different": 26,
-      "missing": 52
+      "reduced": 26,
+      "missing": 26
     },
     "18": {
-      "missing": 108
+      "reduced": 54,
+      "missing": 54
     },
     "19": {
       "missing": 72,
@@ -109,28 +114,30 @@
       "match": 2
     },
     "20": {
-      "missing": 48
+      "reduced": 15,
+      "missing": 28,
+      "partial": 5
     }
   },
   "prose": {
-    "reduced": 33,
-    "missing": 69,
+    "reduced": 55,
+    "missing": 47,
     "different": 41,
     "hardware": 3,
     "match": 9,
     "partial": 1
   },
   "figures": {
-    "reduced": 4,
-    "missing": 158,
+    "reduced": 135,
+    "missing": 27,
     "partial": 1,
     "complete": 27
   },
   "experiments": {
     "grids": 90,
     "grids_by_status": {
-      "reduced": 10,
-      "missing": 34,
+      "reduced": 29,
+      "missing": 15,
       "complete": 43,
       "partial": 3
     },

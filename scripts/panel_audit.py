@@ -229,6 +229,11 @@ def recalculate(root, folder, dest, model_roots=()):
                 from scripts import tab_prediction
 
                 lengths.extend(tab_prediction.evaluate(budget, trajectory, tab, work))
+            prediction = folder.parent / "support-prediction"
+            if (prediction / "design.json").is_file():
+                from scripts import support_prediction
+
+                lengths.extend(support_prediction.evaluate(root, budget, trajectory, prediction, work))
         extended = folder.parent / "extended"
         if extended.is_dir():
             from scripts import extended_results

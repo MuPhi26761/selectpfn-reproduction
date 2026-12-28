@@ -4,20 +4,52 @@ Bin Luo, *SelectPFN: Amortized Bayesian Variable Selection for Sparse Nonlinear 
 
 This project separates the typeset paper, consistency checks on published figures, and new experiments. Only the last group can demonstrate an independent experimental replication.
 
+## Quels calculs ont été lancés en parallèle ?
+
+Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypothèse chaque expérience vérifie, quel calcul se fait sur Colab ou sur le Mac, et comment interpréter une mesure avec un entraînement réduit.
+
+Une seule version du réseau standard suit le budget d’entraînement du papier sur Colab. Les variantes plus courtes et les tests étendus tournent aussi sur la machine locale. Le [plan détaillé](output/budget/training.csv) précise les tailles de réseau, les graines et les nombres de tâches par version.
+
+| Série | Nombre de mises à jour prévu | Cellules visées par lot | Objectif |
+|---|---:|---:|---|
+| Principal, `main-0`, graine 0 | 80 000 | 350 000 | Évaluer le modèle standard après le calendrier d’origine |
+| Adapté, 17 entraînements dont un autre `main-0` | 52 000 au total, dont 4 000 pour `main-0` | 16 000 | Couvrir les variantes avec 5 % des mises à jour par modèle |
+| Processus gaussien complémentaire | 100 000 avec mesure à 25 000 | 16 000 | Mesurer l’effet de la durée avec des lots réduits |
+| Fréquence des interactions, tableau 6 | 40 000 par variante | 16 000 | Comparer les cinq poids à graine fixée, puis mesurer la variabilité entre graines |
+
+Une évaluation peut reprendre les effectifs du papier avec les poids d’un modèle adapté. Par exemple, tester `main-0` sur 7 200 cas après 4 000 mises à jour conserve les 720 premiers cas. Les [tests étendus](output/verification/panels/extended_results.csv) donnent les estimations du premier groupe, des cas ajoutés et de l’ensemble. Le statut d’un entraînement, le nombre de cas et l’accord avec les chiffres publiés se lisent séparément.
+
+## Entraîner les variantes du tableau 6 sur Colab
+
+Le [carnet L4](output/colab/omega/SelectPFN-omega-L4-30ba695c1062.ipynb) s’ouvre en mode inactif. Il contient le code Python et vérifie son empreinte avant de le lancer. La commande `python -m scripts.build_omega` permet de le reconstruire. Le détail du [protocole](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions) décrit l’ordre des modèles et les comparaisons prévues.
+
+Chaque modèle produit un reçu JSON et une archive ZIP par bloc. Vérifier les deux fichiers avec `python -m scripts.omega_records archive.zip recu.json --sha256 EMPREINTE` depuis la racine du projet. Utiliser l’empreinte affichée dans Colab. Les blocs d’un même réseau se vérifient dans leur ordre d’exécution. Le rapport sépare les modèles à 40 000 étapes en petits lots des versions à 2 000 étapes et de l’entraînement standard.
+
 ## Recalculer les résultats sauvegardés
 
-Le [point de reprise](CHECKPOINT.md) décrit les derniers calculs vérifiés. Le [bilan en français](output/BILAN.md) et les comparaisons correspondent à l’archive de mesures dont le bilan indique l’empreinte. Les calculs sont en pause depuis le 27 décembre 2026, à 53 330 mises à jour pour le modèle principal. Les résultats numériques diffèrent encore de ceux de l’article.
+Le [point de reprise](CHECKPOINT.md) décrit les derniers calculs vérifiés. Le [bilan en français](output/BILAN.md) et les comparaisons correspondent à l’archive de mesures dont le bilan indique l’empreinte. Les calculs ont repris le 28 décembre 2026 à partir de la sauvegarde du modèle principal à 53 330 mises à jour. Les résultats numériques diffèrent encore de ceux de l’article.
 
-Le [carnet CPU](SelectPFN_Replay.ipynb) reconstruit les tableaux et les figures sans lancer d’entraînement. Récupérez son archive de mesures et son empreinte depuis les [fichiers de la version privée](https://github.com/MuPhi26761/selectpfn-reproduction/releases) avec un compte autorisé. Depuis la racine du dépôt, le client GitHub permet aussi de les télécharger et de les vérifier.
+Le [carnet CPU](SelectPFN_Replay.ipynb) reconstruit les tableaux et les figures sans lancer d’entraînement. Utilisez `output/SelectPFN-records.zip` de la même version. Le champ `archive_sha256` du [manifeste du carnet](output/verification/replay_notebook.json) identifie l’archive attendue. Depuis la racine du projet, vérifiez l’archive locale avant de la charger dans le carnet.
 
 ```bash
-gh release download checkpoint-53330 --pattern 'SelectPFN-records.zip*' --dir output
 (cd output && shasum -a 256 -c SelectPFN-records.zip.sha256)
+python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+root = Path("output")
+expected = json.loads((root / "verification/replay_notebook.json").read_text())["archive_sha256"]
+with (root / "SelectPFN-records.zip").open("rb") as source:
+    if hashlib.file_digest(source, "sha256").hexdigest() != expected:
+        raise SystemExit("Le carnet et les mesures sont de versions différentes.")
+print("Le carnet et les mesures correspondent.")
+PY
 ```
 
-Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Pour poursuivre à 53 330, voir le [point de reprise](CHECKPOINT.md). Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP initial](output/colab/compact/SelectPFN-GP-compact-4738.zip) correspond à 4 738 étapes. La sauvegarde locale GP vérifiée atteint 9 927 étapes.
+Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Pour le dernier export vérifié, voir le [point de reprise](CHECKPOINT.md). Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP initial](output/colab/compact/SelectPFN-GP-compact-4738.zip) correspond à 4 738 étapes. La sauvegarde locale GP vérifiée atteint 9 927 étapes.
 
-Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le brouillon privé `checkpoint-53330` fournit les mesures et leur empreinte. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
+Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le [brouillon GitHub](https://github.com/MuPhi26761/selectpfn-reproduction/releases) `checkpoint-53330` correspond au carnet du 27 décembre. Son archive de mesures commence par l’empreinte `20e6dd71a6f0`. Chaque nouvelle édition exige sa propre archive. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
 
 ### Essais sur L4
 
@@ -29,7 +61,7 @@ python -m scripts.gpu_dashboard --rate 2.73
 
 Pour vérifier une nouvelle archive issue de la L4, exécutez `python -m scripts.segment_chain ARCHIVE --previous ETAPE --sha256 EMPREINTE` avant de l’importer. Le contrôle compare les poids du dernier jalon, l’état de l’optimiseur, les compteurs et les journaux aux données déjà enregistrées.
 
-La sauvegarde actuelle se restaure avec le carnet inactif et le kit de l’étape 53 330. La commande `python -m scripts.resume_notebook 53330 --limit 30` les régénère à partir de l’archive de poids locale vérifiée. L’outil facultatif `scripts.l4_fit` utilisé lors de la session précédente dépend du kit de l’étape 51 039. Pour reprendre à 53 330, utilisez le nouveau carnet et contrôlez chaque export avant de continuer.
+La session du 28 décembre est partie de la sauvegarde à 53 330 avec son carnet initialement inactif et son kit. La commande `python -m scripts.resume_notebook 53330 --limit 30` les régénère à partir de l’archive de poids locale vérifiée. La commande `python -m scripts.l4_fit notebook 53330` produit le carnet pour une suite finie de blocs sur L4. Il vérifie la continuité, le coût et l’empreinte de chaque export avant de passer au bloc suivant. La durée maximale d’un bloc est de 60 minutes. Chaque archive téléchargée doit aussi être vérifiée en local. Pour générer un carnet à une étape intermédiaire ultérieure, remplacez `53330` par le numéro de la dernière étape vérifiée dans le [point de reprise](CHECKPOINT.md).
 
 Une interruption du navigateur peut empêcher le transfert. Récupérez les exports et leurs justificatifs depuis `/content` avant de libérer la machine. L’arrêt du calcul laisse la machine connectée. La facturation continue jusqu’à sa libération.
 
@@ -56,6 +88,7 @@ Le tarif est celui de la session mesurée. Avant tout nouveau calcul Colab, util
 | [Results by table and figure](output/budget/report/adapted_coverage.csv) | Measured points, uncertainty bounds and sample sizes, with a separate count of out-of-range detection thresholds |
 | [Three training seeds](output/budget/report/training_seeds.csv) | Results on the same simulation grid, between-fit variability and intervals conditional on these three fits |
 | [Budget coverage](output/budget/report/panel_coverage.csv) | Actual and planned jobs, ensemble settings, case identifiers, precision and weight digests |
+| [Predictive comparisons for Table 19](output/verification/panels/support_prediction_pairs.csv) | Model-averaged, oracle and least-squares errors against the same held-out observations, by design and training size |
 | [Verified run status](output/verification/REPRODUCTION.md) | Coverage by table, restored training steps, and the estimates matching every associated uncertainty statistic |
 | [Colab notebook](SelectPFN_Colab.ipynb) | Training, controls, evaluation, comparison and export. The source is embedded. |
 | [Colab studies](SelectPFN_Studies.ipynb) | Multiple training and evaluation runs with timed exports and verified restoration |
@@ -206,6 +239,16 @@ python -m selectpfn.evaluate --study knockoff --method rf --root results
 ```
 
 For a frozen checkpoint, use `python -m selectpfn.evaluate --checkpoint PATH --study recommended --root NEW_FOLDER`. The evaluator binds measurements to the state digest. To pause a local run create a file called `PAUSE` in the training directory or results root. For a single baseline use a file such as `results/known/lassonet.PAUSE`. Move the file away before resuming. Apple laptops also stop cleanly when running on battery at or below 19%.
+
+### Check the held-out samples in Table 19
+
+The early least-squares results include training fingerprints. To recover the held-out fingerprints, we reran each least-squares fit with the active predictors and an intercept on the same simulation grid. This command uses a separate directory and one CPU worker.
+
+```sh
+python -m selectpfn.bench --study support --methods ols --root runs/ols-replay/results --jobs 1
+```
+
+During a [report refresh](scripts/refresh.py), the [paired check](scripts/support_prediction.py) requires identical original errors and seeds for all 9,720 fits before comparing models. It matches both the training and test fingerprints, the response noise scale, the model checkpoint and 64 subset draws. It retains complete blocks of 1, 5, 10, 20 and 30 replicates per configuration. Only the last block reaches the article’s sample size. The first 324 cases belong to every larger block. The aggregate ratio and its paired interval supplement the 18 design-by-sample-size rows.
 
 ## Rebuild and audit the manuscript
 

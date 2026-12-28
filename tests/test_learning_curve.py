@@ -6,6 +6,26 @@ import pytest
 from scripts.learning_curve import cfg_at, check_header, match_cases, paired_rows
 
 
+def test_sweep_conditions_verify_pair_from_the_actual_column_order():
+    from scripts.learning_curve import groups
+
+    q = [0.0] * 50
+    q[31], q[8] = 0.5, 0.51
+    rows = [
+        dict(design="C", p=50, rho=0, n=n, snr=snr, rep=i, q=q, active=[1, 0, 31, 8, 6, 12], hit34=0.5)
+        for n, snr in [(800, 5), (1000, 20), (1000, 5)]
+        for i in range(20)
+    ]
+    assert list(dict(groups("sweep", rows))) == ["all"]
+    actual = dict(groups("sweep", rows, sweep_cells=True))
+    assert {k: len(v) for k, v in actual.items()} == {"all": 60, "n=800,snr=5": 20, "n=1000,snr=20": 20}
+    with pytest.raises(ValueError, match="Incomplete"):
+        list(groups("sweep", rows[1:], sweep_cells=True))
+    rows[0]["hit34"] = 1.0
+    with pytest.raises(ValueError, match="Inconsistent interaction"):
+        list(groups("sweep", rows, sweep_cells=True))
+
+
 def test_held_rows_and_real_response_without_ground_truth():
     r = dict(key="k", n=100, p=25, data_seed="42", fingerprint="abc", test_fingerprint="def")
     match_cases("response", [r], [r])

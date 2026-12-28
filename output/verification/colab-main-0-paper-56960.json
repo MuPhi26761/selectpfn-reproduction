@@ -1,0 +1,174 @@
+{
+  "profile": "paper",
+  "name": "main-0",
+  "archive_sha256": "88cf8b3e0d813b19b4d4e965f0902b0b711ec4d502a2973cb4375c61e9dd93c1",
+  "files": 4,
+  "config": {
+    "name": "main-0",
+    "steps": 80000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "main",
+      "omega": 0.12,
+      "relabel": false
+    },
+    "cells": 350000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 56960,
+    "tasks": 8132244,
+    "cells": 19936390644,
+    "seconds": 40596.129662525,
+    "selection_bce": 0.11943401396274567,
+    "prediction_nll": 0.8863930106163025,
+    "lr": 5.9519334509982773e-05,
+    "seconds_per_step": 0.9919484060592287
+  },
+  "log_records": 692,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 375000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 745,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1890,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 7699,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA A100-SXM4-40GB",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 21544,
+      "micro_cells": 380000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 36663,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 38527,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 40389,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 41001,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 43360,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "fp16",
+      "first_step": 45721,
+      "micro_cells": 147000
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA L4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 48068,
+      "micro_cells": 380000,
+      "benchmark_option": "cache",
+      "loader_workers": 5,
+      "loader_prefetch": 2,
+      "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+      "benchmark_version": 1
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA L4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 51040,
+      "micro_cells": 380000,
+      "benchmark_option": "cache",
+      "loader_workers": 5,
+      "loader_prefetch": 2,
+      "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+      "benchmark_version": 1
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA L4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 53331,
+      "micro_cells": 380000,
+      "benchmark_option": "cache",
+      "loader_workers": 5,
+      "loader_prefetch": 2,
+      "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+      "benchmark_version": 1
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "5662e5d72eec59229d5ed3c0f944d636654eff3e877a654250192a2f556182e1",
+  "schedule_verified": true,
+  "bundle_sha256": "1630b86793bb46bb0685e5d84699677aa944de9f744a0a6758e90abda61aaf1d"
+}

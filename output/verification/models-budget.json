@@ -187,23 +187,23 @@
       "profile": "budget",
       "steps": 3000,
       "last": {
-        "step": 2793,
-        "tasks": 8976,
-        "cells": 118406820,
-        "seconds": 8307.760799541982,
-        "selection_bce": 0.16197464864460692,
-        "prediction_nll": 1.1935826165661696,
-        "lr": 3.6898135034009958e-06,
-        "seconds_per_step": 5.527736558108227
+        "step": 3000,
+        "tasks": 9512,
+        "cells": 133020636,
+        "seconds": 9662.351594541982,
+        "selection_bce": 0.14724336855113507,
+        "prediction_nll": 1.1603106427192689,
+        "lr": 8.563795867444489e-11,
+        "seconds_per_step": 6.543916884057971
       },
-      "complete": false,
+      "complete": true,
       "states": {
-        "latest.pt": {
-          "sha256": "b60cb296dc1d47849b18f5ad7dae862393c2d14e20de9004ad306f24b983a5c9",
-          "step": 2793,
-          "model": "dfd668fef14ec5eb4a946a2cadb9726b1c76ce76ba3f1639be3b2871e7a50a70",
-          "optimizer_verified": true,
-          "train_seconds": 8307.760799541982,
+        "model-3000.pt": {
+          "sha256": "c9c57583191dc15ec99508184b177cca8b280feac639658a2b9a7a29e139dcd2",
+          "step": 3000,
+          "model": "b10e3d6dcc496892226f59437ce8fb55a44f4d68626cb15efec953fea1d9e40f",
+          "optimizer_verified": false,
+          "train_seconds": 9662.351594541982,
           "history": [
             {
               "device": "mlx",
@@ -222,6 +222,56 @@
               "library": "mlx 0.32.5",
               "precision": "bf16",
               "first_step": 1907,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 2794,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    },
+    "large": {
+      "name": "large",
+      "profile": "budget",
+      "steps": 6000,
+      "last": {
+        "step": 2700,
+        "tasks": 19847,
+        "cells": 50887538,
+        "seconds": 4857.584990667001,
+        "selection_bce": 0.2264653574928525,
+        "prediction_nll": 1.1668725103139876,
+        "lr": 0.00017875245498019782,
+        "seconds_per_step": 1.7991055520988892
+      },
+      "complete": false,
+      "states": {
+        "latest.pt": {
+          "sha256": "c298296e9311e527300936bc477cc3ca7161a5c09b43953f45eb0e5b08e6d82f",
+          "step": 2700,
+          "model": "ed3a7c5730f4d31efb46ca0dc96dabf2db1d67148d790edb7381e3ac395870cc",
+          "optimizer_verified": true,
+          "train_seconds": 4857.584990667001,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
               "micro_cells": 30000,
               "checkpoint_cells": 50000,
               "attention_chunk": 24576,
@@ -725,23 +775,23 @@
       "profile": "budget",
       "steps": 2000,
       "last": {
-        "step": 1913,
-        "tasks": 11654,
-        "cells": 49567923,
-        "seconds": 10121.756979625003,
-        "selection_bce": 0.3156817853450775,
-        "prediction_nll": 1.088058590888977,
-        "lr": 1.4896836526197275e-06,
-        "seconds_per_step": 6.383959472998704
+        "step": 2000,
+        "tasks": 12095,
+        "cells": 52819061,
+        "seconds": 10702.860445000002,
+        "selection_bce": 0.219899520277977,
+        "prediction_nll": 1.2147258520126343,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 6.679350176724139
       },
-      "complete": false,
+      "complete": true,
       "states": {
-        "latest.pt": {
-          "sha256": "87c46dcb11fe0b0abc4cdf101f16b22a2357d95766c92a3427af82af6baa07eb",
-          "step": 1913,
-          "model": "a7a8de47fee73ee0192ea88bfe20e12c642e7040975f4cf06ec7266e9a89128b",
-          "optimizer_verified": true,
-          "train_seconds": 10121.756979625003,
+        "model-2000.pt": {
+          "sha256": "a88f92a991495530f70245c47bd63f87aa4b2d25d7de9011de081af596f391de",
+          "step": 2000,
+          "model": "10a170a1240f98b3dd1380a66934b82bc2df8e2c2914051e3f3348d99fd2e052",
+          "optimizer_verified": false,
+          "train_seconds": 10702.860445000002,
           "history": [
             {
               "device": "cpu",
@@ -758,6 +808,14 @@
               "precision": "fp32",
               "first_step": 1144,
               "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1914,
+              "micro_cells": 30000
             }
           ]
         }
@@ -769,23 +827,23 @@
       "profile": "budget",
       "steps": 2000,
       "last": {
-        "step": 1732,
-        "tasks": 10890,
-        "cells": 45744506,
-        "seconds": 9729.441527373972,
-        "selection_bce": 0.19887675344944,
-        "prediction_nll": 1.3856977224349976,
-        "lr": 1.3728238914496608e-05,
-        "seconds_per_step": 7.165686955595606
+        "step": 2000,
+        "tasks": 12141,
+        "cells": 58289138,
+        "seconds": 11715.130289873972,
+        "selection_bce": 0.22376896440982819,
+        "prediction_nll": 1.3349308967590332,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 7.409286427238806
       },
-      "complete": false,
+      "complete": true,
       "states": {
-        "latest.pt": {
-          "sha256": "dc3897261ca1ffe7edc0c2b6cdb878c06ab10d8022b4c78834207748148f969e",
-          "step": 1732,
-          "model": "09014df6fd149755239b86ad9e58150933f3a2c3050bae5d491bda6e5c93a94f",
-          "optimizer_verified": true,
-          "train_seconds": 9729.441527373972,
+        "model-2000.pt": {
+          "sha256": "6caf6e1542b910d0dc3176b47c6bc4b59d1f5ab4290534c86d7e6e871b4a1dba",
+          "step": 2000,
+          "model": "7507ec18048acae0f3851734b94445e172a4abe661603921fe8c2ff34a9f4c8a",
+          "optimizer_verified": false,
+          "train_seconds": 11715.130289873972,
           "history": [
             {
               "device": "cpu",
@@ -802,6 +860,14 @@
               "precision": "fp32",
               "first_step": 1048,
               "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1733,
+              "micro_cells": 30000
             }
           ]
         }
@@ -813,23 +879,23 @@
       "profile": "budget",
       "steps": 2000,
       "last": {
-        "step": 1756,
-        "tasks": 10935,
-        "cells": 43697164,
-        "seconds": 9022.135732417024,
-        "selection_bce": 0.2187017798423767,
-        "prediction_nll": 1.1070276498794556,
-        "lr": 1.1418070123306989e-05,
-        "seconds_per_step": 5.83488574970276
+        "step": 2000,
+        "tasks": 12095,
+        "cells": 52819061,
+        "seconds": 10585.214293667024,
+        "selection_bce": 0.1982330083847046,
+        "prediction_nll": 1.4904118776321411,
+        "lr": 1.926853841149878e-10,
+        "seconds_per_step": 6.406059677254098
       },
-      "complete": false,
+      "complete": true,
       "states": {
-        "latest.pt": {
-          "sha256": "fa2b167ae340dd414af841eddda6b994b7bdf0f59583208c3c9306fb24c3a1ee",
-          "step": 1756,
-          "model": "74ebab6a0a5e1ae16fb3c93950126daabf2b90af8239c30204df44b2220001b1",
-          "optimizer_verified": true,
-          "train_seconds": 9022.135732417024,
+        "model-2000.pt": {
+          "sha256": "fd899fc673fd80fa0bfef11bf40abf6dc08bae8891d1dd6693a0946f64a50783",
+          "step": 2000,
+          "model": "d32ed6529a77267abf0b6b67a9f24a7b5079249d8d614aa9a81bdc56382a6014",
+          "optimizer_verified": false,
+          "train_seconds": 10585.214293667024,
           "history": [
             {
               "device": "cpu",
@@ -845,6 +911,14 @@
               "library": "torch 2.9.0",
               "precision": "fp32",
               "first_step": 916,
+              "micro_cells": 30000
+            },
+            {
+              "device": "cpu",
+              "hardware": "arm64",
+              "library": "torch 2.9.0",
+              "precision": "fp32",
+              "first_step": 1757,
               "micro_cells": 30000
             }
           ]
@@ -867,7 +941,7 @@
     "unique_benchmark_datasets": 0,
     "files": []
   },
-  "sha256": "49c080d160e3d787269451ad95bec67872bc04799a646ff212cc1518c8149e6b",
+  "sha256": "552b9cf227c40a3fd715881c3b78284834432c0f861921b64eb48cd3a3be3b04",
   "files": {
     "budget/checkpoints/ablation/config.json": "c382fab03ea3bf37028eb0aea6bf54552ae47615298659b0573ba5b7e4192d90",
     "budget/checkpoints/ablation/model-4000.pt": "53cca3a1b11192ac18d1db1d7e082844e14e6fd0ff7876c39e729a784862996c",
@@ -880,8 +954,11 @@
     "budget/checkpoints/gp-large/model-4000.pt": "aa3e5b598754647590ffdae05c159f0a2e675f3d2fb5007dda80ecf1adf4a2d4",
     "budget/checkpoints/gp-large/training.jsonl": "7beb9a9a93a27334015956b0cc0ece09d5eaf92ddea3397680cb1697f382241c",
     "budget/checkpoints/knockoff/config.json": "a2789ec4eeafa1917b00ee14ae65aba77eeddcfe34f2bdd5e5f4ea8748c5cc90",
-    "budget/checkpoints/knockoff/latest.pt": "b60cb296dc1d47849b18f5ad7dae862393c2d14e20de9004ad306f24b983a5c9",
-    "budget/checkpoints/knockoff/training.jsonl": "e3e08aa3b02969c057dc71554d627d9d85080cda0b81ef8b3936d7135a66889d",
+    "budget/checkpoints/knockoff/model-3000.pt": "c9c57583191dc15ec99508184b177cca8b280feac639658a2b9a7a29e139dcd2",
+    "budget/checkpoints/knockoff/training.jsonl": "e79470030150de5fcde98f0507066778f2914ec7aec79012d2f7b8dabdb4f030",
+    "budget/checkpoints/large/config.json": "26a858c914e6193ac07fa5362a7d96f63bf312a76234390e02e12a80426e83cb",
+    "budget/checkpoints/large/latest.pt": "c298296e9311e527300936bc477cc3ca7161a5c09b43953f45eb0e5b08e6d82f",
+    "budget/checkpoints/large/training.jsonl": "9cbc3ae217283da9a91437fe13a4b01ad5d8b4575a341229cbb11c7171d47900",
     "budget/checkpoints/main-0/config.json": "1bebec3009d0c792f540b9dd60dd546b094b2036bcac2f87fef2ff902663e5e4",
     "budget/checkpoints/main-0/model-4000.pt": "363bd5ecb70d3fbe6544b02b2846692e91c0f9f40b9e1ce6ce29ab5a862a649c",
     "budget/checkpoints/main-0/training.jsonl": "06b344cfb5a9e2f8607927ec3d8dcd7d809ea119a7cd237dbcae386fcf1c77ce",
@@ -910,14 +987,14 @@
     "budget/checkpoints/omega-12-0/model-2000.pt": "83f0236caf28742d5e7227c650d8d72107acb589f66ed86100c57383568ac231",
     "budget/checkpoints/omega-12-0/training.jsonl": "70fec8eb4bea166635efcd50157fe1f141927ab05d0b89d7cfe2fdc33df7cafc",
     "budget/checkpoints/omega-12-1/config.json": "520a9b09de9e3febc318d476451af7c55f18a9e1177cc0beceefa9f7ecaf648e",
-    "budget/checkpoints/omega-12-1/latest.pt": "87c46dcb11fe0b0abc4cdf101f16b22a2357d95766c92a3427af82af6baa07eb",
-    "budget/checkpoints/omega-12-1/training.jsonl": "523e04494047946b609018333d0d03883cc9097df4b8645252719ea00705979f",
+    "budget/checkpoints/omega-12-1/model-2000.pt": "a88f92a991495530f70245c47bd63f87aa4b2d25d7de9011de081af596f391de",
+    "budget/checkpoints/omega-12-1/training.jsonl": "4f6acbb168f1bd0500ef736638951c3dc4e4d3909d78665aa02a6cfbae457363",
     "budget/checkpoints/omega-30-0/config.json": "83a1118b10c97c9d9cf18b03bd89a684ee500cf67725ed0a94ed6da33d5d288f",
-    "budget/checkpoints/omega-30-0/latest.pt": "dc3897261ca1ffe7edc0c2b6cdb878c06ab10d8022b4c78834207748148f969e",
-    "budget/checkpoints/omega-30-0/training.jsonl": "5275e70db5aac7c136f09398677b1f7370073d8e59abcaae898ebf3c737c8cf1",
+    "budget/checkpoints/omega-30-0/model-2000.pt": "6caf6e1542b910d0dc3176b47c6bc4b59d1f5ab4290534c86d7e6e871b4a1dba",
+    "budget/checkpoints/omega-30-0/training.jsonl": "5602f5c22f5e0e4ff20d56c10a08819e5c3410de0d11683c8f5b4dec94a45cd8",
     "budget/checkpoints/omega-30-1/config.json": "81c8ca86251e0401db1ca0be44022fa80bcefbc05a1fcee95543da3787532c74",
-    "budget/checkpoints/omega-30-1/latest.pt": "fa2b167ae340dd414af841eddda6b994b7bdf0f59583208c3c9306fb24c3a1ee",
-    "budget/checkpoints/omega-30-1/training.jsonl": "5102c5a8b54e09cdf1cd8581e67738a18e476627dcf1fb3e435d5ca36cd50e75"
+    "budget/checkpoints/omega-30-1/model-2000.pt": "fd899fc673fd80fa0bfef11bf40abf6dc08bae8891d1dd6693a0946f64a50783",
+    "budget/checkpoints/omega-30-1/training.jsonl": "2dfc895d01b77f32f01f06c9486bbf18295417e8a012d0ff093e0adc6b23c745"
   },
   "archive": "SelectPFN-budget.zip"
 }

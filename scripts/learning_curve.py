@@ -30,6 +30,8 @@ SCHEDULE = (LOCAL, *STEPS)
 REPORT = "checkpoint_estimates.csv"
 PAIRS = "checkpoint_pairs.csv"
 SUMMARY = "checkpoint_cases.csv"
+SWEEP_CELLS = [[800, 5], [1000, 20]]
+SWEEP_PLAN = "sweep_conditions.json"
 
 
 def cfg_at(k):
@@ -132,6 +134,10 @@ def freeze(live, dest):
         if target.exists():
             dump(target / "identity.json", identity)
             evidence[k] = audit(target, verify_rounding=True)
+    if evidence:
+        # Record the two Table 6 settings in the snapshot. Older releases
+        # supplied only the overall sweep and must replay byte-for-byte.
+        dump(dest / SWEEP_PLAN, SWEEP_CELLS)
     return evidence
 
 
@@ -169,7 +175,7 @@ def match_cases(study, first, second):
             raise ValueError(f"Input identity is absent at {a['key']}")
 
 
-def groups(study, rows):
+def groups(study, rows, *, sweep_cells=False):
     yield "all", rows
     if study in ("main", "low"):
         for code in "ABCD":
@@ -179,6 +185,30 @@ def groups(study, rows):
             yield f"p={p}", [r for r in rows if r["p"] == p]
     if study == "support":
         yield "C-800", [r for r in rows if r["design"] == "C" and r["n"] == 800]
+    if study == "sweep" and sweep_cells:
+        for n, snr in SWEEP_CELLS:
+            portion = [r for r in rows if r["n"] == n and r["snr"] == snr]
+            if len(portion) != 20 or {r["rep"] for r in portion} != set(range(20)):
+                raise ValueError(f"Incomplete Table 6 setting at n={n}, SNR={snr}")
+            for r in portion:
+                if r["design"] != "C" or r["p"] != 50 or r["rho"] != 0:
+                    raise ValueError("Wrong Table 6 design")
+                q = np.asarray(r["q"], dtype=float)
+                idx = np.asarray(r["active"])
+                if (
+                    q.shape != (50,)
+                    or not np.isfinite(q).all()
+                    or (q < 0).any()
+                    or (q > 1).any()
+                    or idx.shape != (6,)
+                    or idx.dtype.kind not in "iu"
+                    or (idx < 0).any()
+                    or (idx >= 50).any()
+                    or len(set(idx)) != 6
+                    or (q[idx[2:4]] > 0.5).mean() != r["hit34"]
+                ):
+                    raise ValueError("Inconsistent interaction detection in Table 6")
+            yield f"n={n},snr={snr}", portion
 
 
 def values(study, rows):
@@ -245,6 +275,10 @@ def evaluate(budget, root, out, draws=2000):
             identities[k] = info
     if not identities:
         raise ValueError("No checked run available")
+    sweep_plan = root / SWEEP_PLAN
+    separate = sweep_plan.is_file()
+    if separate and json.loads(sweep_plan.read_text()) != SWEEP_CELLS:
+        raise ValueError("Unexpected Table 6 conditions")
     if len({v["weights"] for v in identities.values()}) != len(identities):
         raise ValueError("Model reused across different steps")
     summary = []
@@ -286,7 +320,7 @@ def evaluate(budget, root, out, draws=2000):
                     else "train fingerprints",
                 )
             )
-            for group, portion in groups(study, data):
+            for group, portion in groups(study, data, sweep_cells=separate):
                 measurements = {m: (v, x) for m, v, x in values(study, portion)}
                 all_groups.setdefault(group, {})[k] = measurements
                 for m, (v, _) in measurements.items():
@@ -305,7 +339,7 @@ def evaluate(budget, root, out, draws=2000):
                             else "mean",
                         )
                     )
-        sizes = {g: len(r) for g, r in groups(study, runs[LOCAL])}
+        sizes = {g: len(r) for g, r in groups(study, runs[LOCAL], sweep_cells=separate)}
         for group, arrays in all_groups.items():
             for row in paired_rows(study, group, arrays, draws):
                 contrasts.append(dict(**row, cases=sizes[group]))

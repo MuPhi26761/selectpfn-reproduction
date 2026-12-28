@@ -1,0 +1,28 @@
+[
+  {
+    "method": "knockoff",
+    "construction": "exact",
+    "key": "knockoff/D/300/100/0.5/5/15/exact",
+    "active": 8,
+    "threshold": 0.014409518800675869,
+    "selected": 10,
+    "true_discoveries": 6,
+    "false_discoveries": 4,
+    "negative_tail": 0,
+    "fdp": 0.4,
+    "power": 0.75
+  },
+  {
+    "method": "knockoff",
+    "construction": "second",
+    "key": "knockoff/A/300/200/0.5/1/9/second",
+    "active": 5,
+    "threshold": 0.012744000181555748,
+    "selected": 10,
+    "true_discoveries": 2,
+    "false_discoveries": 8,
+    "negative_tail": 0,
+    "fdp": 0.8,
+    "power": 0.4
+  }
+]

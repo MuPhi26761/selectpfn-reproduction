@@ -22,7 +22,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path("/content")
-KIT = "SelectPFN-L4-reprise-51039.zip"
+ANCHOR = 51039
+KIT = f"SelectPFN-L4-reprise-{ANCHOR}.zip"
 KIT_SHA = "66be109283f789df2f2469323c9f27187c74be5b1ec94c8743b9dc53c0b0429e"
 FOLDER = "paper/checkpoints/main-0/"
 RATE = 2.73
@@ -121,7 +122,7 @@ def export_name(path, sha):
 
 
 def first_export(bundle, root, work, source, source_sha, home):
-    """Validate the first hour launched from the original 51,039 restoration.
+    """Validate an optional first hour launched from the restored checkpoint.
 
     Colab serializes cells. The next cell can therefore check the finished
     first export against its known predecessor before it requests more work.
@@ -130,14 +131,14 @@ def first_export(bundle, root, work, source, source_sha, home):
     if digest(source) != source_sha:
         raise ValueError("The first L4 checkpoint differs from its local receipt")
     step = json.loads((work / "training.jsonl").read_bytes().splitlines()[-1])["step"]
-    if type(step) is not int or not 51039 < step < FINAL:
+    if type(step) is not int or not ANCHOR < step < FINAL:
         raise ValueError("Missing first L4 continuation")
     path = home / f"SelectPFN-paper-main-0-{step}.zip"
     sha = digest(path)
     live_match(path, sha, step, work)
     proof = check_in_process(bundle, root, source, source_sha, path, sha)
     if (
-        proof["previous"] != 51039
+        proof["previous"] != ANCHOR
         or proof["previous_sha256"] != source_sha
         or proof["last"] != step
         or proof["sha256"] != sha
@@ -159,7 +160,7 @@ def first_export(bundle, root, work, source, source_sha, home):
 def run_fit(bundle, start, verified_sha, blocks, rate, allowance, send, home=ROOT, *, after_hour=False):
     if (
         type(start) is not int
-        or not 51039 <= start < FINAL
+        or not ANCHOR <= start < FINAL
         or type(blocks) is not int
         or not 1 <= blocks <= 8
     ):
@@ -167,12 +168,12 @@ def run_fit(bundle, start, verified_sha, blocks, rate, allowance, send, home=ROO
     root = check_kit(home)
     meter = home / "SelectPFN-L4-start.json"
     work = home / "SelectPFN-runs" / FOLDER
-    source = root / "continuation.zip" if start == 51039 else home / f"SelectPFN-paper-main-0-{start}.zip"
+    source = root / "continuation.zip" if start == ANCHOR else home / f"SelectPFN-paper-main-0-{start}.zip"
     dispatch = runpy.run_path(str(root / "a100_recovery.py"))["dispatch"]
     step, prior = start, verified_sha
     if after_hour:
-        if start != 51039:
-            raise ValueError("Use the initial 51039 archive as the anchor for the first hour")
+        if start != ANCHOR:
+            raise ValueError(f"Use the initial {ANCHOR} archive for the first hour")
         step, prior, source = first_export(bundle, root, work, source, prior, home)
     for _ in range(blocks):
         if step == FINAL or (work / "PAUSE").exists():
@@ -208,19 +209,35 @@ def run_fit(bundle, start, verified_sha, blocks, rate, allowance, send, home=ROO
     return step
 
 
-def build(folder):
+def build(folder, anchor=ANCHOR, kit_sha=KIT_SHA):
     """Pack a small independent verifier. No weights or account data in the helper."""
     from scripts.a100_recovery import same_file
 
-    source = folder / KIT
-    if digest(source) != KIT_SHA:
-        raise ValueError("Expected the verified 51039 L4 kit")
+    if type(anchor) is not int or not ANCHOR <= anchor < FINAL or not re.fullmatch("[0-9a-f]{64}", kit_sha):
+        raise ValueError("Invalid L4 anchor or digest")
+    source = folder / f"SelectPFN-L4-reprise-{anchor}.zip"
+    if digest(source) != kit_sha:
+        raise ValueError(f"Expected the verified {anchor} L4 kit")
+    # Pin the helper to the exact recovery ZIP. Neither an unverified VM
+    # file nor a mutable notebook field can override these two values.
+    driver = Path(__file__).read_text()
+    for before, after in (
+        (f"ANCHOR = {ANCHOR}", f"ANCHOR = {anchor}"),
+        (f'KIT_SHA = "{KIT_SHA}"', f'KIT_SHA = "{kit_sha}"'),
+    ):
+        if driver.count(before) != 1:
+            raise ValueError("Unexpected L4 helper template")
+        driver = driver.replace(before, after)
+    compile(driver, "__main__.py", "exec")
     members = {
-        "__main__.py": Path(__file__).read_bytes(),
+        "__main__.py": driver.encode(),
         "scripts/segment_chain.py": Path(__file__).with_name("segment_chain.py").read_bytes(),
         "scripts/__init__.py": b"",
     }
     with zipfile.ZipFile(source) as kit:
+        meta = json.loads(kit.read("recovery.json"))
+        if meta["step"] != anchor or meta["target"] != "L4":
+            raise ValueError("Recovery kit is for a different GPU or step")
         for name in ("check_colab.py", "a100_recovery.py"):
             members["scripts/" + name] = kit.read(name)
     buf = io.BytesIO()
@@ -255,10 +272,67 @@ if fit_mode != "idle":
     return path
 
 
+def notebook(step, folder=Path("output/colab/a100/recovery"), output=Path("output")):
+    """Make an inactive two-cell notebook for a locally verified restoration."""
+    import base64
+
+    import nbformat as nb
+
+    from scripts import resume_notebook
+    from scripts.a100_recovery import same_file
+
+    if type(step) is not int or not ANCHOR <= step < FINAL:
+        raise ValueError("Check the L4 continuation step")
+    base = resume_notebook.build(step, float(MAXIMUM), folder, output)
+    kit = base.with_suffix(".zip")
+    helper = build(folder, step, digest(kit))
+    with zipfile.ZipFile(kit) as z:
+        proof = json.loads(z.read("recovery.json"))
+        if hashlib.sha256(z.read("continuation.zip")).hexdigest() != proof["source"]:
+            raise ValueError("Wrong source checkpoint")
+    book = nb.read(base, as_version=4)
+    cell = helper.with_suffix(".py").read_text()
+    payload = base64.b64encode(helper.read_bytes()).decode("ascii")
+    init = (
+        "    import base64\n"
+        "    if not fit_code.exists():\n"
+        "        with fit_code.open('xb') as f:\n"
+        f"            f.write(base64.b64decode('{payload}', validate=True))\n"
+    )
+    cell = cell.replace('fit_mode not in ("train", "after_hour")', 'fit_mode != "train"')
+    cell = cell.replace("    if fit_mode !=", init + "    if fit_mode !=")
+    cell = cell.replace("fit_step = 0 ", f"fit_step = {step} ")
+    cell = cell.replace('fit_sha = "" ', f'fit_sha = "{proof["source"]}" ')
+    cell = cell.replace(', after_hour=fit_mode == "after_hour"', "")
+    compile(cell, "fit.py", "exec")
+    book.cells[0].source += (
+        "\n\n### Poursuite contrôlée après restauration\n\n"
+        "Après avoir vérifié la restauration dans la première cellule, remettre son mode à `idle`. "
+        "Pour enchaîner des tranches d’une heure, utiliser uniquement la seconde cellule. "
+        "Elle embarque le vérificateur de `scripts.l4_fit` et garde le modèle et les données de la première cellule. "
+        "Confirmer le tarif et le crédit de départ de la même session, le dernier pas et l’empreinte de son archive. "
+        "Choisir de 1 à 8 tranches et lancer en mode `train`. Chaque archive est contrôlée avant la suivante. "
+        "Le calcul s’arrête au plus tard à 80 000 pas. Pour une pause anticipée, créer le fichier "
+        "`/content/SelectPFN-runs/paper/checkpoints/main-0/PAUSE` dans le terminal. "
+        "Vérifier ensuite les téléchargements, désactiver les deux cellules et libérer la machine."
+    )
+    book.cells.append(nb.v4.new_code_cell(cell, id="fit-main", metadata={"cellView": "form"}))
+    nb.validate(book)
+    raw = (nb.writes(book) + "\n").encode()
+    destination = folder / f"SelectPFN-L4-suite-{step}-{digest(helper)[:8]}.ipynb"
+    same_file(destination, raw)
+    same_file(
+        destination.with_suffix(".ipynb.sha256"), f"{digest(destination)}  {destination.name}\n".encode()
+    )
+    return destination
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 6 and sys.argv[1] == "check":
         print(json.dumps(verify_pair(Path(sys.argv[2]), sys.argv[3], Path(sys.argv[4]), sys.argv[5])))
     elif len(sys.argv) == 2 and sys.argv[1] == "build":
         build(Path("output/colab/a100/recovery"))
+    elif len(sys.argv) == 3 and sys.argv[1] == "notebook":
+        print(notebook(int(sys.argv[2])))
     else:
         raise SystemExit("Use python -m scripts.l4_fit build to prepare the optional L4 cell")

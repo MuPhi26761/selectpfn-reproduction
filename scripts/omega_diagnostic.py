@@ -18,6 +18,44 @@ from selectpfn.data import grid
 from selectpfn.report import write_csv
 from selectpfn.statistics import bootstrap
 
+CELL_FILE = "omega_conditions.csv"
+CONDITIONS = ((800, 5), (1000, 20))
+
+
+def interaction_cells(rows, expected):
+    """Resolve the two pure-interaction variables after the column permutation."""
+    for n, snr in CONDITIONS:
+        group = [r for r in rows if (r["n"], r["snr"]) == (n, snr)]
+        if len(group) != expected or {r["rep"] for r in group} != set(range(expected)):
+            raise ValueError(f"Unbalanced interaction cell at {n}, {snr}")
+        values = []
+        for r in group:
+            pair = r["active"][2:4]
+            if len(set(pair)) != 2 or not all(0 <= j < len(r["q"]) for j in pair):
+                raise ValueError("Invalid pair of interaction indices")
+            probs = [r["q"][j] for j in pair]
+            if not all(0 <= value <= 1 for value in probs):
+                raise ValueError("Invalid interaction probabilities")
+            selected = {j for j in pair if r["q"][j] > 0.5}
+            if selected != set(pair).intersection(r["indices"]) or len(selected) != 2 * r["hit34"]:
+                raise ValueError("Interaction probability and selection disagree")
+            values.append(probs)
+        q = np.asarray(values, dtype=float)
+        hits = (q > 0.5).sum(axis=1)
+        yield dict(
+            n=n,
+            snr=snr,
+            cases=expected,
+            slots=2 * expected,
+            hits=int(hits.sum()),
+            none=int((hits == 0).sum()),
+            one=int((hits == 1).sum()),
+            both=int((hits == 2).sum()),
+            detection=float(hits.mean() / 2),
+            mean_probability=float(q.mean()),
+            max_probability=float(q.max()),
+        )
+
 
 def measures(rows):
     q = np.array([r["q"] for r in rows], float)
@@ -62,6 +100,7 @@ def evaluate(root, dest, panel="paper"):
     profiles = set()
     meta = {}
     saved = []
+    cells = []
     lower = None
     for src in sorted(folder.glob("omega-*.jsonl")):
         name = src.stem
@@ -106,12 +145,15 @@ def evaluate(root, dest, panel="paper"):
             cases=len(rows),
             model_sha256=obj["sha256"],
         )
+        for cell in interaction_cells(rows, repetitions("sweep", panel)):
+            cells.append({**meta[name], **cell})
     if not by_name:
         return []
     for name, stats in by_name.items():
         saved.append(dict(**meta[name], **{k: float(v.mean()) for k, v in stats.items()}))
     dest.mkdir(exist_ok=True, parents=True)
     write_csv(dest / "omega_diagnostic.csv", saved)
+    write_csv(dest / CELL_FILE, cells)
     contrasts = []
     for name, stats in by_name.items():
         # A seed-zero fit at weight zero is the only corresponding zero-weight run.
