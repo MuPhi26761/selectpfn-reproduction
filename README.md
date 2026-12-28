@@ -8,7 +8,9 @@ This project separates the typeset paper, consistency checks on published figure
 
 Le [guide des 20 tableaux et des 6 figures](EXPERIENCES.md) précise quelle hypothèse chaque expérience vérifie, quel calcul se fait sur Colab ou sur le Mac, et comment interpréter une mesure avec un entraînement réduit.
 
-Une seule version du réseau standard suit le budget d’entraînement du papier sur Colab. Les variantes plus courtes et les tests étendus tournent aussi sur la machine locale. Le [plan détaillé](output/budget/training.csv) précise les tailles de réseau, les graines et les nombres de tâches par version.
+**Le modèle standard de graine 0 a terminé ses 80 000 mises à jour sur Colab.** Le [journal vérifié](output/verification/colab-main-0-paper-80000.json) compte 10 320 375 tableaux simulés et 27 999 116 703 cellules. Le [dernier bloc](output/verification/segments/main-78870-80000.json) confirme que les poids d’inférence sont identiques aux poids finaux de l’entraînement. Les évaluations de ces poids sont suivies séparément dans le [bilan](output/BILAN.md).
+
+Seul ce modèle a suivi le calendrier standard à raison de 350 000 cellules visées par mise à jour. Le [plan détaillé](output/budget/training.csv) indique les durées, les graines et les tailles de réseau des autres entraînements. Le Mac mesure les performances des poids Colab et effectue aussi des expériences à budget réduit.
 
 | Série | Nombre de mises à jour prévu | Cellules visées par lot | Objectif |
 |---|---:|---:|---|
@@ -49,7 +51,7 @@ print("Le carnet et les mesures correspondent.")
 PY
 ```
 
-Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Pour le dernier export vérifié, voir le [point de reprise](CHECKPOINT.md). Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP initial](output/colab/compact/SelectPFN-GP-compact-4738.zip) correspond à 4 738 étapes. La sauvegarde locale GP vérifiée atteint 9 927 étapes.
+Le [carnet multi-GPU](output/colab/gpu/SelectPFN_GPU.ipynb) sert aux essais à partir de la sauvegarde antérieure de 48 067 étapes sur L4, G4 ou T4. Son mode initial est inactif. La commande `python -m scripts.build_gpu` crée `output/colab/gpu/SelectPFN-GPU-48067.zip` à partir de [la sauvegarde d’origine](output/colab/a100/SelectPFN-A100-48067.zip). Le [kit GP initial](output/colab/compact/SelectPFN-GP-compact-4738.zip) correspond à 4 738 étapes. Le [point de reprise](CHECKPOINT.md) indique la dernière sauvegarde vérifiée pour chaque série.
 
 Le dépôt contient les deux kits de départ A100 et GP, les sources, les carnets et les rapports. Le [brouillon GitHub](https://github.com/MuPhi26761/selectpfn-reproduction/releases) `checkpoint-53330` correspond au carnet du 27 décembre. Son archive de mesures commence par l’empreinte `20e6dd71a6f0`. Chaque nouvelle édition exige sa propre archive. Les archives de modèles citées sous `output/checkpoints/`, les anciens points de reprise, les relevés de compte Colab et les environnements de calcul restent sur la machine de travail. Le [tableau de bord](output/budget/index.html) utilise un relevé agrégé sans solde de compte. Pour ouvrir les vues interactives, ouvrez les fichiers HTML dans votre navigateur après avoir cloné le dépôt.
 
@@ -63,7 +65,7 @@ python -m scripts.gpu_dashboard --rate 2.73
 
 Pour vérifier une nouvelle archive issue de la L4, exécutez `python -m scripts.segment_chain ARCHIVE --previous ETAPE --sha256 EMPREINTE` avant de l’importer. Le contrôle compare les poids du dernier jalon, l’état de l’optimiseur, les compteurs et les journaux aux données déjà enregistrées.
 
-La session du 28 décembre est partie de la sauvegarde à 53 330 avec son carnet initialement inactif et son kit. La commande `python -m scripts.resume_notebook 53330 --limit 30` les régénère à partir de l’archive de poids locale vérifiée. La commande `python -m scripts.l4_fit notebook 53330` produit le carnet pour une suite finie de blocs sur L4. Il vérifie la continuité, le coût et l’empreinte de chaque export avant de passer au bloc suivant. La durée maximale d’un bloc est de 60 minutes. Chaque archive téléchargée doit aussi être vérifiée en local. Pour générer un carnet à une étape intermédiaire ultérieure, remplacez `53330` par le numéro de la dernière étape vérifiée dans le [point de reprise](CHECKPOINT.md).
+Le 28 décembre, la L4 a effectué les 26 670 dernières mises à jour en huit blocs, à partir de la sauvegarde à 53 330. La commande `python -m scripts.resume_notebook 53330 --limit 30` régénère le carnet de reprise et son kit à partir de l’archive de poids locale vérifiée. La commande `python -m scripts.l4_fit notebook 53330` produit le carnet qui enchaîne les blocs sur L4. Chaque bloc dure au plus 60 minutes d’entraînement. Le carnet vérifie la continuité, le coût et l’empreinte de chaque export avant de continuer. Chaque archive téléchargée doit aussi être vérifiée en local. Les commandes de reprise concernent uniquement les étapes antérieures à 80 000.
 
 Une interruption du navigateur peut empêcher le transfert. Récupérez les exports et leurs justificatifs depuis `/content` avant de libérer la machine. L’arrêt du calcul laisse la machine connectée. La facturation continue jusqu’à sa libération.
 
@@ -249,6 +251,8 @@ The [Table 9 estimates](output/verification/panels/table9_estimates.csv) group p
 The eight-estimator TabPFN control starts with a single complete grid in `results/prediction`. For the local MLX extension, keep this initial grid intact and extend a copy under `runs/tab-prediction-5/results/prediction`. The directory name stays fixed as the number of replicates increases. The [refresh command](scripts/refresh.py) selects the largest completed grid of 1, 5, 10, 15, 20, 30, 40 or 50 replicates. It checks the original records byte for byte, fixes the reference before building the reports, and limits each comparison to the replicates available for both models. It verifies the simulation seeds, the training and test fingerprints, and the model identities. The [prediction checks](scripts/tab_prediction.py) leave the live files intact.
 
 Two measures can use all 7,200 SelectPFN cases even when TabPFN covers fewer cases. One compares the model selected at the 0.5 inclusion threshold with the same network given the true active set. The other scores the predictive distribution averaged over 64 subset draws using the continuous ranked probability score. The [summary](output/BILAN.md) reports the sample sizes separately.
+
+Run `python -m scripts.prediction_identity` with the matching `output/SelectPFN-records.zip` and manifest to [check the splits](output/verification/prediction_identity.json) on CPU. For each completed prediction grid, the [checker](scripts/prediction_identity.py) regenerates both splits from the seeds, compares the inclusion probabilities with the selection experiment, and checks the TabPFN fingerprints and noise scale on all shared cases. This verifies consistency within the reproduction. The author’s original simulation hashes remain unavailable.
 
 ### Check the held-out samples in Table 19
 

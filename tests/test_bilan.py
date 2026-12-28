@@ -345,6 +345,40 @@ def test_paired_detection_counts_keep_datasets_as_the_unit_of_observation():
         interaction_progress(rows)
 
 
+def test_conditional_false_discoveries_include_empty_selections_only_in_fdr():
+    from scripts.bilan import knockoff_context
+
+    rows = []
+    estimates = {}
+    for group in ("small", "big"):
+        for kind in ("exact", "second"):
+            for level in ("10", "20"):
+                r = dict(
+                    method="knockoff",
+                    group=group,
+                    construction=kind,
+                    nominal=str(int(level) / 100),
+                    n="200",
+                    nonempty="30",
+                    fraction_nonempty="0.15",
+                    fdr="0.03",
+                    mean_fdp_conditional="0.20",
+                    power="0.08",
+                )
+                rows.append(r)
+                for field in ("fdr", "power"):
+                    estimates["10", f"{group}-{kind}-knockoff", f"{field}_{level}"] = dict(
+                        available=r["n"], measured=r[field]
+                    )
+    story = " ".join(knockoff_context(rows, estimates, "extended"))
+    assert "30 des 200" in story and "20,00 %" in story and "3,00 %" in story
+    with pytest.raises(ValueError, match="Incomplete"):
+        knockoff_context(rows[:-1], estimates, "extended")
+    for bad in (dict(nonempty="31"), dict(mean_fdp_conditional="0.03"), dict(power="0.09")):
+        with pytest.raises(ValueError, match="Table 10"):
+            knockoff_context([dict(rows[0], **bad), *rows[1:]], estimates, "extended")
+
+
 def test_knockoff_table_pairs_constructions_without_double_counting():
     from scripts.bilan import knockoff_table
 

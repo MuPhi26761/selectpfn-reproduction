@@ -1,11 +1,11 @@
 {
-  "through": "2026-12-28T14:57:42+00:00",
+  "through": "2026-12-28T16:18:48+00:00",
   "cap": 150.0,
   "reserve": 8.0,
-  "released_sessions": 15,
-  "active_at_observation": true,
+  "released_sessions": 16,
+  "active_at_observation": false,
   "unreconciled_display": false,
-  "connected_time_units": 81.9556,
-  "remaining_before_reserve": 68.0444,
-  "available_after_reserve": 60.0444
+  "connected_time_units": 85.6473,
+  "remaining_before_reserve": 64.3527,
+  "available_after_reserve": 56.3527
 }

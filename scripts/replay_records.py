@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from scripts import response_components
+from scripts import knockoff_audit, response_components
 from scripts.package import BASE, OUT, RECORDS, checksum, collect, package, verify
 from selectpfn.report import build, dump
 
@@ -52,6 +52,11 @@ def report_spec(root, controls, report):
     study = BASE / record_path(root)
     control = BASE / record_path(controls) if controls else None
     panel = "balanced" if rel == "output/budget/report" else "paper"
+    if rel in ("output/budget/report", "output/extended") and knockoff_audit.model_counts(
+        study, report, panel
+    ):
+        name = knockoff_audit.MODEL_COUNTS
+        inputs[name] = checksum(report / name)
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp)
         if response_components.evaluate(study, target, control, report / "comparison.csv", panel):
@@ -221,6 +226,10 @@ def replay_report(working, raw, out, figures=False):
         name for name in (*OMEGA_FILES, *response_components.FILES) if name in raw["report_sha256"]
     ]
     panel = raw.get("family_panel", "paper")
+    if knockoff_audit.MODEL_COUNTS in raw["report_sha256"]:
+        if not knockoff_audit.model_counts(main, out, panel):
+            raise ValueError("Missing complete knockoff evaluation")
+        additional.append(knockoff_audit.MODEL_COUNTS)
     if set(additional).intersection(response_components.FILES):
         response_components.evaluate(main, out, ctrl, out / "comparison.csv", panel)
     if set(additional).intersection(OMEGA_FILES):

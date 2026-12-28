@@ -1,6 +1,6 @@
 # SelectPFN · Pourquoi utiliser Colab et le Mac ?
 
-**La réponse la plus directe au papier viendra des poids entraînés à l’échelle publiée, puis testés sur les effectifs publiés.** Un seul entraînement standard à 80 000 étapes permet d’aborder plusieurs questions de l’article. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
+**Le modèle standard de graine 0 a terminé les 80 000 mises à jour prévues.** Ses poids servent à réexaminer plusieurs questions de l’article. Pour chaque comparaison, le nombre de cas testés et les choix de simulation déterminent ce qu’on peut en conclure. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
 
 Ce guide explique les choix de calcul au 28 décembre 2026. Les [compteurs vérifiés](CHECKPOINT.md), le [bilan des résultats](output/BILAN.md) et les [écarts avec les tableaux du papier](output/compare/index.html) permettent de suivre les mises à jour.
 
@@ -16,7 +16,7 @@ Après l’entraînement, on fige les poids. Pour chaque nouveau tableau, le ré
 
 | Opération | Apport à la reproduction |
 |---|---|
-| Entraîner le modèle standard de graine 0 sur Colab | Viser 80 000 mises à jour sur des lots de taille comparable à celle du papier. Une seule session GPU est utilisée pour ce calcul. |
+| Entraîner le modèle standard de graine 0 sur Colab | Effectuer 80 000 mises à jour avec des lots de taille comparable à celle du papier. À chaque changement de session, restaurer les poids, l’optimiseur et les compteurs. |
 | Tester les poids Colab sur le Mac | Mesurer les performances du modèle Colab sans modifier ses poids. L’appareil de test peut modifier légèrement les arrondis numériques. |
 | Calculer les méthodes de comparaison et les références exactes | Réutiliser ces mesures pour les modèles qui ont les mêmes jeux de test. Par exemple, la référence de moindres carrés du tableau 19 est indépendante du réseau. |
 | Entraîner de petites versions sur le Mac | Vérifier le déroulement des expériences, explorer la sensibilité à un entraînement réduit et couvrir les variantes qui coûteraient trop cher à leur taille initiale. Ces poids restent séparés de ceux de Colab. |
@@ -106,11 +106,13 @@ Le [diagnostic par jeu de données](output/verification/panels/tab_prediction_pa
 
 Les [résultats par réseau et par nombre de répétitions](output/verification/panels/table9_estimates.csv) gardent uniquement les jeux communs à SelectPFN et TabPFN. Pour chaque paire, on vérifie que les données d’entraînement et de test sont identiques. Les premiers jeux restent présents dans chaque extension. On peut aussi calculer deux indicateurs sur tous les jeux terminés par SelectPFN seul. Le premier compare l’erreur avec les variables sélectionnées au seuil de 0,5 à celle du même réseau avec les vraies variables. Le second, le score CRPS, mesure la qualité de la distribution prédite sur 64 tirages de sous-ensembles.
 
-Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.csv), au jalon de 48 067 étapes, le [rapport global](output/verification/prediction-144/table9_estimates.csv) atteint 0,9590, avec un intervalle à 95 % de 0,9452 à 0,9707. Sept configurations sur 144 dépassent 1,05, avec un maximum de 1,0943. Le papier rapporte 0,946, zéro dépassement et un maximum de 1,039 après 80 000 étapes et 50 répétitions. La comparaison finale nécessite d’achever l’entraînement et d’augmenter le nombre de répétitions.
+Le [contrôle des simulations régénérées](output/verification/prediction_identity.json) couvre les 7 200 jeux du standard adapté, soit 1 843 200 lignes de test. Pour chaque jeu, la sélection et la prédiction utilisent les mêmes probabilités d’inclusion. Les 1 800 000 valeurs ont été comparées une à une. Cette vérification porte sur nos données et nos graines. Les empreintes des simulations de l’auteur restent inconnues.
 
-## Que fait la L4 dans le carnet Colab ?
+Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.csv), au jalon de 48 067 étapes, le [rapport global](output/verification/prediction-144/table9_estimates.csv) atteint 0,9590, avec un intervalle à 95 % de 0,9452 à 0,9707. Sept configurations sur 144 dépassent 1,05, avec un maximum de 1,0943. Le papier rapporte 0,946, zéro dépassement et un maximum de 1,039 après 80 000 étapes et 50 répétitions. Le bilan distingue ce jalon des évaluations à 80 000 étapes et indique le nombre de répétitions terminées.
 
-Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 75 233](output/verification/colab-main-0-paper-75233.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
+## Comment le modèle standard a-t-il été entraîné sur Colab ?
+
+La L4 a terminé le modèle standard de graine 0. Le [journal vérifié à l’étape 80 000](output/verification/colab-main-0-paper-80000.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
 
 Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 600 étapes jusqu’à 0,0003 puis une décroissance en cosinus. Le plafond de variables passe de 50 à 200 puis à 500. Sur L4, cinq processus préparent les données en avance. Un lot volumineux peut être traité par morceaux avant une seule mise à jour des poids. Chaque reprise restaure aussi les informations accumulées par l’optimiseur.
 
@@ -118,9 +120,9 @@ Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 
 |---|---|---|---:|
 | 1 à 36 662 | A100 | BF16 | 36 662 |
 | 36 663 à 48 067 | T4 | FP16 | 11 405 |
-| 48 068 à 75 233 | L4 | BF16 | 27 166 |
+| 48 068 à 80 000 | L4 | BF16 | 31 933 |
 
-L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) prolongent ce relevé au fil des exports.
+Les [compteurs finaux](output/verification/stream_check.csv) confirment les 10 320 375 tableaux et les 27 999 116 703 cellules prévus par notre générateur. L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) détaillent le temps d’entraînement.
 
 Les [230 indicateurs centrés sur le standard](output/verification/standard_scope.csv) se répartissent sur 16 tableaux. Parmi eux, 174 peuvent être calculés sans méthode concurrente, 39 utilisent des comparaisons par paire et 17 demandent aussi l’ensemble des tests de la famille statistique pour la correction de Holm. Ces nombres incluent les indicateurs répétés d’un tableau à l’autre. Ils décrivent le périmètre des tests et ne mesurent aucun degré d’accord numérique.
 

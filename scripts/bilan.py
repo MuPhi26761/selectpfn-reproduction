@@ -298,7 +298,58 @@ def calibration_table(out, manifest):
     ]
 
 
-def knockoff_table(values, extended):
+def knockoff_context(rows, results, folder):
+    """Keep unconditional false discovery rates separate from rates after a nonempty selection."""
+    seen = set()
+    example = None
+    for r in rows:
+        group, kind = r["group"], r["construction"]
+        level = {"0.1": "10", "0.2": "20"}[r["nominal"]]
+        key = group, kind, level
+        n, positive = int(r["n"]), int(r["nonempty"])
+        if (
+            r["method"] != "knockoff"
+            or group not in ("small", "big")
+            or kind not in ("exact", "second")
+            or key in seen
+            or not 0 <= positive <= n
+            or n <= 0
+        ):
+            raise ValueError("Invalid Table 10 selection counts")
+        seen.add(key)
+        share = positive / n
+        conditional = float(r["mean_fdp_conditional"]) if positive else 0
+        if (
+            not 0 <= conditional <= 1
+            or not math.isclose(share, float(r["fraction_nonempty"]))
+            or not math.isclose(share * conditional, float(r["fdr"]), abs_tol=1e-12)
+            or float(r["power"]) > share + 1e-12
+        ):
+            raise ValueError("Invalid conditional Table 10 rate")
+        for field in ("fdr", "power"):
+            primary = results["10", f"{group}-{kind}-knockoff", f"{field}_{level}"]
+            if int(primary["available"]) != n or not math.isclose(
+                float(primary["measured"]), float(r[field]), abs_tol=1e-12
+            ):
+                raise ValueError("Table 10 does not match reconstructed decisions")
+        if key == ("big", "exact", "10") and positive:
+            example = n, positive, conditional, float(r["fdr"])
+    if len(seen) != 8:
+        raise ValueError("Incomplete Table 10 selection counts")
+    if example is None:
+        return []
+    n, positive, conditional, fdr = example
+    return [
+        "",
+        f"Avec 20 variables utiles, une covariance connue et un seuil de 10 %, le réseau sélectionne "
+        f"au moins une variable sur [{num(positive)} des {num(n)} jeux]({folder}/knockoff_selection_counts.csv) "
+        f"({num(100 * positive / n, 2)} %). Dans ces sélections non vides, la part moyenne de fausses "
+        f"découvertes atteint {num(100 * conditional, 2)} %. En incluant les jeux sans sélection, "
+        f"la FDR vaut {num(100 * fdr, 2)} %. La puissance tient également compte des jeux sans sélection.",
+    ]
+
+
+def knockoff_table(values, extended, out=None, manifest=None):
     """Compare FDR and power without pooling the two constructions on the same data."""
     groups = [("small", 3200, "5 à 8"), ("big", 1600, "20")]
     kinds = [("exact", "Exacte"), ("second", "Estimée")]
@@ -348,6 +399,17 @@ def knockoff_table(values, extended):
                 raise ValueError("Mismatched Table 10 target")
             cells.extend((num(row["measured"], 4), row["published"].replace(".", ",")))
         lines.append("| " + " | ".join(cells) + " |")
+    if manifest is not None:
+        from scripts.knockoff_audit import MODEL_COUNTS
+
+        folder = "extended" if full else "budget/report"
+        reports = {s["report"]: s["report_sha256"] for s in manifest["secondary"]}
+        digest = reports.get("output/" + folder, {}).get(MODEL_COUNTS)
+        if digest:
+            path = out / folder / MODEL_COUNTS
+            if filehash(path) != digest:
+                raise ValueError("Unverified Table 10 selection counts")
+            lines.extend(knockoff_context(read(path), chosen, folder))
     return lines
 
 
@@ -1532,7 +1594,7 @@ def build(out):
     guide.extend(comparison_compact(out, manifest))
     guide.extend(figure3_guide(out, manifest))
     guide.extend(interaction_progress(checkpoints))
-    guide.extend(knockoff_table(values, extended))
+    guide.extend(knockoff_table(values, extended, out, manifest))
     guide.extend(calibration_table(out, manifest))
     if "extended_results.csv" in files:
         guide.extend(real_data(read(proof / "panels/extended_results.csv"), values))

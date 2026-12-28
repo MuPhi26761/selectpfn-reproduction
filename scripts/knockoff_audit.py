@@ -10,6 +10,8 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
+MODEL_COUNTS = "knockoff_selection_counts.csv"
+
 
 def threshold(w, level):
     # Test the admissibility condition at every distinct absolute score. Negative
@@ -116,6 +118,47 @@ def summarize(files):
             )
         )
     return out, examples
+
+
+def model_counts(root, dest, panel):
+    """Reconstruct both rules on identical simulated datasets for the learned model."""
+    from scripts.budget_panel import eligible, selected
+    from selectpfn.data import SIZES
+    from selectpfn.report import write_csv
+
+    ids = eligible("knockoff", panel, "knockoff")
+    meta, data = selected(root, "knockoff", "knockoff", ids, strict=True)
+    if len(data) != len(ids):
+        return False
+    by_case = {}
+    for key, raw in data.items():
+        row = json.loads(raw)
+        name, kind = key.rsplit("/", 1)
+        if (
+            row["type"] != kind
+            or kind not in ("exact", "second")
+            or row["method"] != "knockoff"
+            or row["step"] != meta["step"]
+            or row["model"] != meta["sha256"][:16]
+            or not row["fingerprint"]
+            or len(row["w"]) != row["p"]
+            or row["design"] != name.split("/")[1]
+            or len(set(row["active"])) != SIZES[row["design"]]
+            or len(row["active"]) != SIZES[row["design"]]
+            or not all(0 <= j < row["p"] for j in row["active"])
+        ):
+            raise ValueError(f"Different model or construction at {key}")
+        pair = by_case.setdefault(name, {})
+        pair[kind] = (row["fingerprint"], row["data_seed"], row["active"], row["group"])
+    if any(set(p) != {"exact", "second"} or p["exact"] != p["second"] for p in by_case.values()):
+        raise ValueError("Both constructions must use the same underlying data and active variables")
+    files = sorted((root / "knockoff").glob("knockoff*.jsonl"))
+    counts, _ = summarize([p for p in files if p.name.split(".")[0] == "knockoff"])
+    scale = 10 if panel == "balanced" else 1
+    if len(counts) != 8 or any(r["n"] * scale != r["expected"] for r in counts):
+        raise ValueError("Incomplete Table 10 strata")
+    write_csv(dest / MODEL_COUNTS, counts)
+    return True
 
 
 def main():

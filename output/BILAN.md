@@ -14,7 +14,7 @@ Les deux entraînements ci-dessous ont la même architecture et la même graine 
 
 | Entraînement de `main-0` | Étapes vérifiées | Étapes prévues | Cellules visées par lot | Tableaux vus |
 |---|---:|---:|---:|---:|
-| Principal | 75 233 | 80 000 | 350 000 | 9 870 052 |
+| Principal | 80 000 | 80 000 | 350 000 | 10 320 375 |
 | Adapté | 4 000 | 4 000 | 16 000 | 24 332 |
 
 Sur l’ensemble du [plan d’entraînement](budget/training.csv), le modèle standard adapté traite environ 0,39 % des cellules du modèle principal. Le temps de calcul dépend également des dimensions de chaque tableau.
@@ -83,7 +83,7 @@ L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur
 
 Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **0,6171** à **0,6192** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. L’augmentation du nombre de cas modifie peu la moyenne.
 
-L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **75 233 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale.
+L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **80 000 étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. Le panel final de 7 200 cas reste à vérifier.
 
 ### Tableau 1 · Modèle intermédiaire à 48 067 étapes
 
@@ -365,11 +365,11 @@ La [comparaison avec l’article](compare/index.html#gp) et le [rapport du table
 
 ## Budget et reprise
 
-Au relevé du 28/12/2026 à 14 h 57 UTC, Colab comptait 15 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **81,96 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 60,04 unités.
+Au relevé du 28/12/2026 à 16 h 18 UTC, Colab comptait 16 sessions libérées. La durée des connexions et leurs tarifs donnent une consommation estimée de **85,65 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 56,35 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.
-3. Pour poursuivre le modèle principal à l’étape 75 233 avec ses lots d’origine, la commande `python -m scripts.l4_fit notebook 75233` prépare un carnet inactif à partir de la sauvegarde locale vérifiée. Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée issue de l’étape 48 067. Les poids sont archivés séparément des mesures.
+3. L’entraînement du modèle standard est terminé. Les poids de l’étape 80 000 servent aux évaluations finales. Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée issue de l’étape 48 067. Les poids sont archivés séparément des mesures.
 4. Le [carnet L4 du tableau 6](colab/omega/SelectPFN-omega-L4-30ba695c1062.ipynb) entraîne les variantes dans l’ordre prévu avec le profil `compact`. Le nombre de modèles, la durée maximale et le plafond commun à la session sont réglables avant le lancement. Déconnectez le GPU après avoir récupéré les sauvegardes.
 
 ## Couverture détaillée

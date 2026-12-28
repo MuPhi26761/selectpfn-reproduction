@@ -384,6 +384,8 @@ def rebuild(label, export, resume, package):
         control,
         *extra,
     )
+    if (hold / "tab-prediction/control/prediction/tab_all.jsonl").is_file():
+        run("scripts.prediction_identity")
     run("scripts.research_report")
     if budget.is_dir():
         run("scripts.table_companion")
