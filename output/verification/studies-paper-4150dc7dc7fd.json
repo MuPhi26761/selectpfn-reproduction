@@ -1,0 +1,399 @@
+{
+  "profile": "paper",
+  "runs": {
+    "main-0": {
+      "name": "main-0",
+      "profile": "paper",
+      "steps": 80000,
+      "last": {
+        "step": 80000,
+        "tasks": 10320375,
+        "cells": 27999116703,
+        "seconds": 63317.823526433,
+        "selection_bce": 0.11886169016361237,
+        "prediction_nll": 0.9636280536651611,
+        "lr": 1.20428383931781e-13,
+        "seconds_per_step": 0.990375398197342
+      },
+      "complete": true,
+      "states": {
+        "model-80000.pt": {
+          "sha256": "c2585a60375d369f95bc1bc257d2ad39894d4a20127fd247cc6a0ed672b11d67",
+          "step": 80000,
+          "model": "b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf",
+          "optimizer_verified": false,
+          "train_seconds": 63317.823526433,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 375000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 745,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1890,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 7699,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA A100-SXM4-40GB",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 21544,
+              "micro_cells": 380000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 36663,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 38527,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 40389,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 41001,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 43360,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "Tesla T4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "fp16",
+              "first_step": 45721,
+              "micro_cells": 147000
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 48068,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 51040,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 53331,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 56961,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 60584,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 64235,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 67913,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 71574,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 75234,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            },
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 78871,
+              "micro_cells": 380000,
+              "benchmark_option": "cache",
+              "loader_workers": 5,
+              "loader_prefetch": 2,
+              "paired_source": "97b2054e502bf04ab4089d4d63e56e84fe74a8fe801171e45e898530ab149c2e",
+              "benchmark_version": 1
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "selections_recomputed": 31594,
+      "rankings_recomputed": 31244,
+      "grids_audited": 9,
+      "complete_grids": 8,
+      "records": 41594,
+      "paired_training_checks": 12104,
+      "test_fingerprints_present": 7874
+    },
+    "unique_benchmark_datasets": 19490,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 7200,
+        "sha256": "84d876c6feae6a906b87c8821adc817ea3888aff6e3382473deba3bc1c740bca"
+      },
+      {
+        "file": "low/main-0.jsonl",
+        "records": 2400,
+        "sha256": "2817d641fce866ab61d09fc00c5a094909fb28fd9a5a94459a3c2b720153f775"
+      },
+      {
+        "file": "prediction/main-0.jsonl",
+        "records": 7200,
+        "sha256": "c0501abd88616f5ef963a04e23a93f9b54c517fc7484efd6086f22e9e8769cfe"
+      },
+      {
+        "file": "support/main-0.jsonl",
+        "records": 9720,
+        "sha256": "b536a3a964914f80c1d2b26023a6f7c19d3050fb5954179b1dff56e8c3fac15a"
+      },
+      {
+        "file": "support_predict/main-0.jsonl",
+        "records": 324,
+        "sha256": "de14a624be820dc63592c848f455cfef29e6443c7786659c9117e85fa77e7d25"
+      },
+      {
+        "file": "sweep/main-0.jsonl",
+        "records": 3000,
+        "sha256": "b78ddcab3bdeb357f28d5a0d479b50cfa0e78ebbd83770deabcb98e7b333dcb2"
+      },
+      {
+        "file": "response/main-0.jsonl",
+        "records": 350,
+        "sha256": "532609a56283dc9219bcada61fa063b85193d43609d708c747fd4d959b761322"
+      },
+      {
+        "file": "known/main-0.jsonl",
+        "records": 1400,
+        "sha256": "9a027c71128bc43453b4bd72ee039f549622ae4f4af5b2cc99020f85e8ba28d9"
+      },
+      {
+        "file": "calibration/main-0.jsonl",
+        "records": 10000,
+        "sha256": "723d75b96f0b5e077443eba444047000ffece42d2d2d7809fe96f2595a4acc3b"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "4150dc7dc7fdf5783c49714d085f0d90b0e05b83d9e935801c480fd7e9d76713",
+  "files": {
+    "paper/checkpoints/main-0/config.json": "3c6f0f032f92e3faefcd73008d0312d4ee6edf4e1ebf7139e25a284774c1bf31",
+    "paper/checkpoints/main-0/model-80000.pt": "c2585a60375d369f95bc1bc257d2ad39894d4a20127fd247cc6a0ed672b11d67",
+    "paper/checkpoints/main-0/training.jsonl": "5d9f724540af603a638071a966a1806f67d40fc11019295b34dd3230603c9855",
+    "paper/results/calibration/main-0.jsonl": "723d75b96f0b5e077443eba444047000ffece42d2d2d7809fe96f2595a4acc3b",
+    "paper/results/calibration/main-0.meta.json": "71f94f8bb3b8da11437806b6031ddc3a705e88702eefb67bc6b8e0df2eb6bff0",
+    "paper/results/known/main-0.jsonl": "9a027c71128bc43453b4bd72ee039f549622ae4f4af5b2cc99020f85e8ba28d9",
+    "paper/results/known/main-0.meta.json": "f9c5acbfe261a2a7cfb0e7c25b8d4b5ddd8a5593d081aeeb47132796f294c802",
+    "paper/results/low/main-0.jsonl": "2817d641fce866ab61d09fc00c5a094909fb28fd9a5a94459a3c2b720153f775",
+    "paper/results/low/main-0.meta.json": "293fbb1c21e6f3ecc4b1f2325ed79ff847b0d5f33e5783e4069797b273da7588",
+    "paper/results/main/main-0.jsonl": "84d876c6feae6a906b87c8821adc817ea3888aff6e3382473deba3bc1c740bca",
+    "paper/results/main/main-0.meta.json": "685643c03f80ff0e4366e4bc03b5a0a84475ebec70b69583b3961a7f881c1f49",
+    "paper/results/prediction/main-0.jsonl": "c0501abd88616f5ef963a04e23a93f9b54c517fc7484efd6086f22e9e8769cfe",
+    "paper/results/prediction/main-0.meta.json": "c1003f5b8a200dd58f1cd15c54466d4b3a0c73f58e98987211a7cc0fe983cfe2",
+    "paper/results/response/main-0.jsonl": "532609a56283dc9219bcada61fa063b85193d43609d708c747fd4d959b761322",
+    "paper/results/response/main-0.meta.json": "6af80d32b9047069dbdacd63fd53bfa3f700117c902461c5f1a5ec30ce4a8ffe",
+    "paper/results/support/main-0.jsonl": "b536a3a964914f80c1d2b26023a6f7c19d3050fb5954179b1dff56e8c3fac15a",
+    "paper/results/support/main-0.meta.json": "7880d69e87863dc739c409673069834f639be5a5c6502ffda8742ef0dc38b7c5",
+    "paper/results/support_predict/main-0.jsonl": "de14a624be820dc63592c848f455cfef29e6443c7786659c9117e85fa77e7d25",
+    "paper/results/support_predict/main-0.meta.json": "f4760d17c30e7c2bd829ca0e5e6bab97ca92425bcb14a001f8e03c9f0b9af0ab",
+    "paper/results/sweep/main-0.jsonl": "b78ddcab3bdeb357f28d5a0d479b50cfa0e78ebbd83770deabcb98e7b333dcb2",
+    "paper/results/sweep/main-0.meta.json": "ef5067477f5c36ddf6f49c8b8b5ebbad6cb3588a324c47b7caaa3ddccfe9f99c"
+  },
+  "panels": {
+    "main": {
+      "balanced": 720,
+      "available": 7200,
+      "included": 7200,
+      "planned": 7200
+    },
+    "low": {
+      "balanced": 240,
+      "available": 2400,
+      "included": 2400,
+      "planned": 2400
+    },
+    "support": {
+      "balanced": 1620,
+      "available": 9720,
+      "included": 9720,
+      "planned": 9720
+    },
+    "sweep": {
+      "balanced": 600,
+      "available": 3000,
+      "included": 3000,
+      "planned": 3000
+    },
+    "calibration": {
+      "balanced": 1000,
+      "available": 10000,
+      "included": 10000,
+      "planned": 10000
+    },
+    "known": {
+      "balanced": 280,
+      "available": 1400,
+      "included": 1400,
+      "planned": 1400
+    },
+    "response": {
+      "balanced": 70,
+      "available": 350,
+      "included": 350,
+      "planned": 350
+    },
+    "prediction": {
+      "balanced": 144,
+      "available": 7200,
+      "included": 7200,
+      "planned": 7200
+    },
+    "support_predict": {
+      "balanced": 324,
+      "available": 6132,
+      "included": 324,
+      "planned": 9720
+    }
+  },
+  "source_checkpoint": "5440bdf00019127d4046440d66b9714884cd6c8d3312ce62fb3a093404d543e1"
+}

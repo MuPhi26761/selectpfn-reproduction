@@ -1,6 +1,17 @@
 {
-  "archive_sha256": "6ee478706d3bb265c668a0cde8be4a95ac69ba25433de19e3b1fd80a045a52f0",
+  "archive_sha256": "84621b72ed1ed46ca3dbc2aaa6fc32d689915495a406e9bb6142a3c52b369faf",
   "models": [
+    {
+      "model": "main-0",
+      "step": 80000,
+      "weights": "b6a128ec38985f3d1d711c57799fabf749013ad64ab602bbbe7784a57216cebf",
+      "full_training": true,
+      "cases": 7200,
+      "test_rows": 1843200,
+      "selection_probabilities": 1800000,
+      "paired_cases": 720,
+      "data_fingerprints_sha256": "711e3e995c155de9e7308ee92fabeccf1caf46ac4df470d0b6010bb76a725fef"
+    },
     {
       "model": "main-0",
       "step": 4000,

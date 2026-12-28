@@ -1,5 +1,5 @@
 report,table,requested,observed,meets_point,observed_with_uncertainty,meets_with_uncertainty,original_scale,original_scale_match
-output/report,all,848,452,56,448,50,398,49
+output/report,all,848,452,57,448,51,400,49
 output/report,1,63,58,5,56,5,56,5
 output/report,2,42,0,0,0,0,0,0
 output/report,3,61,54,2,54,1,49,1
@@ -8,7 +8,7 @@ output/report,5,10,5,0,5,0,5,0
 output/report,6,70,5,2,5,2,5,2
 output/report,7,22,7,0,7,0,7,0
 output/report,8,8,4,1,4,1,4,1
-output/report,9,12,6,0,6,0,0,0
+output/report,9,12,6,1,6,1,2,0
 output/report,10,48,32,5,32,5,32,5
 output/report,11,20,5,0,5,0,5,0
 output/report,12,53,47,1,47,1,47,1

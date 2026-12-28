@@ -305,12 +305,12 @@ table,row,metric,published,measured,display,status,entries,statistics,complete,a
 9,large,mpm_oracle,1.087,,,missing,1,estimate,False,False,,estimate
 9,large,oracle_tab_s0,0.981,,,missing,1,estimate,False,False,,estimate
 9,large,worst,1.229,,,missing,1,estimate,False,False,,estimate
-9,main-0,bma_tab,0.946,0.9468149450484911,0.947,partial,3,estimate hi lo,False,False,,estimate hi lo
-9,main-0,crps,1.228,1.222439910496397,1.222,partial,1,estimate,False,False,,estimate
-9,main-0,exceed,0,4,4,partial,1,estimate,False,False,,estimate
-9,main-0,mpm_oracle,1.087,1.0793834258720727,1.079,partial,1,estimate,False,False,,estimate
-9,main-0,oracle_tab_s0,0.974,0.9621029066522095,0.962,partial,1,estimate,False,False,,estimate
-9,main-0,worst,1.039,1.0595847421074145,1.060,partial,1,estimate,False,False,,estimate
+9,main-0,bma_tab,0.946,0.9515202180588976,0.952,partial,3,estimate hi lo,False,False,,estimate hi lo
+9,main-0,crps,1.228,1.2386184800877993,1.239,different,1,estimate,True,False,estimate,
+9,main-0,exceed,0,0,0,partial,1,estimate,False,False,,estimate
+9,main-0,mpm_oracle,1.087,1.0887469095175806,1.089,different,1,estimate,True,False,estimate,
+9,main-0,oracle_tab_s0,0.974,0.9607368119674383,0.961,partial,1,estimate,False,False,,estimate
+9,main-0,worst,1.039,1.0352614294786138,1.035,partial,1,estimate,False,False,,estimate
 10,big-exact-knockoff,fdr_10,0.061,,,missing,2,estimate se,False,False,,estimate se
 10,big-exact-knockoff,fdr_20,0.163,,,missing,2,estimate se,False,False,,estimate se
 10,big-exact-knockoff,power_10,0.47,,,missing,1,estimate,False,False,,estimate

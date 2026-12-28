@@ -38,9 +38,9 @@ table,row,metric,requirement,reference_study,reference_method,reference_complete
 8,main-0,ece,standard,,,True,True,False
 8,main-0,within,standard,,,True,True,True
 9,main-0,bma_tab,paired,prediction,tab_all,False,False,False
-9,main-0,crps,standard,,,True,False,False
+9,main-0,crps,standard,,,True,True,False
 9,main-0,exceed,paired,prediction,tab_all,False,False,False
-9,main-0,mpm_oracle,standard,,,True,False,False
+9,main-0,mpm_oracle,standard,,,True,True,False
 9,main-0,oracle_tab_s0,paired,prediction,tab_all,False,False,False
 9,main-0,worst,paired,prediction,tab_all,False,False,False
 11,main-0,C,standard,,,True,True,False

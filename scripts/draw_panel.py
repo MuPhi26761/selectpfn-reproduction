@@ -29,14 +29,24 @@ RECOVERY = "design_D_recovery.csv"
 FILES = ("config.json", "checks.json", "draws.jsonl")
 
 
-def freeze(trajectory, base=Path("output/verification/response_draws"), final=Path("runs/draws-80000")):
+def freeze(
+    trajectory,
+    base=Path("output/verification/response_draws"),
+    final=Path("runs/draws-80000"),
+    support=Path("runs/draws-support-800"),
+):
     """An incomplete run is never added to a frozen snapshot."""
-    for k, src in zip(STEPS, (base, final), strict=True):
+    for k, src, dest in (
+        (36662, base, trajectory / "draws-36662"),
+        (80000, final, trajectory / "draws-80000"),
+        (80000, support, trajectory / "draws-support-800"),
+    ):
         if not (src / "checks.json").is_file():
             continue
         if not (trajectory / f"step-{k}/identity.json").is_file():
             raise ValueError(f"Missing primary dataset identities at {k}")
-        dest = trajectory / f"draws-{k}"
+        if src == support and not (trajectory / "draws-80000").is_dir():
+            raise ValueError("The support diagnostic requires the original design D audit")
         dest.mkdir()
         for name in FILES:
             shutil.copyfile(src / name, dest / name)
@@ -77,7 +87,7 @@ def sample(row, ref):
     return scores, fingerprints
 
 
-def read_audit(folder, anchor, k):
+def read_audit(folder, anchor, k, studies=draws.STUDIES):
     identity = json.loads((anchor / "identity.json").read_text())
     meta = json.loads((folder / "config.json").read_text())
     proof = json.loads((folder / "checks.json").read_text())
@@ -88,10 +98,10 @@ def read_audit(folder, anchor, k):
         or not draws.valid_model(meta["model"], identity)
         or meta["first_replicates"] != 2
         or meta["seeds"] != list(draws.SEEDS)
-        or meta["studies"] != list(draws.STUDIES)
+        or meta["studies"] != list(studies)
         or proof["step"] != k
         or proof["model"] != identity["weights"]
-        or proof["cases"] != len(draws.plan())
+        or proof["cases"] != len(draws.plan(studies))
         or proof["fits"] != proof["cases"] * len(draws.SEEDS)
         or proof["changed_on_same_draw"] != 0
         or not 0 <= proof["max_standardized_noise_difference"] <= 1e-12
@@ -99,10 +109,10 @@ def read_audit(folder, anchor, k):
         or not records.endswith(b"\n")
     ):
         raise ValueError(f"Invalid design D audit at {k}")
-    refs = draws.evidence(anchor, identity)
+    refs = draws.evidence(anchor, identity, studies)
     if sum(len(r["q"]) for r in refs.values()) != proof["same_draw_probability_checks"]:
         raise ValueError("Mismatched design D probability count")
-    for study in draws.STUDIES:
+    for study in studies:
         settings = json.loads((anchor / study / "main-0.meta.json").read_text())
         check_header(settings, k, study, identity)
         if any(settings[key] != value for key, value in meta["model"].items()):
@@ -185,13 +195,13 @@ def paired_progress(trajectory, per_seed):
     return result
 
 
-def exact_draws(row, reference):
+def exact_draws(row, reference, sizes=(100, 300)):
     """Reconstruct the strict support rule on the 65 already audited response networks."""
     truth = set(row["active"])
     if (
         row["key"] != reference["key"]
         or reference["design"] != "D"
-        or reference["n"] not in (100, 300)
+        or reference["n"] not in sizes
         or reference["active"] != row["active"]
         or reference["fingerprint"] != row["draws"][0]["fingerprint"]
         or reference["q"] != row["draws"][0]["q"]
@@ -211,7 +221,7 @@ def exact_draws(row, reference):
 
 
 def recovery(trajectory, primary, out):
-    """Reuse the two balanced main replicates that are also in Tables 4 and 18."""
+    """Reuse the overlapping main cases and include the 800-row audit only once complete."""
     from scripts.budget_panel import selected
 
     folder = trajectory / "draws-80000"
@@ -231,6 +241,21 @@ def recovery(trajectory, primary, out):
             if ref["n"] != c.n or ref["p"] != c.p or ref["rep"] != c.rep:
                 raise ValueError("Wrong design D simulation parameters")
             data[c.n].append(exact_draws(json.loads(raw), ref))
+    extra = trajectory / "draws-support-800"
+    if extra.is_dir():
+        refs, runs = read_audit(extra, trajectory / "step-80000", 80000, draws.SUPPORT)
+        additional = draws.plan(draws.SUPPORT)
+        wanted = [case.key for _, case in additional]
+        meta, support = selected(primary, "support", "main-0", wanted)
+        if header != meta or len(wanted) != 36 or set(wanted) & set(keys) or set(wanted) != set(support):
+            raise ValueError("Wrong set of additional 800-row design D cases")
+        data[800] = []
+        for raw, (study, c) in zip(runs, additional, strict=True):
+            row, ref = json.loads(raw), json.loads(support[c.key])
+            if row["study"] != study or row["key"] != c.key or ref["n"] != c.n or ref["rep"] != c.rep:
+                raise ValueError("Unexpected 800-row response network task")
+            sample(row, refs[study, c.key])
+            data[800].append(exact_draws(row, ref, (800,)))
     result = []
     for n, tests in data.items():
         if len(tests) != 36:

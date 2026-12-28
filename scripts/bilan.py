@@ -1199,7 +1199,8 @@ def response_change(rows, by_seed):
 def recovery_draws(rows):
     """Keep the repeated responses distinct from independent feature samples."""
     data = {(int(r["n"]), int(r["seed"])): r for r in rows}
-    if len(rows) != 130 or set(data) != {(n, i) for n in (100, 300) for i in range(65)}:
+    sizes = (100, 300, 800) if any(n == 800 for n, _ in data) else (100, 300)
+    if len(rows) != 65 * len(sizes) or set(data) != {(n, i) for n in sizes for i in range(65)}:
         raise ValueError("Incomplete design D sensitivity grid")
     lines = [
         "",
@@ -1214,7 +1215,7 @@ def recovery_draws(rows):
         "Étendue des autres taux |",
         "|---:|---:|---:|---:|---:|",
     ]
-    for n in (100, 300):
+    for n in sizes:
         counts = []
         for i in range(65):
             r = data[n, i]
@@ -1236,7 +1237,12 @@ def recovery_draws(rows):
             "",
             "Les [65 tirages](verification/panels/design_D_recovery.csv) réutilisent les mêmes jeux. "
             "La dispersion décrit la sensibilité à ce choix. Le tirage initial reste celui du résultat "
-            "principal sur 540 jeux par taille. Ce contrôle ne couvre pas les jeux de 800 lignes.",
+            "principal sur 540 jeux par taille. "
+            + (
+                "Les 36 jeux de 800 lignes ont été évalués séparément avec les mêmes 65 générateurs."
+                if 800 in sizes
+                else "Ce contrôle ne couvre pas les jeux de 800 lignes."
+            ),
         ]
     )
     return lines

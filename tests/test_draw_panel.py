@@ -45,6 +45,24 @@ def test_recovery_guide_counts_each_response_network_once():
     for bad in [raw[:-1], [*raw, *raw], [dict(raw[0], exact=4), *raw[1:]]]:
         with pytest.raises(ValueError):
             recovery_draws(bad)
+    extra = [dict(r, n=800) for r in raw[:65]]
+    assert "800 | 1 / 36" in "\n".join(recovery_draws(raw + extra))
+    with pytest.raises(ValueError):
+        recovery_draws(raw + extra[:-1])
+
+
+def test_extra_design_d_cases_use_the_same_two_replicates_without_recounting_main():
+    cases = weight_draws.plan(weight_draws.SUPPORT)
+    assert len(cases) == 36
+    assert {s for s, _ in cases} == {"support"}
+    assert all(c.design == "D" and c.n == 800 for _, c in cases)
+    assert {c.rep for _, c in cases} == {0, 1}
+    old = {c.key for _, c in weight_draws.plan()}
+    assert not old.intersection(c.key for _, c in cases)
+    with pytest.raises(ValueError):
+        weight_draws.plan(("main", "support"))
+    with pytest.raises(ValueError):
+        weight_draws.evidence(None, studies=weight_draws.SUPPORT)
 
 
 def test_draw_anchor_requires_actual_active_columns_and_all_fixed_generators():

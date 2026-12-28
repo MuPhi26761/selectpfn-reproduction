@@ -4,6 +4,8 @@ Hold every feature, active column, standardized error and model weight fixed.
 Replace only the unknown response network and rescale the noise for the same SNR.
 The first two replicates of every setting use all 65 networks from the OLS
 diagnostic, including the original draw. This does not select a new primary seed.
+The optional 800-row diagnostic uses only the additional support cases at the
+final checkpoint. Its records and checks are kept in a separate directory.
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ from selectpfn.scoring import score
 
 SEEDS = tuple(range(65))
 STUDIES = ("main", "low", "known")
+SUPPORT = ("support",)
 MEASURES = ("auprc", "auroc", "tpr", "fdp", "exact", "selected")
 SOURCE = Path("runs/interim/step-36662/results")
 MODEL = Path("runs/colab/main-0-paper-36662/paper/checkpoints/main-0/latest.pt")
@@ -34,14 +37,16 @@ HASH = "7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd"
 WORK = Path("runs/draws-36662")
 
 
-def plan():
+def plan(studies=STUDIES):
+    if studies not in (STUDIES, SUPPORT):
+        raise ValueError("Invalid response diagnostic")
     # Keep each full repeat balanced across the three sets of designs.
     return [
         (study, c)
         for rep in range(2)
-        for study in STUDIES
+        for study in studies
         for c in data.grid(study, reps=2)
-        if c.rep == rep and c.design == "D"
+        if c.rep == rep and c.design == "D" and (study != "support" or c.n == 800)
     ]
 
 
@@ -91,12 +96,14 @@ def valid_model(settings, identity):
     )
 
 
-def evidence(source, identity=None):
+def evidence(source, identity=None, studies=STUDIES):
     if identity is None:
         identity = identity_for(36662)
+    if studies == SUPPORT and identity["step"] != 80000:
+        raise ValueError("The 800-row diagnostic requires the final network")
     refs = {}
-    keys = {(s, c.key) for s, c in plan()}
-    for study in STUDIES:
+    keys = {(s, c.key) for s, c in plan(studies)}
+    for study in studies:
         path = source / study / "main-0.jsonl"
         settings = json.loads(path.with_suffix(".meta.json").read_text())
         if settings["study"] != study or not valid_model(settings, identity):
@@ -119,23 +126,23 @@ def anchor(d, q, ref):
         raise ValueError("Original draw probabilities differ from the matching evaluation")
 
 
-def run(out, source, checkpoint, step=36662):
+def run(out, source, checkpoint, step=36662, studies=STUDIES):
     identity = identity_for(step)
-    refs = evidence(source, identity)
+    refs = evidence(source, identity, studies)
     net = Predictor(checkpoint, device="mlx", precision="bf16")
     info = source_info(net)[1]
     if not valid_model(info, identity):
         raise ValueError("Unexpected weights")
     out.mkdir(parents=True, exist_ok=True)
     config = out / "config.json"
-    meta = dict(model=info, first_replicates=2, seeds=list(SEEDS), studies=list(STUDIES))
+    meta = dict(model=info, first_replicates=2, seeds=list(SEEDS), studies=list(studies))
     if config.exists() and json.loads(config.read_text()) != meta:
         raise ValueError("Use a fresh run directory for different settings")
     config.write_text(json.dumps(meta, indent=2) + "\n")
     path = out / "draws.jsonl"
     recover(path)
     done = list(parts(path))
-    cases = plan()
+    cases = plan(studies)
     if [(r["study"], r["key"]) for r in done] != [(s, c.key) for s, c in cases[: len(done)]]:
         raise ValueError("Nonconsecutive records")
     start = time.monotonic()
@@ -163,22 +170,22 @@ def run(out, source, checkpoint, step=36662):
             )
 
 
-def audit(out, source, step=36662):
+def audit(out, source, step=36662, studies=STUDIES):
     meta = json.loads((out / "config.json").read_text())
     identity = identity_for(step)
     if (
         not valid_model(meta["model"], identity)
         or meta["seeds"] != list(SEEDS)
         or meta["first_replicates"] != 2
-        or meta["studies"] != list(STUDIES)
+        or meta["studies"] != list(studies)
     ):
         raise ValueError("Model or design network mismatch")
-    refs = evidence(source, identity)
+    refs = evidence(source, identity, studies)
     records = out / "draws.jsonl"
-    observed = {s: [] for s in STUDIES}
+    observed = {s: [] for s in studies}
     max_diff = 0.0
     pairs = 0
-    for (study, c), r in zip(plan(), parts(records), strict=True):
+    for (study, c), r in zip(plan(studies), parts(records), strict=True):
         if r["key"] != c.key or r["study"] != study:
             raise ValueError("Unexpected dataset")
         original = generate(c, 0)
@@ -207,7 +214,7 @@ def audit(out, source, step=36662):
             scores.append([metrics[k] for k in MEASURES])
         observed[study].append(scores)
     by_seed, variation = [], []
-    for domain in STUDIES:
+    for domain in studies:
         all_values = np.array(observed[domain])
         means = all_values.mean(axis=0)
         for i in SEEDS:
@@ -250,8 +257,8 @@ def audit(out, source, step=36662):
         else "Paired response-network sensitivity for the final standard model",
         model=identity["weights"],
         step=step,
-        cases=len(plan()),
-        fits=len(plan()) * len(SEEDS),
+        cases=len(plan(studies)),
+        fits=len(plan(studies)) * len(SEEDS),
         same_draw_probability_checks=pairs,
         changed_on_same_draw=0,
         max_standardized_noise_difference=max_diff,
@@ -268,14 +275,22 @@ if __name__ == "__main__":
     p.add_argument("--source", type=Path)
     p.add_argument("--checkpoint", type=Path)
     p.add_argument("--audit", action="store_true")
+    p.add_argument("--support-800", action="store_true")
     args = p.parse_args()
     step = args.step
     work = args.out or (WORK if step == 36662 else Path("runs/draws-80000"))
     source = args.source or (SOURCE if step == 36662 else Path("runs/trajectory/step-80000/results"))
+    studies = STUDIES
+    if args.support_800:
+        if step != 80000:
+            p.error("--support-800 requires --step 80000")
+        studies = SUPPORT
+        work = args.out or Path("runs/draws-support-800")
+        source = args.source or Path("runs/trajectory/step-80000/main-grid")
     model = args.checkpoint or (
         MODEL if step == 36662 else Path("runs/colab/main-0-paper-80000/paper/checkpoints/main-0/latest.pt")
     )
     if args.audit:
-        audit(work, source, step)
+        audit(work, source, step, studies)
     else:
-        run(work, source, model, step)
+        run(work, source, model, step, studies)
