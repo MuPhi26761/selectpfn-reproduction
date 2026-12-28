@@ -1,6 +1,6 @@
 {
-  "verified_members": 581,
-  "records_sha256": "ed7c1db22564780a27e77fd179d2bda5a11d4b58e3370a2f2d7d22f37f15cf99",
+  "verified_members": 588,
+  "records_sha256": "7c651fe3bb6c87a4e39c773dab06a068289dbb294ef4772b1af4434cbb0a3651",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -353,6 +353,47 @@
         "numerical_deltas": 0,
         "max_abs": 0.0
       }
+    },
+    "output/gp-compact": {
+      "comparison.csv": {
+        "byte_identical": true,
+        "rows": 1465,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "prose.csv": {
+        "byte_identical": true,
+        "rows": 156,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "markers.csv": {
+        "byte_identical": true,
+        "rows": 190,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "coverage.csv": {
+        "byte_identical": true,
+        "rows": 2,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "jobs.csv": {
+        "byte_identical": true,
+        "rows": 90,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "training_plan.csv": {
+        "byte_identical": true,
+        "rows": 17,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "summary.json": {
+        "byte_identical": true
+      }
     }
   },
   "panels": {
@@ -466,13 +507,13 @@
     },
     "gp_schedule_pairs.csv": {
       "byte_identical": true,
-      "rows": 40,
+      "rows": 48,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "gp_schedules.csv": {
       "byte_identical": true,
-      "rows": 10,
+      "rows": 12,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -489,6 +530,12 @@
       "max_abs": 0.0
     },
     "mixture_budget_large.csv": {
+      "byte_identical": true,
+      "rows": 24,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
+    "mixture_compact_25k.csv": {
       "byte_identical": true,
       "rows": 24,
       "numerical_deltas": 0,
@@ -520,13 +567,13 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 62,
+      "rows": 64,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "support_prediction_pairs.csv": {
       "byte_identical": true,
-      "rows": 95,
+      "rows": 114,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

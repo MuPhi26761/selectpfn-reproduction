@@ -1,0 +1,108 @@
+{
+  "trials": [
+    {
+      "key": "simulation/C/100/500/0/5/0",
+      "base": 2.122905832999095,
+      "larger": 2.3891287080004986,
+      "exact": false,
+      "differences": [
+        "crps",
+        "bma_rmse",
+        "rmse",
+        "ratio_noise"
+      ],
+      "identity": "0c4a03e0f86ee6d25b05a43053640477e417786b0cae4fdd0f98fcc06cbdf93b"
+    },
+    {
+      "key": "simulation/D/100/200/0.5/1/0",
+      "base": 2.157858833001228,
+      "larger": 2.6351237500002753,
+      "exact": false,
+      "differences": [
+        "crps",
+        "bma_rmse",
+        "rmse",
+        "ratio_noise"
+      ],
+      "identity": "02c556d679bae1730c811ec7362cd7574c56cf750ab1c882a3a2b3fcddda76d7"
+    },
+    {
+      "key": "simulation/C/300/500/0.5/1/0",
+      "base": 3.507418332999805,
+      "larger": 3.6988922090004053,
+      "exact": false,
+      "differences": [
+        "crps",
+        "bma_rmse",
+        "rmse",
+        "ratio_noise"
+      ],
+      "identity": "eeab1213002f8ede1066f8e1386d520cb2801291f7f4d814c538b984552ac597"
+    },
+    {
+      "key": "simulation/D/300/500/0/5/0",
+      "base": 1.6989857079988724,
+      "larger": 2.0893759160007903,
+      "exact": true,
+      "differences": [],
+      "identity": "cd62fb02f48b327654e9081638f134f6caea41ec533f53c2fe7b320493cbacb7"
+    },
+    {
+      "key": "simulation/C/800/200/0.5/5/0",
+      "base": 0.7277586250002059,
+      "larger": 0.7509156669984804,
+      "exact": true,
+      "differences": [],
+      "identity": "cfc4600ea2ff9bc6776d86305657567611148bf701aca2a310e44e24ce9f20b2"
+    },
+    {
+      "key": "simulation/D/800/500/0/1/0",
+      "base": 4.438304499999504,
+      "larger": 4.9776779580006405,
+      "exact": false,
+      "differences": [
+        "crps",
+        "bma_rmse",
+        "rmse",
+        "ratio_noise"
+      ],
+      "identity": "6a7d897a1b463b77e80e6c9ed91ed75f954c2047339dab12ee01bcf66428e457"
+    },
+    {
+      "key": "simulation/L/800/500/0.5/5/0",
+      "base": 0.21296070799871814,
+      "larger": 0.22746579100021336,
+      "exact": true,
+      "differences": [],
+      "identity": "8a698d52ddd8e1b3966ecfd61d85efc8472a2889fda882229cffc4f02b8bba9b"
+    },
+    {
+      "key": "simulation/L10/300/200/0/1/0",
+      "base": 4.86734824999985,
+      "larger": 5.458315624999159,
+      "exact": false,
+      "differences": [
+        "crps",
+        "bma_rmse",
+        "rmse",
+        "ratio_noise"
+      ],
+      "identity": "70ef89c784c26dbfcebc37495937733fb3e4b6efdb41a38132e3f5634018d0f2"
+    }
+  ],
+  "identical": false,
+  "seconds60": 19.733540789997278,
+  "seconds200": 22.226895624000463,
+  "initial": 60000,
+  "alternative": 200000,
+  "chosen": 60000,
+  "source": "5244b4565c1346da35842e995eab76138e396a5a145f3fc9618b9c1896ad9a63",
+  "step": 48067,
+  "draws": 64,
+  "precision": "bf16",
+  "device": "mlx",
+  "packed": true,
+  "selection_reused": true,
+  "all_initial_values_repeated": true,
+  "reason": "The alternative altered five of eight prediction estimates on the fixed cases. Timings are a single pass with other workloads active."
+}

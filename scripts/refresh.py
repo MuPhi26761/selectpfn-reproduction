@@ -179,6 +179,14 @@ def freeze(label, export, resume):
                     gp_results = gp_colab
                 small_gp = freeze_compact(gp_results, hold / "gp-compact")
                 if small_gp:
+                    # The standalone Table 7 report needs only the enumerated posterior.
+                    exact = control / "numerics/gp.jsonl"
+                    copy = hold / "gp-compact/numerics/gp.jsonl"
+                    copy.parent.mkdir(parents=True)
+                    shutil.copyfile(exact, copy)
+                    if checksum(exact) != checksum(copy):
+                        raise ValueError("The exact posterior data changed during the copy")
+                    info["gp_reference"] = checksum(copy)
                     (host / "compact_gp_audit.json").write_text(json.dumps(small_gp, indent=2) + "\n")
             if Path("runs/trajectory").is_dir():
                 from scripts.checkpoint_grid import freeze as freeze_grid
@@ -214,7 +222,9 @@ def freeze(label, export, resume):
                     Path("runs/trajectory/step-80000/main-grid"),
                 )
                 if support:
-                    (host / "support_prediction_audit.json").write_text(json.dumps(support, indent=2) + "\n")
+                    (host / "support_prediction_audit.json").write_text(
+                        json.dumps(support, indent=2) + "\n"
+                    )
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")
@@ -332,6 +342,13 @@ def rebuild(label, export, resume, package):
             dest = OUTPUT / "omega-compact"
             run("selectpfn.report", "--root", omega, "--verify-rounding", "--out", dest)
             extra.extend(["--secondary", dest, omega, "-"])
+        gp = hold / "gp-compact"
+        if (gp / "numerics/gp.jsonl").is_file():
+            if checksum(gp / "numerics/gp.jsonl") != checksum(control / "numerics/gp.jsonl"):
+                raise ValueError("The compact GP report must use the shared exact reference")
+            dest = OUTPUT / "gp-compact"
+            run("selectpfn.report", "--root", gp, "--verify-rounding", "--out", dest)
+            extra.extend(["--secondary", dest, gp, "-"])
     run(
         "scripts.replay_records",
         "--assemble",

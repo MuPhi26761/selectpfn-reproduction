@@ -20,6 +20,78 @@ from selectpfn.statistics import bootstrap
 
 CELL_FILE = "omega_conditions.csv"
 CONDITIONS = ((800, 5), (1000, 20))
+PAIRED_FILE = "omega_training_pairs.csv"
+
+
+def schedule_deltas(before, after, key, draws=2000):
+    """Bootstrap whole datasets, retaining the two interaction positions as a pair."""
+    if not before or len(before) != len(after):
+        raise ValueError("Both schedules require the same nonempty grid")
+    fields = ("key", "n", "snr", "rep", "active", "fingerprint", "method")
+    for a, b in zip(before, after, strict=True):
+        if any(a[k] != b[k] for k in fields) or (a["step"], b["step"]) != (2000, 40000):
+            raise ValueError("Different simulation, training seed or training duration")
+    n = len(after)
+    if len({r["key"] for r in after}) != n:
+        raise ValueError("Repeated simulation")
+    for metric, field, condition in [
+        ("auprc", "auprc", None),
+        ("det_800", "hit34", CONDITIONS[0]),
+        ("det_1000", "hit34", CONDITIONS[1]),
+    ]:
+        groups = [
+            np.asarray([r[field] for r in group if not condition or (r["n"], r["snr"]) == condition])
+            for group in (before, after)
+        ]
+        x, y = groups
+        if not len(x) or any(np.any((v < 0) | (v > 1)) for v in groups):
+            raise ValueError("Missing or invalid sweep outcomes")
+        yield dict(
+            metric=metric,
+            cases=len(x),
+            initial=float(x.mean()),
+            extended=float(y.mean()),
+            **bootstrap(y - x, ("omega_duration", key, metric), draws),
+        )
+
+
+def pair_schedules(early, later, dest, draws=2000):
+    """Identify both fits and the common 3,000-case test grid during CPU replay."""
+    expected = [c.key for c in grid("sweep", 100)]
+    pairs, coverage = [], []
+    for late in sorted((later / "sweep").glob("omega-*.jsonl")):
+        name = late.stem
+        inputs = [early / "sweep" / late.name, late]
+        data, signatures, hashes = [], [], []
+        for path, steps in zip(inputs, (2000, 40000), strict=True):
+            meta = json.loads(path.with_suffix(".meta.json").read_bytes())
+            config = meta["config"].copy()
+            rows = list(parts(path))
+            if (
+                config.pop("steps") != steps
+                or config["cells"] != 16000
+                or config["name"] != name
+                or meta["method"] != name
+                or meta["step"] != steps
+                or meta["full_schedule"]
+                or [r["key"] for r in rows] != expected
+                or any(r["model"] != meta["sha256"][:16] or r["method"] != name for r in rows)
+            ):
+                raise ValueError(f"Different test panel or training settings for {name}")
+            data.append(rows)
+            hashes.append(meta["sha256"])
+            signatures.append((config, meta["device"], meta["precision"]))
+        if signatures[0] != signatures[1] or hashes[0] == hashes[1]:
+            raise ValueError("Expected distinct networks, same evaluation and same model configuration")
+        for row in schedule_deltas(*data, name, draws):
+            if row["cases"] != (3000 if row["metric"] == "auprc" else 100):
+                raise ValueError("Unexpected group size")
+            pairs.append(dict(model=name, weights_2000=hashes[0], weights_40000=hashes[1], **row))
+        coverage.append(dict(panel="omega_duration_" + name, cases=3000, planned=3000, complete=True))
+    if not pairs:
+        raise ValueError("The compact comparison has no verified measurements")
+    write_csv(dest / PAIRED_FILE, pairs)
+    return coverage
 
 
 def interaction_cells(rows, expected):

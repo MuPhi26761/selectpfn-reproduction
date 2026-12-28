@@ -45,6 +45,37 @@ def test_exact_panel_sizes_and_priority():
     assert sums == [4998, 50990]
 
 
+def test_study_filters_preserve_the_fixed_order_and_count_boundaries():
+    assert panel.selection(None, None) == panel.ORDER
+    assert panel.selection(["known", "main"], None) == ("main", "known")
+    assert panel.selection(["support_predict"], 20) == ("support_predict",)
+    for fields, n in [
+        ([], None),
+        (["low", "low"], None),
+        (["gp"], None),
+        (["prediction", "support_predict"], 10),
+        (["low"], 10),
+        (["prediction"], 6),
+    ]:
+        with pytest.raises(ValueError):
+            panel.selection(fields, n)
+
+
+def test_extension_limited_to_one_prediction_milestone(tmp_path, monkeypatch):
+    commands = []
+    identity = dict(step=80000)
+    counts = dict(available=324, planned=9720)
+    monkeypatch.setattr(panel, "paired", lambda *args: ({}, {}, counts))
+    monkeypatch.setattr(panel.subprocess, "run", lambda args, **kw: commands.append(args))
+    panel.expand(tmp_path, "support_predict", identity, tmp_path, 120, 10)
+    assert len(commands) == 1
+    cmd = commands[0]
+    assert [cmd[cmd.index(k) + 1] for k in ("--reps", "--draws", "--max-cells")] == ["10", "64", "60000"]
+    counts["available"] = 3240
+    panel.expand(tmp_path, "support_predict", identity, tmp_path, 120, 10)
+    assert len(commands) == 1
+
+
 def test_final_header_and_row_identity(tmp_path, monkeypatch):
     monkeypatch.setattr(panel, "eligible", lambda st, p, m: ["a"] if p == "balanced" else ["a", "b"])
     identity = dict(step=80000, weights="1234567890abcdef" * 4, tasks=1, cells=10, history=[])

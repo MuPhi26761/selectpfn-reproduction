@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "552b9cf227c40a3fd715881c3b78284834432c0f861921b64eb48cd3a3be3b04",
+  "archive_sha256": "08e89018c204354cca5a26e388b48990e423df739c36f14d668730a9ffa05979",
   "profile": "budget",
   "results": {
     "ablation": {
@@ -23,15 +23,15 @@
       "original_verified": true
     },
     "large": {
-      "step": 2700,
+      "step": 4500,
       "complete": false,
       "source_device": "mlx",
       "test_device": "cpu",
       "changed_tensors": 168,
       "parameters": 170,
-      "test_step": 2701,
-      "tasks_added": 3,
-      "cells_added": 17784,
+      "test_step": 4501,
+      "tasks_added": 5,
+      "cells_added": 15750,
       "schedule_verified": true
     },
     "main-0": {

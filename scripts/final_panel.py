@@ -71,16 +71,35 @@ def paired(root, step, study, identity):
     )
 
 
-def expand(root, study, identity, checkpoint, remaining):
+def selection(requested, through):
+    """Run separate studies from the same verified weights in a fixed order."""
+    if requested is None:
+        requested = ORDER
+    names = set(requested)
+    if not names or len(names) != len(requested) or not names.issubset(ORDER):
+        raise ValueError("Select distinct registered studies")
+    if through is not None and (
+        len(names) != 1
+        or not names.issubset({"support_predict", "prediction"})
+        or type(through) is not int
+        or through not in (5, 10, 20, 30)
+    ):
+        raise ValueError("Replicate boundaries apply only to one prediction study")
+    return tuple(s for s in ORDER if s in names)
+
+
+def expand(root, study, identity, checkpoint, remaining, through=None):
     """Extend only a verified final checkpoint with the original inference settings."""
     if identity["step"] != FINAL or not math.isfinite(remaining) or remaining <= 0:
         raise ValueError("Require verified final weights and positive minutes")
+    selection([study], through)
     dest = root / "main-grid"
     path = dest / study / f"{MODEL}.jsonl"
     if path.exists():
         recover(path)
     header, initial, counts = paired(root, FINAL, study, identity)
-    if counts["available"] == counts["planned"]:
+    target = counts["planned"] if through is None else through * (144 if study == "prediction" else 324)
+    if counts["available"] >= target:
         return counts
     if not path.exists():
         put(dest, study, MODEL, header, initial)
@@ -98,6 +117,7 @@ def expand(root, study, identity, checkpoint, remaining):
             study,
             "--panel",
             "paper",
+            *([] if through is None else ["--reps", str(through)]),
             "--precision",
             "bf16",
             "--device",
@@ -170,7 +190,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--extend", type=float, metavar="MINUTES")
     mode.add_argument("--freeze", action="store_true")
+    parser.add_argument("--studies", choices=ORDER, nargs="+", help="Limit extension to selected studies")
+    parser.add_argument("--through-reps", type=int, help="Stop a prediction extension at 5, 10, 20 or 30")
     args = parser.parse_args()
+    if args.extend is None and (args.studies is not None or args.through_reps is not None):
+        parser.error("Study selection applies only to --extend. A freeze always checks all studies.")
+    try:
+        studies = selection(args.studies, args.through_reps)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.step != FINAL and (args.freeze or args.extend is not None):
         parser.error("Only preview is available for the earlier checkpoint")
     if args.extend is not None and not (0 < args.extend <= 900):
@@ -185,11 +213,11 @@ def main():
             raise ValueError("GPU validation and checkpoint disagree")
     if args.extend is not None:
         deadline = time.monotonic() + 60 * args.extend
-        for study in ORDER:
+        for study in studies:
             available = (deadline - time.monotonic()) / 60
             if available <= 0:
                 break
-            counts = expand(root, study, identity, checkpoint, available)
+            counts = expand(root, study, identity, checkpoint, available, args.through_reps)
             print(study, counts, flush=True)
             if counts["available"] < counts["planned"]:
                 break

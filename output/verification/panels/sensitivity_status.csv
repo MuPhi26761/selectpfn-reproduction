@@ -8,6 +8,7 @@ gp_mixtures,2000,2000,True
 mixture_budget_100k,500,500,True
 mixture_budget_25k,500,500,True
 mixture_budget_large,500,500,True
+mixture_compact_25k,2000,2000,True
 mixture_short_100k,2000,2000,True
 mixture_short_25k,2000,2000,True
 neural_low,48,48,True
@@ -23,7 +24,7 @@ tab_prediction_step-21543_main-0_1,144,144,True
 tab_prediction_step-36662_main-0_1,144,144,True
 tab_prediction_step-48067_main-0_1,144,144,True
 ols_replay,9720,9720,True
-support_prediction_main-0_4000,324,9720,False
+support_prediction_main-0_4000,1620,9720,False
 support_prediction_main-0_7698,324,9720,False
 support_prediction_main-0_21543,324,9720,False
 support_prediction_main-0_36662,324,9720,False
@@ -60,4 +61,5 @@ full_main_7698,7200,7200,True
 full_main_21543,7200,7200,True
 full_main_36662,7200,7200,True
 full_main_48067,7200,7200,True
+compact_gp-25k,2000,2000,True
 tree_replay,9502,9502,True

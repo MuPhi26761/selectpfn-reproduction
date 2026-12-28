@@ -1,17 +1,17 @@
 {
   "format": 1,
   "records_archive": "SelectPFN-records.zip",
-  "archive_sha256": "ed7c1db22564780a27e77fd179d2bda5a11d4b58e3370a2f2d7d22f37f15cf99",
+  "archive_sha256": "7c651fe3bb6c87a4e39c773dab06a068289dbb294ef4772b1af4434cbb0a3651",
   "supplemental": [
     "pilot/paper",
     "runs/colab/live-backup",
     "checkpoints/apple/main-0",
-    "runs/combined/r28-ext29/supplements"
+    "runs/combined/r28-gp25/supplements"
   ],
   "secondary": [
     {
-      "root": "runs/combined/r28-ext29/short-results",
-      "controls_root": "runs/combined/r28-ext29/results",
+      "root": "runs/combined/r28-gp25/short-results",
+      "controls_root": "runs/combined/r28-gp25/results",
       "report": "output/short",
       "report_sha256": {
         "comparison.csv": "4492977c207dc1de31c0071ba8a76e753ebee906792e039b59642a4deed8699b",
@@ -29,8 +29,8 @@
       }
     },
     {
-      "root": "runs/combined/r28-ext29/interim-results",
-      "controls_root": "runs/combined/r28-ext29/results",
+      "root": "runs/combined/r28-gp25/interim-results",
+      "controls_root": "runs/combined/r28-gp25/results",
       "report": "output/interim",
       "report_sha256": {
         "comparison.csv": "14a6a4fe6765ffa31c3a716905a96dd184ca68b09701ec9acf15e9d330357199",
@@ -45,7 +45,7 @@
       }
     },
     {
-      "root": "runs/combined/r28-ext29/budget-results",
+      "root": "runs/combined/r28-gp25/budget-results",
       "controls_root": null,
       "report": "output/budget/report",
       "report_sha256": {
@@ -70,14 +70,14 @@
       },
       "family_panel": "balanced",
       "paired_references": {
-        "short": "runs/combined/r28-ext29/short-results",
-        "interim": "runs/combined/r28-ext29/interim-results",
-        "colab": "runs/combined/r28-ext29/supplements/budget-colab/results"
+        "short": "runs/combined/r28-gp25/short-results",
+        "interim": "runs/combined/r28-gp25/interim-results",
+        "colab": "runs/combined/r28-gp25/supplements/budget-colab/results"
       }
     },
     {
-      "root": "runs/combined/r28-ext29/supplements/extended",
-      "controls_root": "runs/combined/r28-ext29/results",
+      "root": "runs/combined/r28-gp25/supplements/extended",
+      "controls_root": "runs/combined/r28-gp25/results",
       "report": "output/extended",
       "report_sha256": {
         "comparison.csv": "7095f5db9df0a15ceccb9e76ef5f5944d91c2c23dd0e4e09c99ebc8060326df5",
@@ -93,10 +93,24 @@
         "omega_contrasts.csv": "440d5a02be8e47203c8e35b1923eb0b34c7451fe573ddb92fd7061c80f465d90",
         "omega_conditions.csv": "657a2faf4543382f17e408f448257626e7bc0608d99a0b12db63b16b855f3b04"
       }
+    },
+    {
+      "root": "runs/combined/r28-gp25/supplements/gp-compact",
+      "controls_root": null,
+      "report": "output/gp-compact",
+      "report_sha256": {
+        "comparison.csv": "8485e67e0ea53f4e8f90e8aa160e78c823fb91ec19078505a01a912ef45f15cb",
+        "prose.csv": "33e150d45004a5f91f8f927bd331f5eddf8fca203802e81c491f57ea6c1039dd",
+        "markers.csv": "b779ebc7e519b3714bd7a899f26537f0e298570e4f2e0e0ac8a34de489309abc",
+        "coverage.csv": "addeb14df3444d3da1eb07adc7860e5f46ea3b65f88166e6b0785ce8ec8f8803",
+        "jobs.csv": "baed350036d020c76a13a679324a2e8fb61f1734c8740055b2e6cc81fbc02d4b",
+        "training_plan.csv": "db91b78fc9e090fd769dc802a47321ab69833e99286ac3148ad1a98ba1ed07d2",
+        "summary.json": "ac13399794475a6e7b11ea47ed165e6a361e22bdc7fc438d9af159f42289f11b"
+      }
     }
   ],
   "panels": {
-    "folder": "runs/combined/r28-ext29/supplements/sensitivity",
+    "folder": "runs/combined/r28-gp25/supplements/sensitivity",
     "files": {
       "ablation_by_design.csv": "7cdcc0082c488115ec03b837e1a7bdb08b71ed049ee9aff1c536112d98b55d21",
       "ard_extended.csv": "ec2f7bfaad6c815bc00eab32dc1ca475455577bae14a60d6beee37fd5e185dbe",
@@ -116,22 +130,23 @@
       "gp_ard_standardization.csv": "d901ad9bbbd10d43c1a222cd62e12a18d35520b8ef3e19388ad7e7c5d763b05a",
       "gp_dart_sizes.csv": "f45177695f2ad2193836a01f3eca61e148ca33c9917014c19726103b71c73aa9",
       "gp_mixtures.csv": "1b6183e5f0fa0936303c3981b5914e0867582db845d1c7e35213c08757a5212c",
-      "gp_schedule_pairs.csv": "03369b69f17cbc0b8bcfdf18fb8ee6c95d4951b743453839636a13655cd63133",
-      "gp_schedules.csv": "c3cae222327604974731b2d9ca99de7691b75af3da76ce44c79a6018acf974a9",
+      "gp_schedule_pairs.csv": "c164003156c208b0625d5f6e974b61052e589d7360907b11792fdd1f2f51750b",
+      "gp_schedules.csv": "22569fc2ef45d9c3bd74abe4a222088aa5437f10b8d455924d0fe1835c742f5b",
       "mixture_budget_100k.csv": "83d93b141c9e84411db79a45de9019d419635af65634cff23ea8f4943da314c6",
       "mixture_budget_25k.csv": "ef87ec9710c2951ac9bdbd7f7996712c4cde22747a5a2e40c50a3f174eef8f5e",
       "mixture_budget_large.csv": "76f351c7bac779a203ecdc049c385981dfbad6a7d72677388b9f17d901f3ee15",
+      "mixture_compact_25k.csv": "0cb2ec94fc19dae9d395b6489a0d10acb8b5223a97cef2b9b7a32980fd0e502f",
       "mixture_short_100k.csv": "c587e1fbbe9baf2d8df39e1021413679fb2aa010d1334e92af7381eca843ed28",
       "mixture_short_25k.csv": "399e7dea78f01048daf6a0fda25d49ac134e1a7248733b79923fd1f47226cff1",
       "neural_summary.csv": "e8560cf12335e659c9921f6a0b68d27d58109ed79f37ba603b9b1b16112178c7",
       "response_influence.csv": "40e09c47c87d678312348b064e7d7eaab876f7301abd7425f917ab45b8dfb7a1",
-      "sensitivity_status.csv": "660d33e494a6666b963c96e49c0f024c2f3089eb3fa3dda35eb756ab05ca9368",
-      "support_prediction_pairs.csv": "598a14f7f303a6c6912c27a241af9978ca5676901a58a7d2dd66439c318e06db",
+      "sensitivity_status.csv": "3d2209041818e66be627583790fdbd8ded06ba17d73441f675d3a49967945c03",
+      "support_prediction_pairs.csv": "9846d69f612f7e878ad0365785035924eb8be5508d585d0bc0429e06bee380e7",
       "tab_prediction_pairs.csv": "18aa45e978957f10851ef6b6733890703d19b89b7f1f79129eaea058039409cd",
       "tree_replay.csv": "1287002cbf1da60eb4282b09ddf7b0f818f1072659677bf2a83857fa3179d184"
     }
   },
-  "root": "runs/combined/r28-ext29/results",
+  "root": "runs/combined/r28-gp25/results",
   "controls_root": null,
   "report": "output/report",
   "report_sha256": {

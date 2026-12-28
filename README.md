@@ -27,6 +27,8 @@ Chaque modèle produit un reçu JSON et une archive ZIP par bloc. Vérifier les 
 
 ## Recalculer les résultats sauvegardés
 
+Pour le tableau 7, les [cinq mesures du premier jalon](output/compare/index.html#gp) comparent le réseau à 25 000 étapes aux probabilités exactes sur 2 000 jeux de test. Le [rapport des processus gaussiens](output/gp-compact/index.html) donne les intervalles et les effectifs. Les valeurs du [fichier de comparaison](output/gp-compact/comparison.csv) conservent leur précision numérique avant arrondi.
+
 Le [point de reprise](CHECKPOINT.md) décrit les derniers calculs vérifiés. Le [bilan en français](output/BILAN.md) et les comparaisons correspondent à l’archive de mesures dont le bilan indique l’empreinte. Les calculs ont repris le 28 décembre 2026 à partir de la sauvegarde du modèle principal à 53 330 mises à jour. Les résultats numériques diffèrent encore de ceux de l’article.
 
 Le [carnet CPU](SelectPFN_Replay.ipynb) reconstruit les tableaux et les figures sans lancer d’entraînement. Utilisez `output/SelectPFN-records.zip` de la même version. Le champ `archive_sha256` du [manifeste du carnet](output/verification/replay_notebook.json) identifie l’archive attendue. Depuis la racine du projet, vérifiez l’archive locale avant de la charger dans le carnet.
@@ -78,7 +80,7 @@ Le tarif est celui de la session mesurée. Avant tout nouveau calcul Colab, util
 | [Longer main fit on Colab](output/colab/SelectPFN_Continue.ipynb) | Optional French notebook to preserve the first 48,067 Colab updates, then reduce the batch target for the remaining 31,933 updates |
 | [Tables and figures under the compute limit](output/pdf/SelectPFN-comparison.pdf) | The adapted measurements above the paper's values, arranged by original table and figure number with internal links |
 | [Budget dashboard](output/budget/index.html) | Interactive coverage, paired estimates, and a Colab time calculator |
-| [Results across schedules](output/compare/index.html) | Look up any of 1,929 entries across five reports. Includes each plotted point and available interval endpoint, with an [unrounded CSV](output/compare/results.csv). |
+| [Results across schedules](output/compare/index.html) | Look up any of 1,929 entries across training schedules. Includes each plotted point and available interval endpoint, with an [unrounded CSV](output/compare/results.csv). |
 | [Adapted comparison](output/budget/report/index.html) | Published and measured values with the original denominators |
 | [Expanded evaluation](output/extended/index.html) | Completed evaluations of reduced models with the original number of replicates, plus comparison methods at the available sample counts |
 | [Change with sample size](output/verification/panels/extended_results.csv) | Initial, additional and combined estimates with the same weights |
@@ -395,7 +397,7 @@ The [session calculator](output/budget/index.html#plan) works with a clean clone
 
 ## Replay the released measurements offline
 
-Open the [comparison across schedules](output/compare/index.html) to filter by table, figure or text claim. The five schedules share some control observations. The 1,929 entries consist of 1,465 table cells, 190 plotted points with 118 interval endpoints, and 156 text comparisons. Horizontal plot positions are stored alongside the vertical coordinates. The [full CSV](output/compare/results.csv) separates the numeric match at printed precision from the status of the experiment. A match on the smaller sample does not establish a full replication.
+Open the [comparison across schedules](output/compare/index.html) to filter by table, figure or text claim. Several schedules share control observations. The small-batch columns for Tables 6 and 7 appear when each series has a complete test grid. The 1,929 entries consist of 1,465 table cells, 190 plotted points with 118 interval endpoints, and 156 text comparisons. Horizontal plot positions are stored alongside the vertical coordinates. The [full CSV](output/compare/results.csv) separates the numeric match at printed precision from the status of the experiment. A match on the smaller sample does not establish a full replication.
 
 For a CPU-only Colab replay, open [SelectPFN_Replay.ipynb](SelectPFN_Replay.ipynb), choose a CPU runtime and run all cells. Supply the single matching `SelectPFN-records.zip` when prompted. This notebook already embeds the analysis code and reference ledgers. It verifies the records, rebuilds each comparison from case-level data, and offers the rebuilt tables, figures and an audit for download. Select a report and table or figure number in the fourth form. This verifies the independent analysis without training another network or running a baseline.
 

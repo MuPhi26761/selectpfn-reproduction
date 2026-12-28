@@ -87,7 +87,7 @@ The columns give restored updates and scheduled updates. A dash means no checked
 | main-0 | 64,234 / 80,000 | 4,000 / 4,000 | — | [paper](colab-main-0-paper-64234.json) · [budget](models-budget.json) |
 | main-1 | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 | main-2 | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
-| large | — | 2,700 / 6,000 | — | [budget](models-budget.json) |
+| large | — | 4,500 / 6,000 | — | [budget](models-budget.json) |
 | ablation | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 | omega-00-0 | — | 2,000 / 2,000 | 2,000 / 2,000 | [budget](models-budget.json) · [short](models-short.json) |
 | omega-01-0 | — | 2,000 / 2,000 | 2,000 / 2,000 | [budget](models-budget.json) · [short](models-short.json) |
@@ -102,7 +102,7 @@ The columns give restored updates and scheduled updates. A dash means no checked
 | gp | — | 5,000 / 5,000 | 5,000 / 5,000 | [budget](models-budget.json) · [short](models-short.json) |
 | gp-large | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 
-The [additional GP experiment](studies-compact-gp-9927.json) has a checked checkpoint at 9,927 of 100,000 updates. It keeps the paper’s update counts and reduces the target batch size to 16,000 input cells. The results are separate from the 44 adapted evaluations.
+The [additional GP experiment](studies-compact-gp-25000.json) has a checked checkpoint at 25,000 of 100,000 updates. It keeps the paper’s update counts and reduces the target batch size to 16,000 input cells. The results are separate from the 44 adapted evaluations.
 
 ## Continuing the main run with smaller batches
 
@@ -162,4 +162,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `ed7c1db22564780a27e77fd179d2bda5a11d4b58e3370a2f2d7d22f37f15cf99`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `7c651fe3bb6c87a4e39c773dab06a068289dbb294ef4772b1af4434cbb0a3651`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

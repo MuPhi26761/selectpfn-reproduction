@@ -398,7 +398,7 @@ def interaction_progress(rows):
     return lines
 
 
-def interaction_check(rows, scores, names, n, where):
+def interaction_check(rows, scores, names, n, where, steps=2000):
     """Reconcile both detection columns with direct counts for the permuted predictors."""
     data = {(r["model"], int(r["n"]), int(r["snr"])): r for r in rows}
     settings = [(800, 5), (1000, 20)]
@@ -414,7 +414,7 @@ def interaction_check(rows, scores, names, n, where):
         peak = float(row["max_probability"])
         if (
             int(row["cases"]) != n
-            or int(row["steps"]) != 2000
+            or int(row["steps"]) != steps
             or row["full_schedule"] != "False"
             or min(none, one, both) < 0
             or none + one + both != n
@@ -431,7 +431,7 @@ def interaction_check(rows, scores, names, n, where):
         maximum = max(maximum, peak)
         total_hits += hits
     diagnostic = (
-        f"Aucune des deux variables d’interaction ne dépasse le seuil chez les neuf modèles. "
+        f"Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. "
         f"La plus grande probabilité observée pour ces deux variables vaut {num(maximum, 4)}. "
         if not total_hits
         else ""
@@ -444,6 +444,87 @@ def interaction_check(rows, scores, names, n, where):
         f"Le [décompte par configuration]({where}/omega_conditions.csv) indique combien de jeux "
         "conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.",
     ]
+
+
+def comparison_compact(out, manifest, extended):
+    """Keep long small-batch trials independent of the nine short Table 6 fits."""
+    from scripts.omega_diagnostic import PAIRED_FILE
+    from scripts.omega_fit import ORDER
+
+    evidence = manifest["panels"]["files"]
+    if PAIRED_FILE not in evidence:
+        return []
+    path = out / "verification/panels" / PAIRED_FILE
+    if filehash(path) != evidence[PAIRED_FILE]:
+        raise ValueError("Unverified comparison of training durations")
+    where = "omega-compact"
+    (spec,) = (r for r in manifest["secondary"] if r["report"] == "output/" + where)
+    for file in ("comparison.csv", "omega_conditions.csv"):
+        if filehash(out / where / file) != spec["report_sha256"][file]:
+            raise ValueError("Unverified compact Table 6 results")
+    scores = {
+        ("6", r["row"], r["metric"]): r
+        for r in read(out / where / "comparison.csv")
+        if r["table"] == "6" and r["statistic"] == "estimate" and r["row"] in ORDER
+    }
+    data = read(path)
+    pairs = {(r["model"], r["metric"]): r for r in data}
+    names = [name for name in ORDER if (name, "auprc") in pairs]
+    metrics = ["auprc", "det_800", "det_1000"]
+    if not names or len(data) != len(pairs) or set(pairs) != {(n, m) for n in names for m in metrics}:
+        raise ValueError("Missing or repeated compact results")
+    lines = [
+        "",
+        "### Tableau 6 · Que change un entraînement de 40 000 étapes en petits lots ?",
+        "",
+        f"**{len(names)} variantes sur 9** ont une comparaison complète. Chaque ligne utilise les "
+        "mêmes 3 000 jeux de test à 2 000 et à 40 000 étapes. Les deux réseaux ont été entraînés "
+        "séparément avec la même cible de 16 000 cellules. Les colonnes de détection concernent "
+        "les variables x₃ et x₄ pour les couples de taille d’échantillon et de rapport signal sur bruit indiqués.",
+        "",
+        "| Poids | Graine | AUPRC à 2 000 | AUPRC à 40 000 | Article | Variation et IC à 95 % | "
+        "Détection à 40 000 / article (800, 5) | Détection à 40 000 / article (1 000, 20) |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in names:
+        cells = [f"{int(name[6:8])} %", name[-1]]
+        for metric in metrics:
+            trial = pairs[name, metric]
+            row = scores["6", name, metric]
+            old = extended["6", name, metric]
+            target = 3000 if metric == "auprc" else 100
+            a, b = float(trial["initial"]), float(trial["extended"])
+            if (
+                trial["weights_2000"] == trial["weights_40000"]
+                or int(trial["cases"]) != target
+                or any(int(r["available"]) != target or r["reduced"] != "True" for r in (old, row))
+                or row["published"] != old["published"]
+                or not math.isclose(a, float(old["measured"]), abs_tol=1e-12)
+                or not math.isclose(b, float(row["measured"]), abs_tol=1e-12)
+                or not math.isclose(b - a, float(trial["estimate"]), abs_tol=1e-12)
+            ):
+                raise ValueError("Inconsistent paired Table 6 estimates")
+            published = row["published"].replace(".", ",")
+            if metric == "auprc":
+                delta = f"{num(b - a, 4)} [{num(trial['lo'], 4)} à {num(trial['hi'], 4)}]"
+                cells.extend([num(a, 4), num(b, 4), published, delta])
+            else:
+                cells.append(f"{num(b, 3)} / {published}")
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(
+        interaction_check(read(out / where / "omega_conditions.csv"), scores, names, 100, where, 40000)
+    )
+    lines.extend(
+        [
+            "",
+            "Les [intervalles appariés](verification/panels/omega_training_pairs.csv) reposent sur 2 000 "
+            "rééchantillonnages des jeux de test. Ils mesurent l’incertitude pour ces poids précis. "
+            "Le matériel, la précision d’entraînement et le calendrier d’apprentissage diffèrent aussi entre "
+            "les deux séries. La [comparaison avec l’article](compare/index.html#prior) et le "
+            "[rapport complet](omega-compact/index.html) détaillent les seuils de détection.",
+        ]
+    )
+    return lines
 
 
 def interaction_table(values, extended, out=None, manifest=None):
@@ -647,6 +728,67 @@ def support_guide(rows):
             "L’article prévoit 30 répétitions par configuration.",
         ]
     )
+    return lines
+
+
+def gp_table(rows, measured):
+    """Reconcile the five estimates of each long GP stage against the standalone report."""
+    data = {(r["row"], r["metric"], r["statistic"]): r for r in measured if r["table"] == "7"}
+    labels = {
+        "mae": "Erreur absolue des probabilités d’inclusion",
+        "agreement": "Accord sur l’ensemble de variables",
+        "unambiguous": "Accord hors des cas proches du seuil",
+        "randomized": "Accord de la référence aléatoire",
+        "nll_gap": "Surcroît de perte logarithmique",
+    }
+    stages = {"gp-25k": 25000, "gp-100k": 100000}
+    compact = [r for r in rows if r["profile"] == "compact" and int(r["task_count"]) == 2000]
+    if not compact or [r["method"] for r in compact] != list(stages)[: len(compact)]:
+        raise ValueError("GP stages must start at 25,000 and follow one another")
+    lines = [
+        "",
+        "#### Tableau 7 · Calendrier complet avec des lots réduits",
+        "",
+        "Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrouver exactement "
+        "l’ensemble des variables dont la probabilité d’inclusion dépasse 0,5 dans la référence exacte. "
+        "La mesure hors des cas proches du seuil garde les jeux où toutes les probabilités de référence "
+        "s’écartent d’au moins 0,1 de ce seuil. La référence aléatoire redistribue les erreurs observées "
+        "entre les variables et tire leurs signes au hasard.",
+        "",
+        "| Étapes | Mesure | Jeux | Mesure et intervalle | Article |",
+        "|---:|---|---:|---:|---:|",
+    ]
+    for row in compact:
+        name = row["method"]
+        if int(row["step"]) != stages[name] or int(row["target_cells"]) != 16000:
+            raise ValueError("Different GP training schedule")
+        for metric, label in labels.items():
+            r = data[name, metric, "estimate"]
+            n = int(row["unambiguous_cases"]) if metric == "unambiguous" else 2000
+            if (
+                r["reduced"] != "True"
+                or r["coverage"] != "reduced"
+                or int(r["available"]) != 2000
+                or int(r["expected"]) != 2000
+                or not math.isclose(float(r["measured"]), float(row[metric]), abs_tol=1e-12)
+                or not 1 <= n <= 2000
+            ):
+                raise ValueError("Unpaired compact GP comparison")
+            value, paper = num(r["measured"], 4), num(r["published"], 3)
+            if metric != "nll_gap":
+                lo, hi = [data[name, metric, k] for k in ("lo", "hi")]
+                if any(v["reduced"] != "True" or not v["measured"] for v in (lo, hi)):
+                    raise ValueError("Missing or different GP interval")
+                value += f" [{num(lo['measured'], 4)} à {num(hi['measured'], 4)}]"
+                paper += f" [{num(lo['published'], 3)} à {num(hi['published'], 3)}]"
+            lines.append(f"| {num(row['step'])} | {label} | {num(n)} | {value} | {paper} |")
+    lines += [
+        "",
+        "La [comparaison avec l’article](compare/index.html#gp) et le [rapport du tableau 7](gp-compact/index.html) "
+        "utilisent la même référence exacte que les "
+        "[comparaisons appariées entre calendriers](verification/panels/gp_schedule_pairs.csv). "
+        "Les lots réduits limitent le volume d’entraînement à chaque étape.",
+    ]
     return lines
 
 
@@ -877,6 +1019,7 @@ def build(out):
         }
         guide.extend(seed_table(all_comparisons))
     guide.extend(interaction_table(values, extended, out, manifest))
+    guide.extend(comparison_compact(out, manifest, extended))
     if "checkpoint_estimates.csv" in files:
         guide.extend(interaction_progress(read(proof / "panels/checkpoint_estimates.csv")))
     guide.extend(knockoff_table(values, extended))
@@ -940,6 +1083,13 @@ def build(out):
                     f"| {label} | {num(row['step'])} | {num(row['mae'], 4)} | {num(row['agreement'], 4)} | "
                     f"{num(row['reference_nonempty_agreement'], 4)} |"
                 )
+            for spec in manifest["secondary"]:
+                if spec["report"] != "output/gp-compact":
+                    continue
+                path = out / "gp-compact/comparison.csv"
+                if filehash(path) != spec["report_sha256"]["comparison.csv"]:
+                    raise ValueError("Unverified GP comparison table")
+                guide.extend(gp_table(expanded, read(path)))
     guide.extend(
         [
             "",

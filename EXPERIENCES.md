@@ -52,6 +52,23 @@ Chaque réseau terminé doit être testé sur les mêmes 3 000 jeux de donnée
 
 Conserver 40 000 étapes permet de tester le rôle de la durée d’entraînement. La diminution de la taille des lots réduit le nombre de tâches simulées. Les différences observées avec l’article pourront aussi refléter les choix du simulateur et de la précision numérique.
 
+## Tableau 7 · Jusqu’où les petits lots reproduisent-ils la sélection de référence ?
+
+Le simulateur de cette expérience utilise des processus gaussiens avec peu de variables. On peut donc calculer la probabilité d’inclusion exacte de chaque variable en énumérant les ensembles possibles. Le réseau prédit ces probabilités en une passe. L’accord demande de retrouver **tout l’ensemble** des variables sélectionnées au seuil de 0,5.
+
+Les [mesures à 25 000 étapes](output/compare/index.html#gp) utilisent 261 959 tableaux d’entraînement et les 2 000 cas de test. L’accord atteint 58,85 % avec un intervalle à 95 % de 56,70 % à 61,10 %. Le papier annonce 78,0 % avec un intervalle de 76,2 % à 79,9 %. L’accord obtenu en ne sélectionnant jamais de variable serait de 18,9 %. C’est précisément le comportement du modèle à 1 250 étapes sur ces cas.
+
+Le surcroît de perte logarithmique par rapport à la prédiction exacte vaut 0,1007 à 25 000 étapes, contre 0,036 dans le papier. La [décomposition sur les 2 000 mêmes jeux](output/verification/panels/mixture_compact_25k.csv) remplace successivement quatre parties du calcul exact.
+
+| Modification successive | Variation moyenne de la perte |
+|---|---:|
+| Tirer chaque variable indépendamment avec sa probabilité d’inclusion exacte | +0,00019 |
+| Utiliser les probabilités d’inclusion du réseau | +0,03728 |
+| Remplacer la moyenne exacte du mélange par 64 tirages | +0,00093 |
+| Remplacer les prédictions conditionnelles exactes par celles du réseau | +0,06233 |
+
+Ce diagnostic dépend de l’ordre des remplacements. Il indique que, sur ce modèle, les erreurs des probabilités d’inclusion et des prédictions conditionnelles contribuent le plus à l’écart. La [comparaison des deux calendriers](output/verification/panels/gp_schedule_pairs.csv) conserve les mêmes cas et mesure l’incertitude par rééchantillonnage apparié.
+
 ## Que fait la L4 dans le carnet Colab ?
 
 Elle poursuit le standard de graine 0. Le [journal vérifié à l’étape 64 234](output/verification/colab-main-0-paper-64234.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.

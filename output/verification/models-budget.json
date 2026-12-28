@@ -248,23 +248,23 @@
       "profile": "budget",
       "steps": 6000,
       "last": {
-        "step": 2700,
-        "tasks": 19847,
-        "cells": 50887538,
-        "seconds": 4857.584990667001,
-        "selection_bce": 0.2264653574928525,
-        "prediction_nll": 1.1668725103139876,
-        "lr": 0.00017875245498019782,
-        "seconds_per_step": 1.7991055520988892
+        "step": 4500,
+        "tasks": 29476,
+        "cells": 101169945,
+        "seconds": 9063.415631042,
+        "selection_bce": 0.19342631667032037,
+        "prediction_nll": 1.0674393963813782,
+        "lr": 4.570520273566628e-05,
+        "seconds_per_step": 2.014092362453778
       },
       "complete": false,
       "states": {
         "latest.pt": {
-          "sha256": "c298296e9311e527300936bc477cc3ca7161a5c09b43953f45eb0e5b08e6d82f",
-          "step": 2700,
-          "model": "ed3a7c5730f4d31efb46ca0dc96dabf2db1d67148d790edb7381e3ac395870cc",
+          "sha256": "8f500b7e59a3828d693fbe2b56831d944420dc95314b16d59aea8915a99ac4b7",
+          "step": 4500,
+          "model": "17fa859e3694525690826f214fe5c6d61b5b055e2d1ed09f40d220f212ac2a82",
           "optimizer_verified": true,
-          "train_seconds": 4857.584990667001,
+          "train_seconds": 9063.415631042,
           "history": [
             {
               "device": "mlx",
@@ -941,7 +941,7 @@
     "unique_benchmark_datasets": 0,
     "files": []
   },
-  "sha256": "552b9cf227c40a3fd715881c3b78284834432c0f861921b64eb48cd3a3be3b04",
+  "sha256": "08e89018c204354cca5a26e388b48990e423df739c36f14d668730a9ffa05979",
   "files": {
     "budget/checkpoints/ablation/config.json": "c382fab03ea3bf37028eb0aea6bf54552ae47615298659b0573ba5b7e4192d90",
     "budget/checkpoints/ablation/model-4000.pt": "53cca3a1b11192ac18d1db1d7e082844e14e6fd0ff7876c39e729a784862996c",
@@ -957,8 +957,8 @@
     "budget/checkpoints/knockoff/model-3000.pt": "c9c57583191dc15ec99508184b177cca8b280feac639658a2b9a7a29e139dcd2",
     "budget/checkpoints/knockoff/training.jsonl": "e79470030150de5fcde98f0507066778f2914ec7aec79012d2f7b8dabdb4f030",
     "budget/checkpoints/large/config.json": "26a858c914e6193ac07fa5362a7d96f63bf312a76234390e02e12a80426e83cb",
-    "budget/checkpoints/large/latest.pt": "c298296e9311e527300936bc477cc3ca7161a5c09b43953f45eb0e5b08e6d82f",
-    "budget/checkpoints/large/training.jsonl": "9cbc3ae217283da9a91437fe13a4b01ad5d8b4575a341229cbb11c7171d47900",
+    "budget/checkpoints/large/latest.pt": "8f500b7e59a3828d693fbe2b56831d944420dc95314b16d59aea8915a99ac4b7",
+    "budget/checkpoints/large/training.jsonl": "3ca0728c5362be32316458700266b41a37cccb43d7d6b65104435124fedf892d",
     "budget/checkpoints/main-0/config.json": "1bebec3009d0c792f540b9dd60dd546b094b2036bcac2f87fef2ff902663e5e4",
     "budget/checkpoints/main-0/model-4000.pt": "363bd5ecb70d3fbe6544b02b2846692e91c0f9f40b9e1ce6ce29ab5a862a649c",
     "budget/checkpoints/main-0/training.jsonl": "06b344cfb5a9e2f8607927ec3d8dcd7d809ea119a7cd237dbcae386fcf1c77ce",

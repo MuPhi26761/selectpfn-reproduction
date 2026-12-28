@@ -17,6 +17,8 @@ SCHEDULES = {
     "output/extended": ("expanded", "Expanded"),
     "output/interim": ("intermediate", "Step 36,662"),
     "output/report": ("original", "Original plan"),
+    "output/gp-compact": ("compact_gp", "GP · small batches"),
+    "output/omega-compact": ("compact_omega", "Prior · small batches"),
     "output/short": ("pilot", "Pilot"),
 }
 
@@ -117,10 +119,12 @@ p{max-width:1050px}details{padding:8px 0;max-width:1050px}summary{font-weight:60
 <header><div class="eyebrow">SelectPFN &nbsp; / &nbsp; Independent reproduction &nbsp; / &nbsp; arXiv 2610.21950v1</div>
 <h1>Compare the reported and measured results</h1>
 <p>Each row follows one number across experiments. Start with a table, or search for a method. The same controls can appear under more than one schedule.</p>
-<a href="results.csv" download>Download all values and sample counts</a></header>
+<a href="results.csv" download>Download all values and sample counts</a>
+<nav id="shortcuts" aria-label="Measured schedules"></nav></header>
 <main>
 <details><summary>Training schedules and how to read the numbers</summary>
 <p><b>Adapted</b> uses 5% of the updates and 16,000 input cells per batch as a target. <b>Expanded</b> tests these weights on the original sample counts where complete. <b>Step 36,662</b> uses an intermediate main model trained with full batches. <b>Original plan</b> requires the paper's training schedule and includes available baselines. <b>Pilot</b> caps training table dimensions.</p>
+<p>Columns marked <b>small batches</b> retain the published update counts with a target of 16,000 cells. The GP study evaluates the same network at 25,000 and 100,000 updates. The prior study tests the Table 6 networks at 40,000 updates each. These columns appear as complete test grids become available.</p>
 <p>The second line for table entries gives the number of cases used and expected where available. Partial denotes incomplete coverage at the paper’s scale. Reduced denotes a changed schedule. Hardware measurements depend on the device. A dash means no value was computed. Thresholds beyond the grid can lack intervals. Table 14 specifies the prior and has no numerical outcomes.</p>
 <p>Figure coordinates come from the paper’s vector plots. The second line reports the horizontal position. The filter for numerical agreement applies to tables at the printed precision or stated inequality. It does not imply identical training, inputs or unrounded values. The CSV includes full precision and separate coverage flags for every analysis.</p></details>
 <form id="controls"><label>Section<select id="section"><option value="">All sections</option></select></label>
@@ -141,6 +145,27 @@ const el=id=>document.getElementById(id);
 for(const s of new Set(rows.map(r=>r.section)))el("section").add(new Option(s,s));
 for(const [k,label] of labels)el("focus").add(new Option(label,k));
 el("section").value="Table 1";
+const shortcuts = [
+ ["main","original","Table 1","main-0","Standard model · Table 1"],
+ ["prior","compact_omega","Table 6","omega-","Prior weights · Table 6"],
+ ["gp","compact_gp","Table 7","gp-","GP posterior · Table 7"]
+].filter(([,key,section,q])=>labels.some(([k])=>k===key) &&
+ rows.some(r=>r.section===section&&r.row.startsWith(q)&&r.kind==="performance"&&r[key+"_value"]!==""));
+for(const [id,,,,caption] of shortcuts){
+ const a=document.createElement("a");a.href="#"+id;a.textContent=caption;
+ a.style.cssText="display:inline-block;margin:12px 20px 0 0";el("shortcuts").append(a);
+}
+function selectView(){
+ const target=shortcuts.find(([id])=>"#"+id===location.hash);
+ if(!target)return;
+ const [,key,section,q]=target;
+ el("focus").value=key;el("section").value=section;el("query").value=q;
+ el("kind").value="estimate";el("filter").value="yes";render();
+}
+window.addEventListener("hashchange",selectView);
+el("shortcuts").addEventListener("click",event=>{
+ if(event.target.hash===location.hash)selectView();
+});
 function cell(tr,value,small,heading=false,title=""){
  const td=document.createElement(heading?"th":"td");td.textContent=value;
  if(title)td.title=title;
@@ -179,7 +204,7 @@ function render(){
 }
 el("controls").addEventListener("input",render);
 el("controls").addEventListener("submit",e=>e.preventDefault());
-el("controls").addEventListener("reset",()=>setTimeout(render,0));render();
+el("controls").addEventListener("reset",()=>setTimeout(render,0));render();selectView();
 </script></html>"""
 
 

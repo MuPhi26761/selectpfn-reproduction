@@ -87,3 +87,17 @@ def test_compact_gp_is_a_separate_training_series(tmp_path):
         ("budget", 5000, True),
         ("compact", 1500, False),
     ]
+
+
+def test_long_runs_get_independent_columns_when_present(tmp_path):
+    base = report(tmp_path / "adapted", state="reduced")
+    compact = report(tmp_path / "compact", state="reduced")
+    data = {"output/budget/report": base, "output/gp-compact": compact}
+    first = align(data)[0]
+    assert first["compact_gp_value"] == first["adapted_value"] == "0.75401"
+    assert "compact_omega_value" not in first
+    data["output/omega-compact"] = report(tmp_path / "compact2", state="reduced")
+    first = align(data)[0]
+    assert first["compact_omega_status"] == "reduced"
+    assert first["compact_gp_n"] == first["compact_omega_n"] == "720"
+    assert first["compact_omega_expected"] == "7200"

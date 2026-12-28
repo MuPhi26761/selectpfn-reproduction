@@ -39,3 +39,31 @@ def test_bad_interaction_cells(bad):
     records[0].update(bad)
     with pytest.raises(ValueError):
         list(interaction_cells(records, 3))
+
+
+def test_case_paired_delta_and_rejection_of_misaligned_schedules():
+    from scripts.omega_diagnostic import schedule_deltas
+
+    base = [
+        dict(row, key=str(i), fingerprint="fp" + str(i), method="omega-00-0", step=2000, auprc=i / 10)
+        for i, row in enumerate(make_rows())
+    ]
+    newer = [dict(r, step=40000, auprc=r["auprc"] + 0.125) for r in base]
+    results = list(schedule_deltas(base, newer, "trial", draws=25))
+    assert [(t["metric"], t["cases"]) for t in results] == [("auprc", 6), ("det_800", 3), ("det_1000", 3)]
+    for key in ("estimate", "lo", "hi"):
+        assert results[0][key] == pytest.approx(0.125)
+        assert results[1][key] == results[2][key] == 0
+    for extra in [
+        dict(step=2000),
+        dict(fingerprint="x"),
+        dict(active=[]),
+        dict(auprc=1.1),
+        dict(method="omega-30-0"),
+    ]:
+        with pytest.raises(ValueError):
+            list(schedule_deltas(base, [dict(newer[0], **extra), *newer[1:]], "trial", draws=25))
+    with pytest.raises(ValueError):
+        list(schedule_deltas(base, newer[1:], "trial", draws=25))
+    with pytest.raises(ValueError):
+        list(schedule_deltas(base + base[:1], newer + newer[:1], "trial", draws=25))

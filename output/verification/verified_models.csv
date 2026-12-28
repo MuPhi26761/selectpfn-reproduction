@@ -10,7 +10,7 @@ budget,ablation,4000,24332,110467899,4000,True,models-budget.json
 budget,gp,5000,52407,79979328,5000,True,models-budget.json
 budget,gp-large,4000,41681,63982803,4000,True,models-budget.json
 budget,knockoff,3000,9512,133020636,3000,True,models-budget.json
-budget,large,2700,19847,50887538,6000,False,models-budget.json
+budget,large,4500,29476,101169945,6000,False,models-budget.json
 budget,main-0,4000,24332,110467899,4000,True,models-budget.json
 budget,main-1,4000,24435,108488458,4000,True,models-budget.json
 budget,main-2,4000,24452,108798216,4000,True,models-budget.json
@@ -23,4 +23,4 @@ budget,omega-12-0,2000,12141,58289138,2000,True,models-budget.json
 budget,omega-12-1,2000,12095,52819061,2000,True,models-budget.json
 budget,omega-30-0,2000,12141,58289138,2000,True,models-budget.json
 budget,omega-30-1,2000,12095,52819061,2000,True,models-budget.json
-compact,gp,9927,104058,158727666,100000,False,studies-compact-gp-9927.json
+compact,gp,25000,261959,399668959,100000,False,studies-compact-gp-25000.json

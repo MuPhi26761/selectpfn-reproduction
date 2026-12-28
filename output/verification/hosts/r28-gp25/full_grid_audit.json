@@ -1,0 +1,56 @@
+{
+  "7698": {
+    "counters": {
+      "selections_recomputed": 7200,
+      "rankings_recomputed": 7200,
+      "grids_audited": 1,
+      "complete_grids": 1,
+      "records": 7200
+    },
+    "unique_benchmark_datasets": 7200,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 7200,
+        "sha256": "3d8b539c675343460688974a7e9e125476fa9e9ca5fd0cb45abce0dd07605c8f"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "21543": {
+    "counters": {
+      "selections_recomputed": 7200,
+      "rankings_recomputed": 7200,
+      "grids_audited": 1,
+      "complete_grids": 1,
+      "records": 7200
+    },
+    "unique_benchmark_datasets": 7200,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 7200,
+        "sha256": "8a6fde0676608dcfc6d9bf8cd98aab7e56edf890df6e2fd75810b6b11712d7b7"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "48067": {
+    "counters": {
+      "selections_recomputed": 7200,
+      "rankings_recomputed": 7200,
+      "grids_audited": 1,
+      "complete_grids": 1,
+      "records": 7200
+    },
+    "unique_benchmark_datasets": 7200,
+    "files": [
+      {
+        "file": "main/main-0.jsonl",
+        "records": 7200,
+        "sha256": "166935555a52a9fd982cb479c413e4280e3528a5e8d9e79894eba5118b208a7b"
+      }
+    ],
+    "rounding_witnesses": []
+  }
+}

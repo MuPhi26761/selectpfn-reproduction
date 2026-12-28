@@ -337,3 +337,49 @@ def test_seed_table_requires_complete_equal_grids_and_sample_sd():
             seed_table([*rows[:-1], dict(rows[-1], **{key: "0"})])
     with pytest.raises(ValueError):
         seed_table([dict(rows[0], coverage="complete"), *rows[1:]])
+
+
+def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
+    from scripts.bilan import gp_table
+
+    metrics = dict(mae=0.1, agreement=0.52, unambiguous=0.61, randomized=0.57, nll_gap=0.08)
+    row = dict(
+        profile="compact",
+        method="gp-25k",
+        step="25000",
+        target_cells="16000",
+        unambiguous_cases="1740",
+        task_count="2000",
+        **metrics,
+    )
+    observations = []
+    for field, x in metrics.items():
+        cell = dict(
+            table="7",
+            row="gp-25k",
+            metric=field,
+            coverage="reduced",
+            reduced="True",
+            available="2000",
+            expected="2000",
+        )
+        for stat, value in [("estimate", x), ("lo", x - 0.01), ("hi", x + 0.01)]:
+            if field != "nll_gap" or stat == "estimate":
+                observations.append(
+                    dict(cell, statistic=stat, measured=str(value), published=str(value + 0.05))
+                )
+    text = "\n".join(gp_table([row], observations))
+    assert "25 000" in text and "1 740" in text and "0,5200 [0,5100 à 0,5300]" in text
+    assert "0,0800 | 0,130" in text
+    for data in [
+        [row, row],
+        [dict(row, step="1250")],
+        [dict(row, agreement=0.53)],
+        [dict(row, task_count="500")],
+        [dict(row, unambiguous_cases=2001)],
+    ]:
+        with pytest.raises(ValueError):
+            gp_table(data, observations)
+    for change in (dict(available=500), dict(reduced="False"), dict(coverage="full")):
+        with pytest.raises(ValueError):
+            gp_table([row], [dict(observations[0], **change), *observations[1:]])

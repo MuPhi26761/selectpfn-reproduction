@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `ed7c1db22564780a…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `7c651fe3bb6c87a4…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -40,7 +40,7 @@ Avec les références déjà disponibles, 205 indicateurs peuvent être étudié
 | Travail | Terminé | Prévu |
 |---|---:|---:|
 | Entraînements | 16 | 17 |
-| Mises à jour des paramètres | 48 700 | 52 000 |
+| Mises à jour des paramètres | 50 500 | 52 000 |
 | Évaluations des modèles | 35 | 44 |
 | Cas mesurés pour ces modèles | 23 938 | 28 936 |
 | Comparaisons avec les autres méthodes | 42 | 42 |
@@ -138,7 +138,7 @@ L’AUPRC mesure le classement sur 3 000 cas par modèle. La détection mesure
 | 30 % | 0 | 0,6597 | 0,901 | 0,0000 | 1,00 |
 | 30 % | 1 | 0,6797 | 0,888 | 0,0000 | 1,00 |
 
-Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes 200 jeux de données. Aucune des deux variables d’interaction ne dépasse le seuil chez les neuf modèles. La plus grande probabilité observée pour ces deux variables vaut 0,2465. Le [décompte par configuration](extended/omega_conditions.csv) indique combien de jeux conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.
+Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes 200 jeux de données. Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. La plus grande probabilité observée pour ces deux variables vaut 0,2465. Le [décompte par configuration](extended/omega_conditions.csv) indique combien de jeux conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.
 
 Les [contrastes appariés](extended/omega_contrasts.csv) comparent les poids à graine fixée et les graines à poids fixé. Leur mesure de détection agrège les 30 configurations. Le [tableau complet](extended/comparison.csv) détaille les autres mesures de l’article.
 
@@ -219,6 +219,7 @@ La référence par moindres carrés connaît les variables actives. Nous avons r
 | Modèle | Étapes | Répétitions | Cas | RMSE SelectPFN / référence | Intervalle à 95 % |
 |---|---:|---:|---:|---:|---:|
 | Standard adapté | 4 000 | 1 | 324 | 1,1490 | 1,1236 à 1,1765 |
+| Standard adapté | 4 000 | 5 | 1 620 | 1,1493 | 1,1382 à 1,1610 |
 | Lots d’origine | 7 698 | 1 | 324 | 0,9814 | 0,9584 à 1,0045 |
 | Lots d’origine | 21 543 | 1 | 324 | 0,9315 | 0,9113 à 0,9525 |
 | Lots d’origine | 36 662 | 1 | 324 | 0,9092 | 0,8878 à 0,9299 |
@@ -245,6 +246,21 @@ Les résultats suivants portent sur les 2 000 cas du protocole de test. La cib
 | Standard | 1 250 | 0,3981 | 0,1890 | 0,0000 |
 | Standard | 5 000 | 0,2360 | 0,4115 | 0,3718 |
 | Grand | 4 000 | 0,2567 | 0,3645 | 0,3231 |
+| Standard | 25 000 | 0,1502 | 0,5885 | 0,5364 |
+
+#### Tableau 7 · Calendrier complet avec des lots réduits
+
+Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrouver exactement l’ensemble des variables dont la probabilité d’inclusion dépasse 0,5 dans la référence exacte. La mesure hors des cas proches du seuil garde les jeux où toutes les probabilités de référence s’écartent d’au moins 0,1 de ce seuil. La référence aléatoire redistribue les erreurs observées entre les variables et tire leurs signes au hasard.
+
+| Étapes | Mesure | Jeux | Mesure et intervalle | Article |
+|---:|---|---:|---:|---:|
+| 25 000 | Erreur absolue des probabilités d’inclusion | 2 000 | 0,1502 [0,1438 à 0,1568] | 0,047 [0,046 à 0,049] |
+| 25 000 | Accord sur l’ensemble de variables | 2 000 | 0,5885 [0,5670 à 0,6110] | 0,780 [0,762 à 0,799] |
+| 25 000 | Accord hors des cas proches du seuil | 1 709 | 0,6793 [0,6571 à 0,7016] | 0,875 [0,860 à 0,891] |
+| 25 000 | Accord de la référence aléatoire | 2 000 | 0,6955 [0,6755 à 0,7165] | 0,832 [0,816 à 0,848] |
+| 25 000 | Surcroît de perte logarithmique | 2 000 | 0,1007 | 0,036 |
+
+La [comparaison avec l’article](compare/index.html#gp) et le [rapport du tableau 7](gp-compact/index.html) utilisent la même référence exacte que les [comparaisons appariées entre calendriers](verification/panels/gp_schedule_pairs.csv). Les lots réduits limitent le volume d’entraînement à chaque étape.
 
 ## Dans quelle mesure les chiffres coïncident-ils ?
 
@@ -268,7 +284,7 @@ Au relevé du 28/12/2026 à 11 h 58 UTC, Colab comptait 15 sessions libérées e
 | main-0 | 4 000 | 4 000 |
 | main-1 | 4 000 | 4 000 |
 | main-2 | 4 000 | 4 000 |
-| large | 2 700 | 6 000 |
+| large | 4 500 | 6 000 |
 | ablation | 4 000 | 4 000 |
 | omega-00-0 | 2 000 | 2 000 |
 | omega-01-0 | 2 000 | 2 000 |

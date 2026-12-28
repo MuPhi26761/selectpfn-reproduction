@@ -145,7 +145,7 @@ def recalculate(root, folder, dest, model_roots=()):
                     expected = gp_mixtures.record_count("gp", panel)
                     candidates = [
                         p
-                        for base in (*model_roots, folder.parent / "gp-compact")
+                        for base in dict.fromkeys((*model_roots, folder.parent / "gp-compact"))
                         for p in (base / "gp").glob("*.meta.json")
                         if json.loads(p.read_text()).get("sha256") == overlay[0]["sha256"]
                         and sum(1 for _ in parts(p.with_name(p.name.removesuffix(".meta.json") + ".jsonl")))
@@ -251,11 +251,25 @@ def recalculate(root, folder, dest, model_roots=()):
         if (folder.parent / "gp-study.json").exists():
             from scripts import gp_stages
 
+            compact = folder.parent / "gp-compact"
+            if (
+                compact in model_roots
+                and (compact / "numerics/gp.jsonl").read_bytes()
+                != (root / "numerics/gp.jsonl").read_bytes()
+            ):
+                raise ValueError("The two GP reference copies do not match")
             (budget,) = [p for p in model_roots if p.name == "budget-results"]
             (short,) = [p for p in model_roots if p.name == "short-results"]
             lengths.extend(
                 gp_stages.evaluate(root, short, budget, extended, folder.parent / "gp-compact", work)
             )
+        omega = folder.parent / "omega-compact"
+        if omega.is_dir():
+            from scripts.omega_diagnostic import pair_schedules
+
+            if omega not in model_roots or extended not in model_roots:
+                raise ValueError("Both Table 6 reports must be verified before pairing")
+            lengths.extend(pair_schedules(extended, omega, work))
         repeated = folder.parent / "tree-replay"
         if repeated.is_dir():
             from scripts.check_trees import compare

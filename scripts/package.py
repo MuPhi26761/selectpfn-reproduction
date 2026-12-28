@@ -70,7 +70,16 @@ def project():
                     # Test results from an earlier archive do not speak for this notebook.
                     continue
             yield entry
-    for folder in ("short", "full", "interim", "budget", "extended", "omega-compact", "compare"):
+    for folder in (
+        "short",
+        "full",
+        "interim",
+        "budget",
+        "extended",
+        "omega-compact",
+        "gp-compact",
+        "compare",
+    ):
         if (OUT / folder).is_dir():
             yield from collect(OUT / folder, EVIDENCE)
     if (OUT / "colab/omega").is_dir():
