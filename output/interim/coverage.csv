@@ -22,7 +22,7 @@ low,linear,2400,2400,False,[],controls,,,,,,{},,,,
 low,sparse,2400,2400,False,[],controls,,,,,,{},,,,
 low,tab_shap,48,960,False,['mlx'],controls,,,fp32,,8,{},,,,
 prediction,main-0,144,7200,True,['mlx'],primary,7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd,36662,bf16,64,,,False,True,5812638,12833074508
-prediction,tab_all,720,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
+prediction,tab_all,1440,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
 support,main-0,9720,9720,True,['mlx'],primary,7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd,36662,bf16,,,,False,,5812638,12833074508
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
 sweep,main-0,3000,3000,True,['mlx'],primary,7baf93379aba600a4cfb5cae83e0c8d06a38610ddb3a2f28a85a7751cfa125fd,36662,bf16,,,,False,,5812638,12833074508

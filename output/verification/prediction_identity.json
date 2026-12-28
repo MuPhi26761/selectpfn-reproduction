@@ -1,5 +1,5 @@
 {
-  "archive_sha256": "c7526fed3edc0eaec58207d926a89354d65692da2dc2f2013106237a94230f6b",
+  "archive_sha256": "10988400cd932dd32da420c480d4e66c4771fa6510543b8b64ed2f18b82a54f4",
   "models": [
     {
       "model": "main-0",
@@ -9,7 +9,7 @@
       "cases": 7200,
       "test_rows": 1843200,
       "selection_probabilities": 1800000,
-      "paired_cases": 720,
+      "paired_cases": 1440,
       "data_fingerprints_sha256": "711e3e995c155de9e7308ee92fabeccf1caf46ac4df470d0b6010bb76a725fef"
     },
     {
@@ -20,7 +20,7 @@
       "cases": 7200,
       "test_rows": 1843200,
       "selection_probabilities": 1800000,
-      "paired_cases": 720,
+      "paired_cases": 1440,
       "data_fingerprints_sha256": "711e3e995c155de9e7308ee92fabeccf1caf46ac4df470d0b6010bb76a725fef"
     }
   ]

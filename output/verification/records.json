@@ -1,13 +1,13 @@
 {
   "counters": {
     "selections_recomputed": 89700,
-    "paired_training_checks": 121189,
+    "paired_training_checks": 121909,
     "legacy_individual_flags_recovered": 1728,
     "grids_audited": 46,
     "complete_grids": 43,
-    "records": 274907,
+    "records": 275627,
     "verified_training_rounding": 1,
-    "test_fingerprints_present": 2002,
+    "test_fingerprints_present": 2722,
     "legacy_test_fingerprints_absent": 10888,
     "thresholds_recomputed": 38400
   },
@@ -115,8 +115,8 @@
     },
     {
       "file": "prediction/tab_all.jsonl",
-      "records": 720,
-      "sha256": "15ce977cdaf5a2c724c8b362cfd93662fa032ddb8c457da7d397f2e1a3c0233d"
+      "records": 1440,
+      "sha256": "50d9c97207ced68ed5dfdead09c0b35b8b707d6dc5e7c1bbb79955bcbfd10c7e"
     },
     {
       "file": "support/ols.jsonl",

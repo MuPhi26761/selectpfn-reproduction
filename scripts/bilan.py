@@ -1960,6 +1960,69 @@ def table9_panel(rows, pairs):
     return result
 
 
+def table9_designs(rows, settings):
+    """Compare two training schedules on the longest common prefix of the same TabPFN grid."""
+    from scripts.prediction_groups import groups
+
+    def key(r):
+        return r["model"], int(r["step"]), int(r["replicates"])
+
+    totals = {key(r): r for r in rows}
+    if len(totals) != len(rows) or len(settings) != 144 * len(totals):
+        raise ValueError("Check Table 9 settings against all summaries")
+    grids = {k: [] for k in totals}
+    for r in settings:
+        if key(r) not in grids:
+            raise ValueError("Unexpected Table 9 settings")
+        grids[key(r)].append(r)
+    checked = {
+        k: {
+            entry["level"]: entry
+            for entry in groups(totals[k], cells)
+            if entry["dimension"] in ("design", "all")
+        }
+        for k, cells in grids.items()
+    }
+
+    def repeats(step):
+        return {n for m, k, n in checked if m == "main-0" and k == step}
+
+    shared = repeats(4000) & repeats(80000)
+    if not shared:
+        return []
+    n = max(shared)
+    keys = [("main-0", step, n) for step in (4000, 80000)]
+    if totals[keys[0]]["sha256"] == totals[keys[1]]["sha256"]:
+        raise ValueError("Expected distinct Table 9 training checkpoints")
+    reduced, standard = (checked[k] for k in keys)
+    lines = [
+        "",
+        "#### Dans quels scénarios SelectPFN prédit-il mieux que TabPFN ?",
+        "",
+        f"Les deux réseaux de graine 0 utilisent les **{num(n * 144)} mêmes jeux** et les mêmes "
+        "prédictions de TabPFN. Pour chaque réseau, on compte les configurations où son erreur moyenne "
+        "est strictement inférieure à celle de TabPFN. Le rapport résume les erreurs relatives par "
+        "moyenne géométrique sur les configurations.",
+        "",
+        "| Scénario | Jeux | Rapport à 4 000 étapes | Meilleur à 4 000 | "
+        "Rapport à 80 000 étapes | Meilleur à 80 000 |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for label in ("A", "B", "C", "D", "all"):
+        a, b = reduced[label], standard[label]
+        name = "Ensemble" if label == "all" else label
+        lines.append(
+            f"| {name} | {num(a['cases'])} | {num(a['ratio'], 4)} | {a['lower']} / {a['settings']} | "
+            f"{num(b['ratio'], 4)} | {b['lower']} / {b['settings']} |"
+        )
+    return lines + [
+        "",
+        "Le modèle à 4 000 étapes utilise des lots réduits. L’autre suit le calendrier complet du "
+        "papier. La taille des lots, la durée de l’entraînement et le matériel changent ensemble. "
+        "Cette comparaison ne permet pas d’isoler l’effet de chacun.",
+    ]
+
+
 def prediction_without_tabpfn(extended, primary, paired):
     """Keep the two standalone Table 9 metrics on all 7,200 cases when TabPFN is partial."""
     completed = []
@@ -2609,6 +2672,7 @@ def build(out):
                 read(proof / "panels/tab_prediction_pairs.csv"),
             )
         )
+        guide.extend(table9_designs(prediction_rows, read(proof / "panels/table9_settings.csv")))
         guide.extend(
             prediction_without_tabpfn(
                 all_comparisons if "extended_results.csv" in files else [], primary_rows, prediction_rows

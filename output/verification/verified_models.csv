@@ -25,5 +25,6 @@ budget,omega-30-0,2000,12141,58289138,2000,True,models-budget.json
 budget,omega-30-1,2000,12095,52819061,2000,True,models-budget.json
 compact,gp,25000,261959,399668959,100000,False,studies-compact-gp-25000.json
 compact,omega-00-0,20000,143238,385533145,40000,False,studies-compact-mlx-omega-00-0-20000.json
-compact,omega-12-0,13400,107792,224080191,40000,False,studies-compact-mlx-omega-12-0-13400.json
+compact,omega-03-0,1000,7821,16737503,40000,False,studies-compact-mlx-omega-03-0-1000.json
+compact,omega-12-0,20000,143238,385533145,40000,False,studies-compact-mlx-omega-12-0-20000.json
 compact,omega-30-0,20000,143238,385533145,40000,False,studies-compact-mlx-omega-30-0-20000.json

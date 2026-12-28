@@ -89,6 +89,12 @@ Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN 
 
 Avec les [poids finaux](output/verification/panels/design_D_paired.csv), le générateur initial donne une AUPRC de **0,8071** sur les mêmes 72 cas D, contre une moyenne de **0,7017** sur les 64 autres tirages. Deux tirages sur 64 le dépassent. En gardant aussi les 216 cas A, B et C des deux premières répétitions, l’AUPRC sur les quatre scénarios passe de 0,8028 avec le tirage initial à 0,7765 en moyenne sur les autres. Pour chacun de ces 64 tirages, le score global augmente entre les étapes 36 662 et 80 000. On retrouve donc l’effet de la poursuite de l’entraînement sur ce sous-ensemble, malgré la sensibilité du niveau du score au générateur.
 
+### Que devient la sélection exacte quand le générateur change ?
+
+À 800 observations, le modèle final retrouve toutes les variables actives sans faux positif dans **333 jeux D sur 540** (61,7 %). L’article donne 23 %. Pour tester le rôle du générateur sur cette mesure, on reprend les deux premières répétitions de chacune des 18 configurations, soit 36 jeux. Le réseau de réponse change à chaque tirage, en gardant les variables explicatives et le bruit standardisé de chaque jeu.
+
+Avec le générateur initial, on compte 12 succès sur 18 à chacune des deux répétitions, soit **24 sur 36**. Les 64 autres générateurs donnent en moyenne **9,5 succès sur 36** (26,4 %), avec une étendue de 0 à 25. Trois tirages sur 64 atteignent ou dépassent les 24 succès initiaux. Les [résultats pour 100, 300 et 800 observations](output/verification/panels/design_D_recovery.csv) donnent les effectifs pour chaque tirage. Les 64 tirages réutilisent les mêmes 36 jeux par taille. La proximité entre leur moyenne et les 23 % de l’article ne permet pas de retrouver les poids utilisés par l’auteur.
+
 ### La précision de calcul peut-elle expliquer l’écart ?
 
 On a réévalué les mêmes poids finaux sur les mêmes données en précision simple (FP32) et en précision réduite (BF16) sur le GPU Apple. Ce test isole le calcul des prédictions une fois l’entraînement terminé. Il ne mesure pas l’effet qu’aurait un nouvel entraînement en FP32.
@@ -162,6 +168,8 @@ Les points de la [figure 4](output/verification/panels/final_reliability.csv) re
 ## Tableau 9 · Comment comparer les erreurs de prédiction ?
 
 Avec les [cinq premières répétitions du modèle final](output/verification/prediction-720/README.md), le rapport des erreurs de prédiction est de **0,9515** [0,9418 à 0,9606] contre 0,946 dans l’article. Le standard prédit mieux dans 123 des 144 configurations, dont les 36 du scénario C. Ce test partiel porte sur 720 jeux. Le papier utilise 7 200 jeux.
+
+Sur les [dix premières répétitions](output/verification/panels/table9_estimates.csv), soit **1 440 jeux**, le rapport vaut **0,9498** [0,9397 à 0,9588]. Le modèle final prédit mieux que TabPFN dans [128 des 144 configurations](output/verification/panels/table9_settings.csv). Le rapport maximal atteint 1,0290. Le premier groupe de 720 jeux fait partie de cette comparaison. Ces deux estimations sont donc liées.
 
 Le papier compare SelectPFN et TabPFN dans 144 configurations. Une configuration fixe le scénario, le nombre de lignes, le nombre de variables, la corrélation et le rapport signal sur bruit. Pour chaque configuration, on calcule séparément la moyenne des erreurs de chaque méthode sur les répétitions. On divise la moyenne de SelectPFN par celle de TabPFN. La moyenne géométrique de ces **144 rapports** et son intervalle à 95 % se calculent sur les configurations. Un rapport inférieur à 1 favorise SelectPFN.
 

@@ -25,7 +25,7 @@ Different hardware,RuntimeSpeedTwos,416,14.09870585130425,14,-401.90129414869574
 Different hardware,RuntimeSpeedTwol,363,2.9570136555290754,3,-360.04298634447093,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,8.684151249999998,8.7,-6.715848750000003,hardware
 "Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,2.085730339081258,2.09,1.875730339081258,hardware
-Table 9,EfourGMTwos,0.946,1.191513509888766,1.192,0.24551350988876597,partial
+Table 9,EfourGMTwos,0.946,1.1891310985431185,1.189,0.24313109854311854,partial
 Table 9,EfourGMTwol,0.950,,,,missing
 Table 5,ExactCeightOne,0.01,0.0,0.00,-0.01,reduced
 Table 5,ExactCeightTwos,0.24,0.0,0.00,-0.24,reduced

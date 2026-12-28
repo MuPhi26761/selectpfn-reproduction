@@ -29,3 +29,44 @@ def test_repeated_settings_are_partitioned_without_reweighting():
     raw[3]["sha256"] = "a" * 64
     with pytest.raises(ValueError):
         list(groups(summary, raw))
+
+
+def test_table9_schedules_compare_only_common_repeats_and_check_grid_identity():
+    from scripts.bilan import table9_designs
+
+    totals, cells = [], []
+    for step, reps in [(4000, 1), (4000, 5), (80000, 1), (80000, 5), (80000, 10)]:
+        reduced = step == 4000
+        tag = dict(
+            model="main-0", step=str(step), sha256=("d" if reduced else "a") * 64, replicates=str(reps)
+        )
+        totals.append(
+            dict(
+                tag,
+                cases=str(144 * reps),
+                bma_tab="2" if reduced else "1",
+                worst="2",
+                exceed="144" if reduced else "72",
+            )
+        )
+        for config in product(*GRID.values()):
+            cells.append(
+                dict(
+                    tag,
+                    **dict(zip(GRID, config, strict=True)),
+                    cases=str(reps),
+                    bma_tab="2" if reduced or config[0] in "CD" else "0.5",
+                )
+            )
+    assert not table9_designs(totals[:2], cells[:288])
+    report = "\n".join(table9_designs(totals, cells[::-1]))
+    assert "| Ensemble | 720 | 2,0000 | 0 / 144 | 1,0000 | 72 / 144 |" in report
+    assert "| A | 180 | 2,0000 | 0 / 36 | 0,5000 | 36 / 36 |" in report
+    with pytest.raises(ValueError):
+        table9_designs(totals, cells[:-1])
+    with pytest.raises(ValueError):
+        table9_designs(totals, cells[:-1] + [cells[0]])
+    with pytest.raises(ValueError):
+        table9_designs(totals, cells[:-1] + [dict(cells[-1], model="large")])
+    with pytest.raises(ValueError):
+        table9_designs(totals, cells[:-1] + [dict(cells[-1], sha256="d" * 64)])

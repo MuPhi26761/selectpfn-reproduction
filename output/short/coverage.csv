@@ -19,7 +19,7 @@ low,lasso,2400,2400,False,[],controls,,,,,,{},,,,
 low,linear,2400,2400,False,[],controls,,,,,,{},,,,
 low,sparse,2400,2400,False,[],controls,,,,,,{},,,,
 low,tab_shap,48,960,False,['mlx'],controls,,,fp32,,8,{},,,,
-prediction,tab_all,720,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
+prediction,tab_all,1440,7200,False,['mlx'],controls,,,fp32,,8,{},,,,
 support,ols,9720,9720,False,[],controls,,,,,,{},,,,
 sweep,omega-00-0,3000,3000,True,['mlx'],primary,9209e413d0e6f2e7fc20df4177135e1b5e637b072695ad4d1741c57fe463bbbc,2000,bf16,,,,False,,5058,12414192
 sweep,omega-01-0,3000,3000,True,['mlx'],primary,ef2ff949dfff6963328f696654ba45e60e4bb0d9e11b8e5e36c9919196fc44a7,2000,bf16,,,,False,,5058,12414192

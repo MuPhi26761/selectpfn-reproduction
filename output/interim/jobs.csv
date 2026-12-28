@@ -78,7 +78,7 @@ response,group,baselines,,,,350,350,0,complete,python -m selectpfn.plan --work r
 response,lassonet,baselines,,,,350,350,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study response --methods lassonet
 response,tab_all,baselines,,,,350,350,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study response --methods tab_all
 support,ols,baselines,,,,9720,9720,0,complete,python -m selectpfn.plan --work runs --profile paper --stage baselines --study support --methods ols
-prediction,tab_all,baselines,,,,720,7200,6480,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study prediction --methods tab_all
+prediction,tab_all,baselines,,,,1440,7200,5760,partial,python -m selectpfn.plan --work runs --profile paper --stage baselines --study prediction --methods tab_all
 knockoff,rf,controls,,,,9600,9600,0,complete,python -m selectpfn.plan --work runs --profile paper --stage controls --study knockoff --methods rf
 knockoff,lasso,controls,,,,9600,9600,0,complete,python -m selectpfn.plan --work runs --profile paper --stage controls --study knockoff --methods lasso
 numerics,toy,numerics,,,,2100,2100,0,complete,python -m selectpfn.plan --work runs --profile paper --stage numerics --study toy
