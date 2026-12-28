@@ -48,6 +48,17 @@ Dans le simulateur d’entraînement, une famille de tâches demande de reconna�
 
 L’ordre est fixé avant de lire les résultats de cette nouvelle série. Pour la graine 0, on commence par 0 % et 30 % afin de comparer les extrêmes, puis on ajoute 12 %, 3 % et 1 %. Pour la graine 1, l’ordre prévu est 30 %, 12 %, 3 % puis 1 %. Chaque entraînement repart d’une initialisation indépendante des poids des autres réseaux. À graine fixée, les poids initiaux sont identiques. La limite de calcul peut laisser des modèles inachevés.
 
+Le [plan de simulation](output/verification/omega_plan.csv) donne le volume prévu **par réseau** à 40 000 mises à jour. Pour chaque graine et à chaque étape, les deux calendriers tirent les mêmes nombres de lignes et de colonnes. La cible du lot détermine combien de jeux on simule avec ces dimensions. Les nombres de référence ci-dessous viennent de notre simulateur, car l’auteur ne publie pas ses journaux par étape.
+
+| Graine | Jeux à 16 000 cellules | Jeux à 350 000 cellules | Cellules simulées à 16 000 | Part du volume de référence |
+|---|---:|---:|---:|---:|
+| 0 | 241 294 | 5 164 533 | 1 073 835 634 | 7,67 % |
+| 1 | 238 793 | 5 105 154 | 1 092 233 687 | 7,80 % |
+
+Le ratio des cibles, 16 000 / 350 000, vaut 4,57 %. Le volume réel prévu est plus élevé car chaque lot contient au moins un tableau entier. Avec la graine 0, le tableau dépasse à lui seul 16 000 cellules à 10 737 étapes. Le [détail par phase](output/verification/omega_phases.csv) montre cet effet quand le maximum de variables passe de 50 à 200 puis à 500. Ces volumes ne prédisent ni le temps de calcul ni les unités facturées.
+
+Le réglage ω = 0 conserve les proportions relatives des six autres familles en redistribuant entre elles le poids des interactions. L’ablation du tableau 1 change aussi leurs proportions et la manière de simuler certains effets. Ce sont deux expériences distinctes.
+
 Chaque réseau terminé doit être testé sur les mêmes 3 000 jeux de données, soit 30 configurations et 100 répétitions par configuration. Les comparaisons portent sur le classement des variables par AUPRC, les deux seuils de détection à 50 % et la proportion de x₃ et x₄ retenues pour les couples (800, 5) et (1 000, 20) de taille d’échantillon et de rapport signal sur bruit. Pour ces dernières mesures, on compte séparément les cas où aucune, une ou les deux variables dépassent 0,5. Les empreintes des données et les indices actifs doivent coïncider avant la comparaison.
 
 Conserver 40 000 étapes permet de tester le rôle de la durée d’entraînement. La diminution de la taille des lots réduit le nombre de tâches simulées. Les différences observées avec l’article pourront aussi refléter les choix du simulateur et de la précision numérique.

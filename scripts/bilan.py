@@ -400,36 +400,9 @@ def interaction_progress(rows):
 
 def interaction_check(rows, scores, names, n, where, steps=2000):
     """Reconcile both detection columns with direct counts for the permuted predictors."""
-    data = {(r["model"], int(r["n"]), int(r["snr"])): r for r in rows}
-    settings = [(800, 5), (1000, 20)]
-    if len(rows) != len(data) or set(data) != {(name, a, b) for name in names for a, b in settings}:
-        raise ValueError("Missing or repeated interaction condition")
-    total_hits = 0
-    maximum = 0.0
-    for (name, size, _), row in data.items():
-        hits = int(row["hits"])
-        slots = int(row["slots"])
-        none, one, both = [int(row[k]) for k in ("none", "one", "both")]
-        score = scores["6", name, f"det_{size}"]
-        peak = float(row["max_probability"])
-        if (
-            int(row["cases"]) != n
-            or int(row["steps"]) != steps
-            or row["full_schedule"] != "False"
-            or min(none, one, both) < 0
-            or none + one + both != n
-            or one + 2 * both != hits
-            or slots != 2 * n
-            or not 0 <= float(row["mean_probability"]) <= peak <= 1
-            or (hits > 0) != (peak > 0.5)
-            or int(score["available"]) != n
-            or int(score["expected"]) != 100
-            or not math.isclose(hits / slots, float(score["measured"]), abs_tol=1e-12)
-            or not math.isclose(hits / slots, float(row["detection"]), abs_tol=1e-12)
-        ):
-            raise ValueError(f"Inconsistent interaction counts for {name} at {size}")
-        maximum = max(maximum, peak)
-        total_hits += hits
+    from scripts.omega_summary import interaction_totals
+
+    total_hits, maximum = interaction_totals(rows, scores, names, n, steps)
     diagnostic = (
         f"Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. "
         f"La plus grande probabilité observée pour ces deux variables vaut {num(maximum, 4)}. "
@@ -446,33 +419,14 @@ def interaction_check(rows, scores, names, n, where, steps=2000):
     ]
 
 
-def comparison_compact(out, manifest, extended):
+def comparison_compact(out, manifest):
     """Keep long small-batch trials independent of the nine short Table 6 fits."""
-    from scripts.omega_diagnostic import PAIRED_FILE
-    from scripts.omega_fit import ORDER
+    from scripts.omega_summary import LONG, METRICS, duration_result
 
-    evidence = manifest["panels"]["files"]
-    if PAIRED_FILE not in evidence:
+    results = duration_result(out, manifest)
+    if results is None:
         return []
-    path = out / "verification/panels" / PAIRED_FILE
-    if filehash(path) != evidence[PAIRED_FILE]:
-        raise ValueError("Unverified comparison of training durations")
-    where = "omega-compact"
-    (spec,) = (r for r in manifest["secondary"] if r["report"] == "output/" + where)
-    for file in ("comparison.csv", "omega_conditions.csv"):
-        if filehash(out / where / file) != spec["report_sha256"][file]:
-            raise ValueError("Unverified compact Table 6 results")
-    scores = {
-        ("6", r["row"], r["metric"]): r
-        for r in read(out / where / "comparison.csv")
-        if r["table"] == "6" and r["statistic"] == "estimate" and r["row"] in ORDER
-    }
-    data = read(path)
-    pairs = {(r["model"], r["metric"]): r for r in data}
-    names = [name for name in ORDER if (name, "auprc") in pairs]
-    metrics = ["auprc", "det_800", "det_1000"]
-    if not names or len(data) != len(pairs) or set(pairs) != {(n, m) for n in names for m in metrics}:
-        raise ValueError("Missing or repeated compact results")
+    names, pairs, scores, conditions = results
     lines = [
         "",
         "### Tableau 6 · Que change un entraînement de 40 000 étapes en petits lots ?",
@@ -488,22 +442,10 @@ def comparison_compact(out, manifest, extended):
     ]
     for name in names:
         cells = [f"{int(name[6:8])} %", name[-1]]
-        for metric in metrics:
+        for metric in METRICS:
             trial = pairs[name, metric]
             row = scores["6", name, metric]
-            old = extended["6", name, metric]
-            target = 3000 if metric == "auprc" else 100
             a, b = float(trial["initial"]), float(trial["extended"])
-            if (
-                trial["weights_2000"] == trial["weights_40000"]
-                or int(trial["cases"]) != target
-                or any(int(r["available"]) != target or r["reduced"] != "True" for r in (old, row))
-                or row["published"] != old["published"]
-                or not math.isclose(a, float(old["measured"]), abs_tol=1e-12)
-                or not math.isclose(b, float(row["measured"]), abs_tol=1e-12)
-                or not math.isclose(b - a, float(trial["estimate"]), abs_tol=1e-12)
-            ):
-                raise ValueError("Inconsistent paired Table 6 estimates")
             published = row["published"].replace(".", ",")
             if metric == "auprc":
                 delta = f"{num(b - a, 4)} [{num(trial['lo'], 4)} à {num(trial['hi'], 4)}]"
@@ -511,9 +453,7 @@ def comparison_compact(out, manifest, extended):
             else:
                 cells.append(f"{num(b, 3)} / {published}")
         lines.append("| " + " | ".join(cells) + " |")
-    lines.extend(
-        interaction_check(read(out / where / "omega_conditions.csv"), scores, names, 100, where, 40000)
-    )
+    lines.extend(interaction_check(conditions, scores, names, 100, LONG, 40000))
     lines.extend(
         [
             "",
@@ -1019,7 +959,7 @@ def build(out):
         }
         guide.extend(seed_table(all_comparisons))
     guide.extend(interaction_table(values, extended, out, manifest))
-    guide.extend(comparison_compact(out, manifest, extended))
+    guide.extend(comparison_compact(out, manifest))
     if "checkpoint_estimates.csv" in files:
         guide.extend(interaction_progress(read(proof / "panels/checkpoint_estimates.csv")))
     guide.extend(knockoff_table(values, extended))

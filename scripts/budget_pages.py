@@ -433,4 +433,9 @@ def add_pages(pages):
                 for a in checkpoint_pages.records("gp_schedules")
             ):
                 additional.append(checkpoint_pages.gp_profiles)
+            from scripts.omega_diagnostic import PAIRED_FILE
+
+            manifest = read(p.parent / "record_manifest.json")
+            if PAIRED_FILE in manifest.get("panels", {}).get("files", {}):
+                additional.append(checkpoint_pages.compact_interactions)
             pages[6:6] = additional

@@ -414,3 +414,89 @@ def gp_profiles(r):
     r.note(
         "The small fits use width 128 and the large fit uses width 256. The pilot and adapted schedules use 5% of the updates. The exploratory long run keeps the original updates with a smaller batch. Its results enter only after a complete evaluation. Table 7 reports agreement of 0.780, 0.820 and 0.846 for the small first, small final and large models."
     )
+
+
+def compact_interactions(r):
+    """Report only the verified pairs available in this particular snapshot."""
+    from scripts.omega_summary import duration_result
+    from scripts.release_status import load
+
+    manifest = load(PANELS.parent / "record_manifest.json")
+    results = duration_result(PANELS.parent.parent, manifest)
+    if results is None:
+        raise ValueError("No complete Table 6 comparisons in this archive")
+    names, pairs, scores, _ = results
+    r.start(
+        "Table 6   /   Reduced batch size",
+        "Learning to detect pure interactions",
+        f"Of nine planned variants, {len(names)} completed both training schedules and all 3,000 "
+        "tests. Each comparison uses the same prior weight, seed and test data. Both fits target "
+        "16,000 input cells per batch. The paper targets 350,000.",
+    )
+    labels = {name: f"{int(name[6:8])}%    /    {name[-1]}" for name in names}
+    ranking, detection = [], []
+
+    def threshold(s):
+        if s == "not reached":
+            return "NR"
+        if s.startswith("<"):
+            return s
+        return f"{float(s):,.1f}"
+
+    for name in names:
+        trial = pairs[name, "auprc"]
+        ranking.append(
+            [
+                labels[name],
+                f"{float(trial['initial']):.4f}",
+                f"{float(trial['extended']):.4f}",
+                scores["6", name, "auprc"]["published"],
+                f"{float(trial['estimate']):+.4f}",
+                f"[{float(trial['lo']):+.4f},  {float(trial['hi']):+.4f}]",
+            ]
+        )
+        line = [labels[name]]
+        for metric in ("det_800", "det_1000"):
+            row = scores["6", name, metric]
+            line.extend([f"{float(row['measured']):.3f}", row["published"]])
+        for metric in ("t50_34", "t50_12"):
+            row = scores["6", name, metric]
+            line.extend([threshold(row["measured"]), threshold(row["published"])])
+        detection.append(line)
+    r.heading("Variable ranking on 30 settings with 100 replicates each")
+    r.table(
+        ["Weight / seed", "2,000", "40,000", "Paper", "Change", "95% paired interval"],
+        ranking,
+        [93, 69, 69, 65, 69, 141],
+        dy=16,
+        accent=(2, 4),
+    )
+    r.note(
+        "Values are mean areas under the precision–recall curve. Change is the longer fit minus "
+        "the shorter fit. Intervals use 2,000 resamples of test datasets and hold the fitted "
+        "networks fixed. Training hardware and the learning rate schedule also differ."
+    )
+    r.heading("Detection and 50% thresholds after 40,000 updates")
+    r.table(
+        ["Weight / seed", "800, 5", "Paper", "1,000, 20", "Paper", "T34", "Paper", "T12", "Paper"],
+        detection,
+        [79, 53, 47, 59, 47, 58, 52, 58, 52],
+        dy=16,
+        accent=(1, 3, 5, 7),
+    )
+    r.note(
+        "The first two comparisons give the fraction of interaction features selected at a "
+        "probability above 0.5. Each setting specifies sample size and signal-to-noise ratio. "
+        "Both variables count separately on each of the 100 datasets."
+    )
+    r.note(
+        "T34 and T12 give the signal indices at 50% detection for the interactions and main "
+        "effects respectively. NR means the fitted curve did not reach 50% within the grid. "
+        "The less-than sign gives a lower grid limit. Published comparisons use the same seed."
+    )
+    r.box(
+        "What the prior weight controls",
+        "The weight sets how often a pure-interaction task is drawn during training. At zero, "
+        "the six remaining families retain their relative frequencies. The separate prior "
+        "ablation also changes how some of those families generate a response.",
+    )
