@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `04694c7dfe582405…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `0e39bc37b2f6d736…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -569,6 +569,18 @@ Le premier rapport compare l’erreur de prédiction avec les variables retenues
 |---|---:|---:|---:|---:|---:|
 | [Standard adapté](extended/comparison.csv) | 4 000 | 1,1094 | 1,087 | 1,4708 | 1,228 |
 | [Standard](report/comparison.csv) | 80 000 | 1,0887 | 1,087 | 1,2386 | 1,228 |
+
+### Tableau 9 · Comparaison directe des trois entraînements
+
+Les trois réseaux ont prédit les réponses sur les **mêmes 4 320 jeux**, soit 30 répétitions des 144 configurations. Le rapport divise l’erreur de prédiction du premier modèle par celle du second. Une valeur inférieure à 1 donne l’avantage au premier.
+
+| Premier modèle et étapes | Second modèle et étapes | Rapport des RMSE et IC à 95 % | Configurations gagnées | Jeux gagnés |
+|---|---|---:|---:|---:|
+| Standard Colab · 80 000 | Grand adapté · 6 000 | 0,8331 [0,8148 à 0,8524] | 144 / 144 | 4 093 / 4 320 |
+| Grand adapté · 6 000 | Standard adapté · 4 000 | 0,9620 [0,9565 à 0,9678] | 136 / 144 | 3 648 / 4 320 |
+| Standard Colab · 80 000 | Standard adapté · 4 000 | 0,8015 [0,7808 à 0,8210] | 144 / 144 | 4 151 / 4 320 |
+
+On calcule d’abord la moyenne des erreurs de chaque modèle dans une configuration, puis la moyenne géométrique des 144 rapports. Les intervalles reposent sur 2 000 rééchantillonnages des configurations. Les [comparaisons appariées](verification/panels/prediction_training.csv) complètent celles avec TabPFN. La taille du réseau, la durée de l’entraînement et les volumes simulés varient selon les essais. Ces résultats ne permettent pas d’isoler l’effet de la taille.
 
 ### Prédiction sur les six scénarios du tableau 19
 

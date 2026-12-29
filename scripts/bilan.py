@@ -2224,6 +2224,69 @@ def table9_designs(rows, settings):
     ]
 
 
+def prediction_training(rows):
+    """Keep the direct comparison separate from the Table 9 TabPFN denominator."""
+    from scripts.prediction_training import PAIRS, PER_REPEAT, REPS
+
+    labels = {80000: "Standard Colab · 80 000", 4000: "Standard adapté · 4 000", 6000: "Grand adapté · 6 000"}
+    by_pair = {(int(r["first"]), int(r["second"])): r for r in rows}
+    if set(by_pair) != set(PAIRS) or len(rows) != len(PAIRS):
+        raise ValueError("Missing or repeated prediction comparison")
+    weights, ratios = {}, {}
+    n = int(rows[0]["repeats"])
+    m = n * PER_REPEAT
+    data = []
+    for (a, b) in PAIRS:
+        r = by_pair[a, b]
+        for prefix, stage in (("first", a), ("second", b)):
+            h = r[prefix + "_weights"]
+            if len(h) != 64 or weights.setdefault(stage, h) != h:
+                raise ValueError("Check prediction network identities")
+        x, low, high = map(float, [r["estimate"], r["lo"], r["hi"]])
+        wins, ties, cases, same = [
+            int(r[k]) for k in ("setting_wins", "setting_ties", "case_wins", "case_ties")
+        ]
+        if (
+            n not in REPS
+            or int(r["repeats"]) != n
+            or int(r["settings"]) != PER_REPEAT
+            or int(r["cases"]) != m
+            or min(wins, ties, cases, same) < 0
+            or wins + ties > PER_REPEAT
+            or cases + same > m
+            or not (0 < x < math.inf and 0 < low <= high < math.inf)
+        ):
+            raise ValueError("Invalid matched Table 9 estimates")
+        ratios[a, b] = x
+        data.append(
+            f"| {labels[a]} | {labels[b]} | {num(x, 4)} [{num(low, 4)} à {num(high, 4)}] | "
+            f"{wins} / {PER_REPEAT} | {num(cases)} / {num(m)} |"
+        )
+    if len(set(weights.values())) != 3 or not math.isclose(
+        ratios[80000, 6000] * ratios[6000, 4000], ratios[80000, 4000], rel_tol=1e-12
+    ):
+        raise ValueError("Unmatched networks or ratios across the three training schedules")
+    return [
+        "",
+        "### Tableau 9 · Comparaison directe des trois entraînements",
+        "",
+        f"Les trois réseaux ont prédit les réponses sur les **mêmes {num(m)} jeux**, soit {n} "
+        "répétitions des 144 configurations. Le rapport divise l’erreur de prédiction du premier "
+        "modèle par celle du second. Une valeur inférieure à 1 donne l’avantage au premier.",
+        "",
+        "| Premier modèle et étapes | Second modèle et étapes | Rapport des RMSE et IC à 95 % | "
+        "Configurations gagnées | Jeux gagnés |",
+        "|---|---|---:|---:|---:|",
+        *data,
+        "",
+        "On calcule d’abord la moyenne des erreurs de chaque modèle dans une configuration, puis "
+        "la moyenne géométrique des 144 rapports. Les intervalles reposent sur 2 000 rééchantillonnages "
+        "des configurations. Les [comparaisons appariées](verification/panels/prediction_training.csv) "
+        "complètent celles avec TabPFN. La taille du réseau, la durée de l’entraînement et les volumes "
+        "simulés varient selon les essais. Ces résultats ne permettent pas d’isoler l’effet de la taille.",
+    ]
+
+
 def prediction_without_tabpfn(extended, primary, paired):
     """Keep the two standalone Table 9 metrics on all 7,200 cases when TabPFN is partial."""
     completed = []
@@ -2987,6 +3050,8 @@ def build(out):
         )
     elif "tab_prediction_pairs.csv" in files:
         guide.extend(prediction_panel(read(proof / "panels/tab_prediction_pairs.csv")))
+    if "prediction_training.csv" in files:
+        guide.extend(prediction_training(read(proof / "panels/prediction_training.csv")))
     if "support_prediction_pairs.csv" in files:
         matched_predictions = read(proof / "panels/support_prediction_pairs.csv")
         guide.extend(support_guide(matched_predictions))

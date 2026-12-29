@@ -49,6 +49,7 @@ support_prediction_main-0_21543,324,9720,False
 support_prediction_main-0_36662,324,9720,False
 support_prediction_main-0_48067,324,9720,False
 support_prediction_main-0_80000,9720,9720,True
+prediction_training,4320,7200,False
 openml_changes_known,1400,1400,True
 openml_changes_response,350,350,True
 response_main-0_4000,350,350,True

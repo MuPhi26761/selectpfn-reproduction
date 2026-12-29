@@ -6,13 +6,13 @@ Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différent
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `04694c7dfe58` a reconstruit 6 rapports et 36 figures à partir de 737 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `0e39bc37b2f6` a reconstruit 6 rapports et 36 figures à partir de 741 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
 | Modèle principal, lots de 350 000 cellules | 80 000 / 80 000 | Entraînement terminé, poids et optimiseur vérifiés |
 | Tests du standard à 80 000 étapes intégrés à cette archive | 9 / 9 | 50 990 cas inclus sur 50 990, premiers groupes compris |
-| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 103 400 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
+| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 125 000 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
@@ -58,6 +58,6 @@ Les expériences indépendantes donnent des résultats différents de ceux de l�
 2. Les neuf variantes de pondération ont chacune atteint 2 000 étapes et 3 000 cas. Le modèle knockoff a atteint 3 000 étapes et passé les 20 contrôles d’échange ainsi que le test initial sur 960 cas. Les neuf évaluations initiales du grand réseau sont vérifiées.
 3. Vérifier les extensions de récupération exacte et de contrôle des fausses découvertes. La comparaison la plus étendue avec TabPFN couvre 1 440 cas sur 7 200. Vérifier les nouvelles répétitions en conservant les cas initiaux à l’identique.
 4. Comparer les poids aux jalons de 25 000 et de 100 000 étapes sur les mêmes 2 000 tâches.
-5. Pour le [tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions), les [dernières sauvegardes vérifiées](output/verification/verified_models.csv) donnent le nombre d’étapes atteint pour chaque poids du mélange. Graine 0, 0 % à 30 000 étapes, 3 % à 13 400 étapes, 12 % à 30 000 étapes et 30 % à 30 000 étapes. Les résultats sur les 3 000 jeux de test sont publiés après les 40 000 étapes et la vérification des prédictions.
+5. Pour le [tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions), les [dernières sauvegardes vérifiées](output/verification/verified_models.csv) donnent le nombre d’étapes atteint pour chaque poids du mélange. Graine 0, 0 % à 35 000 étapes, 3 % à 20 000 étapes, 12 % à 35 000 étapes et 30 % à 35 000 étapes. Les résultats sur les 3 000 jeux de test sont publiés après les 40 000 étapes et la vérification des prédictions.
 
 La [relecture CPU](README.md) utilise le carnet et les mesures de la même version. Les poids récents, l’état d’AdamW, le carnet de session et les relevés détaillés du compte sont conservés dans la sauvegarde privée locale.

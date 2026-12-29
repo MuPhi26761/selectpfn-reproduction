@@ -263,7 +263,12 @@ def freeze(label, export, resume):
 
             if eligible_final(primary):
                 (hold / "standard-pairs.json").write_text(json.dumps(plan(), indent=2) + "\n")
-                from scripts import importance_pairs
+                from scripts import importance_pairs, prediction_training
+
+                if (primary / "prediction/main-0.jsonl").is_file():
+                    prediction_training.freeze(
+                        budget, hold / "extended", Path("runs/extended/results"), hold / prediction_training.PLAN
+                    )
 
                 if all(
                     (budget / study / (spec["method"] + ".jsonl")).is_file()

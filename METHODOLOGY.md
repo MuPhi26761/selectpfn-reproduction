@@ -358,6 +358,27 @@ The Table 9 replication keeps the 144 simulation settings in every comparison. E
 
 The [second batch-size check](output/verification/tab_prediction_chunk_check.json) used two predetermined simulations from the prediction panel, C at 100 training rows and D at 300, each with 500 variables. For each task, `python -m scripts.tab_batch_check` verifies every one of the 256 predictions from the eight-estimator ensemble and every oracle-subset prediction against the smaller batch size. It also checks the stored record apart from timing. All 1,024 predictions were byte-identical across sizes. The two tasks took 214.64 seconds in total at 60,000 cells and 116.42 at 200,000 on a shared Mac. The [transition record](output/verification/tab_prediction_chunk_transition.json) identifies the first 355 saved records by digest. Subsequent cases keep the same training rows, test rows, random seeds, eight estimators and FP32 arithmetic with a 200,000-cell query allowance. The timing comparison applies only to these two cases.
 
+### Matched SelectPFN predictions on the Table 9 grid
+
+`scripts.prediction_training` reuses the saved predictions of the seed-zero standard
+model after 80,000 updates and of the reduced standard and large models after
+4,000 and 6,000 updates. It keeps the common prefix of 30, 40 or 50 complete
+repetitions per setting. All three evaluations use 64 subset draws. Each pair
+must agree on training and held-out data fingerprints, active variables, and
+the implied noise level. The first repetition of both reduced schedules must
+match the original records byte for byte. Partial repetitions stay outside the
+comparison. A complete large-model grid reuses the full extension directly.
+
+For each of 144 settings, divide the first model's mean BMA RMSE over repeats
+by the second model's mean BMA RMSE. The estimate is the geometric mean of
+these 144 ratios. The interval resamples 144 settings with replacement 2,000
+times. Strict wins on individual datasets and on setting means have different
+denominators. These within-study comparisons use the same aggregation as
+Table 9 with a different denominator. They cannot isolate the effect of network
+size because the training schedules differ. To reproduce the three comparisons,
+replay the measurements with the matching CPU notebook and inspect
+`output/verification/panels/prediction_training.csv`.
+
 ### Prediction batches for SelectPFN
 
 The [separate SelectPFN check](output/verification/selectpfn_prediction_chunk_check.json) holds the 48,067-step weights, test data, inclusion probabilities and random draws fixed. It alternates which batch size runs first across eight cases. The original 60,000-cell limit reproduces all eight stored sets of metrics exactly when elapsed time and cache labels are excluded. At 200,000 cells, five cases have different predictive errors or CRPS values. In this pass the totals were 19.73 and 22.23 seconds, respectively, with other jobs active. We retained 60,000 cells throughout the SelectPFN evaluations. Run `python -m scripts.select_batch_check` on the Mac with the original checkpoint and stored cases to repeat this comparison.

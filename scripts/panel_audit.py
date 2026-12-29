@@ -260,6 +260,14 @@ def recalculate(root, folder, dest, model_roots=()):
 
                 lengths.extend(support_prediction.evaluate(root, budget, trajectory, prediction, work))
         extended = folder.parent / "extended"
+        training = folder.parent / "prediction-training"
+        if (training / "design.json").is_file():
+            from scripts import prediction_training
+
+            if not pair_plan.is_file() or not extended.is_dir():
+                raise ValueError("Missing fixed-weight prediction inputs")
+            (budget,) = [p for p in model_roots if p.name == "budget-results"]
+            lengths.extend(prediction_training.evaluate(model_roots[0], budget, extended, training, work))
         response_plan = folder.parent / "response-pairs.json"
         if response_plan.is_file():
             from scripts import response_identity

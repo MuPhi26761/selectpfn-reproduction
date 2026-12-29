@@ -1,0 +1,63 @@
+{
+  "adapted": {
+    "counters": {
+      "test_fingerprints_present": 2880,
+      "selections_recomputed": 2880,
+      "rankings_recomputed": 2880,
+      "paired_training_checks": 1440,
+      "grids_audited": 2,
+      "complete_grids": 0,
+      "records": 2880
+    },
+    "unique_benchmark_datasets": 1440,
+    "files": [
+      {
+        "file": "prediction/large.jsonl",
+        "records": 1440,
+        "sha256": "970b52a91b9cd6c80e3a77a9aaf7dd618f7552b3f57389eb62a2653f6c993a07"
+      },
+      {
+        "file": "prediction/main-0.jsonl",
+        "records": 1440,
+        "sha256": "ae07748feefbe6ad8804a28bc51fa5a1bb5b00c7530f7ff8c6c8ef733ff4b93c"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "step-80000": {
+    "counters": {
+      "test_fingerprints_present": 1440,
+      "selections_recomputed": 1440,
+      "rankings_recomputed": 1440,
+      "grids_audited": 1,
+      "complete_grids": 0,
+      "records": 1440
+    },
+    "unique_benchmark_datasets": 1440,
+    "files": [
+      {
+        "file": "prediction/main-0.jsonl",
+        "records": 1440,
+        "sha256": "f6c8b54dd3100f489253c0a9682cfc75f9cd463d52c15e1fb6fb6f79a92aa584"
+      }
+    ],
+    "rounding_witnesses": []
+  },
+  "control": {
+    "counters": {
+      "test_fingerprints_present": 1440,
+      "grids_audited": 1,
+      "complete_grids": 0,
+      "records": 1440
+    },
+    "unique_benchmark_datasets": 1440,
+    "files": [
+      {
+        "file": "prediction/tab_all.jsonl",
+        "records": 1440,
+        "sha256": "50d9c97207ced68ed5dfdead09c0b35b8b707d6dc5e7c1bbb79955bcbfd10c7e"
+      }
+    ],
+    "rounding_witnesses": []
+  }
+}
