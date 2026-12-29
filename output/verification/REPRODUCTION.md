@@ -47,7 +47,7 @@ The [paired contrasts](../budget/report/paired_effects.csv) use shared cases onl
 
 ## Testing the reduced models on all replicates
 
-The [expanded evaluation](../extended/index.html) includes 41 of 44 neural evaluations at the paper’s original sample counts, covering 200,120 model–case pairs. The weights still come from reduced training. The sign check already has its full sample in the balanced panel when available.
+The [expanded evaluation](../extended/index.html) includes 42 of 44 neural evaluations at the paper’s original sample counts, covering 209,840 model–case pairs. The weights still come from reduced training. The sign check already has its full sample in the balanced panel when available.
 
 The [sample-size check](panels/extended_results.csv) separates the initial observations from the added replicates. Both groups use identical model weights. The expanded sample includes the initial observations, so adding both counts would overstate the number of experiments. The comparison methods have their own sample counts.
 
@@ -196,4 +196,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `3740de2de2255d2b1647e841b2b67d277a49363883d615a73b699c7a87d41c8b`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `ad327ea1b6830981bf10d55e4b27652727d78114e3a9e4cbfca34be93f1af041`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

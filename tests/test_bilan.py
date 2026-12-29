@@ -340,6 +340,10 @@ def test_live_budget_separates_held_reserve_and_available():
     )
     assert "en cours" not in budget_note(dict(obs, active_at_observation=False))
     assert "78,94" not in budget_note(dict(obs, unreconciled_display=True))
+    changed = dict(obs, remaining_before_reserve=84.7, available_after_reserve=76.7)
+    assert "65,30 unités" in budget_note(changed) and "76,70 unités" in budget_note(changed)
+    assert "65,30" not in budget_note(dict(changed, unreconciled_display=True))
+    assert "variation du solde" not in budget_note(dict(obs, remaining_before_reserve=86.9427))
 
 
 def test_paired_prediction_report():

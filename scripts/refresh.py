@@ -268,6 +268,9 @@ def freeze(label, export, resume):
                     (hold / "importance-pairs.json").write_text(
                         json.dumps(importance_pairs.plan(), indent=2) + "\n"
                     )
+                    from scripts import permutation_panel
+
+                    permutation_panel.freeze(permutation_panel.ROOT, control, hold / "permutation-eight")
         marker.write_text(json.dumps(info, indent=2) + "\n")
     shutil.copyfile(host / "snapshot_audit.json", PROOF / "records.json")
     run("scripts.check_runs", "--root", small, "--verify-rounding", "--out", host / "short_audit.json")

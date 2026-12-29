@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `3740de2de2255d2b…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `ad327ea1b6830981…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -68,7 +68,7 @@ Les neuf séries du modèle sont terminées. Sur les **205 indicateurs** calcul�
 | Comparaisons avec les autres méthodes | 42 | 42 |
 | Cas mesurés pour les comparaisons | 18 906 | 18 906 |
 
-**41 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 200 120 observations, dont 26 848 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
+**42 des 44 évaluations** ont aussi atteint l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. Elles représentent 209 840 observations, dont 28 468 déjà comptées dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. Les extensions ne demandent aucun nouvel entraînement.
 
 Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. Le coût d’une mise à jour dépend des dimensions et du modèle.
 
@@ -633,7 +633,7 @@ Sur les 2 000 mêmes jeux, de combien varie l’accord exact ? Les écarts son
 
 ## Budget et reprise
 
-Au relevé du 28/12/2026 à 16 h 18 UTC, Colab comptait 16 sessions libérées. La durée des connexions et leurs tarifs donnent une consommation estimée de **85,65 unités** sur les 150 autorisées. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 56,35 unités.
+Au relevé du 29/12/2026 à 02 h 04 UTC, le journal comptait 17 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **85,85 unités** sur les 150 autorisées. Pour respecter le plafond, le calcul retient **86,57 unités** en tenant aussi compte de la variation du solde disponible. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 55,43 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.

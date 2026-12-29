@@ -238,6 +238,11 @@ def recalculate(root, folder, dest, model_roots=()):
                 raise ValueError("Missing or different balanced TabPFN comparison plan")
             (budget,) = [p for p in model_roots if p.name == "budget-results"]
             lengths.extend(importance_pairs.evaluate(model_roots[0], budget, work))
+            full_ensemble = folder.parent / "permutation-eight"
+            if full_ensemble.is_dir():
+                from scripts import permutation_panel
+
+                lengths.extend(permutation_panel.evaluate(model_roots[0], budget, root, full_ensemble, work))
         if trajectory.is_dir():
             from scripts import draw_panel, learning_curve
 

@@ -67,9 +67,32 @@ Une série supplémentaire sur les processus gaussiens conserve les 100 000 é
 
 ## Tableaux 1 à 3 et 15 · Quel gain mesure-t-on avec le grand réseau ?
 
-Dans la [première comparaison adaptée](output/budget/report/comparison.csv), la graine 0 du standard donne une AUPRC de **0,6104**, contre **0,6445** pour le grand réseau, sur les mêmes 720 jeux. Le gain de 0,0341 a un intervalle apparié à 95 % de 0,0294 à 0,0389. Le papier rapporte 0,017 sur 7 200 jeux. Les deux réseaux diffèrent par leur taille et leur durée d’entraînement. Cette comparaison ne permet donc pas d’isoler l’effet de la taille.
+Sur les **7 200 mêmes simulations**, le grand réseau adapté obtient une AUPRC supérieure de **0,0329** à celle du standard adapté, avec un intervalle apparié à 95 % de 0,0314 à 0,0344. Le papier rapporte un gain de **0,017** [0,016 à 0,018]. Les deux comparaisons favorisent le grand réseau. La taille des réseaux et leur durée d’entraînement changent ensemble, ce qui empêche d’isoler l’effet de la taille.
 
-Sur les 240 premiers jeux à 20 variables du tableau 3, les modèles adaptés donnent respectivement 0,8259 et 0,8551. L’article indique 0,916 et 0,923 sur 2 400 jeux. Les deux [extensions de test](output/extended/coverage.csv) utilisent les poids déjà entraînés et conservent les observations initiales.
+| Mesure | Jeux | Standard adapté à 4 000 étapes | Grand adapté à 6 000 étapes | Standard de l’article | Grand de l’article |
+|---|---:|---:|---:|---:|---:|
+| AUPRC du tableau 1 | 7 200 | 0,6123 | 0,6452 | 0,754 | 0,771 |
+| Ensemble exactement retrouvé au tableau 1 | 7 200 | 0,83 % | 2,86 % | 19,2 % | 21,5 % |
+| AUPRC à 20 variables du tableau 3 | 2 400 | 0,8323 | 0,8592 | 0,916 | 0,923 |
+
+Les [résultats sur la grille complète](output/extended/comparison.csv) conservent les 720 et 240 premiers jeux de la [comparaison initiale](output/budget/report/comparison.csv). La première ligne évalue la qualité du classement des variables. La deuxième exige de retrouver toutes les variables utiles sans en ajouter aucune. Le standard entraîné **80 000 étapes sur Colab** atteint pour sa part 0,7975 et 24,47 % sur les 7 200 jeux. Pour comparer les deux architectures dans les conditions de l’article, il reste à entraîner le grand réseau pendant 120 000 étapes avec les lots d’origine.
+
+## Tableaux 4 et 18 · Quelles variables sont retrouvées ensemble ?
+
+Un essai est réussi si les variables dont la probabilité d’inclusion dépasse 0,5 correspondent exactement aux variables utilisées pour simuler la réponse. Sur les **9 720 jeux** du tableau 18, le [standard à 80 000 étapes](output/verification/panels/standard_support.csv) réussit 4 177 fois (42,97 %). Le [grand réseau à 6 000 étapes](output/extended/comparison.csv) réussit 1 002 fois (10,31 %), le standard à 4 000 étapes 658 fois (6,77 %). Parmi les deux modèles adaptés, le grand réussit seul dans 487 cas, le standard seul dans 143.
+
+Le tableau 4 détaille six groupes de 540 jeux chacun. Les trois colonnes centrales donnent le nombre de sélections entièrement correctes. Les taux de l’article sont arrondis.
+
+| Scénario et nombre de lignes | Standard à 80 000 | Standard à 4 000 | Grand à 6 000 | Article, standard à 80 000 | Article, grand à 120 000 |
+|---|---:|---:|---:|---:|---:|
+| C · 300 | 62 | 0 | 0 | 7 % | 15 % |
+| C · 800 | 167 | 0 | 0 | 24 % | 41 % |
+| D · 300 | 170 | 1 | 9 | 2 % | 4 % |
+| D · 800 | 333 | 6 | 61 | 23 % | 36 % |
+| L10 · 300 | 157 | 0 | 7 | 28 % | 33 % |
+| L10 · 800 | 283 | 2 | 45 | 53 % | 59 % |
+
+Un zéro dans ce tableau peut masquer des détections partielles. Dans le groupe C à 800 lignes, le grand réseau adapté retrouve les deux variables du terme sinusoïdal sur 4 jeux et une seule sur 33 autres. Il ne retrouve jamais exactement les six variables utiles sans en ajouter. Le standard à 80 000 étapes retrouve le couple sur 191 jeux et l’ensemble exact sur 167. Le tableau 6 étudie ce couple sur une grille différente.
 
 ## Tableaux 15 et 20 · Quelles différences restent significatives ?
 

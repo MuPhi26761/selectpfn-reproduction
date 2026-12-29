@@ -268,6 +268,22 @@ The [replay](output/verification/gp_ard_check.json) matched all ten archived set
 
 The top-level notebooks stage each public dataset or comparison checkpoint in a separate temporary directory, verify its pinned SHA-256 and then atomically replace the cache entry. The test in `tests/test_resources.py` launches four simultaneous requests against a mock download, forces the transfers to overlap, checks the published bytes and confirms that a corrupt download leaves no file. This protects CPU workers launched together on an empty runtime. It does not change any dataset, weight or seed.
 
+### Eight-estimator permutation comparison for Table 15
+
+The additional control uses the first replicate of the main grid and the eight TabPFN estimators
+used in the article. It reuses the saved first prediction, the seed for the 70/30 split, the
+permutation procedure and the 60,000-cell limit per query batch. The Apple GPU runs FP32 inference.
+Use `python -m scripts.permutation_panel 50` for a read-only check. Adding `--minutes 320`
+resumes inference for 50 predictors. The other available widths are 200 and 500. The time limit
+is checked between datasets. A width covers all four designs and 48 settings.
+
+The replay package includes only complete widths. Each paired comparison uses the same simulated
+training data. The first contrast subtracts the eight-estimator AUPRC from the final SelectPFN
+AUPRC. The second subtracts the single-estimator AUPRC from the eight-estimator AUPRC. Each interval
+uses 2,000 paired resamples of the settings. An overall estimate is only reported when all 144
+settings are present. The original Table 15 covers 10 replicates, or 1,440 cases. The partial
+comparison does not enter the full Holm family.
+
 ### Optional batching for TabPFN permutation SHAP
 
 The default path evaluates 30 forward and reverse paths separately, each with 41 coalition means over the same 20 background rows. The optional `TAB_PACKED_SHAP=1` implementation shares the empty and full coalition predictions and batches the other queries. It represents the same 24,600 expanded queries with 22,850 model rows and reconstructs every coalition mean. With a 60,000-cell cap on the first p = 20 case, predictor calls decreased from 30 to 8. The [single-estimator test](output/verification/tab_shap_mlx_1.json) and [full eight-estimator check](output/verification/tab_shap_mlx_8.json) both gave identical scores and rankings in float32. GPU times varied with load. The full ensemble took 122.0 s in the standard pass and 135.0 s in the packed pass, so this remains an explicit option for benchmarking other devices. Each layout requires its own records directory. The microbenchmark reuses one fitted ensemble and excludes fitting time.

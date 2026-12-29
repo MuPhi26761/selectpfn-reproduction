@@ -952,6 +952,63 @@ def importance_comparisons(rows, primary, budget):
     ]
 
 
+def permutation_comparisons(rows):
+    """Keep the per-width eight-component trials separate from the complete Table 15 family."""
+    data = {(r["features"], r["contrast"]): r for r in rows}
+    widths = {r["features"] for r in rows}
+    known = {"50", "200", "500"}
+    expected = {(p, kind) for p in widths for kind in ("standard_minus_eight", "eight_minus_one")}
+    if (
+        not rows
+        or widths - (known | {"all"})
+        or ("all" in widths) != (known <= widths)
+        or set(data) != expected
+        or len(data) != len(rows)
+        or len({r["sha256"] for r in rows}) != 1
+    ):
+        raise ValueError("Missing or repeated permutation comparisons")
+    lines = [
+        "",
+        "#### Tableau 15 · Effet du nombre de composantes de TabPFN",
+        "",
+        "Chaque ligne couvre la première répétition des 48 configurations à nombre de variables fixé. "
+        "Les deux versions de TabPFN utilisent les mêmes jeux et les mêmes graines de permutation. "
+        "Les écarts d’AUPRC sont calculés par paire avec un intervalle à 95 %. "
+        "L’article regroupe les trois tailles sur dix répétitions, soit 1 440 jeux.",
+        "",
+        "| Variables | Jeux | Standard à 80 000 étapes | TabPFN à 1 | TabPFN à 8 | Standard moins TabPFN à 8 "
+        "| TabPFN à 8 moins TabPFN à 1 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for p in ("50", "200", "500", "all"):
+        if p not in widths:
+            continue
+        n = 144 if p == "all" else 48
+        a = data[p, "standard_minus_eight"]
+        keys = ("standard", "single", "ensemble")
+        x, y, z = (float(a[k]) for k in keys)
+        cells = ["Toutes" if p == "all" else p, str(n), num(x, 4), num(y, 4), num(z, 4)]
+        for r, diff in ((a, x - z), (data[p, "eight_minus_one"], z - y)):
+            lo, d, hi = (float(r[k]) for k in ("lo", "estimate", "hi"))
+            counts = [int(r[k]) for k in ("wins", "ties", "losses")]
+            if (
+                min(counts) < 0
+                or sum(counts) != n
+                or int(r["cases"]) != n
+                or not all(0 <= float(r[k]) <= 1 and float(r[k]) == float(a[k]) for k in keys)
+                or not -1 <= lo <= d <= hi <= 1
+                or not math.isclose(diff, d, abs_tol=1e-12)
+            ):
+                raise ValueError("Inconsistent permutation statistics")
+            cells.append(f"{num(d, 4)} [{num(lo, 4)} à {num(hi, 4)}]")
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines + [
+        "",
+        "Ce [contrôle à huit composantes](verification/panels/permutation_ensemble.csv) reste partiel. "
+        "Il ne contribue pas au test de Holm du tableau 15.",
+    ]
+
+
 def standard_comparisons(rows, primary, studies=("main", "low")):
     """Include only the final network paired with full 50-replicate controls."""
     from scripts.standard_pairs import MODEL, STUDIES, N, methods
@@ -2524,12 +2581,20 @@ def budget_note(cloud):
     status = " et une session en cours" if cloud.get("active_at_observation") else ""
     stamp = datetime.fromisoformat(cloud["through"]).astimezone(timezone.utc).strftime("%d/%m/%Y à %H h %M")
     summary = (
-        f"Au relevé du {stamp} UTC, Colab comptait {cloud['released_sessions']} sessions libérées{status}. "
+        f"Au relevé du {stamp} UTC, le journal comptait {cloud['released_sessions']} sessions libérées{status}. "
         f"La durée des connexions et leurs tarifs donnent une consommation estimée de "
         f"**{num(cloud['connected_time_units'], 2)} unités** sur les {num(cloud['cap'])} autorisées. "
     )
     if cloud.get("unreconciled_display"):
         return summary + "L’écart avec le solde affiché reste à vérifier avant toute nouvelle dépense."
+    # A timeout can be visible on the balance even if its exact duration is unknown.
+    if "remaining_before_reserve" in cloud:
+        counted = cloud["cap"] - cloud["remaining_before_reserve"]
+        if counted - cloud["connected_time_units"] >= 0.005:
+            summary += (
+                f"Pour respecter le plafond, le calcul retient **{num(counted, 2)} unités** "
+                "en tenant aussi compte de la variation du solde disponible. "
+            )
     return summary + (
         f"Après une réserve de {num(cloud['reserve'])} unités, le [budget disponible](verification/a100/allowance.json) "
         f"est estimé à {num(cloud['available_after_reserve'], 2)} unités."
@@ -2745,6 +2810,8 @@ def build(out):
         guide.extend(
             importance_comparisons(read(proof / "panels/importance_pairs.csv"), primary_rows, comp)
         )
+    if "permutation_ensemble.csv" in files:
+        guide.extend(permutation_comparisons(read(proof / "panels/permutation_ensemble.csv")))
     if (proof / "a100/README.md").is_file():
         guide.extend(
             [
