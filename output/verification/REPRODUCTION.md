@@ -4,7 +4,7 @@ This snapshot compares independent runs with the numerical entries in arXiv 2610
 
 **49 of 848 reported estimates agree at printed precision along with every associated uncertainty statistic.** 436 have a complete comparison. The table counts repeated estimates separately. Agreement after rounding does not prove that the underlying numbers or random draws are identical.
 
-The [experiment checklist](../report/jobs.csv) contains 90 jobs. 52 are complete, 3 are partial and 35 have no records in the primary report. It includes 326,617 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
+The [experiment checklist](../report/jobs.csv) contains 90 jobs. 52 are complete, 3 are partial and 35 have no records in the primary report. It includes 327,337 of 510,498 planned records. A record is a method and case, a numerical check or a task. These counts include the 114,000 generator checks.
 
 ## Comparison at three levels
 
@@ -196,4 +196,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `0e39bc37b2f6d736430bc3d3c9f12375079e3ec4b04015f11d2746384f9d6627`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `a775cd0e9aa74684917e9d46cf56f2f7efd40a7faa5daa0e2fe6a9e9d5fc3cb7`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

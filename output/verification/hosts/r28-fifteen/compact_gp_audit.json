@@ -1,0 +1,16 @@
+{
+  "counters": {
+    "grids_audited": 1,
+    "complete_grids": 1,
+    "records": 2000
+  },
+  "unique_benchmark_datasets": 0,
+  "files": [
+    {
+      "file": "gp/gp-25k.jsonl",
+      "records": 2000,
+      "sha256": "802e4126cc98488aba9326c3ac8c77c0c99bd7fcd32d4b3b9a8f286376bf2c20"
+    }
+  ],
+  "rounding_witnesses": []
+}

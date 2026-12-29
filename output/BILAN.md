@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `0e39bc37b2f6d736…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `a775cd0e9aa74684…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -22,7 +22,7 @@ Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive
 | 12 | OpenML avec réponse simulée · AUPRC | 1 400 / 1 400 | 0,5658 | 0,517 | Complet |
 | 13 | OpenML avec réponse observée · RMSE / TabPFN | 350 / 350 | 1,2270 | 1,325 | Complet |
 | 19 | RMSE / bruit dans le scénario C à 800 lignes | 540 / 540 | 1,1721 | 1,219 | Complet |
-| 9 | Simulations · RMSE / TabPFN | 1 440 / 7 200 | 0,9498 | 0,946 | Partiel |
+| 9 | Simulations · RMSE / TabPFN | 2 160 / 7 200 | 0,9509 | 0,946 | Partiel |
 
 Une AUPRC élevée indique un meilleur classement. Pour le rapport des erreurs de prédiction RMSE / TabPFN, un résultat inférieur à 1 donne l’avantage à SelectPFN. Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, y compris le nombre de comparaisons possibles avec TabPFN.
 
@@ -542,20 +542,23 @@ Dans chacune des 144 configurations, on divise l’erreur quadratique moyenne so
 | Standard adapté | 4 000 | 10 | 1,1891 [1,1631 à 1,2160] | 112 / 144 | 1,5924 |
 | Grand adapté | 6 000 | 10 | 1,1435 [1,1241 à 1,1641] | 95 / 144 | 1,4567 |
 | Lots d’origine | 80 000 | 10 | 0,9498 [0,9397 à 0,9588] | 0 / 144 | 1,0290 |
+| Standard adapté | 4 000 | 15 | 1,1889 [1,1631 à 1,2150] | 113 / 144 | 1,5533 |
+| Grand adapté | 6 000 | 15 | 1,1436 [1,1244 à 1,1639] | 96 / 144 | 1,4567 |
+| Lots d’origine | 80 000 | 15 | 0,9509 [0,9412 à 0,9596] | 0 / 144 | 1,0347 |
 
 Chaque extension contient les répétitions précédentes. Les intervalles reposent sur 2 000 rééchantillonnages des [144 configurations](verification/panels/table9_settings.csv). Avec peu de répétitions, les moyennes par configuration et leur maximum sont plus variables. Les [six mesures](verification/panels/table9_estimates.csv) comprennent aussi la comparaison sur les vraies variables et le score CRPS de la distribution prédictive. Le [diagnostic par jeu](verification/panels/tab_prediction_pairs.csv) fait séparément la moyenne géométrique des rapports individuels sur les mêmes données.
 
 #### Dans quels scénarios SelectPFN prédit-il mieux que TabPFN ?
 
-Les deux réseaux de graine 0 utilisent les **1 440 mêmes jeux** et les mêmes prédictions de TabPFN. Pour chaque réseau, on compte les configurations où son erreur moyenne est strictement inférieure à celle de TabPFN. Le rapport résume les erreurs relatives par moyenne géométrique sur les configurations.
+Les deux réseaux de graine 0 utilisent les **2 160 mêmes jeux** et les mêmes prédictions de TabPFN. Pour chaque réseau, on compte les configurations où son erreur moyenne est strictement inférieure à celle de TabPFN. Le rapport résume les erreurs relatives par moyenne géométrique sur les configurations.
 
 | Scénario | Jeux | Rapport à 4 000 étapes | Meilleur à 4 000 | Rapport à 80 000 étapes | Meilleur à 80 000 |
 |---|---:|---:|---:|---:|---:|
-| A | 360 | 1,2225 | 0 / 36 | 0,9849 | 25 / 36 |
-| B | 360 | 1,1800 | 0 / 36 | 0,9496 | 34 / 36 |
-| C | 360 | 1,1561 | 2 / 36 | 0,8902 | 36 / 36 |
-| D | 360 | 1,1990 | 0 / 36 | 0,9772 | 33 / 36 |
-| Ensemble | 1 440 | 1,1891 | 2 / 144 | 0,9498 | 128 / 144 |
+| A | 540 | 1,2241 | 0 / 36 | 0,9862 | 23 / 36 |
+| B | 540 | 1,1766 | 0 / 36 | 0,9498 | 34 / 36 |
+| C | 540 | 1,1543 | 1 / 36 | 0,8931 | 36 / 36 |
+| D | 540 | 1,2020 | 0 / 36 | 0,9774 | 33 / 36 |
+| Ensemble | 2 160 | 1,1889 | 1 / 144 | 0,9509 | 126 / 144 |
 
 Le modèle à 4 000 étapes utilise des lots réduits. L’autre suit le calendrier complet du papier. La taille des lots, la durée de l’entraînement et le matériel changent ensemble. Cette comparaison ne permet pas d’isoler l’effet de chacun.
 

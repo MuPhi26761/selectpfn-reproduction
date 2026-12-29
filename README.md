@@ -53,7 +53,7 @@ Le [protocole de secours sur GPU Apple](METHODOLOGY.md#apple-gpu-fallback-for-ta
 
 ## Recalculer les résultats sauvegardés
 
-Pour la prédiction sur les données simulées, le [tableau 9](output/verification/panels/table9_estimates.csv) suit le rapport des erreurs de SelectPFN et TabPFN. Sur les **1 440 premiers jeux communs**, le modèle à 80 000 étapes obtient un rapport de **0,9498** [0,9397 à 0,9588]. Le papier donne 0,946 sur 7 200 jeux. Le [premier bilan par scénario](output/verification/prediction-720/README.md) couvre les 720 jeux initiaux, inclus dans les 1 440.
+Pour la prédiction sur les données simulées, le [tableau 9](output/verification/panels/table9_estimates.csv) suit le rapport des erreurs de SelectPFN et TabPFN. Sur **2 160 jeux communs**, le modèle à 80 000 étapes obtient un rapport de **0,9509** [0,9412 à 0,9596]. Le papier donne 0,946 sur 7 200 jeux. SelectPFN fait mieux dans 126 des 144 configurations. Le [premier bilan par scénario](output/verification/prediction-720/README.md) couvre les 720 jeux initiaux, inclus dans cette comparaison.
 
 Sur les **9 720 cas du tableau 19**, nous avons comparé chaque réseau aux moindres carrés appliqués aux vraies variables actives. Le modèle adapté à 4 000 étapes présente une erreur 14,9 % plus élevée que cette référence. Le modèle principal a une erreur **10,7 % plus faible**. Le [détail par scénario](output/verification/panels/support_prediction_pairs.csv) donne l’avantage au modèle principal dans 11 groupes sur 18. Ces synthèses utilisent la moyenne géométrique des rapports d’erreur.
 

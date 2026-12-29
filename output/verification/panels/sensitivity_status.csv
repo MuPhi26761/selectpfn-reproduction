@@ -41,6 +41,9 @@ tab_prediction_step-80000_main-0_5,720,720,True
 tab_prediction_adapted_main-0_10,1440,1440,True
 tab_prediction_adapted_large_10,1440,1440,True
 tab_prediction_step-80000_main-0_10,1440,1440,True
+tab_prediction_adapted_main-0_15,2160,2160,True
+tab_prediction_adapted_large_15,2160,2160,True
+tab_prediction_step-80000_main-0_15,2160,2160,True
 ols_replay,9720,9720,True
 support_prediction_main-0_4000,9720,9720,True
 support_prediction_large_6000,1620,9720,False

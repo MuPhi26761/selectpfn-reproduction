@@ -1,6 +1,6 @@
 {
   "verified_members": 741,
-  "records_sha256": "0e39bc37b2f6d736430bc3d3c9f12375079e3ec4b04015f11d2746384f9d6627",
+  "records_sha256": "a775cd0e9aa74684917e9d46cf56f2f7efd40a7faa5daa0e2fe6a9e9d5fc3cb7",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -699,7 +699,7 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 106,
+      "rows": 109,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
@@ -735,19 +735,19 @@
     },
     "tab_prediction_pairs.csv": {
       "byte_identical": true,
-      "rows": 130,
+      "rows": 160,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_estimates.csv": {
       "byte_identical": true,
-      "rows": 13,
+      "rows": 16,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
     "table9_settings.csv": {
       "byte_identical": true,
-      "rows": 1872,
+      "rows": 2304,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

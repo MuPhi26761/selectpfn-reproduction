@@ -213,9 +213,18 @@ Les points de la [figure 4](output/verification/panels/final_reliability.csv) re
 
 ## Tableau 9 · Comment comparer les erreurs de prédiction ?
 
-Avec les [cinq premières répétitions du modèle final](output/verification/prediction-720/README.md), le rapport des erreurs de prédiction est de **0,9515** [0,9418 à 0,9606] contre 0,946 dans l’article. Le standard prédit mieux dans 123 des 144 configurations, dont les 36 du scénario C. Ce test partiel porte sur 720 jeux. Le papier utilise 7 200 jeux.
+Le modèle à 80 000 étapes et TabPFN à huit composantes sont évalués sur les mêmes données. Le tableau montre comment évolue la comparaison lorsqu’on ajoute des répétitions dans chacune des 144 configurations. Les jeux de chaque ligne sont inclus dans la suivante. Les estimations sont donc liées.
 
-Sur les [dix premières répétitions](output/verification/panels/table9_estimates.csv), soit **1 440 jeux**, le rapport vaut **0,9498** [0,9397 à 0,9588]. Le modèle final prédit mieux que TabPFN dans [128 des 144 configurations](output/verification/panels/table9_settings.csv). Le rapport maximal atteint 1,0290. Le premier groupe de 720 jeux fait partie de cette comparaison. Ces deux estimations sont donc liées.
+| Répétitions | Jeux communs | RMSE de SelectPFN / TabPFN et IC à 95 % | Configurations favorables à SelectPFN | Rapport maximal |
+|---:|---:|---:|---:|---:|
+| 1 | 144 | 0,9468 [0,9328 à 0,9593] | 107 / 144 | 1,0596 |
+| 5 | 720 | 0,9515 [0,9418 à 0,9606] | 123 / 144 | 1,0353 |
+| 10 | 1 440 | 0,9498 [0,9397 à 0,9588] | 128 / 144 | 1,0290 |
+| 15 | 2 160 | 0,9509 [0,9412 à 0,9596] | 126 / 144 | 1,0347 |
+
+L’article donne 0,946 [0,936 à 0,955] et un maximum de 1,039 sur 7 200 jeux. Le [détail par configuration](output/verification/panels/table9_settings.csv) permet de retrouver les [résultats par nombre de répétitions](output/verification/panels/table9_estimates.csv).
+
+Pour comparer les entraînements entre eux, la [comparaison directe](output/verification/panels/prediction_training.csv) utilise les mêmes données pour les trois réseaux. Le dénominateur de chaque rapport est alors l’erreur d’un autre réseau SelectPFN. Ces calculs peuvent couvrir davantage de jeux car ils ne dépendent pas de la progression de TabPFN.
 
 Le papier compare SelectPFN et TabPFN dans 144 configurations. Une configuration fixe le scénario, le nombre de lignes, le nombre de variables, la corrélation et le rapport signal sur bruit. Pour chaque configuration, on calcule séparément la moyenne des erreurs de chaque méthode sur les répétitions. On divise la moyenne de SelectPFN par celle de TabPFN. La moyenne géométrique de ces **144 rapports** et son intervalle à 95 % se calculent sur les configurations. Un rapport inférieur à 1 favorise SelectPFN.
 
