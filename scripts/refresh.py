@@ -117,6 +117,10 @@ def freeze(label, export, resume):
         tab_extension = (
             ["--prediction-extension", tab_live] if (tab_live / "prediction/tab_all.jsonl").exists() else []
         )
+        from scripts import shap_panel
+
+        if (shap_panel.ROOT / shap_panel.RELATIVE).is_file():
+            tab_extension += ["--shap-extension", shap_panel.ROOT]
         run(
             "scripts.compare_hosts",
             remote,
@@ -300,6 +304,12 @@ def rebuild(label, export, resume, package):
         run("scripts.a100_report")
     run("selectpfn.report", *main, "--verify-rounding", "--out", OUTPUT / "report")
     if (hold / "standard-pairs.json").exists():
+        from scripts import shap_panel
+
+        if (control / shap_panel.RELATIVE).is_file() and (hold / "importance-pairs.json").exists():
+            trial = shap_panel.compare(main[1], control)
+            shap_panel.verify_report(trial, OUTPUT / "report/comparison.csv")
+            print("Checked Table 3 and Table 20 SHAP controls", trial, flush=True)
         run(
             "scripts.calibration_panel",
             "--root",

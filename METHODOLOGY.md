@@ -284,6 +284,28 @@ uses 2,000 paired resamples of the settings. An overall estimate is only reporte
 settings are present. The original Table 15 covers 10 replicates, or 1,440 cases. The partial
 comparison does not enter the full Holm family.
 
+### TabPFN SHAP in Tables 3 and 20
+
+The original eight-estimator control covers the first 48 settings in the 20-variable
+study. To continue, use the same TabPFN v2 weights, eight estimators, MLX FP32 and
+60,000 cells per query batch. The first command checks the inputs without launching inference.
+
+```bash
+python -m scripts.shap_panel 2
+TAB_DEVICE=mlx TAB_ENSEMBLE=8 TAB_METAL_PRECISION=fp32 MLX_ENABLE_TF32=0 TAB_CHUNK_CELLS=60000 python -m scripts.shap_panel 2 --minutes 300
+```
+
+The repetition count includes the original 48 cases. Set it to 20 for all 960.
+Rerunning the second command resumes at the next missing case. The time limit is
+checked between complete datasets. The study is stored under `runs/tab-shap-8/results`.
+The original `results/low/tab_shap.jsonl` stays unchanged. Each snapshot uses all
+consecutive complete 48-case replicates in order, even when the next one has
+started. The first replicate must agree byte for byte. The independent recheck
+matches input fingerprints for the final model, recomputes the AUPRC difference,
+its paired interval and the Wilcoxon signed-rank p value, and verifies the counts
+and Table 3 control mean. The comparison with the short training run retains
+the first replicate, so the two training schedules always share their test cases.
+
 ### Optional batching for TabPFN permutation SHAP
 
 The default path evaluates 30 forward and reverse paths separately, each with 41 coalition means over the same 20 background rows. The optional `TAB_PACKED_SHAP=1` implementation shares the empty and full coalition predictions and batches the other queries. It represents the same 24,600 expanded queries with 22,850 model rows and reconstructs every coalition mean. With a 60,000-cell cap on the first p = 20 case, predictor calls decreased from 30 to 8. The [single-estimator test](output/verification/tab_shap_mlx_1.json) and [full eight-estimator check](output/verification/tab_shap_mlx_8.json) both gave identical scores and rankings in float32. GPU times varied with load. The full ensemble took 122.0 s in the standard pass and 135.0 s in the packed pass, so this remains an explicit option for benchmarking other devices. Each layout requires its own records directory. The microbenchmark reuses one fitted ensemble and excludes fitting time.

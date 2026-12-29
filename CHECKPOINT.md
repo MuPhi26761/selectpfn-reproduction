@@ -16,9 +16,9 @@ La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[arch
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
-| Méthodes de comparaison du panel adapté | 0 / 0 | 0 cas mesurés sur 0 |
+| Comparaisons du protocole adapté | 42 / 42 | 18 906 cas mesurés sur 18 906 |
 | Évaluations adaptées à l’effectif de test de l’article | 42 / 44 | 209 840 cas en comptant chaque modèle séparément |
-| Processus gaussien, lots de 16 000 cellules | 25 000 / 100 000 | Évaluations à 25 000 et à 100 000 |
+| Processus gaussien, lots de 16 000 cellules | 25 000 / 100 000 | Dernier jalon publié dans les évaluations à 25 000 et à 100 000 étapes |
 
 Un modèle adapté terminé a atteint le nombre d’étapes prévu pour son calendrier réduit. Son évaluation sur des données de test et la comparaison avec l’article sont comptées séparément. Les tests étendus incluent leurs premiers cas. Les lignes du tableau ne s’additionnent pas. Le [bilan](output/BILAN.md) détaille les calendriers et les résultats.
 

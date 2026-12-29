@@ -918,6 +918,41 @@ def low_report(primary):
     return lines
 
 
+def shap_extension(primary):
+    """Report larger complete repeats without changing the paired first-repeat result."""
+    data = {}
+    for r in primary:
+        if int(r["table"]) == 20 and r["row"] == "main-0-vs-tab_shap" and r["metric"] == "delta":
+            if r["statistic"] in data:
+                raise ValueError("Repeated SHAP comparison")
+            data[r["statistic"]] = r
+    if not data:
+        return []
+    counts = {(int(row["available"]), int(row["expected"])) for row in data.values()}
+    if len(counts) != 1 or set(data) != {"estimate", "lo", "hi"}:
+        raise ValueError("Incomplete SHAP interval")
+    n, target = next(iter(counts))
+    if target != 960 or n < 48 or n > target or n % 48:
+        raise ValueError("Expected balanced 48-setting SHAP replicates")
+    if n == 48:
+        return []
+    estimate, lo, hi = [float(data[k]["measured"]) for k in ("estimate", "lo", "hi")]
+    if not (-1 <= estimate <= 1 and -1 <= lo <= hi <= 1):
+        raise ValueError("Check SHAP difference or bounds")
+    published = num(data["estimate"]["published"], 3)
+    return [
+        "",
+        "#### Tableau 20 · Répétitions supplémentaires avec SHAP",
+        "",
+        f"Sur les **{num(n)} jeux sur 960** disponibles, l’écart moyen d’AUPRC entre le modèle à "
+        f"80 000 étapes et TabPFN avec SHAP est de **{num(estimate, 4)}** "
+        f"[{num(lo, 4)} à {num(hi, 4)}]. Le tableau 20 donne {published}. "
+        f"Les {n // 48} répétitions des 48 configurations incluent les 48 jeux précédents. "
+        "Les [mesures des tableaux 3 et 20](report/comparison.csv) utilisent les huit composantes "
+        "de TabPFN et les mêmes simulations pour les deux méthodes.",
+    ]
+
+
 def importance_comparisons(rows, primary, budget):
     """Keep first-replicate comparisons outside the full Wilcoxon families."""
     from scripts.importance_pairs import summaries
@@ -949,7 +984,7 @@ def importance_comparisons(rows, primary, budget):
         "2 000 rééchantillonnages des paires de scores. Les [résultats par scénario]"
         "(verification/panels/importance_pairs.csv) restent exploratoires. Les tests à effectif complet "
         "et les corrections de Holm des deux tableaux restent à terminer.",
-    ]
+    ] + shap_extension(primary)
 
 
 def permutation_comparisons(rows):
