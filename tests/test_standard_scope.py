@@ -4,8 +4,52 @@ from pathlib import Path
 
 import pytest
 
-from scripts.standard_scope import note, requirement, scope
+from scripts.standard_scope import interval_summary, note, requirement, scope
 from selectpfn.aggregate import PAIRS
+
+
+def test_standard_interval_diagnostics_separate_direction_from_rounding():
+    cases = [
+        (15, "main-0-vs-dart", "delta", "disjoint", False, False),
+        (20, "main-0-vs-linear", "delta", "overlap", True, False),
+        (16, "C", "main-0", "rounding dependent", False, False),
+        (1, "main-0", "auprc", "overlap", True, True),
+        (5, "main-0", "auprc", "overlap", True, True),
+        (20, "main-0-vs-tab_shap", "delta", "overlap", False, False),
+    ]
+    rows, intervals = [], []
+    for t, name, key, relation, point, match in cases:
+        rows.append(dict(table=t, row=name, metric=key, result_complete="tab_shap" not in name))
+        intervals.append(
+            dict(
+                table=str(t),
+                row=name,
+                metric=key,
+                estimate_match=point,
+                triple_match=match,
+                interval_relation=relation,
+                paper="0.05",
+                measured=0.1 if not point else 0.05,
+            )
+        )
+    intervals.append(dict(intervals[0], row="large-vs-dart"))
+    assert interval_summary(rows, intervals) == dict(
+        count=5,
+        overlap=3,
+        disjoint=1,
+        rounding=1,
+        points=3,
+        triples=2,
+        pairs=2,
+        paired_positive=2,
+        paired_overlap=1,
+        paired_separate=1,
+    )
+    with pytest.raises(ValueError, match="repeated"):
+        interval_summary(rows, [*intervals, intervals[0]])
+    with pytest.raises(ValueError, match="Inconsistent"):
+        interval_summary(rows, [dict(intervals[0], triple_match=True)])
+    assert interval_summary(rows, [])["count"] == 0
 
 
 def default_jobs():

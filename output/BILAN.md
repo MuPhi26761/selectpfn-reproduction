@@ -57,6 +57,20 @@ Les 9 séries de tests de ce modèle totalisent 50 990 évaluations en comptan
 
 Les neuf séries du modèle sont terminées. Sur les **205 indicateurs** calculés aux effectifs de référence, **34** concordent à la précision publiée, incertitude comprise. Il reste **25 indicateurs** à compléter. 8 indicateurs dépendent encore de comparaisons avec une méthode de référence sur tous les cas. 17 valeurs corrigées par la méthode de Holm demandent l’ensemble des tests de leur famille, y compris ceux du grand réseau. Les comparaisons incomplètes concernent `tab_all`, `tab_perm`, `tab_shap`. Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.
 
+### Retrouve-t-on les mêmes écarts entre les méthodes ?
+
+Sur les **15 comparaisons d’AUPRC complètes** des tableaux 15 et 20 portant sur le modèle standard, **15** donnent un avantage moyen à SelectPFN dans les deux études. Les intervalles se recoupent dans 4 cas et restent séparés dans 11 cas, en tenant compte de la précision des chiffres publiés. Cette lecture précède la correction de Holm sur la famille complète.
+
+Au total, **33 indicateurs complets du standard** comportent une estimation et deux bornes numériques. Le tableau compte chaque ligne publiée, y compris les résultats repris dans plusieurs tableaux. Les simulations ont été régénérées indépendamment.
+
+| Comparaison des intervalles | Nombre |
+|---|---:|
+| Recouvrement certain malgré l’arrondi | 10 |
+| Intervalles séparés malgré l’arrondi | 22 |
+| Conclusion sensible à l’arrondi | 1 |
+
+À la précision publiée, 2 estimations ponctuelles concordent parmi ces 33 indicateurs. Le nombre de concordances incluant aussi les deux bornes est de **0**. Le [détail des intervalles](verification/interval_diagnostics.csv) couvre toutes les méthodes. Le recouvrement reste descriptif et ne constitue pas un test d’équivalence entre les études.
+
 ## Avancement du protocole adapté
 
 | Travail | Terminé | Prévu |

@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.release_status import filehash, load, read, summarize_metrics
+from scripts.standard_scope import interval_note, scope
 from scripts.standard_scope import note as scope_note
-from scripts.standard_scope import scope
 from selectpfn.report import write_csv
 
 
@@ -2749,6 +2749,7 @@ def build(out):
         ),
         *training_guide(training, saved),
         *scope_note(standard, jobs, len(primary)),
+        *interval_note(standard, out / "report"),
         "## Avancement du protocole adapté",
         "",
         "| Travail | Terminé | Prévu |",

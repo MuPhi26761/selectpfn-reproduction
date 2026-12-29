@@ -78,6 +78,84 @@ def scope(metrics, jobs):
     return details
 
 
+def interval_summary(rows, diagnostics):
+    """Reconcile complete main-0 results with the paper's paired bounds, retaining repeated tables."""
+    completed = {
+        (int(r["table"]), r["row"], r["metric"]) for r in rows if r["result_complete"] is True
+    }
+    selected = {}
+    for r in diagnostics:
+        key = (int(r["table"]), r["row"], r["metric"])
+        if key not in completed:
+            continue
+        if key in selected or r["interval_relation"] not in {"disjoint", "overlap", "rounding dependent"}:
+            raise ValueError(f"Unknown or repeated interval at {key}")
+        if (
+            type(r["triple_match"]) is not bool
+            or type(r["estimate_match"]) is not bool
+            or (r["triple_match"] and not r["estimate_match"])
+        ):
+            raise ValueError(f"Inconsistent printed interval at {key}")
+        selected[key] = r
+    pairs = [
+        r
+        for (t, name, key), r in selected.items()
+        if t in PAIRS and name.startswith("main-0-vs-") and key == "delta"
+    ]
+    relations = Counter(r["interval_relation"] for r in selected.values())
+    return dict(
+        count=len(selected),
+        overlap=relations["overlap"],
+        disjoint=relations["disjoint"],
+        rounding=relations["rounding dependent"],
+        points=sum(r["estimate_match"] for r in selected.values()),
+        triples=sum(r["triple_match"] for r in selected.values()),
+        pairs=len(pairs),
+        paired_positive=sum(float(r["paper"]) > 0 and float(r["measured"]) > 0 for r in pairs),
+        paired_overlap=sum(r["interval_relation"] == "overlap" for r in pairs),
+        paired_separate=sum(r["interval_relation"] == "disjoint" for r in pairs),
+    )
+
+
+def interval_note(rows, source):
+    """Describe direction separately from matching at published precision."""
+    from scripts.design_contributions import interval_diagnostics
+
+    counts = interval_summary(rows, interval_diagnostics(source))
+    if not counts["count"]:
+        return []
+    lines = ["### Retrouve-t-on les mêmes écarts entre les méthodes ?", ""]
+    if counts["pairs"]:
+        lines += [
+            f"Sur les **{counts['pairs']} comparaisons d’AUPRC complètes** des tableaux 15 et 20 "
+            f"portant sur le modèle standard, **{counts['paired_positive']}** donnent un avantage "
+            "moyen à SelectPFN dans les deux études. Les intervalles se recoupent dans "
+            f"{counts['paired_overlap']} cas et restent séparés dans {counts['paired_separate']} cas, "
+            "en tenant compte de la précision des chiffres publiés. Cette lecture précède la "
+            "correction de Holm sur la famille complète.",
+            "",
+        ]
+    lines += [
+        f"Au total, **{counts['count']} indicateurs complets du standard** comportent une estimation "
+        "et deux bornes numériques. Le tableau compte chaque ligne publiée, y compris les résultats "
+        "repris dans plusieurs tableaux. Les simulations ont été régénérées indépendamment.",
+        "",
+        "| Comparaison des intervalles | Nombre |",
+        "|---|---:|",
+        f"| Recouvrement certain malgré l’arrondi | {counts['overlap']} |",
+        f"| Intervalles séparés malgré l’arrondi | {counts['disjoint']} |",
+        f"| Conclusion sensible à l’arrondi | {counts['rounding']} |",
+        "",
+        f"À la précision publiée, {counts['points']} estimations ponctuelles concordent parmi ces "
+        f"{counts['count']} indicateurs. Le nombre de concordances incluant aussi les deux bornes "
+        f"est de **{counts['triples']}**. Le [détail des intervalles](verification/interval_diagnostics.csv) "
+        "couvre toutes les méthodes. Le recouvrement reste descriptif et ne constitue pas un test "
+        "d’équivalence entre les études.",
+        "",
+    ]
+    return lines
+
+
 def note(rows, jobs, metrics):
     counts = Counter((r["requirement"], r["reference_complete"]) for r in rows)
     primary = [r for r in jobs if r["method"] == "main-0"]
