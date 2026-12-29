@@ -1,6 +1,6 @@
 {
-  "verified_members": 741,
-  "records_sha256": "a775cd0e9aa74684917e9d46cf56f2f7efd40a7faa5daa0e2fe6a9e9d5fc3cb7",
+  "verified_members": 750,
+  "records_sha256": "ca1a8ae7cd7fdd634e93d19d745532a31bd2ce0037b3d84f42300fb9ab43d95d",
   "files": {
     "comparison.csv": {
       "byte_identical": true,
@@ -390,6 +390,77 @@
         "max_abs": 0.0
       }
     },
+    "output/omega-compact": {
+      "comparison.csv": {
+        "byte_identical": true,
+        "rows": 1465,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "prose.csv": {
+        "byte_identical": true,
+        "rows": 156,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "markers.csv": {
+        "byte_identical": true,
+        "rows": 190,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "coverage.csv": {
+        "byte_identical": true,
+        "rows": 2,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "jobs.csv": {
+        "byte_identical": true,
+        "rows": 90,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "training_plan.csv": {
+        "byte_identical": true,
+        "rows": 17,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "summary.json": {
+        "byte_identical": true
+      },
+      "omega_diagnostic.csv": {
+        "byte_identical": true,
+        "rows": 2,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_contrasts.csv": {
+        "byte_identical": true,
+        "rows": 12,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_conditions.csv": {
+        "byte_identical": true,
+        "rows": 4,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_pooled.csv": {
+        "byte_identical": true,
+        "rows": 40,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      },
+      "omega_sweep_counts.csv": {
+        "byte_identical": true,
+        "rows": 120,
+        "numerical_deltas": 0,
+        "max_abs": 0.0
+      }
+    },
     "output/gp-compact": {
       "comparison.csv": {
         "byte_identical": true,
@@ -667,6 +738,12 @@
       "numerical_deltas": 0,
       "max_abs": 0.0
     },
+    "omega_training_pairs.csv": {
+      "byte_identical": true,
+      "rows": 6,
+      "numerical_deltas": 0,
+      "max_abs": 0.0
+    },
     "openml_changes.csv": {
       "byte_identical": true,
       "rows": 20,
@@ -699,7 +776,7 @@
     },
     "sensitivity_status.csv": {
       "byte_identical": true,
-      "rows": 109,
+      "rows": 111,
       "numerical_deltas": 0,
       "max_abs": 0.0
     },

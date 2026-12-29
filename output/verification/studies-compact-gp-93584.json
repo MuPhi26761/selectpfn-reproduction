@@ -1,0 +1,162 @@
+{
+  "profile": "compact",
+  "runs": {
+    "gp": {
+      "name": "gp",
+      "profile": "compact",
+      "steps": 100000,
+      "last": {
+        "step": 93584,
+        "tasks": 981356,
+        "cells": 1496227191,
+        "seconds": 87428.18697487697,
+        "selection_bce": 0.26568779199186837,
+        "prediction_nll": 1.1187163563001723,
+        "lr": 5.606941795572051e-06,
+        "seconds_per_step": 0.9800667492405956
+      },
+      "complete": false,
+      "states": {
+        "model-25000.pt": {
+          "sha256": "e799a5a024de96b13284c1bf661f29900c0fdee4192358e1600d75f9f62ac629",
+          "step": 25000,
+          "model": "b8b2c8f6c03578e7d3e9481b5a68ee9f8ce6a905d87d5741d8596a28f477070f",
+          "optimizer_verified": false,
+          "train_seconds": 20211.289044959973,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 3697,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 4739,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 9928,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        },
+        "latest.pt": {
+          "sha256": "a17d44ce699fdbeb6361a98e887f1082b104dd19f3c2ca5b75c06c5d8f6ad8b9",
+          "step": 93584,
+          "model": "86eb2cccdad2c32cefe7faff2c0dff3a45a71db17529e04a25511bb2bcc416f3",
+          "optimizer_verified": true,
+          "train_seconds": 87428.18697487697,
+          "history": [
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 3697,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 4739,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 9928,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            },
+            {
+              "device": "mlx",
+              "hardware": "Apple M5 Pro",
+              "library": "mlx 0.32.5",
+              "precision": "bf16",
+              "first_step": 25001,
+              "micro_cells": 30000,
+              "checkpoint_cells": 50000,
+              "attention_chunk": 24576,
+              "attention_trigger": 65536
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "16a8c6ec0a3a9e15dec3967f62b59fb3336b55876a480054fb9eb8850f96fdca",
+  "files": {
+    "compact/checkpoints/gp/config.json": "6b391ab99da33deefe1af3972cc7bbc3e98cac0984a9ff374528ecad870ab5fb",
+    "compact/checkpoints/gp/latest.pt": "a17d44ce699fdbeb6361a98e887f1082b104dd19f3c2ca5b75c06c5d8f6ad8b9",
+    "compact/checkpoints/gp/model-25000.pt": "e799a5a024de96b13284c1bf661f29900c0fdee4192358e1600d75f9f62ac629",
+    "compact/checkpoints/gp/training.jsonl": "3cd504de18bef04462d9e745f3765deea05c55daf9f5f1a7ca374c7278927c1e"
+  }
+}

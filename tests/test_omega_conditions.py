@@ -67,3 +67,25 @@ def test_case_paired_delta_and_rejection_of_misaligned_schedules():
         list(schedule_deltas(base, newer[1:], "trial", draws=25))
     with pytest.raises(ValueError):
         list(schedule_deltas(base + base[:1], newer + newer[:1], "trial", draws=25))
+
+
+def test_conditional_differences_keep_the_two_decisions_together():
+    import numpy as np
+
+    from scripts.omega_diagnostic import paired_differences
+    from selectpfn.data import grid
+
+    cases = list(grid("sweep", 100))
+    control = dict(auprc=np.ones(3000), hit34=np.full(3000, 0.5))
+    trial = dict(
+        auprc=np.zeros(3000),
+        hit34=np.array([float(c.n == 800 and c.snr == 5) for c in cases]),
+    )
+    results = dict(paired_differences(trial, control, cases))
+    assert set(dict(paired_differences(trial, control))) == set(trial)
+    np.testing.assert_array_equal(results["auprc"], -np.ones(3000))
+    np.testing.assert_array_equal(results["det_800"], np.full(100, 0.5))
+    np.testing.assert_array_equal(results["det_1000"], np.full(100, -0.5))
+    assert results["hit34"].size == 3000
+    with pytest.raises(ValueError, match="100 paired"):
+        list(paired_differences(trial, control, cases[:30]))

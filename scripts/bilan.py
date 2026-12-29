@@ -1714,9 +1714,46 @@ def compact_thresholds(names, results):
     ]
 
 
+def compact_effects(rows):
+    """Distinguish changes of prior weight from changes of seed, at fixed duration."""
+    if not rows:
+        return []
+    labels = {"auprc": "AUPRC", "det_800": "Détection (800, 5)", "det_1000": "Détection (1 000, 20)"}
+    lines = [
+        "",
+        "#### Effet observé sur les mêmes jeux à 40 000 étapes",
+        "",
+        "Chaque ligne soustrait la première mesure de la seconde. À graine 0, on part du poids de 0 %. "
+        "Pour un changement de graine, le poids reste fixe. La colonne de droite compte les jeux où "
+        "la seconde mesure est plus élevée, identique ou plus faible.",
+        "",
+        "| Changement | Même matériel et précision | Mesure | Écart et IC à 95 % | Écart dans l’article | Hausse / égalité / baisse |",
+        "|---|---|---|---:|---:|---:|",
+    ]
+    for r in rows:
+        name, metric = r["model"], r["metric"]
+        weight = int(name[6:8])
+        change = f"0 → {weight} %" if name[-1] == "0" else f"Graine 0 → 1 à {weight} %"
+        hardware = "Oui" if r["same_hardware"] else "Non confirmé"
+        delta = f"{num(r['estimate'], 4)} [{num(r['lo'], 4)} à {num(r['hi'], 4)}]"
+        counts = " / ".join(num(r[k]) for k in ("higher", "equal", "lower"))
+        lines.append(
+            f"| {change} | {hardware} | {labels[metric]} | {delta} | {num(r['article'], 3)} | {counts} |"
+        )
+    return lines + [
+        "",
+        "Les [écarts appariés](omega-compact/omega_contrasts.csv) portent sur 3 000 jeux pour l’AUPRC "
+        "et 100 par condition pour la détection. Chaque jeu garde ses deux décisions sur x₃ et x₄. "
+        "Les intervalles individuels reposent sur 2 000 rééchantillonnages avec les réseaux fixés, "
+        "sans correction pour comparaisons multiples. Ils ne mesurent pas la variabilité entre entraînements. "
+        "Un changement de matériel peut aussi contribuer à l’écart. Les écarts de référence proviennent "
+        "des chiffres arrondis du tableau 6.",
+    ]
+
+
 def comparison_compact(out, manifest):
     """Keep long small-batch trials independent of the nine short Table 6 fits."""
-    from scripts.omega_summary import LONG, METRICS, duration_result, threshold_results
+    from scripts.omega_summary import LONG, METRICS, duration_result, paired_results, threshold_results
 
     results = duration_result(out, manifest)
     if results is None:
@@ -1764,6 +1801,7 @@ def comparison_compact(out, manifest):
             "[rapport complet](omega-compact/index.html) détaillent les seuils de détection.",
         ]
     )
+    lines.extend(compact_effects(paired_results(out, manifest, names, pairs, scores)))
     lines.extend(compact_thresholds(names, threshold_results(out, manifest, names, pairs)))
     return lines
 

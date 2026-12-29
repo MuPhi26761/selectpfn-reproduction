@@ -102,7 +102,7 @@ The columns give restored updates and scheduled updates. A dash means no checked
 | gp | — | 5,000 / 5,000 | 5,000 / 5,000 | [budget](models-budget.json) · [short](models-short.json) |
 | gp-large | — | 4,000 / 4,000 | — | [budget](models-budget.json) |
 
-The [additional GP experiment](studies-compact-gp-25000.json) has a checked checkpoint at 25,000 of 100,000 updates. It keeps the paper’s update counts and reduces the target batch size to 16,000 input cells. The results are separate from the 44 adapted evaluations.
+The [additional GP experiment](studies-compact-gp-93584.json) has a checked checkpoint at 93,584 of 100,000 updates. It keeps the paper’s update counts and reduces the target batch size to 16,000 input cells. The results are separate from the 44 adapted evaluations.
 
 ## Continuing the main run with smaller batches
 
@@ -196,4 +196,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `a775cd0e9aa74684917e9d46cf56f2f7efd40a7faa5daa0e2fe6a9e9d5fc3cb7`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `ca1a8ae7cd7fdd634e93d19d745532a31bd2ce0037b3d84f42300fb9ab43d95d`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

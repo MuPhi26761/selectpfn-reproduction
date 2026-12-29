@@ -1,0 +1,80 @@
+{
+  "profile": "compact",
+  "runs": {
+    "omega-03-1": {
+      "name": "omega-03-1",
+      "profile": "compact",
+      "steps": 40000,
+      "last": {
+        "step": 40000,
+        "tasks": 238793,
+        "cells": 1092233687,
+        "seconds": 2911.2079120300004,
+        "selection_bce": 0.10289996862411499,
+        "prediction_nll": 0.9523751735687256,
+        "lr": 4.817135690338148e-13,
+        "seconds_per_step": 0.07278019780075001
+      },
+      "complete": true,
+      "states": {
+        "model-40000.pt": {
+          "sha256": "e61b63923ca048769d4653ff996fdd26c35dc5d1414de3a6767b30cc159f1d4e",
+          "step": 40000,
+          "model": "a646323f99a418b821d7799efbab3903f383d1d35717c3cbc8f9d3bc31b576c0",
+          "optimizer_verified": false,
+          "train_seconds": 2911.2079120300004,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 380000
+            }
+          ]
+        },
+        "latest.pt": {
+          "sha256": "f5f7848ec4aeab83feb4b1dc1e1e04bc748bb12127651222971a4407f39f4ce4",
+          "step": 40000,
+          "model": "a646323f99a418b821d7799efbab3903f383d1d35717c3cbc8f9d3bc31b576c0",
+          "optimizer_verified": true,
+          "train_seconds": 2911.2079120300004,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 380000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "77fbacca3f2bfe262363114837f6eeeb22e06cf2cfb499ab8d6f6e170e978e49",
+  "files": {
+    "compact/checkpoints/omega-03-1/config.json": "b83eb0018a4b251faa960c0b55ca943b6d5b383e4d7a26f77ff417b987121407",
+    "compact/checkpoints/omega-03-1/latest.pt": "f5f7848ec4aeab83feb4b1dc1e1e04bc748bb12127651222971a4407f39f4ce4",
+    "compact/checkpoints/omega-03-1/model-40000.pt": "e61b63923ca048769d4653ff996fdd26c35dc5d1414de3a6767b30cc159f1d4e",
+    "compact/checkpoints/omega-03-1/performance.jsonl": "8ec75dc4628da45de55d37e0acc41ebe12cc0a3b73d05d363eeb094c73356702",
+    "compact/checkpoints/omega-03-1/training.jsonl": "4fd42c91ae1fc2b7e226d8901d676fbccf289594b38cacdefd470e30f372c571"
+  }
+}

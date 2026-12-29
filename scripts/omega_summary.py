@@ -109,6 +109,46 @@ def duration_result(out, manifest):
     return names, pairs, scores[40000], conditions[40000]
 
 
+def paired_results(out, manifest, names, pairs, scores):
+    """Reconcile the paired changes with independent single-fit results and article rows."""
+    file = "omega_contrasts.csv"
+    (spec,) = (s for s in manifest["secondary"] if s["report"] == "output/" + LONG)
+    if file not in spec["report_sha256"]:
+        return []
+    records = verified(out, manifest, LONG, file)
+    wanted = [
+        (name, ref, metric)
+        for name in names
+        for ref in ["omega-00-0" if name.endswith("-0") else name[:-1] + "0"]
+        if ref != name and ref in names
+        for metric in METRICS
+    ]
+    selected = [r for r in records if r["metric"] in METRICS]
+    data = {(r["model"], r["comparison"], r["metric"]): r for r in selected}
+    if set(data) != set(wanted) or len(data) != len(selected):
+        raise ValueError("Incomplete or repeated Table 6 contrasts")
+    results = []
+    for name, ref, metric in wanted:
+        row = data[name, ref, metric]
+        a, b = [pairs[m, metric] for m in (name, ref)]
+        counts = [int(row[k]) for k in ("higher", "equal", "lower")]
+        delta = float(a["extended"]) - float(b["extended"])
+        if (
+            a["weights_40000"] == b["weights_40000"]
+            or min(counts) < 0
+            or int(row["cases"]) != METRICS[metric]
+            or sum(counts) != METRICS[metric]
+            or not math.isclose(delta, float(row["estimate"]), abs_tol=1e-12)
+            or not -1 <= float(row["lo"]) <= float(row["hi"]) <= 1
+            or not -counts[2] - 1e-9 <= delta * sum(counts) <= counts[0] + 1e-9
+        ):
+            raise ValueError("Inconsistent paired Table 6 contrast")
+        x, y = [float(scores["6", m, metric]["published"]) for m in (name, ref)]
+        same = bool(a.get("training_40000")) and a["training_40000"] == b["training_40000"]
+        results.append(dict(row, article=x - y, same_hardware=same))
+    return results
+
+
 def threshold_results(out, manifest, names, pairs=None):
     """Reconstruct both crossings from counts and keep censored estimates as limits."""
     from scripts.standard_sweep import PAIRS, threshold

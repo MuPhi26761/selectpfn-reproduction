@@ -1,0 +1,15 @@
+{
+  "profile": "compact",
+  "model": "omega-03-1",
+  "previous": 0,
+  "previous_sha256": null,
+  "last": 40000,
+  "sha256": "77fbacca3f2bfe262363114837f6eeeb22e06cf2cfb499ab8d6f6e170e978e49",
+  "checkpoint_sha256": "f5f7848ec4aeab83feb4b1dc1e1e04bc748bb12127651222971a4407f39f4ce4",
+  "updates": 40000,
+  "tasks": 238793,
+  "cells": 1092233687,
+  "seconds": 2911.2079120300004,
+  "log_windows": 801,
+  "final_weights_verified": true
+}

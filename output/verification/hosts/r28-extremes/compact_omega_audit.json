@@ -1,0 +1,16 @@
+{
+  "omega-00-0": {
+    "hardware": "Apple M5 Pro",
+    "cases": 3000,
+    "model_sha256": "70d2c01742198004def2fccde46a91dc6391bf1b3147fbdf303ede0bd9274c60",
+    "grid_sha256": "a1a6fe910fb1c25633b415aacdd5589b7dc89d2a7cb6d8f1d890ef65cea1976e",
+    "archive_sha256": "a452a462a81a3b51c37e6cd94da1af9eeacf6b19eb2da4e42c91aae73efd7b58"
+  },
+  "omega-30-0": {
+    "hardware": "Apple M5 Pro",
+    "cases": 3000,
+    "model_sha256": "89641312d2f7d1be1024f61dbab840ce9d7d2c720a305b955ea6115ccf1244b2",
+    "grid_sha256": "a1a6fe910fb1c25633b415aacdd5589b7dc89d2a7cb6d8f1d890ef65cea1976e",
+    "archive_sha256": "dc116bd973d7cb3f4425b5712c0d7931c146b658a4708fcf525b371684e9d58a"
+  }
+}

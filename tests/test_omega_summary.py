@@ -185,3 +185,38 @@ def test_unpaired_or_miscounted_trials(tmp_path, damage):
     manifest = snapshot(tmp_path, summary.ORDER[:1], damage)
     with pytest.raises(ValueError):
         comparison_compact(tmp_path, manifest)
+
+
+def test_compact_weight_and_seed_contrasts(tmp_path):
+    names = ["omega-00-0", "omega-30-0", "omega-30-1"]
+    manifest = snapshot(tmp_path, names)
+    rows = [
+        dict(
+            model=m,
+            comparison=r,
+            metric=metric,
+            cases=n,
+            estimate=0.0,
+            lo=-0.1,
+            hi=0.1,
+            higher=5,
+            equal=n - 10,
+            lower=5,
+        )
+        for m, r in zip(names[1:], names[:-1], strict=True)
+        for metric, n in summary.METRICS.items()
+    ]
+    path = tmp_path / summary.LONG / "omega_contrasts.csv"
+    hashes = manifest["secondary"][-1]["report_sha256"]
+    write_csv(path, rows)
+    hashes[path.name] = filehash(path)
+    result = "\n".join(comparison_compact(tmp_path, manifest))
+    assert "0 → 30 %" in result and "Graine 0 → 1 à 30 %" in result
+    assert "5 / 2 990 / 5" in result and "5 / 90 / 5" in result
+    for bad in (dict(higher=6), dict(cases=200), dict(estimate=0.1), dict(comparison="omega-00-0")):
+        write_csv(path, rows[:-1] + [dict(rows[-1], **bad)])
+        with pytest.raises(ValueError, match="Unverified"):
+            comparison_compact(tmp_path, manifest)
+        hashes[path.name] = filehash(path)
+        with pytest.raises(ValueError):
+            comparison_compact(tmp_path, manifest)

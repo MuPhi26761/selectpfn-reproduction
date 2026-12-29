@@ -55,7 +55,7 @@ Ces mesures de bout en bout concernent la deuxième phase. Le coût par étape p
 
 Les 31 933 nouvelles étapes exportées ont pris 8,92 h d’entraînement mesuré, soit 3 579 étapes/h en incluant les attentes de chargement. Le temps de connexion supplémentaire est comptabilisé dans le suivi des unités.
 
-À la date de la lecture du 2026-12-29 à 02:04:23 UTC, le solde estimé sous le plafond cumulé de 150 unités était de 63,43 unités. Après la réserve de 8 unités, cela laisse 55,43 unités. Le suivi prend la plus prudente des estimations issues de la durée de connexion et des variations du solde corrigées du changement d’abonnement.
+À la date de la lecture du 2026-12-29 à 07:05:33 UTC, le solde estimé sous le plafond cumulé de 150 unités était de 50,23 unités. Après la réserve de 8 unités, cela laisse 42,23 unités. Le suivi prend la plus prudente des estimations issues de la durée de connexion et des variations du solde corrigées du changement d’abonnement.
 
 ## Fichiers de contrôle
 

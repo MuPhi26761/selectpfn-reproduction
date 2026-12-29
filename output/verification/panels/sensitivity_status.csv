@@ -107,4 +107,6 @@ full_main_36662,7200,7200,True
 full_main_48067,7200,7200,True
 full_main_80000,7200,7200,True
 compact_gp-25k,2000,2000,True
+omega_duration_omega-00-0,3000,3000,True
+omega_duration_omega-30-0,3000,3000,True
 tree_replay,9502,9502,True

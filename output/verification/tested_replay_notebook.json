@@ -1,23 +1,24 @@
 {
   "filename": "SelectPFN_Replay.ipynb",
-  "sha256": "654fc3e1becfe58596b24f391c120758409a848f1cbe6c4292215c1c64cebb01",
-  "archive_sha256": "a775cd0e9aa74684917e9d46cf56f2f7efd40a7faa5daa0e2fe6a9e9d5fc3cb7",
-  "payload_sha256": "43cb3928bd6cc973871ac14b1d89d6fdcdaa09d85b66fd87a866f2db5ea26a2d",
+  "sha256": "ebce49a7327482cfce9a7c782a9bb75e84de54f91712254f3e3ecacb89418333",
+  "archive_sha256": "ca1a8ae7cd7fdd634e93d19d745532a31bd2ce0037b3d84f42300fb9ab43d95d",
+  "payload_sha256": "cf40493bd302e829d49a22d48f85a2ed1b0aa3d5bc2ba9ac5b426fb2bb544ea2",
   "reports": [
     "output/report",
     "output/short",
     "output/interim",
     "output/budget/report",
     "output/extended",
+    "output/omega-compact",
     "output/gp-compact"
   ],
-  "size": 2079661,
+  "size": 2121261,
   "jupyter": "local CPU",
   "views": 6,
   "aligned_entries": 1929,
-  "report_count": 6,
-  "figures": 36,
-  "checked_records_members": 741,
+  "report_count": 7,
+  "figures": 42,
+  "checked_records_members": 750,
   "byte_identical": true,
-  "export_members": 184
+  "export_members": 206
 }

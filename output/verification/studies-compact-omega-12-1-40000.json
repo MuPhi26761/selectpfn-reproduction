@@ -1,0 +1,80 @@
+{
+  "profile": "compact",
+  "runs": {
+    "omega-12-1": {
+      "name": "omega-12-1",
+      "profile": "compact",
+      "steps": 40000,
+      "last": {
+        "step": 40000,
+        "tasks": 238793,
+        "cells": 1092233687,
+        "seconds": 2916.237568015,
+        "selection_bce": 0.10912204533815384,
+        "prediction_nll": 0.9584977626800537,
+        "lr": 4.817135690338148e-13,
+        "seconds_per_step": 0.072905939200375
+      },
+      "complete": true,
+      "states": {
+        "model-40000.pt": {
+          "sha256": "8921f9340e2ad98e53345f8ebeb48eb497794bc41ee74b3214001f5bfb4de8c1",
+          "step": 40000,
+          "model": "8786ce4da4ea09fa090626912e41661971d637f280f8a53c8831206054618cf2",
+          "optimizer_verified": false,
+          "train_seconds": 2916.237568015,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 380000
+            }
+          ]
+        },
+        "latest.pt": {
+          "sha256": "5ec3dc31a28df52c11c62b1e25c9fa3d2e396c1bd340b817a5b78558f32fd428",
+          "step": 40000,
+          "model": "8786ce4da4ea09fa090626912e41661971d637f280f8a53c8831206054618cf2",
+          "optimizer_verified": true,
+          "train_seconds": 2916.237568015,
+          "history": [
+            {
+              "device": "cuda",
+              "hardware": "NVIDIA L4",
+              "library": "torch 2.14.1+cu130",
+              "precision": "bf16",
+              "first_step": 1,
+              "micro_cells": 380000
+            }
+          ]
+        }
+      },
+      "schedule_verified": true
+    }
+  },
+  "measurements": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "cpu_controls": {
+    "counters": {
+      "records": 0
+    },
+    "unique_benchmark_datasets": 0,
+    "files": []
+  },
+  "sha256": "1f3c99f3aa0aafe02faf56a2e799a8c5377eb8a653d19b73d6bfd4e9dd99e5c4",
+  "files": {
+    "compact/checkpoints/omega-12-1/config.json": "26546677dc5578a1ea66f1e54949fe4f6eead27fbcc1a9059b776a59ae4add1e",
+    "compact/checkpoints/omega-12-1/latest.pt": "5ec3dc31a28df52c11c62b1e25c9fa3d2e396c1bd340b817a5b78558f32fd428",
+    "compact/checkpoints/omega-12-1/model-40000.pt": "8921f9340e2ad98e53345f8ebeb48eb497794bc41ee74b3214001f5bfb4de8c1",
+    "compact/checkpoints/omega-12-1/performance.jsonl": "b04c57d24734f087e12c9ffb02247847b47aaf384050291965f97c1e5a1b8b80",
+    "compact/checkpoints/omega-12-1/training.jsonl": "847d1c792284eaa232c5f12525c686de7859d141ee900b537a1ffb0ebbb26aac"
+  }
+}

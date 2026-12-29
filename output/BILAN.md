@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `a775cd0e9aa74684…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `ca1a8ae7cd7fdd63…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -369,25 +369,45 @@ L’AUPRC mesure le classement sur 3 000 cas par modèle. La détection mesure
 
 Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes 200 jeux de données. Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. La plus grande probabilité observée pour ces deux variables vaut 0,2465. Le [décompte par configuration](extended/omega_conditions.csv) indique combien de jeux conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.
 
-#### Seuils de détection à 2 000 étapes
-
-Chaque seuil indique la quantité d’information nécessaire pour atteindre 50 % de détection sur la courbe ajustée. Un seuil plus bas correspond à une détection plus facile. « Non atteint » situe le seuil au-dessus de la plage testée. Le signe « &lt; » le situe en dessous.
-
-| Poids | Graine | x₁, x₂ | Article | x₃, x₄ | Article |
-|---:|---:|---:|---:|---:|---:|
-| 0 % | 0 | non atteint | 91 | non atteint | non atteint |
-| 1 % | 0 | non atteint | 111 | non atteint | non atteint |
-| 1 % | 1 | non atteint | 96 | non atteint | non atteint |
-| 3 % | 0 | non atteint | 92 | non atteint | non atteint |
-| 3 % | 1 | non atteint | 86 | non atteint | non atteint |
-| 12 % | 0 | 5 076,3 | 60 | non atteint | 536 |
-| 12 % | 1 | non atteint | 61 | non atteint | 622 |
-| 30 % | 0 | 148,9 | &lt; 56 | non atteint | 275 |
-| 30 % | 1 | 3 758,3 | &lt; 56 | non atteint | 394 |
-
-Le [détail des 30 configurations](extended/omega_sweep_counts.csv) permet de retrouver ces seuils en comptant les deux décisions de chaque jeu ensemble.
-
 Les [contrastes appariés](extended/omega_contrasts.csv) comparent les poids à graine fixée et les graines à poids fixé. Leur mesure de détection agrège les 30 configurations. Le [tableau complet](extended/comparison.csv) détaille les autres mesures de l’article.
+
+### Tableau 6 · Que change un entraînement de 40 000 étapes en petits lots ?
+
+**2 variantes sur 9** ont une comparaison complète. Chaque ligne utilise les mêmes 3 000 jeux de test à 2 000 et à 40 000 étapes. Les deux réseaux ont été entraînés séparément avec la même cible de 16 000 cellules. Les colonnes de détection concernent les variables x₃ et x₄ pour les couples de taille d’échantillon et de rapport signal sur bruit indiqués.
+
+| Poids | Graine | Entraînement à 40 000 | AUPRC à 2 000 | AUPRC à 40 000 | Article | Variation et IC à 95 % | Détection à 40 000 / article (800, 5) | Détection à 40 000 / article (1 000, 20) |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 % | 0 | Apple M5 Pro (bf16) | 0,5987 | 0,7216 | 0,795 | 0,1229 [0,1194 à 0,1263] | 0,005 / 0,01 | 0,000 / 0,09 |
+| 30 % | 0 | Apple M5 Pro (bf16) | 0,6597 | 0,8072 | 0,901 | 0,1475 [0,1433 à 0,1519] | 0,100 / 0,89 | 0,210 / 1,00 |
+
+Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes 200 jeux de données. Le [décompte par configuration](omega-compact/omega_conditions.csv) indique combien de jeux conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.
+
+Les [intervalles appariés](verification/panels/omega_training_pairs.csv) reposent sur 2 000 rééchantillonnages des jeux de test. Ils mesurent l’incertitude pour ces poids précis. Le calendrier d’apprentissage diffère entre les deux séries. Les colonnes de matériel et de précision du fichier apparié permettent de repérer les changements de GPU. Si le matériel change, on ne peut pas attribuer toute la variation à la durée. La [comparaison avec l’article](compare/index.html#prior) et le [rapport complet](omega-compact/index.html) détaillent les seuils de détection.
+
+#### Effet observé sur les mêmes jeux à 40 000 étapes
+
+Chaque ligne soustrait la première mesure de la seconde. À graine 0, on part du poids de 0 %. Pour un changement de graine, le poids reste fixe. La colonne de droite compte les jeux où la seconde mesure est plus élevée, identique ou plus faible.
+
+| Changement | Même matériel et précision | Mesure | Écart et IC à 95 % | Écart dans l’article | Hausse / égalité / baisse |
+|---|---|---|---:|---:|---:|
+| 0 → 30 % | Oui | AUPRC | 0,0855 [0,0825 à 0,0885] | 0,106 | 2 583 / 25 / 392 |
+| 0 → 30 % | Oui | Détection (800, 5) | 0,0950 [0,0550 à 0,1450] | 0,880 | 18 / 81 / 1 |
+| 0 → 30 % | Oui | Détection (1 000, 20) | 0,2100 [0,1550 à 0,2700] | 0,910 | 36 / 64 / 0 |
+
+Les [écarts appariés](omega-compact/omega_contrasts.csv) portent sur 3 000 jeux pour l’AUPRC et 100 par condition pour la détection. Chaque jeu garde ses deux décisions sur x₃ et x₄. Les intervalles individuels reposent sur 2 000 rééchantillonnages avec les réseaux fixés, sans correction pour comparaisons multiples. Ils ne mesurent pas la variabilité entre entraînements. Un changement de matériel peut aussi contribuer à l’écart. Les écarts de référence proviennent des chiffres arrondis du tableau 6.
+
+#### Quelle quantité d’information suffit pour détecter les interactions ?
+
+Le seuil correspond au niveau d’information où la courbe ajustée atteint 50 % de détection. Un seuil plus bas indique une détection plus facile. On compare les deux durées pour le produit de x₁ et x₂ et pour le terme sinusoïdal qui dépend de x₃ et x₄.
+
+| Poids | Graine | Paire | 2 000 étapes | 40 000 étapes et IC à 95 % | Article |
+|---:|---:|---|---:|---:|---:|
+| 0 % | 0 | x₁, x₂ | non atteint | 220,8 [205,2 à 236,1] | 91 |
+| 0 % | 0 | x₃, x₄ | non atteint | non atteint | non atteint |
+| 30 % | 0 | x₁, x₂ | 148,9 | 79,0 [70,7 à 88,1] | &lt; 56 |
+| 30 % | 0 | x₃, x₄ | non atteint | non atteint | 275 |
+
+« Non atteint » signifie que le seuil dépasse la plage testée. Le signe « &lt; » indique un seuil en dessous de la grille. Les effectifs à [2 000 étapes](extended/omega_sweep_counts.csv) et à [40 000 étapes](omega-compact/omega_sweep_counts.csv) distinguent zéro, une ou deux variables détectées dans chaque paire. Les intervalles reposent sur 2 000 rééchantillonnages de jeux entiers, ce qui conserve les deux décisions ensemble.
 
 ### Figure 3 · Détection sur toute la grille du scénario C
 
@@ -400,8 +420,10 @@ Le panneau de gauche regroupe les 30 configurations en 20 points selon le produi
 | 2 000 | 3 % | 2 / 2 | 25 / 12 000 | 955 / 12 000 | 0 / 20 |
 | 2 000 | 12 % | 2 / 2 | 29 / 12 000 | 3 978 / 12 000 | 0 / 20 |
 | 2 000 | 30 % | 2 / 2 | 33 / 12 000 | 5 415 / 12 000 | 0 / 20 |
+| 40 000 | 0 % | 1 / 1 | 91 / 6 000 | 149 / 6 000 | 2 / 20 |
+| 40 000 | 30 % | 1 / 2 | 411 / 6 000 | 5 415 / 12 000 | En attente |
 
-Les [effectifs de référence](../reference/figure3_counts.csv) sont reconstitués à partir des ordonnées du graphique et du nombre de décisions. On compare les nombres de détections uniquement quand toutes les graines prévues sont présentes. Un même nombre peut correspondre à des jeux différents. Les mesures à [2 000 étapes](extended/omega_pooled.csv) conservent les deux valeurs de l’indice d’information, celle du graphique et celle du calcul analytique.
+Les [effectifs de référence](../reference/figure3_counts.csv) sont reconstitués à partir des ordonnées du graphique et du nombre de décisions. On compare les nombres de détections uniquement quand toutes les graines prévues sont présentes. Un même nombre peut correspondre à des jeux différents. Les mesures à [2 000 étapes](extended/omega_pooled.csv) et à [40 000 étapes](omega-compact/omega_pooled.csv) conservent les deux valeurs de l’indice d’information, celle du graphique et celle du calcul analytique.
 
 ### À quel moment le modèle standard détecte-t-il les interactions ?
 
@@ -673,7 +695,7 @@ Sur les 2 000 mêmes jeux, de combien varie l’accord exact ? Les écarts son
 
 ## Budget et reprise
 
-Au relevé du 29/12/2026 à 02 h 04 UTC, le journal comptait 17 sessions libérées et une session en cours. La durée des connexions et leurs tarifs donnent une consommation estimée de **85,85 unités** sur les 150 autorisées. Pour respecter le plafond, le calcul retient **86,57 unités** en tenant aussi compte de la variation du solde disponible. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 55,43 unités.
+Au relevé du 29/12/2026 à 07 h 05 UTC, le journal comptait 19 sessions libérées. La durée des connexions et leurs tarifs donnent une consommation estimée de **99,14 unités** sur les 150 autorisées. Pour respecter le plafond, le calcul retient **99,77 unités** en tenant aussi compte de la variation du solde disponible. Après une réserve de 8 unités, le [budget disponible](verification/a100/allowance.json) est estimé à 42,23 unités.
 
 1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) dans Colab avec le fichier **SelectPFN-records.zip** de la même version.
 2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). Vérifiez le tarif et le temps restant avant toute utilisation payante.

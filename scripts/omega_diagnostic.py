@@ -177,11 +177,26 @@ def measures(rows):
     return stats
 
 
+def paired_differences(stats, reference, cases=None):
+    """Keep the two Table 6 detection conditions distinct from the pooled 30-cell mean."""
+    for metric, values in stats.items():
+        yield metric, values - reference[metric]
+    if cases is None:
+        return
+    paired = stats["hit34"] - reference["hit34"]
+    for n, snr in CONDITIONS:
+        mask = np.array([(c.n, c.snr) == (n, snr) for c in cases])
+        if mask.sum() != 100:
+            raise ValueError("Expected 100 paired datasets in each reported interaction condition")
+        yield f"det_{n}", paired[mask]
+
+
 def evaluate(root, dest, panel="paper"):
     from scripts.standard_sweep import cells as sweep_cells
 
     folder = root / "sweep"
-    expected = [c.key for c in grid("sweep", repetitions("sweep", panel))]
+    cases = list(grid("sweep", repetitions("sweep", panel)))
+    expected = [c.key for c in cases]
     by_name = {}
     profiles = set()
     meta = {}
@@ -216,6 +231,10 @@ def evaluate(root, dest, panel="paper"):
         )
         if len(profiles) != 1:
             raise ValueError("Keep training schedules and evaluation environments separate")
+        if any(
+            (r["n"], r["snr"], r["rep"]) != (c.n, c.snr, c.rep) for r, c in zip(rows, cases, strict=True)
+        ):
+            raise ValueError("Recorded interaction conditions disagree with the common grid")
         key_data = [(r["fingerprint"], r["active"]) for r in rows]
         if lower is not None and key_data != lower:
             raise ValueError("Compared methods used different datasets")
@@ -259,10 +278,17 @@ def evaluate(root, dest, panel="paper"):
         match = "omega-00-0" if meta[name]["seed"] == 0 else name[:-1] + "0"
         if match == name or match not in by_name:
             continue
-        for metric, vals in stats.items():
-            delta = vals - by_name[match][metric]
+        compact = panel == "paper" and meta[name]["steps"] == 40000 and not meta[name]["full_schedule"]
+        differences = paired_differences(stats, by_name[match], cases if compact else None)
+        for metric, delta in differences:
             ci = bootstrap(delta, ("omega_comparison", metric))
-            contrasts.append(dict(model=name, comparison=match, metric=metric, cases=len(vals), **ci))
+            if compact:
+                ci.update(
+                    higher=int((delta > 0).sum()),
+                    equal=int((delta == 0).sum()),
+                    lower=int((delta < 0).sum()),
+                )
+            contrasts.append(dict(model=name, comparison=match, metric=metric, cases=len(delta), **ci))
     if contrasts:
         write_csv(dest / "omega_contrasts.csv", contrasts)
     return saved

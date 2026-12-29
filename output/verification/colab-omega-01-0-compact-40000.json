@@ -1,0 +1,54 @@
+{
+  "profile": "compact",
+  "name": "omega-01-0",
+  "archive_sha256": "b2f5a8ec09c1fb4dfd857371ac557a8e526d53c04798dcec7edee046092a8d69",
+  "files": 5,
+  "config": {
+    "name": "omega-01-0",
+    "steps": 40000,
+    "seed": 0,
+    "model": {
+      "width": 128,
+      "layers": 6,
+      "heads": 4,
+      "bins": 256,
+      "bound": 3.5,
+      "tail": 0.5
+    },
+    "prior": {
+      "kind": "sweep",
+      "omega": 0.01,
+      "relabel": false
+    },
+    "cells": 16000,
+    "max_p": 500,
+    "max_rows": 1000,
+    "max_tasks": 0,
+    "lr": 0.0003,
+    "version": 1
+  },
+  "last": {
+    "step": 40000,
+    "tasks": 241294,
+    "cells": 1073835634,
+    "seconds": 2865.376274016,
+    "selection_bce": 0.16277819871902466,
+    "prediction_nll": 0.9923481345176697,
+    "lr": 4.817135690338148e-13,
+    "seconds_per_step": 0.0716344068504
+  },
+  "log_records": 801,
+  "history": [
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA L4",
+      "library": "torch 2.14.1+cu130",
+      "precision": "bf16",
+      "first_step": 1,
+      "micro_cells": 380000
+    }
+  ],
+  "parameters": 1885314,
+  "checkpoint_sha256": "af696f0ccf2206fb5ef4b994ab3f3acd0df93ded3d809e123618c2343def051f",
+  "schedule_verified": true
+}

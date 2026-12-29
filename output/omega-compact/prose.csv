@@ -1,0 +1,157 @@
+source,quantity,published,measured,display,difference,status
+Table 7,EoneMAE,0.037,,,,missing
+Table 7,EoneMPM,0.820,,,,missing
+Section 5 · posterior,EoneNearTieShare,44,,,,missing
+Table 7,EoneLMAE,0.028,,,,missing
+Table 7,EoneLMPM,0.846,,,,missing
+Table 7,EoneLNT,0.942,,,,missing
+Table 7,EoneLNLL,0.016,,,,missing
+Section 5 · posterior,EoneLRegret,0.0095,,,,missing
+Section 5 · posterior,EoneLRegretBound,0.021,,,,missing
+Table 1,EthreeFDRTwol,0.070,,,,missing
+Table 1,EthreeFDRDart,0.632,,,,missing
+Section 5 · paired gain,EthreePriorGain,+0.026,,,,missing
+Section 5 · paired gain,EthreePriorGainlo,0.024,,,,missing
+Section 5 · paired gain,EthreePriorGainhi,0.027,,,,missing
+Table 15,EthreeSizeGain,+0.017,,,,missing
+Table 15,EthreeSizeGainlo,0.016,,,,missing
+Table 15,EthreeSizeGainhi,0.018,,,,missing
+Paired margins,EthreeMinGap,0.16,,,,missing
+Paired margins,EthreeMaxGap,0.41,,,,missing
+Correlated settings only,EthreeCorrFrac,100,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwos,0.037,,,,missing
+Different hardware,RuntimeSpeedTwos,416,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeSPTwol,0.042,,,,missing
+Different hardware,RuntimeSpeedTwol,363,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeDart,15.4,,,,missing
+"Mean seconds per p=500 dataset, different hardware",RuntimeBMA,0.21,,,,missing
+Table 9,EfourGMTwos,0.946,,,,missing
+Table 9,EfourGMTwol,0.950,,,,missing
+Table 5,ExactCeightOne,0.01,,,,missing
+Table 5,ExactCeightTwos,0.24,,,,missing
+Table 18,ExactCeightTwol,0.41,,,,missing
+Table 18 maximum,FPRmaxTwol,0.012,,,,missing
+Table 10,EfiveFDRbig,0.061,,,,missing
+Table 10,EfivePowbig,0.47,,,,missing
+Table 10,EfiveFDRbigTwo,0.163,,,,missing
+Table 10,EfivePowbigTwo,0.64,,,,missing
+Table 10,EfivePowLassobig,0.33,,,,missing
+Table 10,EfivePowsmallTwo,0.49,,,,missing
+Table 10,EfivePowLassosmallTwo,0.18,,,,missing
+Table 11,SeedSD,0.0033,,,,missing
+Table 3,LowAUPRCLinearPFN,0.866,,,,missing
+Table 3,LowAUPRCCLinearPFN,0.895,,,,missing
+Table 3,LowAUPRCTwos,0.916,,,,missing
+Table 3,LowAUPRCCTwos,0.892,,,,missing
+Table 3,LowAUPRCTwol,0.923,,,,missing
+Table 3,LowAUPRCCTwol,0.910,,,,missing
+Paired margins,EsevenMinGap,0.17,,,,missing
+Paired margins,EsevenMaxGap,0.26,,,,missing
+Section 6 · seven Holm tests,EsevenMaxP,8.0e-174,,,,missing
+Section 6 · strongest competitor,EsevenBest,LassoNet,,,,missing
+Section 6 · strongest competitor,EsevenBestAUPRC,0.365,,,,missing
+Table 12,EsevenAUPRCTwol,0.535,,,,missing
+Table 12,EsevenFDRTwol,0.23,,,,missing
+Table 13,EsevenbNullTwol,0.110,,,,missing
+Table 13,EsevenbSelTwol,2.0,,,,missing
+Table 13,EsevenbNullLasso,0.390,,,,missing
+Table 13,EsevenbNullLassoNet,0.276,,,,missing
+Table 13,EsevenbSelLassoNet,28.2,,,,missing
+Table 13,EsevenbNullBART,0.499,,,,missing
+Appendix B.5,t50[0],29.2,,,,missing
+Appendix B.5,t50[1],35.1,,,,missing
+Appendix B.5,t50[2],40.1,,,,missing
+Appendix B.5,t50[3],44.2,,,,missing
+Appendix B.5,t50[4],48.8,,,,missing
+Appendix B.5,t50[5],51.2,,,,missing
+Appendix B.5,t50[6],54.9,,,,missing
+Appendix B.5,heuristic_rmse,0.82,,,,missing
+Appendix B.5,straight_rmse,0.99,,,,missing
+Appendix B.5,spurious_below_half,0.78,,,,missing
+Appendix B.5,t50 over L [0],7.4,,,,missing
+Appendix B.5,t50 over L [6],4.0,,,,missing
+Section 5.4,"main-0 detection x3,x4 at n=800",0.36,,,,missing
+Section 5.4,"large detection x3,x4 at n=800",0.52,,,,missing
+Section 5.4,"ablation detection x3,x4 at n=800",0.06,,,,missing
+Appendix B.5,"x5 detection at SNR=1, n=800",0.98,,,,missing
+Appendix B.5,"x3,x4 detection at SNR=1, n=800",0.00,,,,missing
+Section 5.4,"Seed-average detection, n=800, omega=0.0",0.01,0.005,0.01,-0.005,reduced
+Section 5.4,"Seed-average detection, n=800, omega=0.01",0.06,,,,missing
+Section 5.4,"Seed-average detection, n=800, omega=0.03",0.12,,,,missing
+Section 5.4,"Seed-average detection, n=800, omega=0.12",0.57,,,,missing
+Section 5.4,"Seed-average detection, n=800, omega=0.3",0.82,,,,missing
+Section 5.4,"Seed-average detection, n=1000, omega=0.0",0.09,0.0,0.00,-0.09,reduced
+Section 5.4,"Seed-average detection, n=1000, omega=0.01",0.30,,,,missing
+Section 5.4,"Seed-average detection, n=1000, omega=0.03",0.40,,,,missing
+Section 5.4,"Seed-average detection, n=1000, omega=0.12",0.99,,,,missing
+Section 5.4,"Seed-average detection, n=1000, omega=0.3",1.00,,,,missing
+Appendix B.4,Swap error naive,7.0e-3,,,,missing
+Appendix B.4,Swap error exact,0,,,,missing
+Appendix B.5,Label audit affected,1,,,,missing
+Appendix B.5,Label audit rate,5e-6,,,,missing
+Appendix B.5,Label audit upper_95,1.5e-4,,,,missing
+Section 5.4,Predictive gap gp-25k,0.036,,,,missing
+Section 5.4,Predictive gap gp-100k,0.024,,,,missing
+Appendix B.3,Pooled variable count,17961,,,,missing
+Appendix B.3,Near-ties (%),4.9,,,,missing
+Appendix B.3,gp-25k regret,0.0222,,,,missing
+Appendix B.3,gp-100k regret,0.0154,,,,missing
+Appendix B.3,gp-25k refined,0.041,,,,missing
+Appendix B.3,gp-100k refined,0.031,,,,missing
+Appendix B.3,gp-25k twice_error,0.094,,,,missing
+Appendix B.3,gp-100k twice_error,0.074,,,,missing
+Appendix B.3,gp-25k sqrt_twice_kl,0.290,,,,missing
+Appendix B.3,gp-100k sqrt_twice_kl,0.242,,,,missing
+Appendix B.3,gp-25k near_share (%),36,,,,missing
+Appendix B.3,gp-100k near_share (%),44,,,,missing
+Appendix B.3,gp-25k margin_on_disagreement,0.22,,,,missing
+Appendix B.3,gp-100k margin_on_disagreement,0.18,,,,missing
+Appendix B.3,gp-25k misclassification_bound_holds,1,,,,missing
+Appendix B.3,gp-100k misclassification_bound_holds,1,,,,missing
+Section 5.4,Individual variable agreement,95.8,,,,missing
+Section 5.4,Near-ties (%),5,,,,missing
+Section 5.4,mpm_oracle excess RMSE (%),8.7,,,,missing
+Section 5.4,bma_oracle excess RMSE (%),7.3,,,,missing
+Section 5.4,main-0-vs-linear lower CI in prose,0.046,,,,missing
+Section 5.4,large-vs-linear lower CI in prose,0.054,,,,missing
+Appendix B.5,Design C sine gap,0.275,,,,missing
+Appendix B.5,Design C threshold gap,0.249,,,,missing
+Appendix B.5,Toy sine gap,0.272,,,,missing
+Section 6.1,superconduct retained predictors,77,,,,missing
+Section 6.1,us_crime retained predictors,98,,,,missing
+Section 6.1,tecator retained predictors,25,,,,missing
+Section 6.1,tecator median maximum absolute correlation,0.70,,,,missing
+Section 6.1,topo_2_1 retained predictors,189,,,,missing
+Section 6.1,topo_2_1 median maximum absolute correlation,0.95,,,,missing
+Section 5.4,large auprc in prose,0.771,,,,missing
+Section 5.4,main-0 auprc in prose,0.754,,,,missing
+Section 5.4,lassonet auprc in prose,0.543,,,,missing
+Section 5.4,large exact in prose,0.215,,,,missing
+Section 5.4,large-vs-tab_perm delta in prose,0.16,,,,missing
+Section 5.4,linear fdp in prose,0.113,,,,missing
+Section 5.4,tab_shap auprc in prose,0.825,,,,missing
+Section 5.4,gp-25k mae in prose,0.047,,,,missing
+Section 5.4,main-0 ece in prose,0.0005,,,,missing
+Section 5.4,large ece in prose,0.0009,,,,missing
+Section 5.4,big-second-knockoff fdr_10 in prose,0.08,,,,missing
+Section 5.4,Main competing selectors fdp minimum,0.38,,,,missing
+Section 5.4,Main competing selectors fdp maximum,0.92,,,,missing
+Section 5.4,Low dimensional SelectPFN fdp minimum,0.068,,,,missing
+Section 5.4,Low dimensional SelectPFN fdp maximum,0.070,,,,missing
+Section 6.2,Real predictors competing selectors fdp minimum,0.74,,,,missing
+Section 6.2,Real predictors competing selectors fdp maximum,0.92,,,,missing
+Section 5.4,Prior weight FPR minimum,0.003,,,,missing
+Section 5.4,Prior weight FPR maximum,0.005,,,,missing
+Section 5.4,Prior weight 0.0 seed-mean AUPRC,0.795,0.7216259118410763,0.722,-0.07337408815892377,reduced
+Section 5.4,Prior weight 0.3 seed-mean AUPRC,0.895,,,,missing
+Section 6.2,Superconduct large RMSE,0.59,,,,missing
+Section 6.2,Superconduct penalized and neural RMSE minimum,0.64,,,,missing
+Section 6.2,Superconduct penalized and neural RMSE maximum,0.67,,,,missing
+Section 6.2,Superconduct large mean selection size across n minimum,1,,,,missing
+Section 6.2,Superconduct large mean selection size across n maximum,4,,,,missing
+Section 6.2,Superconduct lasso mean selection size across n minimum,15,,,,missing
+Section 6.2,Superconduct lasso mean selection size across n maximum,35,,,,missing
+Section 6.2,SelectPFN excess RMSE (%) minimum,30,,,,missing
+Section 6.2,SelectPFN excess RMSE (%) maximum,33,,,,missing
+Section 6.2,"Lasso, SCAD and LassoNet excess RMSE (%) minimum",22,,,,missing
+Section 6.2,"Lasso, SCAD and LassoNet excess RMSE (%) maximum",25,,,,missing
