@@ -20,6 +20,7 @@ standard_sweep,3000,3000,True
 standard_calibration,10000,10000,True
 importance_main,144,1440,False
 importance_low,48,960,False
+permutation_eight,48,1440,False
 balanced_main_7698,4998,4998,True
 balanced_main_21543,4998,4998,True
 balanced_main_36662,4998,4998,True
@@ -42,7 +43,7 @@ tab_prediction_adapted_large_10,1440,1440,True
 tab_prediction_step-80000_main-0_10,1440,1440,True
 ols_replay,9720,9720,True
 support_prediction_main-0_4000,9720,9720,True
-support_prediction_large_6000,324,9720,False
+support_prediction_large_6000,1620,9720,False
 support_prediction_main-0_7698,324,9720,False
 support_prediction_main-0_21543,324,9720,False
 support_prediction_main-0_36662,324,9720,False

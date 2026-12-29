@@ -6,7 +6,7 @@ Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différent
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `ad327ea1b683` a reconstruit 6 rapports et 36 figures à partir de 732 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `04694c7dfe58` a reconstruit 6 rapports et 36 figures à partir de 737 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
@@ -47,7 +47,7 @@ Au relevé du 29/12/2026 à 02 h 04 UTC, les connexions chronométrées représe
 - Les [comparaisons avec l’article](output/compare/index.html) distinguent les résultats à l’échelle d’origine et ceux du protocole adapté. Les trois modèles standard adaptés ont une AUPRC moyenne de 0,6192 sur les 7 200 cas du test de sélection de variables.
 - Les quatre jalons à 7 698, 21 543, 36 662 et 48 067 étapes ont chacun leurs neuf évaluations sur 4 998 cas. Sur 720 cas communs, l’AUPRC passe successivement par 0,7120, 0,7333, 0,7754 et 0,7809. Sur les mêmes 7 200 cas, elle atteint respectivement 0,7149, 0,7394, 0,7805 et 0,7845.
 - Le [diagnostic complémentaire](output/verification/interim-51039/paired.csv) sur 7 200 cas donne une AUPRC de 0,787086 à 51 039, contre 0,784454 à 48 067. Ce diagnostic laisse inchangés les cinq jalons de la courbe. Les tests du modèle arrivé à 80 000 étapes ont leur propre décompte.
-- Le test TabPFN par permutation couvre 144 cas avec une seule composante. L’article en utilise huit sur 1 440 cas. La comparaison de prédiction avec huit composantes utilise séparément les mêmes jeux d’entraînement et de test pour chaque paire de modèles.
+- Le test TabPFN par permutation couvre 144 cas avec une seule composante. L’article en utilise huit sur 1 440 cas. Le [contrôle à huit composantes](output/verification/panels/permutation_ensemble.csv) reprend 48 de ces jeux à 50 variables. La comparaison de prédiction utilise séparément les mêmes jeux d’entraînement et de test pour chaque paire de modèles.
 - Au [tableau 19](output/verification/panels/support_prediction_pairs.csv), les moindres carrés connaissent les variables utiles. Les 9 720 erreurs de référence ont été recalculées à l’identique. Le rapport des erreurs de prédiction du standard sur cette référence vaut 1,1491 après 4 000 étapes sur 9 720 cas et 0,8928 après 80 000 étapes sur 9 720 cas.
 
 Les expériences indépendantes donnent des résultats différents de ceux de l’article. Les données publiques ne précisent pas intégralement le hachage des simulations et les poids fixes du scénario D. Le rendu des 59 pages a été vérifié séparément.

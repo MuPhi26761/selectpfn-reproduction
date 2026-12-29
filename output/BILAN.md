@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `ad327ea1b6830981…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `04694c7dfe582405…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -243,6 +243,16 @@ Ici, TabPFN classe les variables. On compare les AUPRC de sélection sur les mê
 | SHAP | 80 000 | 48 / 960 | 0,9266 | 0,8879 | 0,0387 [0,0196 à 0,0590] | 0,090 | 28 / 16 / 4 |
 
 La permutation utilise **une composante de TabPFN sur huit** et 144 jeux sur 1 440. SHAP garde les huit composantes, avec 48 jeux sur 960. Les intervalles proviennent de 2 000 rééchantillonnages des paires de scores. Les [résultats par scénario](verification/panels/importance_pairs.csv) restent exploratoires. Les tests à effectif complet et les corrections de Holm des deux tableaux restent à terminer.
+
+#### Tableau 15 · Effet du nombre de composantes de TabPFN
+
+Chaque ligne couvre la première répétition des 48 configurations à nombre de variables fixé. Les deux versions de TabPFN utilisent les mêmes jeux et les mêmes graines de permutation. Les écarts d’AUPRC sont calculés par paire avec un intervalle à 95 %. L’article regroupe les trois tailles sur dix répétitions, soit 1 440 jeux.
+
+| Variables | Jeux | Standard à 80 000 étapes | TabPFN à 1 | TabPFN à 8 | Standard moins TabPFN à 8 | TabPFN à 8 moins TabPFN à 1 |
+|---|---:|---:|---:|---:|---:|---:|
+| 50 | 48 | 0,8935 | 0,7457 | 0,7781 | 0,1154 [0,0760 à 0,1595] | 0,0324 [0,0066 à 0,0611] |
+
+Ce [contrôle à huit composantes](verification/panels/permutation_ensemble.csv) reste partiel. Il ne contribue pas au test de Holm du tableau 15.
 
 Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. La commande `python -m scripts.build_gpu` reconstruit son kit à partir du [point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).
 
@@ -555,6 +565,7 @@ La référence par moindres carrés connaît les variables actives. Nous avons r
 | Standard adapté | 4 000 | 1 | 324 | 1,1490 | 1,1236 à 1,1765 |
 | Standard adapté | 4 000 | 30 | 9 720 | 1,1491 | 1,1442 à 1,1538 |
 | Grand adapté | 6 000 | 1 | 324 | 1,0836 | 1,0600 à 1,1077 |
+| Grand adapté | 6 000 | 5 | 1 620 | 1,0852 | 1,0748 à 1,0960 |
 | Lots d’origine | 7 698 | 1 | 324 | 0,9814 | 0,9584 à 1,0045 |
 | Lots d’origine | 21 543 | 1 | 324 | 0,9315 | 0,9113 à 0,9525 |
 | Lots d’origine | 36 662 | 1 | 324 | 0,9092 | 0,8878 à 0,9299 |

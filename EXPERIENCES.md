@@ -111,6 +111,12 @@ Le tableau 9 évalue les prédictions. Aux tableaux 15 et 20, on demande à TabP
 
 Le modèle final fait mieux dans 111 cas sur 144 pour la permutation et 28 sur 48 pour SHAP. Il fait jeu égal dans 28 et 16 cas respectivement. Chaque test couvre une seule répétition de toutes les configurations. Les intervalles reposent sur 2 000 rééchantillonnages des paires et ne mesurent pas l’effet de passer d’une à huit composantes. Ces estimations restent séparées des corrections de Holm du papier.
 
+### Quel est l’effet du passage d’une à huit composantes ?
+
+Pour les **48 configurations à 50 variables** du tableau 15, la [comparaison avec huit composantes](output/verification/panels/permutation_ensemble.csv) reprend exactement les jeux de la première répétition, le découpage des observations et les permutations. TabPFN passe d’une AUPRC de 0,7457 à 0,7781. Le gain apparié vaut **0,0324** [0,0066 à 0,0611].
+
+Le standard entraîné à 80 000 étapes atteint 0,8935 sur ces mêmes jeux, soit un avantage de **0,1154** [0,0760 à 0,1595] sur TabPFN à huit composantes. Il gagne dans 31 cas, fait jeu égal dans 14 et perd dans 3. L’estimation de 0,147 dans le papier réunit aussi les essais à 200 et 500 variables, avec dix répétitions par configuration.
+
 ## Tableaux 1 et 16 · Pourquoi regarder le scénario D séparément ?
 
 Dans le scénario D, un réseau fixé avant la simulation transforme huit variables en signal. Ses poids font partie du générateur des données, indépendamment des poids que SelectPFN apprend ensuite à l’entraînement. Les poids utilisés par l’auteur pour D manquent dans les sources publiques.

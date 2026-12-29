@@ -1,17 +1,17 @@
 {
   "format": 1,
   "records_archive": "SelectPFN-records.zip",
-  "archive_sha256": "ad327ea1b6830981bf10d55e4b27652727d78114e3a9e4cbfca34be93f1af041",
+  "archive_sha256": "04694c7dfe5824052040cc80ba8dbba336df1a9f05f60d07395776d4e76cc566",
   "supplemental": [
     "pilot/paper",
     "runs/colab/live-backup",
     "checkpoints/apple/main-0",
-    "runs/combined/r28-support42/supplements"
+    "runs/combined/r28-perm50/supplements"
   ],
   "secondary": [
     {
-      "root": "runs/combined/r28-support42/short-results",
-      "controls_root": "runs/combined/r28-support42/results",
+      "root": "runs/combined/r28-perm50/short-results",
+      "controls_root": "runs/combined/r28-perm50/results",
       "report": "output/short",
       "report_sha256": {
         "comparison.csv": "4492977c207dc1de31c0071ba8a76e753ebee906792e039b59642a4deed8699b",
@@ -31,8 +31,8 @@
       }
     },
     {
-      "root": "runs/combined/r28-support42/interim-results",
-      "controls_root": "runs/combined/r28-support42/results",
+      "root": "runs/combined/r28-perm50/interim-results",
+      "controls_root": "runs/combined/r28-perm50/results",
       "report": "output/interim",
       "report_sha256": {
         "comparison.csv": "14a6a4fe6765ffa31c3a716905a96dd184ca68b09701ec9acf15e9d330357199",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "root": "runs/combined/r28-support42/budget-results",
+      "root": "runs/combined/r28-perm50/budget-results",
       "controls_root": null,
       "report": "output/budget/report",
       "report_sha256": {
@@ -73,15 +73,15 @@
       },
       "family_panel": "balanced",
       "paired_references": {
-        "short": "runs/combined/r28-support42/short-results",
-        "interim": "runs/combined/r28-support42/interim-results",
+        "short": "runs/combined/r28-perm50/short-results",
+        "interim": "runs/combined/r28-perm50/interim-results",
         "paper": "runs/colab/studies-paper-cb09625c1219/paper/results",
-        "colab": "runs/combined/r28-support42/supplements/budget-colab/results"
+        "colab": "runs/combined/r28-perm50/supplements/budget-colab/results"
       }
     },
     {
-      "root": "runs/combined/r28-support42/supplements/extended",
-      "controls_root": "runs/combined/r28-support42/results",
+      "root": "runs/combined/r28-perm50/supplements/extended",
+      "controls_root": "runs/combined/r28-perm50/results",
       "report": "output/extended",
       "report_sha256": {
         "comparison.csv": "cf9f0ca95cebfa5dc7a63d62a78f269255e2aa5860acdb2a35425d3b56d6bae8",
@@ -102,7 +102,7 @@
       }
     },
     {
-      "root": "runs/combined/r28-support42/supplements/gp-compact",
+      "root": "runs/combined/r28-perm50/supplements/gp-compact",
       "controls_root": null,
       "report": "output/gp-compact",
       "report_sha256": {
@@ -117,7 +117,7 @@
     }
   ],
   "panels": {
-    "folder": "runs/combined/r28-support42/supplements/sensitivity",
+    "folder": "runs/combined/r28-perm50/supplements/sensitivity",
     "files": {
       "ablation_by_design.csv": "7cdcc0082c488115ec03b837e1a7bdb08b71ed049ee9aff1c536112d98b55d21",
       "ard_extended.csv": "ec2f7bfaad6c815bc00eab32dc1ca475455577bae14a60d6beee37fd5e185dbe",
@@ -159,13 +159,14 @@
       "mixture_short_25k.csv": "399e7dea78f01048daf6a0fda25d49ac134e1a7248733b79923fd1f47226cff1",
       "neural_summary.csv": "e8560cf12335e659c9921f6a0b68d27d58109ed79f37ba603b9b1b16112178c7",
       "openml_changes.csv": "05a67570b75ec597970c2f64538884aba896207154a281e11b71e9c5459ad685",
+      "permutation_ensemble.csv": "ba0e1af8a134054c2b6045bffb53456690ff10809b31f4fe3f3de3061c5a36e6",
       "response_influence.csv": "40e09c47c87d678312348b064e7d7eaab876f7301abd7425f917ab45b8dfb7a1",
       "response_pairs.csv": "6bf87620711648daec4a2d3af91f50a79440b01bedceb728aa78dd6222c1a49b",
-      "sensitivity_status.csv": "9da32343e99d2c1f91addce8020ac73ce626b557bc674b36e452c746d39b951a",
+      "sensitivity_status.csv": "1e8a0a0ebe287ebc4f1aab24ad5dc9b3dddd9a77038a0bdc1eff651ad2789e6d",
       "standard_pairs.csv": "7b8423bd8fefa90bd4c192448913906864962a949c13c585c4d75479f24cd1c1",
       "standard_support.csv": "10dbc884183c2017342f6a8aa954392f7fd9c776e9eb692c896325059fbb595d",
       "standard_sweep.csv": "162ff44d4270feb54495dd04c9ebb5ecca1189f3b2683d377756e454d534384b",
-      "support_prediction_pairs.csv": "4b32b71be69c4a69aeceaf29486d53f672a333da1f9bb6b33cad30451db7d355",
+      "support_prediction_pairs.csv": "63b4b47cb78bbcc082cc4dede9f68f16b09e39d81209119e9e7f401884cce186",
       "support_prediction_training.csv": "590c984f5e0a898ab96f7965ac778e7da6ff9aaefe8cb2c3aa14577fff4f9361",
       "tab_prediction_pairs.csv": "3df454a79579c0aab7ea85c6befe77b17515ed74ef75b9faa6913d26892f797b",
       "table9_estimates.csv": "c041e88f5f5777bf2777766912e9c8a9ea37ee01ded0c62d0a9d5074fe507d37",
@@ -174,7 +175,7 @@
     }
   },
   "root": "runs/colab/studies-paper-cb09625c1219/paper/results",
-  "controls_root": "runs/combined/r28-support42/results",
+  "controls_root": "runs/combined/r28-perm50/results",
   "report": "output/report",
   "report_sha256": {
     "comparison.csv": "e11a151e8a6066b7bcb556759e858e6c5db679c9d2dcd4eff13d3b20648b4b53",
