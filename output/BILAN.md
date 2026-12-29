@@ -1,6 +1,6 @@
 # SelectPFN · Bilan de la reproduction
 
-Cette version correspond à l’archive de mesures `4eabdcc0788b6eca…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
+Cette version correspond à l’archive de mesures `3740de2de2255d2b…`. Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. Un calcul encore en cours peut être plus avancé.
 
 **Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit les fichiers numériques de cette version à l’octet près.
 
@@ -579,11 +579,11 @@ La seconde ligne mesure l’écart qui subsiste quand les deux réseaux connaiss
 
 Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.
 
-| Modèle adapté | Erreur moyenne | Article | Accord | Article |
-|---|---:|---:|---:|---:|
-| 1 250 étapes | 0,3995 | 0,047 | 0,1840 | 0,780 |
-| 5 000 étapes | 0,2306 | 0,037 | 0,4240 | 0,820 |
-| Grand modèle · 4 000 étapes | 0,2518 | 0,028 | 0,3840 | 0,846 |
+| Modèle adapté sur 500 cas | Étapes dans l’article | Erreur moyenne | Article | Accord | Article |
+|---|---:|---:|---:|---:|---:|
+| Standard · 1 250 étapes | 25 000 | 0,3995 | 0,047 | 0,1840 | 0,780 |
+| Standard · 5 000 étapes | 100 000 | 0,2306 | 0,037 | 0,4240 | 0,820 |
+| Grand · 4 000 étapes | 80 000 | 0,2518 | 0,028 | 0,3840 | 0,846 |
 
 [Détail par durée d’entraînement](verification/panels/gp_schedules.csv). Les premiers tests utilisent 500 cas. Les extensions à 2 000 cas sont présentées séparément.
 
@@ -596,7 +596,9 @@ Les résultats suivants portent sur les 2 000 cas du protocole de test. La cib
 | Grand | 4 000 | 0,2567 | 0,3645 | 0,3231 |
 | Standard | 25 000 | 0,1502 | 0,5885 | 0,5364 |
 
-#### Tableau 7 · Calendrier complet avec des lots réduits
+#### Tableau 7 · Réseau standard avec des lots de 16 000 cellules
+
+Les étapes 25 000 et 100 000 correspondent à deux évaluations du même entraînement. Seule la première évaluation est disponible.
 
 Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrouver exactement l’ensemble des variables dont la probabilité d’inclusion dépasse 0,5 dans la référence exacte. La mesure hors des cas proches du seuil garde les jeux où toutes les probabilités de référence s’écartent d’au moins 0,1 de ce seuil. La référence aléatoire redistribue les erreurs observées entre les variables et tire leurs signes au hasard.
 
@@ -608,7 +610,19 @@ Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrou
 | 25 000 | Accord de la référence aléatoire | 2 000 | 0,6955 [0,6755 à 0,7165] | 0,832 [0,816 à 0,848] |
 | 25 000 | Surcroît de perte logarithmique | 2 000 | 0,1007 | 0,036 |
 
+Chaque jeu de test compte une seule fois. Un oubli désigne une variable retenue par la référence exacte que le réseau écarte. Un ajout désigne le cas inverse. La référence est la sélection calculée par énumération, qui peut différer des variables actives de la simulation.
+
+| Étapes | Accord exact | Oublis seuls | Ajouts seuls | Oublis et ajouts | Total |
+|---:|---:|---:|---:|---:|---:|
+| 25 000 | 1 177 | 515 | 213 | 95 | 2 000 |
+
 La [comparaison avec l’article](compare/index.html#gp) et le [rapport du tableau 7](gp-compact/index.html) utilisent la même référence exacte que les [comparaisons appariées entre calendriers](verification/panels/gp_schedule_pairs.csv). Les lots réduits limitent le volume d’entraînement à chaque étape.
+
+Sur les 2 000 mêmes jeux, de combien varie l’accord exact ? Les écarts sont exprimés en points de pourcentage. Les intervalles à 95 % proviennent d’un rééchantillonnage des jeux par paires.
+
+| Comparaison | Étapes | Variation de l’accord | Intervalle à 95 % |
+|---|---:|---:|---:|
+| Deux entraînements | 1 250 → 25 000 | +39,95 | [37,55 à 42,50] |
 
 ## Dans quelle mesure les chiffres coïncident-ils ?
 

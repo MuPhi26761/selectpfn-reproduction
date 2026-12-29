@@ -148,7 +148,11 @@ Conserver 40 000 étapes permet de tester le rôle de la durée d’entraînem
 
 Le simulateur de cette expérience utilise des processus gaussiens avec peu de variables. On peut donc calculer la probabilité d’inclusion exacte de chaque variable en énumérant les ensembles possibles. Le réseau prédit ces probabilités en une passe. L’accord demande de retrouver **tout l’ensemble** des variables sélectionnées au seuil de 0,5.
 
-Les [mesures à 25 000 étapes](output/compare/index.html#gp) utilisent 261 959 tableaux d’entraînement et les 2 000 cas de test. L’accord atteint 58,85 % avec un intervalle à 95 % de 56,70 % à 61,10 %. Le papier annonce 78,0 % avec un intervalle de 76,2 % à 79,9 %. L’accord obtenu en ne sélectionnant jamais de variable serait de 18,9 %. C’est précisément le comportement du modèle à 1 250 étapes sur ces cas.
+Le papier donne deux résultats pour le réseau standard. L’accord atteint **78,0 % à 25 000 étapes** et **82,0 % à 100 000 étapes**. La valeur de 84,6 % concerne une autre architecture, le grand réseau entraîné pendant 80 000 étapes.
+
+Nos [mesures à 25 000 étapes](output/compare/index.html#gp) utilisent 261 959 tableaux d’entraînement et les 2 000 cas de test. L’accord atteint **58,85 %** avec un intervalle à 95 % de 56,70 % à 61,10 %. L’écart avec l’article au même stade est de 19,15 points. Le modèle à 1 250 étapes ne sélectionne jamais de variable et obtient 18,9 % d’accord. Sur les 2 000 mêmes jeux, le [gain mesuré entre ces deux entraînements](output/verification/panels/gp_schedule_pairs.csv) est de 39,95 points, avec un intervalle à 95 % de 37,55 à 42,50 points. Cet intervalle mesure l’incertitude liée aux jeux de test. Il ne tient pas compte des variations entre entraînements.
+
+À 25 000 étapes, le réseau retrouve exactement l’ensemble de référence sur 1 177 jeux. Parmi les 823 désaccords, [515 comportent uniquement des oublis, 213 uniquement des ajouts et 95 les deux](output/verification/panels/gp_schedules.csv). La comparaison porte sur les variables retenues par énumération au seuil de 0,5. Les variables utilisées pour simuler le jeu peuvent être différentes.
 
 Le surcroît de perte logarithmique par rapport à la prédiction exacte vaut 0,1007 à 25 000 étapes, contre 0,036 dans le papier. La [décomposition sur les 2 000 mêmes jeux](output/verification/panels/mixture_compact_25k.csv) remplace successivement quatre parties du calcul exact.
 

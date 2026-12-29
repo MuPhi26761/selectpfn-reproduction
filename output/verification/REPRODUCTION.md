@@ -196,4 +196,4 @@ Table 14 specifies the task distribution. Its constants define the experiment an
 
 ## Replay
 
-The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `4eabdcc0788b6ecae3155c24961a2b0698272216e9e99dcffcaffc11f6a8f8ba`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.
+The [manifest](record_manifest.json) identifies the raw record archive by SHA-256 `3740de2de2255d2b1647e841b2b67d277a49363883d615a73b699c7a87d41c8b`. The [replay check](replayed_records.json) verifies the regenerated comparisons. The [methods](../../METHODOLOGY.md) identify missing inputs and documented assumptions. The paper's original seed hash and design D weights remain unresolved.

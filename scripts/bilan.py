@@ -2368,6 +2368,68 @@ def support_training(rows, comparisons):
     return lines
 
 
+def gp_progress(rows, pairs):
+    """Compare GP agreement on the same 2,000 tasks, in percentage points."""
+    plan = {
+        ("budget", "gp-25k"): 1250,
+        ("budget", "gp-100k"): 5000,
+        ("compact", "gp-25k"): 25000,
+        ("compact", "gp-100k"): 100000,
+    }
+    data = {}
+    for r in rows:
+        key = r["profile"], r["method"]
+        if int(r["task_count"]) != 2000 or key not in plan:
+            continue
+        if key in data or (int(r["step"]), int(r["target_cells"])) != (plan[key], 16000):
+            raise ValueError("Inconsistent GP schedule for paired agreement")
+        data[key] = float(r["agreement"])
+    lines = [
+        "",
+        "Sur les 2 000 mêmes jeux, de combien varie l’accord exact ? Les écarts sont exprimés "
+        "en points de pourcentage. Les intervalles à 95 % proviennent d’un rééchantillonnage "
+        "des jeux par paires.",
+        "",
+        "| Comparaison | Étapes | Variation de l’accord | Intervalle à 95 % |",
+        "|---|---:|---:|---:|",
+    ]
+    for left, right, label in [
+        (("compact", "gp-25k"), ("budget", "gp-25k"), "Deux entraînements"),
+        (("compact", "gp-100k"), ("budget", "gp-100k"), "Deux entraînements"),
+        (("compact", "gp-100k"), ("compact", "gp-25k"), "Même entraînement"),
+    ]:
+        if left not in data or right not in data:
+            continue
+        matches = [
+            p
+            for p in pairs
+            if p["metric"] == "agreement"
+            and int(p["grid"]) == 2000
+            and (p["profile"], p["method"]) == left
+            and (p["reference_profile"], p["reference_method"]) == right
+        ]
+        if len(matches) != 1 or int(matches[0]["cases"]) != 2000:
+            raise ValueError("Missing or repeated GP agreement comparison")
+        diff, lo, hi, a, b = (
+            float(matches[0][field]) for field in ("estimate", "lo", "hi", "value", "baseline_value")
+        )
+        if not (
+            0 <= a <= 1
+            and 0 <= b <= 1
+            and -1 <= lo <= diff <= hi <= 1
+            and math.isclose(a, data[left], abs_tol=1e-12)
+            and math.isclose(b, data[right], abs_tol=1e-12)
+            and math.isclose(diff, a - b, abs_tol=1e-12)
+        ):
+            raise ValueError("Paired GP agreement disagrees with the individual estimates")
+        lines.append(
+            f"| {label} | {num(plan[right])} → {num(plan[left])} | "
+            f"{'+' if diff > 0 else ''}{num(diff * 100, 2)} | "
+            f"[{num(lo * 100, 2)} à {num(hi * 100, 2)}] |"
+        )
+    return lines if len(lines) > 5 else []
+
+
 def gp_table(rows, measured):
     """Reconcile the five estimates of each long GP stage against the standalone report."""
     data = {(r["row"], r["metric"], r["statistic"]): r for r in measured if r["table"] == "7"}
@@ -2384,7 +2446,14 @@ def gp_table(rows, measured):
         raise ValueError("GP stages must start at 25,000 and follow one another")
     lines = [
         "",
-        "#### Tableau 7 · Calendrier complet avec des lots réduits",
+        "#### Tableau 7 · Réseau standard avec des lots de 16 000 cellules",
+        "",
+        "Les étapes 25 000 et 100 000 correspondent à deux évaluations du même entraînement. "
+        + (
+            "Seule la première évaluation est disponible."
+            if len(compact) == 1
+            else "Les deux évaluations sont disponibles."
+        ),
         "",
         "Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrouver exactement "
         "l’ensemble des variables dont la probabilité d’inclusion dépasse 0,5 dans la référence exacte. "
@@ -2419,6 +2488,28 @@ def gp_table(rows, measured):
                 value += f" [{num(lo['measured'], 4)} à {num(hi['measured'], 4)}]"
                 paper += f" [{num(lo['published'], 3)} à {num(hi['published'], 3)}]"
             lines.append(f"| {num(row['step'])} | {label} | {num(n)} | {value} | {paper} |")
+    counts = ("exact_cases", "missed_only", "extra_only", "both_errors")
+    if any(field in row for field in counts for row in compact):
+        lines += [
+            "",
+            "Chaque jeu de test compte une seule fois. Un oubli désigne une variable retenue par la "
+            "référence exacte que le réseau écarte. Un ajout désigne le cas inverse. La référence "
+            "est la sélection calculée par énumération, qui peut différer des variables actives de la simulation.",
+            "",
+            "| Étapes | Accord exact | Oublis seuls | Ajouts seuls | Oublis et ajouts | Total |",
+            "|---:|---:|---:|---:|---:|---:|",
+        ]
+        for row in compact:
+            if not all(field in row for field in counts):
+                raise ValueError("Missing GP set outcomes")
+            fields = [int(row[k]) for k in counts]
+            if (
+                min(fields) < 0
+                or sum(fields) != 2000
+                or not math.isclose(fields[0] / 2000, float(row["agreement"]), abs_tol=1e-12)
+            ):
+                raise ValueError("GP set outcomes disagree with exact agreement")
+            lines.append(f"| {num(row['step'])} | " + " | ".join(map(num, fields)) + " | 2 000 |")
     lines += [
         "",
         "La [comparaison avec l’article](compare/index.html#gp) et le [rapport du tableau 7](gp-compact/index.html) "
@@ -2811,19 +2902,19 @@ def build(out):
                 "Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. "
                 "L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.",
                 "",
-                "| Modèle adapté | Erreur moyenne | Article | Accord | Article |",
-                "|---|---:|---:|---:|---:|",
+                "| Modèle adapté sur 500 cas | Étapes dans l’article | Erreur moyenne | Article | Accord | Article |",
+                "|---|---:|---:|---:|---:|---:|",
             ]
         )
-        for name, title in [
-            ("gp-25k", "1 250 étapes"),
-            ("gp-100k", "5 000 étapes"),
-            ("gp-large", "Grand modèle · 4 000 étapes"),
+        for name, title, paper_step in [
+            ("gp-25k", "Standard · 1 250 étapes", 25000),
+            ("gp-100k", "Standard · 5 000 étapes", 100000),
+            ("gp-large", "Grand · 4 000 étapes", 80000),
         ]:
             a, b = (values["7", name, m] for m in ("mae", "agreement"))
             if a["measured"] and b["measured"]:
                 guide.append(
-                    f"| {title} | {num(a['measured'], 4)} | {num(a['published'], 3)} | "
+                    f"| {title} | {num(paper_step)} | {num(a['measured'], 4)} | {num(a['published'], 3)} | "
                     f"{num(b['measured'], 4)} | {num(b['published'], 3)} |"
                 )
         guide.extend(
@@ -2862,6 +2953,7 @@ def build(out):
                 if filehash(path) != spec["report_sha256"]["comparison.csv"]:
                     raise ValueError("Unverified GP comparison table")
                 guide.extend(gp_table(expanded, read(path)))
+                guide.extend(gp_progress(expanded, read(proof / "panels/gp_schedule_pairs.csv")))
     guide.extend(
         [
             "",

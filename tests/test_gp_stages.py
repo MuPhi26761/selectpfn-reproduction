@@ -22,6 +22,8 @@ def test_empty_subsets_only():
     assert row["empty"] == 4 and row["nonempty_correct"] == 0
     assert row["reference_nonempty_agreement"] == 0
     assert row["unambiguous_cases"] == 3
+    assert row["missed_only"] == 3 and row["exact_cases"] == 1
+    assert row["extra_only"] == row["both_errors"] == 0
     assert row["within_sd"] == pytest.approx(0)
     np.testing.assert_array_equal(scores["gain_over_empty"], np.zeros(4))
 
@@ -38,3 +40,18 @@ def test_recover_nonempty_and_compare():
     model[1]["active"] = [1]
     with pytest.raises(ValueError, match="Unpaired GP task"):
         describe(truth, model, "gp-25k")
+
+
+def test_set_errors_are_task_counts_and_reordered_by_the_reference():
+    truth, model = example()
+    model[0].update(pip=[0.6, 0.55], mask=[True, True])
+    model[1].update(pip=[0.1, 0.8], mask=[False, True])
+    model[3].update(pip=[0.9, 0.5], mask=[True, False])
+    row, values = describe(truth, model[::-1], "gp-25k")
+    assert row["missed_only"] == row["extra_only"] == row["both_errors"] == row["exact_cases"] == 1
+    assert row["reference_nonempty_agreement"] == pytest.approx(1 / 3)
+    np.testing.assert_array_equal(values["agreement"], [0, 0, 0, 1])
+    np.testing.assert_array_equal(values["gain_over_empty"], [-1, 0, 0, 1])
+    for wrong in (model[:-1] + [model[0]], model[:-1] + [dict(model[3], key="other")]):
+        with pytest.raises(ValueError, match="Missing or repeated GP task"):
+            describe(truth, wrong, "gp-25k")

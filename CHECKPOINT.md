@@ -6,13 +6,13 @@ Le [guide des expériences](EXPERIENCES.md) relie les 20 tableaux aux différent
 
 ## État vérifié
 
-La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `4eabdcc0788b` a reconstruit 6 rapports et 36 figures à partir de 730 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
+La [relecture CPU](output/verification/tested_replay_notebook.json) de l’[archive de mesures](output/verification/record_manifest.json) `3740de2de225` a reconstruit 6 rapports et 36 figures à partir de 730 fichiers vérifiés. Les sauvegardes des poids et les relevés du budget ont leur propre date. Les compteurs en direct peuvent avoir progressé.
 
 | Série | Enregistré | Couverture et reste à faire |
 |---|---:|---|
 | Modèle principal, lots de 350 000 cellules | 80 000 / 80 000 | Entraînement terminé, poids et optimiseur vérifiés |
 | Tests du standard à 80 000 étapes intégrés à cette archive | 9 / 9 | 50 990 cas inclus sur 50 990, premiers groupes compris |
-| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 62 000 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
+| Tableau 6, variantes à 40 000 étapes et 16 000 cellules | 0 / 9 | 4 commencées, 78 400 mises à jour vérifiées, 0 évaluées sur 3 000 cas chacune |
 | Modèles adaptés | 17 / 17 | Tous les entraînements réduits sont terminés |
 | Mises à jour adaptées | 52 000 / 52 000 | 0 restantes |
 | Évaluations adaptées | 44 / 44 | 28 936 cas mesurés sur 28 936 |
@@ -35,7 +35,7 @@ Au relevé du 28/12/2026 à 16 h 18 UTC, le [budget cumulé](output/verification
 - [Tableau 6](output/verification/sweep-80000/README.md) · AUPRC sur les interactions pures à 80 000 étapes, **0,9202** sur 3 000 jeux. La valeur publiée est de 0,905.
 - [Tableau 3](output/verification/low-80000/README.md) · AUPRC à 20 variables à 80 000 étapes, **0,9329** sur 2 400 jeux. La valeur publiée est de 0,916.
 - À **80 000 étapes**, l’AUPRC du [modèle standard](output/report/index.html) sur les 7 200 jeux de test vaut **0,7975**. La valeur de l’article, à la précision publiée, est 0,754.
-- Au [tableau 7](output/gp-compact/index.html), le réseau à 25 000 étapes avec lots réduits a une erreur absolue moyenne de 0,1502 et retrouve exactement la sélection de référence dans 58,85 % des 2 000 cas.
+- Au [tableau 7](output/gp-compact/index.html), le réseau à 25 000 étapes avec lots réduits a une erreur absolue moyenne de 0,1502 et retrouve la sélection de référence dans 1 177 cas sur 2 000, soit **58,85 %** contre **78,00 %** dans l’article à la même étape.
 - Au [tableau 9](output/verification/panels/table9_estimates.csv), le modèle terminé à 80 000 étapes donne un rapport de RMSE de **0,9498** par rapport à TabPFN avec huit composantes. La comparaison porte sur 10 répétitions dans chacune des 144 configurations. L’article indique 0,946 sur 50 répétitions.
 - Au [tableau 20](output/verification/low-80000/table20.csv), l’écart d’AUPRC avec LinearPFN s’arrondit à +0,050 dans les deux études. La borne inférieure de l’intervalle à 95 % diffère de 0,001.
 - Sur les 72 simulations du scénario D des deux premières répétitions, l’AUPRC du standard atteint 0,8071 avec notre générateur initial et 0,7017 en moyenne sur [64 autres tirages](output/verification/panels/design_D_paired.csv). Les poids du générateur de l’auteur ne sont pas connus. Le tableau 1 conserve les 7 200 simulations initiales.
@@ -58,6 +58,6 @@ Les expériences indépendantes donnent des résultats différents de ceux de l�
 2. Les neuf variantes de pondération ont chacune atteint 2 000 étapes et 3 000 cas. Le modèle knockoff a atteint 3 000 étapes et passé les 20 contrôles d’échange ainsi que le test initial sur 960 cas. Les neuf évaluations initiales du grand réseau sont vérifiées.
 3. Vérifier les extensions de récupération exacte et de contrôle des fausses découvertes. La comparaison la plus étendue avec TabPFN couvre 1 440 cas sur 7 200. Vérifier les nouvelles répétitions en conservant les cas initiaux à l’identique.
 4. Comparer les poids aux jalons de 25 000 et de 100 000 étapes sur les mêmes 2 000 tâches.
-5. Pour le [tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions), les quatre premiers réseaux de graine 0 ont suivi le même calendrier sur le GPU Apple. À 1 000 étapes, chacun avait traité 7 821 tâches et 16 737 503 cellules. Les vérifications à 20 000 étapes pour les poids 0 %, 30 % et 12 % confirment 143 238 tâches et 385 533 145 cellules par réseau. Les rapports séparent ces entraînements à lots réduits et le modèle standard.
+5. Pour le [tableau 6](EXPERIENCES.md#tableau-6--effet-de-la-fréquence-des-interactions), les [dernières sauvegardes vérifiées](output/verification/verified_models.csv) donnent le nombre d’étapes atteint pour chaque poids du mélange. Graine 0, 0 % à 26 700 étapes, 3 % à 5 000 étapes, 12 % à 20 000 étapes et 30 % à 26 700 étapes. Les résultats sur les 3 000 jeux de test sont publiés après les 40 000 étapes et la vérification des prédictions.
 
 La [relecture CPU](README.md) utilise le carnet et les mesures de la même version. Les poids récents, l’état d’AdamW, le carnet de session et les relevés détaillés du compte sont conservés dans la sauvegarde privée locale.

@@ -745,6 +745,20 @@ def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
                 )
     text = "\n".join(gp_table([row], observations))
     assert "25 000" in text and "1 740" in text and "0,5200 [0,5100 à 0,5300]" in text
+    assert "Seule la première évaluation est disponible" in text
+    second = [dict(cell, row="gp-100k") for cell in observations]
+    complete = gp_table([row, dict(row, step=100000, method="gp-100k")], observations + second)
+    assert "Les deux évaluations sont disponibles" in "\n".join(complete)
+    counted = dict(row, exact_cases=1040, missed_only=500, extra_only=400, both_errors=60)
+    assert "25 000 | 1 040 | 500 | 400 | 60 | 2 000" in "\n".join(gp_table([counted], observations))
+    for wrong in (
+        dict(row, missed_only=1),
+        dict(counted, extra_only=401),
+        dict(counted, extra_only=399, exact_cases=1041),
+        dict(counted, extra_only=461, both_errors=-1),
+    ):
+        with pytest.raises(ValueError, match="GP set outcomes"):
+            gp_table([wrong], observations)
     assert "0,0800 | 0,130" in text
     for data in [
         [row, row],
@@ -758,6 +772,64 @@ def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
     for change in (dict(available=500), dict(reduced="False"), dict(coverage="full")):
         with pytest.raises(ValueError):
             gp_table([row], [dict(observations[0], **change), *observations[1:]])
+
+
+def test_gp_progress_keeps_training_pairs_and_case_counts_distinct():
+    from scripts.bilan import gp_progress
+
+    def stage(profile, method, step, agreement):
+        return dict(
+            profile=profile,
+            method=method,
+            step=step,
+            task_count=2000,
+            target_cells=16000,
+            agreement=agreement,
+        )
+
+    def pair(after, before):
+        delta = after["agreement"] - before["agreement"]
+        return dict(
+            profile=after["profile"],
+            method=after["method"],
+            reference_profile=before["profile"],
+            reference_method=before["method"],
+            grid=2000,
+            cases=2000,
+            metric="agreement",
+            value=after["agreement"],
+            baseline_value=before["agreement"],
+            estimate=delta,
+            lo=delta - 0.02,
+            hi=delta + 0.02,
+        )
+
+    a = stage("budget", "gp-25k", 1250, 0.189)
+    b = stage("budget", "gp-100k", 5000, 0.4)
+    c = stage("compact", "gp-25k", 25000, 0.5885)
+    d = stage("compact", "gp-100k", 100000, 0.55)
+    first = pair(c, a)
+    pairs = [first, pair(d, b), pair(d, c), dict(first, grid=500, cases=500)]
+    assert gp_progress([a, b], pairs) == []
+    initial = "\n".join(gp_progress([a, b, c], pairs))
+    assert "1 250 → 25 000 | +39,95 | [37,95 à 41,95]" in initial and "100 000" not in initial
+    complete = "\n".join(gp_progress([a, b, c, d], pairs))
+    assert "Même entraînement | 25 000 → 100 000 | -3,85" in complete
+    assert "Deux entraînements | 5 000 → 100 000 | +15,00" in complete
+    for bad in (
+        [],
+        [first, first],
+        [dict(first, cases=500)],
+        [dict(first, hi=0.1)],
+        [dict(first, value=0.58)],
+        [dict(first, estimate=0.39)],
+        [dict(first, lo="nan")],
+    ):
+        with pytest.raises(ValueError):
+            gp_progress([a, c], bad)
+    for bad in (a, dict(c, step=100000), dict(c, target_cells=32000)):
+        with pytest.raises(ValueError):
+            gp_progress([a, bad], pairs)
 
 
 def test_training_guide_uses_final_weights_after_training(tmp_path):

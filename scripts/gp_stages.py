@@ -86,8 +86,14 @@ def freeze_compact(src: Path, dest: Path):
 def describe(reference, predictions, method):
     if len(reference) != len(predictions) or not predictions:
         raise ValueError("A common exact GP reference is required")
+    # Every vector in the paired comparisons follows the exact task order.
+    by_id = {r["key"]: r for r in predictions}
+    if len(by_id) != len(reference) or set(by_id) != {r["key"] for r in reference}:
+        raise ValueError("Missing or repeated GP task")
+    predictions = [by_id[r["key"]] for r in reference]
     stats, _ = gp_comparison(reference, predictions, method)
-    ref = np.asarray([any(x > 0.5 for x in row["pip"]) for row in reference])
+    target = [np.asarray(row["pip"]) > 0.5 for row in reference]
+    ref = np.array([v.any() for v in target])
     q = [np.array(a["pip"], float) for a in predictions]
     if any(not np.isfinite(v).all() or (v < 0).any() or (v > 1).any() for v in q):
         raise ValueError("Invalid inclusion probability")
@@ -97,6 +103,10 @@ def describe(reference, predictions, method):
     matched = np.asarray(stats["agreement"], float)
     if len(matched) != len(ref):
         raise ValueError("Missing GP comparison")
+    missed = np.array([(a & ~(b > 0.5)).any() for a, b in zip(target, q, strict=True)])
+    extra = np.array([(~a & (b > 0.5)).any() for a, b in zip(target, q, strict=True)])
+    if not np.array_equal(~(missed | extra), matched):
+        raise ValueError("GP set differences inconsistent with exact agreement")
     var = np.concatenate(q)
     details = dict(
         task_count=len(ref),
@@ -111,6 +121,10 @@ def describe(reference, predictions, method):
         empty_baseline=float((~ref).mean()),
         reference_nonempty_agreement=float(matched[ref].mean()),
         nonempty_correct=int(matched[ref].sum()),
+        exact_cases=int(matched.sum()),
+        missed_only=int((missed & ~extra).sum()),
+        extra_only=int((extra & ~missed).sum()),
+        both_errors=int((missed & extra).sum()),
         unambiguous_cases=len(stats["unambiguous"]),
     )
     stats["gain_over_empty"] = matched - (~ref).astype(float)
