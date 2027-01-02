@@ -1,5 +1,7 @@
 # SelectPFN · Pourquoi utiliser Colab et le Mac ?
 
+[Pourquoi les résultats diffèrent-ils de l’article ?](ECARTS.md)
+
 **Le modèle standard de graine 0 a terminé les 80 000 mises à jour et ses neuf séries d’évaluation.** Ses poids servent à réexaminer plusieurs questions de l’article. Pour chaque comparaison, le nombre de cas testés et les choix de simulation déterminent ce qu’on peut en conclure. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
 
 Ce guide explique les choix de calcul au 28 décembre 2026. Les [compteurs vérifiés](CHECKPOINT.md), le [bilan des résultats](output/BILAN.md) et les [écarts avec les tableaux du papier](output/compare/index.html) permettent de suivre les mises à jour.
