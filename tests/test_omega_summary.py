@@ -106,9 +106,9 @@ def test_only_verified_pairs_and_fixed_order(tmp_path):
     results = summary.duration_result(tmp_path, manifest)
     assert results[0] == list(reversed_names[::-1])
     text = "\n".join(comparison_compact(tmp_path, manifest))
-    assert "2 variantes sur 9" in text
-    assert "0,1250 [0,1000 à 0,1500]" in text
-    assert "0,125 / 0,5" in text
+    assert "2 of 9 variants" in text
+    assert "0.1250 [0.1000, 0.1500]" in text
+    assert "0.125 / 0.5" in text
     (tmp_path / "extended/comparison.csv").write_text("wrong")
     with pytest.raises(ValueError, match="Unverified"):
         comparison_compact(tmp_path, manifest)
@@ -152,7 +152,7 @@ def test_rebuild_thresholds_from_paired_counts(tmp_path):
     assert early[name, 2000, "34"][0] == "not reached"
     assert (name, 40000, "34") not in early
     report = "\n".join(comparison_compact(tmp_path, manifest))
-    assert "| 0 % | 0 | x₃, x₄ | non atteint | non atteint | &lt; 56 |" in report
+    assert "| 0% | 0 | x₃, x₄ | not reached | not reached | &lt; 56 |" in report
     assert summary.SWEEP_FILE in report
     for damage in (
         {"sha256": "a" * 64},
@@ -211,8 +211,8 @@ def test_compact_weight_and_seed_contrasts(tmp_path):
     write_csv(path, rows)
     hashes[path.name] = filehash(path)
     result = "\n".join(comparison_compact(tmp_path, manifest))
-    assert "0 → 30 %" in result and "Graine 0 → 1 à 30 %" in result
-    assert "5 / 2 990 / 5" in result and "5 / 90 / 5" in result
+    assert "0 → 30%" in result and "Seed 0 → 1 at 30%" in result
+    assert "5 / 2,990 / 5" in result and "5 / 90 / 5" in result
     for bad in (dict(higher=6), dict(cases=200), dict(estimate=0.1), dict(comparison="omega-00-0")):
         write_csv(path, rows[:-1] + [dict(rows[-1], **bad)])
         with pytest.raises(ValueError, match="Unverified"):

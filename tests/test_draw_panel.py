@@ -41,7 +41,7 @@ def test_recovery_guide_counts_each_response_network_once():
         for i in range(65)
     ]
     text = "\n".join(recovery_draws(raw))
-    assert "300 | 1 / 36 | 0,0278 | 0,0000" in text
+    assert "300 | 1 / 36 | 0.0278 | 0.0000" in text
     for bad in [raw[:-1], [*raw, *raw], [dict(raw[0], exact=4), *raw[1:]]]:
         with pytest.raises(ValueError):
             recovery_draws(bad)
@@ -125,7 +125,7 @@ def test_d_sensitivity_is_a_complete_separate_comparison():
             dict(step=36662, study=study, cases=n, seed=k, auprc=0.7 if k else 0.9) for k in range(65)
         )
     text = "\n".join(response_networks(summary, raw))
-    assert "36 662 | Principale | 72 | 0,9000 | 0,7000 | 0 / 64" in text
+    assert "36,662 | Main | 72 | 0.9000 | 0.7000 | 0 / 64" in text
     for broken in (raw[1:], [*raw, raw[0]], raw[:130]):
         with pytest.raises(ValueError):
             response_networks(summary, broken)
@@ -171,7 +171,7 @@ def test_response_change_is_paired_by_seed_and_checkpoints():
                 )
             )
     text = " ".join(response_change(rows, raw))
-    assert "Principale | 288 | 0,6400 | 0,5150 | -0,0100 | 0 / 64" in text
+    assert "Main | 288 | 0.6400 | 0.5150 | -0.0100 | 0 / 64" in text
     for change in (
         dict(cases=720),
         dict(seed=64),

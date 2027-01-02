@@ -127,12 +127,12 @@ def test_sensitivity_checks_provenance_and_recounts_robust_groups(tmp_path):
     audit = root / "final_calibration.json"
     audit.write_text(json.dumps(proof))
     job = dict(step="80000", records="10000", sha256="a" * 64)
-    values = "0,00500 | 0,04200 | 0,7000 | 10 / 10"
-    assert "9 des" in calibration_sensitivity(tmp_path, job, values, tables)[1]
+    values = "0.00500 | 0.04200 | 0.7000 | 10 / 10"
+    assert "9 of" in calibration_sensitivity(tmp_path, job, values, tables)[1]
     with pytest.raises(ValueError, match="different run"):
         calibration_sensitivity(tmp_path, dict(job, records="1000"), values, tables)
     with pytest.raises(ValueError, match="disagree"):
-        calibration_sensitivity(tmp_path, job, values.replace("0,7000", "0,7100"), tables)
+        calibration_sensitivity(tmp_path, job, values.replace("0.7000", "0.7100"), tables)
     summary["robust_groups"] = 10
     audit.write_text(json.dumps(proof))
     with pytest.raises(ValueError, match="disagree"):

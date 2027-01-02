@@ -1,322 +1,322 @@
-# SelectPFN · Pourquoi utiliser Colab et le Mac ?
+# SelectPFN · Why use both Colab and a Mac?
 
-[Pourquoi les résultats diffèrent-ils de l’article ?](ECARTS.md)
+[Why do the results differ from the paper?](ECARTS.md)
 
-**Le modèle standard de graine 0 a terminé les 80 000 mises à jour et ses neuf séries d’évaluation.** Ses poids servent à réexaminer plusieurs questions de l’article. Pour chaque comparaison, le nombre de cas testés et les choix de simulation déterminent ce qu’on peut en conclure. Le grand réseau, les autres graines et les modèles spécialisés demandent leurs propres entraînements.
+**The standard model with seed 0 completed 80,000 updates and all nine evaluation series.** I used its weights to revisit several questions from the paper. What each comparison shows depends on the number of cases tested and the simulation choices. The large network, the other seeds and the specialized models each require separate training runs.
 
-Ce guide explique les choix de calcul au 28 décembre 2026. Les [compteurs vérifiés](CHECKPOINT.md), le [bilan des résultats](output/BILAN.md) et les [écarts avec les tableaux du papier](output/compare/index.html) permettent de suivre les mises à jour.
+This guide describes the computing choices as of 28 December 2026. See the [verified counters](CHECKPOINT.md), [results report](output/BILAN.md) and [comparison with the paper’s tables](output/compare/index.html) for updates.
 
-## Que comptent les 50 990 évaluations ?
+## What do the 50,990 evaluations count?
 
-Une simulation peut servir à mesurer le classement, la sélection exacte et la prédiction. Le tableau compte une évaluation par usage dans une série. La troisième colonne indique combien de jeux apparaissent pour la première fois en lisant les lignes de haut en bas.
+A single simulation can test ranking, exact recovery and prediction. The table counts one evaluation per use within a series. Reading from top to bottom, the third column counts datasets that appear for the first time.
 
-| Série du standard | Évaluations | Nouveaux jeux avec empreinte | Nouveaux tests de prédiction |
+| Standard model test | Evaluations | New datasets with fingerprints | New prediction tests |
 |---|---:|---:|---:|
-| Classement principal | 7 200 | 7 200 | — |
-| Classement avec 20 variables | 2 400 | 2 400 | — |
-| Sélection exacte sur six scénarios | 9 720 | 5 400 | — |
-| Détection des interactions | 3 000 | 2 740 | — |
-| Calibration des probabilités | 10 000 | Comptés séparément | — |
-| OpenML avec réponse simulée | 1 400 | 1 400 | — |
-| OpenML avec réponse observée | 350 | 350 | 350 |
-| Prédiction sur la grille principale | 7 200 | 0 | 7 200 |
-| Prédiction sur les six scénarios | 9 720 | 0 | 5 400 |
-| **Total** | **50 990** | **19 490** | **12 950** |
+| Main ranking test | 7,200 | 7,200 | — |
+| Ranking with 20 predictors | 2,400 | 2,400 | — |
+| Exact recovery across six designs | 9,720 | 5,400 | — |
+| Interaction detection | 3,000 | 2,740 | — |
+| Probability calibration | 10,000 | Counted separately | — |
+| OpenML with simulated responses | 1,400 | 1,400 | — |
+| OpenML with observed responses | 350 | 350 | 350 |
+| Prediction on the main grid | 7,200 | 0 | 7,200 |
+| Prediction across six designs | 9,720 | 0 | 5,400 |
+| **Total** | **50,990** | **19,490** | **12,950** |
 
-Les 10 000 tâches de calibration portent des identifiants distincts et ne disposent pas des mêmes empreintes. Elles restent donc à part. Les 12 950 tests de prédiction se rapportent aux jeux déjà comptés dans la troisième colonne. En particulier, les tableaux 9 et 19 partagent 4 320 tests. Les erreurs enregistrées y sont identiques pour chaque méthode commune.
+The 10,000 calibration tasks have separate identifiers and lack comparable fingerprints, so I count them separately. The 12,950 prediction tests use datasets already counted in the third column. In particular, Tables 9 and 19 share 4,320 tests. Each method common to both tables has identical recorded errors on those tests.
 
-Le [contrôle des recoupements](output/verification/standard_overlap.csv) vérifie que les entrées, les probabilités de sélection et les décisions concordent sur chaque jeu partagé. Sur les cas de prédiction communs, il vérifie aussi les empreintes des lignes de test et les erreurs. On peut le relancer depuis le dossier du projet avec `python -m scripts.standard_overlap chemin/vers/SelectPFN-records.zip`.
+The [overlap check](output/verification/standard_overlap.csv) verifies that inputs, inclusion probabilities and decisions agree on every shared dataset. For shared prediction cases it also checks fingerprints of the test rows and the prediction errors. To repeat the check from the project root, run `python -m scripts.standard_overlap path/to/SelectPFN-records.zip`.
 
-## Une étape, un entraînement et une évaluation
+## Training steps, training runs and evaluations
 
-Imaginons un tableau de 100 lignes et 50 variables, dont cinq influencent la réponse. Le simulateur connaît ces cinq variables. Le réseau doit apprendre à les repérer et à prédire la réponse sur de nouvelles lignes. Une étape rassemble plusieurs tableaux simulés, combine les erreurs sur ces deux objectifs et met à jour une fois les paramètres du réseau.
+Consider a table with 100 rows and 50 predictors, five of which influence the response. The simulator knows which five matter. The network learns to identify them and predict the response for new rows. Each training step groups several simulated tables into one batch, combines the losses for both objectives and updates the network parameters once.
 
-Sur cet exemple de 5 000 cellules par tableau, une cible de 350 000 correspond à 70 tableaux par étape, contre environ 3 avec une cible de 16 000. Le nombre varie selon les dimensions simulées. Quand un seul tableau dépasse la cible, il est conservé entier.
+In this example, each table contains 5,000 cells. A target of 350,000 cells gives 70 tables per step, compared with about 3 at a target of 16,000. The actual count depends on the simulated dimensions. A single table that exceeds the target stays intact.
 
-Après l’entraînement, on fige les poids. Pour chaque nouveau tableau, le réseau produit une probabilité d’inclusion par variable. On retient les probabilités **strictement supérieures à 0,5**. On peut aussi tirer 64 ensembles de variables suivant ces probabilités et moyenner les prédictions. Ces opérations d’évaluation n’ajoutent aucune étape d’entraînement.
+After training, I freeze the weights. For each new table, the network returns an inclusion probability per variable. I select variables with probabilities **strictly above 0.5**. I can also draw 64 subsets according to those probabilities and average their predictions. Evaluation leaves the training step count unchanged.
 
-## Quels calculs ont un lien direct avec le résultat publié ?
+## Which computations directly test the published results?
 
-| Opération | Apport à la reproduction |
+| Task | Contribution to the reproduction |
 |---|---|
-| Entraîner le modèle standard de graine 0 sur Colab | Effectuer 80 000 mises à jour avec des lots de taille comparable à celle du papier. À chaque changement de session, restaurer les poids, l’optimiseur et les compteurs. |
-| Tester les poids Colab sur le Mac | Mesurer les performances du modèle Colab sans modifier ses poids. L’appareil de test peut modifier légèrement les arrondis numériques. |
-| Calculer les méthodes de comparaison et les références exactes | Réutiliser ces mesures pour les modèles qui ont les mêmes jeux de test. Par exemple, la référence de moindres carrés du tableau 19 est indépendante du réseau. |
-| Entraîner de petites versions sur le Mac | Vérifier le déroulement des expériences, explorer la sensibilité à un entraînement réduit et couvrir les variantes qui coûteraient trop cher à leur taille initiale. Ces poids restent séparés de ceux de Colab. |
-| Ajouter des jeux de test aux versions réduites | Réduire l’incertitude de la mesure pour ces poids. Cela ne corrige pas le manque d’entraînement du réseau. |
+| Train the standard model with seed 0 on Colab | Run 80,000 updates with batches comparable in size to the paper’s. Restore weights, optimizer state and counters between sessions. |
+| Evaluate the Colab weights on the Mac | Measure performance with the weights held fixed. Hardware differences can slightly affect numerical rounding. |
+| Compute baselines and exact references | Reuse the measurements across models evaluated on the same datasets. For example, the least squares reference in Table 19 is independent of the network. |
+| Run reduced training schedules on the Mac | Check the procedure, assess sensitivity to reduced training and cover variants that would be too costly at the original scale. Keep these weights separate from the Colab weights. |
+| Evaluate the reduced models on more datasets | Reduce measurement uncertainty for the same weights. More test data cannot compensate for less training. |
 
-Le Mac consomme de l’électricité, de la mémoire, du temps processeur et du temps GPU. Il n’utilise aucune unité Colab. En cas de concurrence pour les ressources locales, les tests des poids entraînés à l’échelle du papier et les méthodes de comparaison sont prioritaires.
+The Mac uses electricity, memory, CPU time and GPU time without consuming Colab units. When local jobs compete for resources, evaluations of the weights trained at the paper’s scale and baseline methods take priority.
 
-## Les entraînements reconstruits
+## Training schedules
 
-Le standard utilise 6 couches de largeur 128 et 4 têtes d’attention. Le grand réseau utilise 8 couches de largeur 256 et 8 têtes. La taille du réseau est conservée dans les versions réduites. La graine détermine notamment l’initialisation et les simulations. Changer de graine donne un autre entraînement.
+The standard model has 6 layers of width 128 and 4 attention heads. The large network has 8 layers of width 256 and 8 heads. The reduced runs retain the same network sizes. The seed controls initialization and simulation draws, among other things. Each seed defines a separate training run.
 
-| Famille | Nombre de réseaux | Étapes de référence pour chacun | Étapes réduites pour chacun |
+| Model family | Networks | Reference steps per network | Reduced steps per network |
 |---|---:|---:|---:|
-| Standard, graines 0, 1, 2 | 3 | 80 000 | 4 000 |
-| Grand réseau | 1 | 120 000 | 6 000 |
-| Mélange modifié sans la famille d’interactions pures | 1 | 80 000 par hypothèse | 4 000 |
-| Fréquence des interactions pures | 9 | 40 000 | 2 000 |
-| Sélection avec variables témoins, dite knockoff+ | 1 | 50 000 à 60 000 | 3 000 |
-| Processus gaussiens, réseau standard | 1 | 25 000 puis 75 000 de plus | 1 250 puis 3 750 de plus |
-| Processus gaussiens, grand réseau | 1 | 80 000 | 4 000 |
+| Standard, seeds 0, 1, 2 | 3 | 80,000 | 4,000 |
+| Large network | 1 | 120,000 | 6,000 |
+| Modified mixture without the pure interaction family | 1 | 80,000 assumed | 4,000 |
+| Pure interaction frequency | 9 | 40,000 | 2,000 |
+| Variable selection with knockoff+ | 1 | 50,000 to 60,000 | 3,000 |
+| Gaussian process, standard network | 1 | 25,000 then 75,000 more | 1,250 then 3,750 more |
+| Gaussian process, large network | 1 | 80,000 | 4,000 |
 
-Le [plan de référence](output/budget/training.csv) retient 350 000 cellules dans la plage de 300 000 à 400 000 de l’annexe et 60 000 étapes pour knockoff+. Il représente **1 040 000 mises à jour** selon ces choix. Les 17 versions réduites totalisent 52 000 mises à jour avec une cible de 16 000 cellules chacune. Pour le standard de graine 0, les simulations planifiées représentent 110 467 899 cellules contre 27 999 116 703, soit **0,395 %** du volume de référence. Le coût en secondes dépend aussi de la forme des tableaux et du matériel.
+The [reference plan](output/budget/training.csv) uses 350,000 cells within the appendix’s range of 300,000 to 400,000, and 60,000 steps for knockoff+. These choices give a total of **1,040,000 updates**. The 17 reduced runs total 52,000 updates with a target of 16,000 cells each. For the standard model with seed 0, the planned simulations use 110,467,899 cells compared with 27,999,116,703, or **0.395%** of the reference volume. Elapsed time also depends on the table dimensions and the hardware.
 
-Les [17 modèles adaptés](output/verification/models-budget.json) ont atteint leur objectif de 52 000 mises à jour au total. Leurs journaux comptent 346 651 tâches simulées et 1 377 802 804 cellules, selon les compteurs propres à chaque expérience. Le [contrôle de restauration](output/verification/resume-budget.json) couvre les 17 états sauvegardés. Les tests de performance suivent un calendrier séparé.
+The [17 reduced models](output/verification/models-budget.json) reached their combined target of 52,000 updates. Their logs record 346,651 simulated tasks and 1,377,802,804 cells according to the counters for each experiment. The [restore check](output/verification/resume-budget.json) covers all 17 saved states. Performance evaluations follow a separate schedule.
 
-Une série supplémentaire sur les processus gaussiens conserve les 100 000 étapes avec des lots de 16 000 cellules pour examiner l’effet d’un calendrier plus long. Les deux jalons d’un même réseau ne comptent qu’une fois dans les entraînements. Les essais de vitesse sur GPU, les anciens essais avec des dimensions plafonnées et la branche à petits lots issue de l’étape 48 067 restent aussi distincts.
+An additional Gaussian process run keeps the 100,000-step target with 16,000 cells per batch to study the effect of longer training. Two checkpoints from the same network count as one training run. GPU speed trials, earlier trials with capped dimensions and the small-batch branch starting at step 48,067 remain separate.
 
-## Tableaux 1 à 3 et 15 · Quel gain mesure-t-on avec le grand réseau ?
+## Tables 1 to 3 and 15 · How much does the large network gain?
 
-Sur les **7 200 mêmes simulations**, le grand réseau adapté obtient une AUPRC supérieure de **0,0329** à celle du standard adapté, avec un intervalle apparié à 95 % de 0,0314 à 0,0344. Le papier rapporte un gain de **0,017** [0,016 à 0,018]. Les deux comparaisons favorisent le grand réseau. La taille des réseaux et leur durée d’entraînement changent ensemble, ce qui empêche d’isoler l’effet de la taille.
+On the **same 7,200 simulations**, the large network’s AUPRC exceeded the standard model’s by **0.0329** under the reduced schedules, with a paired 95% interval of 0.0314 to 0.0344. The paper reports a gain of **0.017** [0.016, 0.018]. Both comparisons favor the large network. Because network size and training length change together, I cannot isolate the effect of size.
 
-| Mesure | Jeux | Standard adapté à 4 000 étapes | Grand adapté à 6 000 étapes | Standard de l’article | Grand de l’article |
+| Metric | Datasets | Reduced standard at 4,000 steps | Reduced large at 6,000 steps | Paper, standard | Paper, large |
 |---|---:|---:|---:|---:|---:|
-| AUPRC du tableau 1 | 7 200 | 0,6123 | 0,6452 | 0,754 | 0,771 |
-| Ensemble exactement retrouvé au tableau 1 | 7 200 | 0,83 % | 2,86 % | 19,2 % | 21,5 % |
-| AUPRC à 20 variables du tableau 3 | 2 400 | 0,8323 | 0,8592 | 0,916 | 0,923 |
+| Table 1 AUPRC | 7,200 | 0.6123 | 0.6452 | 0.754 | 0.771 |
+| Table 1 exact recovery | 7,200 | 0.83% | 2.86% | 19.2% | 21.5% |
+| Table 3 AUPRC with 20 predictors | 2,400 | 0.8323 | 0.8592 | 0.916 | 0.923 |
 
-Les [résultats sur la grille complète](output/extended/comparison.csv) conservent les 720 et 240 premiers jeux de la [comparaison initiale](output/budget/report/comparison.csv). La première ligne évalue la qualité du classement des variables. La deuxième exige de retrouver toutes les variables utiles sans en ajouter aucune. Le standard entraîné **80 000 étapes sur Colab** atteint pour sa part 0,7975 et 24,47 % sur les 7 200 jeux. Pour comparer les deux architectures dans les conditions de l’article, il reste à entraîner le grand réseau pendant 120 000 étapes avec les lots d’origine.
+The [results on the complete grid](output/extended/comparison.csv) include the first 720 and 240 datasets from the [initial comparison](output/budget/report/comparison.csv). The first row measures ranking quality. The second requires selecting all relevant variables and no others. The standard model trained for **80,000 steps on Colab** achieved 0.7975 and 24.47% on the 7,200 datasets. A comparison of both architectures under the paper’s conditions would require training the large network for 120,000 steps at the original batch size.
 
-## Tableaux 4 et 18 · Quelles variables sont retrouvées ensemble ?
+## Tables 4 and 18 · Which variables does the model recover together?
 
-Un essai est réussi si les variables dont la probabilité d’inclusion dépasse 0,5 correspondent exactement aux variables utilisées pour simuler la réponse. Sur les **9 720 jeux** du tableau 18, le [standard à 80 000 étapes](output/verification/panels/standard_support.csv) réussit 4 177 fois (42,97 %). Le [grand réseau à 6 000 étapes](output/extended/comparison.csv) réussit 1 002 fois (10,31 %), le standard à 4 000 étapes 658 fois (6,77 %). Parmi les deux modèles adaptés, le grand réussit seul dans 487 cas, le standard seul dans 143.
+A trial succeeds if the variables with inclusion probability above 0.5 exactly match those used to simulate the response. Across the **9,720 datasets** in Table 18, the [standard model at 80,000 steps](output/verification/panels/standard_support.csv) succeeded 4,177 times (42.97%). The [large network at 6,000 steps](output/extended/comparison.csv) succeeded 1,002 times (10.31%) and the standard model at 4,000 steps succeeded 658 times (6.77%). Of the two reduced models, only the large one succeeded in 487 cases and only the standard one in 143.
 
-Le tableau 4 détaille six groupes de 540 jeux chacun. Les trois colonnes centrales donnent le nombre de sélections entièrement correctes. Les taux de l’article sont arrondis.
+Table 4 details six groups of 540 datasets each. The three middle columns count exact recoveries. The paper reports rounded percentages.
 
-| Scénario et nombre de lignes | Standard à 80 000 | Standard à 4 000 | Grand à 6 000 | Article, standard à 80 000 | Article, grand à 120 000 |
+| Design and rows | Standard at 80,000 | Standard at 4,000 | Large at 6,000 | Paper, standard at 80,000 | Paper, large at 120,000 |
 |---|---:|---:|---:|---:|---:|
-| C · 300 | 62 | 0 | 0 | 7 % | 15 % |
-| C · 800 | 167 | 0 | 0 | 24 % | 41 % |
-| D · 300 | 170 | 1 | 9 | 2 % | 4 % |
-| D · 800 | 333 | 6 | 61 | 23 % | 36 % |
-| L10 · 300 | 157 | 0 | 7 | 28 % | 33 % |
-| L10 · 800 | 283 | 2 | 45 | 53 % | 59 % |
+| C · 300 | 62 | 0 | 0 | 7% | 15% |
+| C · 800 | 167 | 0 | 0 | 24% | 41% |
+| D · 300 | 170 | 1 | 9 | 2% | 4% |
+| D · 800 | 333 | 6 | 61 | 23% | 36% |
+| L10 · 300 | 157 | 0 | 7 | 28% | 33% |
+| L10 · 800 | 283 | 2 | 45 | 53% | 59% |
 
-Un zéro dans ce tableau peut masquer des détections partielles. Dans le groupe C à 800 lignes, le grand réseau adapté retrouve les deux variables du terme sinusoïdal sur 4 jeux et une seule sur 33 autres. Il ne retrouve jamais exactement les six variables utiles sans en ajouter. Le standard à 80 000 étapes retrouve le couple sur 191 jeux et l’ensemble exact sur 167. Le tableau 6 étudie ce couple sur une grille différente.
+A zero here can hide partial detection. On design C with 800 rows, the reduced large network found both variables in the sine term on 4 datasets and just one on another 33. It never selected exactly the six relevant variables. The standard model at 80,000 steps found the pair on 191 datasets and recovered the exact set on 167. Table 6 studies this pair on a different grid.
 
-## Tableaux 15 et 20 · Quelles différences restent significatives ?
+## Tables 15 and 20 · Which differences remain significant?
 
-Le standard à 80 000 étapes a une AUPRC moyenne supérieure à celles des douze méthodes comparées sur les mêmes 7 200 jeux et des trois méthodes comparées sur les mêmes 2 400 jeux. Les corrections de Holm portent sur des groupes plus larges de 27 et 8 tests, dont certains nécessitent le grand réseau au calendrier d’origine.
+At 80,000 steps the standard model had higher mean AUPRC than each of the twelve methods compared on the same 7,200 datasets and the three methods compared on the same 2,400 datasets. The Holm adjustments cover larger families of 27 and 8 tests. Some require the large network trained on the original schedule.
 
-On peut [borner les valeurs corrigées](output/verification/holm-80000/README.md) en laissant les résultats encore inconnus prendre toutes les valeurs possibles. Sur 15 tests du standard, 13 doivent donner la même mention `<1e-300` que l’article. Pour LinearPFN et DART à 20 variables, même la borne supérieure est inférieure à la valeur publiée. Les deux tests qui comparent le standard à TabPFN par permutation ou SHAP restent à compléter. Le décompte des résultats reproduits exclut ces bornes.
+I can [bound the adjusted p-values](output/verification/holm-80000/README.md) by allowing the missing results to take any possible value. Of the 15 tests involving the standard model, 13 must display the same `<1e-300` as in the paper. For LinearPFN and DART with 20 predictors, even the upper bound falls below the published value. The two comparisons with TabPFN using permutation or SHAP remain incomplete. I excluded these bounds from the count of reproduced results.
 
-### Que donnent les comparaisons partielles avec les classements de TabPFN ?
+### What do the available TabPFN ranking comparisons show?
 
-Le tableau 9 évalue les prédictions. Aux tableaux 15 et 20, on demande à TabPFN de classer les variables. Pour la permutation, on mesure la hausse de l’erreur quand on mélange les valeurs d’une colonne. Pour SHAP, on estime la contribution de chaque variable aux prédictions. On soustrait ensuite l’AUPRC de ce classement à celle de SelectPFN pour chaque jeu de données. Le [fichier des différences appariées](output/verification/panels/importance_pairs.csv) détaille les quatre scénarios.
+Table 9 evaluates predictions. In Tables 15 and 20, TabPFN ranks variables. Permutation importance measures the increase in error after shuffling one column. SHAP estimates each variable’s contribution to the predictions. For each dataset I subtract the AUPRC of that ranking from SelectPFN’s AUPRC. The [paired differences](output/verification/panels/importance_pairs.csv) cover all four designs.
 
-| Méthode de classement | Jeux utilisés / article | Composantes de TabPFN | Écart à 4 000 étapes | Écart à 80 000 étapes et IC à 95 % | Écart du papier |
+| Ranking method | Datasets used / paper | TabPFN estimators | Difference at 4,000 steps | Difference at 80,000 steps and 95% CI | Paper difference |
 |---|---:|---:|---:|---:|---:|
-| Permutation | 144 / 1 440 | 1 sur 8 | −0,0163 | +0,1696 [0,1409 à 0,1978] | +0,147 |
-| SHAP | 48 / 960 | 8 sur 8 | −0,0595 | +0,0387 [0,0196 à 0,0590] | +0,090 |
+| Permutation | 144 / 1,440 | 1 of 8 | −0.0163 | +0.1696 [0.1409, 0.1978] | +0.147 |
+| SHAP | 48 / 960 | 8 of 8 | −0.0595 | +0.0387 [0.0196, 0.0590] | +0.090 |
 
-Le modèle final fait mieux dans 111 cas sur 144 pour la permutation et 28 sur 48 pour SHAP. Il fait jeu égal dans 28 et 16 cas respectivement. Chaque test couvre une seule répétition de toutes les configurations. Les intervalles reposent sur 2 000 rééchantillonnages des paires et ne mesurent pas l’effet de passer d’une à huit composantes. Ces estimations restent séparées des corrections de Holm du papier.
+The final model ranked better in 111 of 144 cases for permutation and 28 of 48 for SHAP. It tied in 28 and 16 cases, respectively. Each test covers one repetition of every setting. The intervals use 2,000 paired resamples and do not measure the effect of going from one estimator to eight. These estimates remain separate from the paper’s Holm adjustments.
 
-### Quel est l’effet du passage d’une à huit composantes ?
+### How much does increasing the number of estimators from one to eight help?
 
-Pour les **48 configurations à 50 variables** du tableau 15, la [comparaison avec huit composantes](output/verification/panels/permutation_ensemble.csv) reprend exactement les jeux de la première répétition, le découpage des observations et les permutations. TabPFN passe d’une AUPRC de 0,7457 à 0,7781. Le gain apparié vaut **0,0324** [0,0066 à 0,0611].
+For the **48 settings with 50 predictors** in Table 15, the [eight-estimator comparison](output/verification/panels/permutation_ensemble.csv) uses exactly the same datasets, row splits and permutations as the first repetition. TabPFN’s AUPRC rose from 0.7457 to 0.7781. The paired gain was **0.0324** [0.0066, 0.0611].
 
-Le standard entraîné à 80 000 étapes atteint 0,8935 sur ces mêmes jeux, soit un avantage de **0,1154** [0,0760 à 0,1595] sur TabPFN à huit composantes. Il gagne dans 31 cas, fait jeu égal dans 14 et perd dans 3. L’estimation de 0,147 dans le papier réunit aussi les essais à 200 et 500 variables, avec dix répétitions par configuration.
+The standard model trained for 80,000 steps achieved 0.8935 on these datasets, an advantage of **0.1154** [0.0760, 0.1595] over TabPFN with eight estimators. It won 31 comparisons, tied 14 and lost 3. The paper’s estimate of 0.147 also covers 200 and 500 predictors, with ten repetitions per setting.
 
-## Tableaux 1 et 16 · Pourquoi regarder le scénario D séparément ?
+## Tables 1 and 16 · Why examine design D separately?
 
-Dans le scénario D, un réseau fixé avant la simulation transforme huit variables en signal. Ses poids font partie du générateur des données, indépendamment des poids que SelectPFN apprend ensuite à l’entraînement. Les poids utilisés par l’auteur pour D manquent dans les sources publiques.
+In design D, a network fixed before simulation transforms eight variables into a signal. Its weights belong to the data generator and are independent of the weights SelectPFN learns during training. The public materials do not include the author’s weights for D.
 
-Au [terme des 80 000 mises à jour](output/verification/main-80000/README.md), les 7 200 jeux donnent une AUPRC de **0,7975** [0,7921 à 0,8028] contre **0,754** [0,748 à 0,759] dans le tableau 1. Les scénarios A, B et C donnent 0,7933 ensemble. Le scénario D donne 0,8100. Sur l’écart de 0,0439 calculé à partir de la figure 1, D contribue pour environ **0,0331**. Le calcul à partir des chiffres arrondis des tableaux place cette contribution entre 0,0312 et 0,0337.
+[After 80,000 updates](output/verification/main-80000/README.md), AUPRC across the 7,200 datasets was **0.7975** [0.7921, 0.8028] versus **0.754** [0.748, 0.759] in Table 1. Designs A, B and C together gave 0.7933. Design D gave 0.8100. Of the 0.0439 gap estimated from Figure 1, D accounts for about **0.0331**. The rounded entries in the tables put this contribution between 0.0312 and 0.0337.
 
-Au jalon intermédiaire de 48 067 étapes, les 5 400 cas des scénarios A, B et C donnent ensemble une AUPRC de **0,7799**, proche des **0,7790** lus sur la figure 1. Les 1 800 cas du scénario D donnent **0,7982** contre environ **0,6774**. Comme chaque scénario pèse un quart, D contribue pour environ **0,0302** à l’écart global de **0,0309**. Le [calcul par scénario et par étape](output/verification/panels/main_designs.csv) sépare les lectures graphiques des bornes déduites des arrondis du papier.
+At the intermediate checkpoint of 48,067 steps, the 5,400 cases from designs A, B and C had a combined AUPRC of **0.7799**, close to the **0.7790** read from Figure 1. The 1,800 cases from design D gave **0.7982** versus approximately **0.6774**. Each design carries one quarter of the weight, so D contributes about **0.0302** to the overall gap of **0.0309**. The [breakdown by design and checkpoint](output/verification/panels/main_designs.csv) separates readings from the plot from bounds derived from the paper’s rounding.
 
-Pour tester l’influence de ce choix, on évalue les mêmes poids de SelectPFN avec **65 réseaux générateurs**. Dans l’étude principale, chaque générateur sert à produire les réponses de 72 jeux, à variables et bruit standardisé identiques. À 36 662 étapes, l’AUPRC vaut 0,7946 avec le générateur initial et 0,6886 en moyenne pour les 64 autres. Deux tirages sur 64 dépassent le premier. Le [diagnostic de sensibilité](output/verification/panels/design_D_sensitivity.csv) suit ce protocole séparément pour chaque jalon étudié. La comparaison principale garde le générateur de départ et les quatre scénarios.
+To assess sensitivity, I evaluated the same SelectPFN weights with **65 response networks**. In the main study, each network generated responses for 72 datasets with identical predictors and standardized noise. At 36,662 steps, AUPRC was 0.7946 with the original generator and averaged 0.6886 across the other 64. Two of the 64 draws exceeded the original. The [sensitivity check](output/verification/panels/design_D_sensitivity.csv) repeats this procedure separately at each checkpoint. The main comparison retains the original generator and all four designs.
 
-Avec les [poids finaux](output/verification/panels/design_D_paired.csv), le générateur initial donne une AUPRC de **0,8071** sur les mêmes 72 cas D, contre une moyenne de **0,7017** sur les 64 autres tirages. Deux tirages sur 64 le dépassent. En gardant aussi les 216 cas A, B et C des deux premières répétitions, l’AUPRC sur les quatre scénarios passe de 0,8028 avec le tirage initial à 0,7765 en moyenne sur les autres. Pour chacun de ces 64 tirages, le score global augmente entre les étapes 36 662 et 80 000. On retrouve donc l’effet de la poursuite de l’entraînement sur ce sous-ensemble, malgré la sensibilité du niveau du score au générateur.
+With the [final weights](output/verification/panels/design_D_paired.csv), AUPRC on the same 72 design D cases was **0.8071** for the original generator and averaged **0.7017** over the 64 alternative draws. Two of the 64 exceeded the original. Including the 216 cases from A, B and C in the first two repetitions, AUPRC across all four designs was 0.8028 with the original draw and averaged 0.7765 over the alternatives. For every one of the 64 draws, the overall score increased between steps 36,662 and 80,000. On this subset, the gain from continued training was consistent across generators even though the score itself varied.
 
-### Que devient la sélection exacte quand le générateur change ?
+### How does changing the generator affect exact recovery?
 
-À 800 observations, le modèle final retrouve toutes les variables actives sans faux positif dans **333 jeux D sur 540** (61,7 %). L’article donne 23 %. Pour tester le rôle du générateur sur cette mesure, on reprend les deux premières répétitions de chacune des 18 configurations, soit 36 jeux. Le réseau de réponse change à chaque tirage, en gardant les variables explicatives et le bruit standardisé de chaque jeu.
+With 800 observations, the final model found all active variables without false positives in **333 of 540 design D datasets** (61.7%). The paper reports 23%. To assess sensitivity to the generator, I used the first two repetitions of each of the 18 settings, giving 36 datasets. Each draw changed the response network while keeping the predictors and standardized noise fixed for each dataset.
 
-Avec le générateur initial, on compte 12 succès sur 18 à chacune des deux répétitions, soit **24 sur 36**. Les 64 autres générateurs donnent en moyenne **9,5 succès sur 36** (26,4 %), avec une étendue de 0 à 25. Trois tirages sur 64 atteignent ou dépassent les 24 succès initiaux. Les [résultats pour 100, 300 et 800 observations](output/verification/panels/design_D_recovery.csv) donnent les effectifs pour chaque tirage. Les 64 tirages réutilisent les mêmes 36 jeux par taille. La proximité entre leur moyenne et les 23 % de l’article ne permet pas de retrouver les poids utilisés par l’auteur.
+The original generator gave 12 successes out of 18 in each repetition, or **24 out of 36**. The other 64 generators averaged **9.5 successes out of 36** (26.4%), ranging from 0 to 25. Three of the 64 draws matched or exceeded the original 24 successes. The [results for 100, 300 and 800 observations](output/verification/panels/design_D_recovery.csv) give counts per draw. All 64 draws reuse the same 36 datasets at each size. The proximity of their mean to the paper’s 23% does not identify the author’s weights.
 
-### La précision de calcul peut-elle expliquer l’écart ?
+### Can numerical precision explain the gap?
 
-On a réévalué les mêmes poids finaux sur les mêmes données en précision simple (FP32) et en précision réduite (BF16) sur le GPU Apple. Ce test isole le calcul des prédictions une fois l’entraînement terminé. Il ne mesure pas l’effet qu’aurait un nouvel entraînement en FP32.
+I evaluated the same final weights on the same data in single precision (FP32) and reduced precision (BF16) on the Apple GPU. This check isolates inference after training. It cannot tell us what would happen if the model were retrained in FP32.
 
-| Première répétition de chaque configuration | AUPRC FP32 | AUPRC BF16 | Décisions de sélection différentes |
+| First repetition of each setting | FP32 AUPRC | BF16 AUPRC | Selection decisions that differed |
 |---|---:|---:|---:|
-| 144 cas de l’étude principale | 0,810758 | 0,810700 | 14 / 36 000 |
-| 48 cas à 20 variables | 0,926585 | 0,926569 | 1 / 960 |
+| 144 main study cases | 0.810758 | 0.810700 | 14 / 36,000 |
+| 48 cases with 20 predictors | 0.926585 | 0.926569 | 1 / 960 |
 
-Les [probabilités BF16](output/verification/precision/main-0-80000-mlx/summary.csv) correspondent exactement à celles du calcul initial pour ces 192 jeux. Sur les 48 petits jeux, la [comparaison FP32 entre le CPU et le GPU](output/verification/precision/main-0-80000-mlx/cpu.json) donne les mêmes 960 décisions. La différence moyenne d’AUPRC associée à la précision d’inférence est faible sur cet échantillon. La [manière de calculer l’aire sous la courbe](output/verification/precision/main-0-80000-mlx/integration.csv) a un effet plus visible. Sur les 144 cas, l’interpolation linéaire en BF16 donne 0,804942, contre 0,810700 avec la précision moyenne retenue pour toutes les comparaisons.
+The [BF16 probabilities](output/verification/precision/main-0-80000-mlx/summary.csv) exactly match the original computation for these 192 datasets. On the 48 smaller datasets the [FP32 comparison between CPU and GPU](output/verification/precision/main-0-80000-mlx/cpu.json) gave the same 960 decisions. Average AUPRC changed little with inference precision in this sample. The [choice of integration rule](output/verification/precision/main-0-80000-mlx/integration.csv) had a larger effect. Across the 144 cases, linear interpolation in BF16 gave 0.804942, compared with 0.810700 using average precision, the measure used throughout the comparisons.
 
-## Tableau 6 · Effet de la fréquence des interactions
+## Table 6 · Effect of interaction frequency
 
-Le [standard à 80 000 étapes](output/verification/sweep-80000/README.md) fournit la ligne de référence de notre reproduction. Sur 100 jeux de 800 observations avec un rapport signal sur bruit de 5, il sélectionne les deux variables du terme sinusoïdal sur 94 jeux, une seule sur trois jeux et aucune sur trois jeux. Cela donne (2 × 94 + 3) / 200, soit 95,5 % de détections individuelles, contre 97 % dans l’article. Sur les 100 jeux à 1 000 observations avec un rapport signal sur bruit de 20, les deux variables sont toujours retrouvées.
+The [standard model at 80,000 steps](output/verification/sweep-80000/README.md) provides the reference row for this reproduction. On 100 datasets with 800 observations and a signal-to-noise ratio of 5, it selected both variables in the sine term on 94 datasets, one on three datasets and neither on three. This gives (2 × 94 + 3) / 200, or 95.5% individual detection versus 97% in the paper. On all 100 datasets with 1,000 observations and a signal-to-noise ratio of 20, the model found both variables.
 
-Les deux configurations ci-dessus ont un signal fort. Pour le seuil de détection, on ajuste une courbe aux 30 configurations. Le seuil correspond au niveau d’information auquel une variable du couple a une chance sur deux d’être retenue. Il vaut **197,6 contre 249** dans l’article. La différence de graduation de l’axe explique peu cet écart. Avec le coefficient moyen déduit des [abscisses de la figure 3](reference/figure3_counts.csv), le seuil passerait à 198,3. L’estimation principale conserve le coefficient théorique.
+Both settings above have a strong signal. To estimate the detection threshold, I fit a curve across all 30 settings. The threshold is the information level at which either member of the pair has an even chance of selection. I obtained **197.6 versus 249** in the paper. The axis scaling accounts for little of the difference. Using the mean coefficient inferred from the [horizontal coordinates of Figure 3](reference/figure3_counts.csv) would give 198.3. The main estimate uses the theoretical coefficient.
 
-Dans le simulateur d’entraînement, une famille de tâches demande de reconnaître des variables qui n’agissent que par leur interaction. Le paramètre ω donne le poids de cette famille dans le mélange. Les neuf variantes entraînées en 2 000 étapes chacune n’ont sélectionné ni x₃ ni x₄ dans les deux configurations phares du tableau, même après extension à 100 répétitions par configuration. Cela motive une nouvelle série à 40 000 étapes, avec la même cible réduite de 16 000 cellules. Les deux calendriers restent distincts.
+One family of training tasks requires identifying variables that affect the response only through their interaction. The parameter ω sets this family’s weight in the training mixture. None of the nine variants trained for 2,000 steps selected x₃ or x₄ in either highlighted setting, even after extending the test to 100 repetitions per setting. This motivated another series at 40,000 steps with the same reduced target of 16,000 cells. I report the two schedules separately.
 
-Les [effectifs par paire et par configuration](output/extended/omega_sweep_counts.csv) permettent de recalculer les deux seuils de détection. Pour les neuf réseaux à 2 000 étapes, la courbe de détection de x₃ et x₄ reste sous 50 % sur la grille. Pour x₁ et x₂, trois réseaux atteignent ce niveau. À ω = 30 %, les deux graines donnent des seuils de 148,9 et 3 758,3 contre moins de 56 pour les deux dans l’article. Avec aussi peu d’étapes, une seule graine donne donc une indication fragile de l’effet de cette pondération.
+The [counts by pair and setting](output/extended/omega_sweep_counts.csv) allow both detection thresholds to be recomputed. For all nine networks at 2,000 steps, the detection curve for x₃ and x₄ stayed below 50% across the grid. For x₁ and x₂, three networks reached this level. At ω = 30%, the two seeds gave thresholds of 148.9 and 3,758.3, compared with less than 56 for both in the paper. At this training length a single seed gives little reliable evidence about the effect of the weight.
 
-L’ordre est fixé avant de lire les résultats de cette nouvelle série. Pour la graine 0, on commence par 0 % et 30 % afin de comparer les extrêmes, puis on ajoute 12 %, 3 % et 1 %. Pour la graine 1, l’ordre prévu est 30 %, 12 %, 3 % puis 1 %. Chaque entraînement repart d’une initialisation indépendante des poids des autres réseaux. À graine fixée, les poids initiaux sont identiques. La limite de calcul peut laisser des modèles inachevés.
+I fixed the order before inspecting the results of the new series. For seed 0, I started with 0% and 30% to compare the extremes, followed by 12%, 3% and 1%. For seed 1, the planned order was 30%, 12%, 3% and 1%. Each run starts from a fresh initialization without reusing another network’s trained weights. Initial weights are identical for a given seed. The compute limit may leave some models unfinished.
 
-Le [plan de simulation](output/verification/omega_plan.csv) donne le volume prévu **par réseau** à 40 000 mises à jour. Pour chaque graine et à chaque étape, les deux calendriers tirent les mêmes nombres de lignes et de colonnes. La cible du lot détermine combien de jeux on simule avec ces dimensions. Les nombres de référence ci-dessous viennent de notre simulateur, car l’auteur ne publie pas ses journaux par étape.
+The [simulation plan](output/verification/omega_plan.csv) gives the expected volume **per network** over 40,000 updates. For each seed at each step, the two schedules draw identical row and column counts. The batch target determines how many datasets of that shape are simulated. The reference counts below come from my simulator because the author did not publish step-by-step logs.
 
-| Graine | Jeux à 16 000 cellules | Jeux à 350 000 cellules | Cellules simulées à 16 000 | Part du volume de référence |
+| Seed | Datasets at 16,000 cells | Datasets at 350,000 cells | Simulated cells at a target of 16,000 | Share of reference volume |
 |---|---:|---:|---:|---:|
-| 0 | 241 294 | 5 164 533 | 1 073 835 634 | 7,67 % |
-| 1 | 238 793 | 5 105 154 | 1 092 233 687 | 7,80 % |
+| 0 | 241,294 | 5,164,533 | 1,073,835,634 | 7.67% |
+| 1 | 238,793 | 5,105,154 | 1,092,233,687 | 7.80% |
 
-Le ratio des cibles, 16 000 / 350 000, vaut 4,57 %. Le volume réel prévu est plus élevé car chaque lot contient au moins un tableau entier. Avec la graine 0, le tableau dépasse à lui seul 16 000 cellules à 10 737 étapes. Le [détail par phase](output/verification/omega_phases.csv) montre cet effet quand le maximum de variables passe de 50 à 200 puis à 500. Ces volumes ne prédisent ni le temps de calcul ni les unités facturées.
+The target ratio of 16,000 / 350,000 is 4.57%. The planned volume is higher because each batch includes at least one complete table. For seed 0, a single table exceeds 16,000 cells at 10,737 steps. The [breakdown by phase](output/verification/omega_phases.csv) shows how this happens as the maximum number of predictors increases from 50 to 200 and then 500. These volumes do not predict runtime or billed units.
 
-Le réglage ω = 0 conserve les proportions relatives des six autres familles en redistribuant entre elles le poids des interactions. L’ablation du tableau 1 change aussi leurs proportions et la manière de simuler certains effets. Ce sont deux expériences distinctes.
+Setting ω = 0 redistributes the interaction weight across the other six families while preserving their relative proportions. The ablation in Table 1 also changes those proportions and how some effects are simulated. These are separate experiments.
 
-Chaque réseau terminé doit être testé sur les mêmes 3 000 jeux de données, soit 30 configurations et 100 répétitions par configuration. Les comparaisons portent sur le classement des variables par AUPRC, les deux seuils de détection à 50 % et la proportion de x₃ et x₄ retenues pour les couples (800, 5) et (1 000, 20) de taille d’échantillon et de rapport signal sur bruit. Pour ces dernières mesures, on compte séparément les cas où aucune, une ou les deux variables dépassent 0,5. Les empreintes des données et les indices actifs doivent coïncider avant la comparaison.
+Each completed network is evaluated on the same 3,000 datasets, covering 30 settings with 100 repetitions each. The comparisons cover variable ranking by AUPRC, the two 50% detection thresholds and the proportion of x₃ and x₄ selected at the sample size and signal-to-noise pairs (800, 5) and (1,000, 20). For the latter measures I count separately the cases in which neither, one or both probabilities exceed 0.5. Dataset fingerprints and active indices must match before comparison.
 
-Conserver 40 000 étapes permet de tester le rôle de la durée d’entraînement. La diminution de la taille des lots réduit le nombre de tâches simulées. Les différences observées avec l’article pourront aussi refléter les choix du simulateur et de la précision numérique.
+Keeping 40,000 steps makes it possible to study the role of training length. Smaller batches reduce the number of simulated tasks. Differences from the paper may also reflect simulator choices and numerical precision.
 
-## Tableau 7 · Jusqu’où les petits lots reproduisent-ils la sélection de référence ?
+## Table 7 · How closely do small batches reproduce the reference selection?
 
-Le simulateur de cette expérience utilise des processus gaussiens avec peu de variables. On peut donc calculer la probabilité d’inclusion exacte de chaque variable en énumérant les ensembles possibles. Le réseau prédit ces probabilités en une passe. L’accord demande de retrouver **tout l’ensemble** des variables sélectionnées au seuil de 0,5.
+This experiment simulates Gaussian processes with few predictors. Enumerating all possible subsets gives the exact inclusion probability of each variable. The network predicts these probabilities in a single pass. Agreement requires recovering **the entire set** selected at the 0.5 threshold.
 
-Le papier donne deux résultats pour le réseau standard. L’accord atteint **78,0 % à 25 000 étapes** et **82,0 % à 100 000 étapes**. La valeur de 84,6 % concerne une autre architecture, le grand réseau entraîné pendant 80 000 étapes.
+The paper reports two results for the standard network. Agreement reaches **78.0% at 25,000 steps** and **82.0% at 100,000 steps**. The 84.6% result comes from a different architecture, the large network trained for 80,000 steps.
 
-Nos [mesures à 25 000 étapes](output/compare/index.html#gp) utilisent 261 959 tableaux d’entraînement et les 2 000 cas de test. L’accord atteint **58,85 %** avec un intervalle à 95 % de 56,70 % à 61,10 %. L’écart avec l’article au même stade est de 19,15 points. Le modèle à 1 250 étapes ne sélectionne jamais de variable et obtient 18,9 % d’accord. Sur les 2 000 mêmes jeux, le [gain mesuré entre ces deux entraînements](output/verification/panels/gp_schedule_pairs.csv) est de 39,95 points, avec un intervalle à 95 % de 37,55 à 42,50 points. Cet intervalle mesure l’incertitude liée aux jeux de test. Il ne tient pas compte des variations entre entraînements.
+My [evaluation at 25,000 steps](output/compare/index.html#gp) used 261,959 training tables and all 2,000 test cases. Agreement reached **58.85%** with a 95% interval of 56.70% to 61.10%. The gap relative to the paper at the same step was 19.15 percentage points. The model at 1,250 steps never selected any variable and achieved 18.9% agreement. On the same 2,000 datasets, the [gain between the two runs](output/verification/panels/gp_schedule_pairs.csv) was 39.95 percentage points, with a 95% interval of 37.55 to 42.50 points. This interval measures variation across test datasets. It excludes variation across training runs.
 
-À 25 000 étapes, le réseau retrouve exactement l’ensemble de référence sur 1 177 jeux. Parmi les 823 désaccords, [515 comportent uniquement des oublis, 213 uniquement des ajouts et 95 les deux](output/verification/panels/gp_schedules.csv). La comparaison porte sur les variables retenues par énumération au seuil de 0,5. Les variables utilisées pour simuler le jeu peuvent être différentes.
+At 25,000 steps, the network matched the reference set exactly on 1,177 datasets. Of the 823 disagreements, [515 involved only omissions, 213 only additions and 95 both](output/verification/panels/gp_schedules.csv). The reference consists of the variables selected by exact enumeration at the 0.5 threshold. They may differ from the variables that generated the dataset.
 
-Le surcroît de perte logarithmique par rapport à la prédiction exacte vaut 0,1007 à 25 000 étapes, contre 0,036 dans le papier. La [décomposition sur les 2 000 mêmes jeux](output/verification/panels/mixture_compact_25k.csv) remplace successivement quatre parties du calcul exact.
+Excess log loss relative to exact prediction was 0.1007 at 25,000 steps versus 0.036 in the paper. The [breakdown on the same 2,000 datasets](output/verification/panels/mixture_compact_25k.csv) replaces four parts of the exact calculation in sequence.
 
-| Modification successive | Variation moyenne de la perte |
+| Successive change | Mean change in loss |
 |---|---:|
-| Tirer chaque variable indépendamment avec sa probabilité d’inclusion exacte | +0,00019 |
-| Utiliser les probabilités d’inclusion du réseau | +0,03728 |
-| Remplacer la moyenne exacte du mélange par 64 tirages | +0,00093 |
-| Remplacer les prédictions conditionnelles exactes par celles du réseau | +0,06233 |
+| Draw each variable independently using its exact inclusion probability | +0.00019 |
+| Use the network’s inclusion probabilities | +0.03728 |
+| Replace the exact mixture average with 64 draws | +0.00093 |
+| Replace the exact conditional predictions with the network’s predictions | +0.06233 |
 
-Ce diagnostic dépend de l’ordre des remplacements. Il indique que, sur ce modèle, les erreurs des probabilités d’inclusion et des prédictions conditionnelles contribuent le plus à l’écart. La [comparaison des deux calendriers](output/verification/panels/gp_schedule_pairs.csv) conserve les mêmes cas et mesure l’incertitude par rééchantillonnage apparié.
+This diagnostic depends on the order of the replacements. For this model, the largest contributions come from errors in inclusion probabilities and conditional predictions. The [comparison of training schedules](output/verification/panels/gp_schedule_pairs.csv) uses the same cases and estimates uncertainty through paired resampling.
 
-## Tableaux 8 et 17 · Peut-on se fier aux probabilités annoncées ?
+## Tables 8 and 17 · How reliable are the predicted probabilities?
 
-Une variable reçoit une probabilité d’être active. On trie les probabilités des 10 000 simulations, puis on les répartit en dix classes d’effectif presque égal. Dans chaque classe, on compare la probabilité moyenne à la proportion réelle de variables actives. L’ECE résume les écarts absolus en les pondérant par le nombre de variables.
+The model assigns each variable a probability of being active. I sort the probabilities from 10,000 simulations into ten bins of nearly equal size. Within each bin I compare the mean probability with the observed proportion of active variables. Expected calibration error (ECE) weights the absolute gaps by the number of variables in each bin.
 
-| Modèle standard à 80 000 étapes | Article | Reproduction |
+| Standard model at 80,000 steps | Paper | This reproduction |
 |---|---:|---:|
-| Erreur moyenne pondérée | 0,0005 | 0,000673 |
-| Plus grand écart entre les dix classes | 0,0034 | 0,002788 |
-| AUPRC sur toutes les variables réunies | 0,691 | 0,686950 |
-| Groupes observables dans la tolérance de 0,05 | 10 / 10 | 10 / 10 |
+| Weighted mean absolute error | 0.0005 | 0.000673 |
+| Largest gap across the ten bins | 0.0034 | 0.002788 |
+| AUPRC pooled over all variables | 0.691 | 0.686950 |
+| Observable groups within the 0.05 tolerance | 10 / 10 | 10 / 10 |
 
-Cette tolérance est respectée dans chacun des [dix groupes observables](output/verification/panels/final_calibration_strata.csv), même si les variables de même score changent d’ordre aux frontières des classes. Le [contrôle des ex æquo](output/verification/panels/final_calibration_ties.csv) donne un écart maximal possible de 0,003204 sur l’ensemble et de 0,015827 sur le groupe le plus sensible.
+All [ten observable groups](output/verification/panels/final_calibration_strata.csv) meet the tolerance, even when tied scores change order at bin boundaries. The [tie check](output/verification/panels/final_calibration_ties.csv) gives a maximum possible gap of 0.003204 overall and 0.015827 for the most sensitive group.
 
-Les [seize autres lignes du tableau 17](output/verification/panels/final_calibration_latent.csv) utilisent des informations connues du simulateur. Sur les 364 jeux sans signal, l’écart maximal atteint 0,1512 contre 0,183 dans l’article. Les lignes de signal nul, de famille nulle et de support vide décrivent les mêmes jeux.
+The [other sixteen rows of Table 17](output/verification/panels/final_calibration_latent.csv) use information known to the simulator. On the 364 datasets without signal, the largest gap reaches 0.1512 versus 0.183 in the paper. The zero-signal, null-family and empty-support rows refer to the same datasets.
 
-Les points de la [figure 4](output/verification/panels/final_reliability.csv) regroupent les variables par intervalles de largeur 0,1. On y reconstitue 1 060 307 variables, dont 46 517 actives. Le nouveau tirage en contient 1 083 752, dont 45 447 actives. Le nombre identique de jeux simulés laisse donc subsister un écart de composition. La moyenne du tableau 1, calculée jeu par jeu, répond à une autre question.
+The points in [Figure 4](output/verification/panels/final_reliability.csv) group variables into intervals of width 0.1. I reconstructed 1,060,307 variables, including 46,517 active ones. My independent sample contains 1,083,752 variables, of which 45,447 are active. The two samples thus differ in composition despite having the same number of simulated datasets. The per-dataset average in Table 1 answers a different question.
 
-## Tableau 9 · Comment comparer les erreurs de prédiction ?
+## Table 9 · How do the prediction errors compare?
 
-Le modèle à 80 000 étapes et TabPFN à huit composantes sont évalués sur les mêmes données. Le tableau montre comment évolue la comparaison lorsqu’on ajoute des répétitions dans chacune des 144 configurations. Les jeux de chaque ligne sont inclus dans la suivante. Les estimations sont donc liées.
+I evaluated the model at 80,000 steps and TabPFN with eight estimators on identical data. The table shows how the comparison changes as I add repetitions in each of the 144 settings. Each row includes the preceding row’s datasets, so the estimates are dependent.
 
-| Répétitions | Jeux communs | RMSE de SelectPFN / TabPFN et IC à 95 % | Configurations favorables à SelectPFN | Rapport maximal |
+| Repetitions | Shared datasets | SelectPFN / TabPFN RMSE and 95% CI | Settings favoring SelectPFN | Maximum ratio |
 |---:|---:|---:|---:|---:|
-| 1 | 144 | 0,9468 [0,9328 à 0,9593] | 107 / 144 | 1,0596 |
-| 5 | 720 | 0,9515 [0,9418 à 0,9606] | 123 / 144 | 1,0353 |
-| 10 | 1 440 | 0,9498 [0,9397 à 0,9588] | 128 / 144 | 1,0290 |
-| 15 | 2 160 | 0,9509 [0,9412 à 0,9596] | 126 / 144 | 1,0347 |
+| 1 | 144 | 0.9468 [0.9328, 0.9593] | 107 / 144 | 1.0596 |
+| 5 | 720 | 0.9515 [0.9418, 0.9606] | 123 / 144 | 1.0353 |
+| 10 | 1,440 | 0.9498 [0.9397, 0.9588] | 128 / 144 | 1.0290 |
+| 15 | 2,160 | 0.9509 [0.9412, 0.9596] | 126 / 144 | 1.0347 |
 
-L’article donne 0,946 [0,936 à 0,955] et un maximum de 1,039 sur 7 200 jeux. Le [détail par configuration](output/verification/panels/table9_settings.csv) permet de retrouver les [résultats par nombre de répétitions](output/verification/panels/table9_estimates.csv).
+The paper reports 0.946 [0.936, 0.955] and a maximum of 1.039 over 7,200 datasets. The [per-setting results](output/verification/panels/table9_settings.csv) allow the [estimates by repetition count](output/verification/panels/table9_estimates.csv) to be recomputed.
 
-Pour comparer les entraînements entre eux, la [comparaison directe](output/verification/panels/prediction_training.csv) utilise les mêmes données pour les trois réseaux. Le dénominateur de chaque rapport est alors l’erreur d’un autre réseau SelectPFN. Ces calculs peuvent couvrir davantage de jeux car ils ne dépendent pas de la progression de TabPFN.
+The [direct comparison of training runs](output/verification/panels/prediction_training.csv) uses the same data for three networks. The denominator of each ratio is the error of another SelectPFN network. These comparisons can cover more datasets because they are independent of TabPFN’s progress.
 
-Le papier compare SelectPFN et TabPFN dans 144 configurations. Une configuration fixe le scénario, le nombre de lignes, le nombre de variables, la corrélation et le rapport signal sur bruit. Pour chaque configuration, on calcule séparément la moyenne des erreurs de chaque méthode sur les répétitions. On divise la moyenne de SelectPFN par celle de TabPFN. La moyenne géométrique de ces **144 rapports** et son intervalle à 95 % se calculent sur les configurations. Un rapport inférieur à 1 favorise SelectPFN.
+The paper compares SelectPFN and TabPFN in 144 settings. Each setting fixes the design, row count, predictor count, correlation and signal-to-noise ratio. Within each setting I average errors over repetitions for each method separately. I divide SelectPFN’s mean by TabPFN’s. I then compute the geometric mean of these **144 ratios** and its 95% interval across settings. A ratio below 1 favors SelectPFN.
 
-Le calcul utilise les mêmes données d’entraînement et de test pour les deux méthodes. À chaque répétition complète correspondent 144 nouvelles paires. Le papier en utilise 50 par configuration, soit 7 200 paires. Les comparaisons intermédiaires gardent les 144 configurations et réduisent les répétitions. Le maximum et le nombre de rapports supérieurs à 1,05 sont particulièrement sensibles à cette réduction.
+Both methods use identical training and test data. Each complete repetition adds 144 pairs. The paper uses 50 repetitions per setting, giving 7,200 pairs. The intermediate comparisons retain all 144 settings with fewer repetitions. The maximum ratio and the count of ratios above 1.05 are particularly sensitive to this reduction.
 
-Le [diagnostic par jeu de données](output/verification/panels/tab_prediction_pairs.csv) fait directement la moyenne géométrique des rapports individuels. Avec une seule répétition, les deux estimations centrales coïncident. Dès qu’on dispose de plusieurs répétitions, le rapport des moyennes et la moyenne des rapports peuvent diverger. La comparaison avec le tableau 9 utilise le premier calcul.
+The [per-dataset diagnostic](output/verification/panels/tab_prediction_pairs.csv) takes the geometric mean of the individual ratios directly. With one repetition the two point estimates coincide. With several repetitions the ratio of means can differ from the mean of ratios. The comparison with Table 9 uses the ratio of means within each setting.
 
-Les [résultats par réseau et par nombre de répétitions](output/verification/panels/table9_estimates.csv) gardent uniquement les jeux communs à SelectPFN et TabPFN. Pour chaque paire, on vérifie que les données d’entraînement et de test sont identiques. Les premiers jeux restent présents dans chaque extension. On peut aussi calculer deux indicateurs sur tous les jeux terminés par SelectPFN seul. Le premier compare l’erreur avec les variables sélectionnées au seuil de 0,5 à celle du même réseau avec les vraies variables. Le second, le score CRPS, mesure la qualité de la distribution prédite sur 64 tirages de sous-ensembles.
+The [results by network and repetition count](output/verification/panels/table9_estimates.csv) use only datasets shared by SelectPFN and TabPFN. I check the training and test data for each pair and keep the initial datasets in every extension. Two additional measures use all datasets completed by SelectPFN independently of TabPFN. The first compares the error using variables selected at the 0.5 threshold with that of the same network given the true active variables. The second, the continuous ranked probability score (CRPS), evaluates the predictive distribution over 64 subset draws.
 
-Le [contrôle des simulations régénérées](output/verification/prediction_identity.json) couvre les 7 200 jeux du standard adapté, soit 1 843 200 lignes de test. Pour chaque jeu, la sélection et la prédiction utilisent les mêmes probabilités d’inclusion. Les 1 800 000 valeurs ont été comparées une à une. Cette vérification porte sur nos données et nos graines. Les empreintes des simulations de l’auteur restent inconnues.
+The [check of regenerated simulations](output/verification/prediction_identity.json) covers all 7,200 datasets for the reduced standard model, or 1,843,200 test rows. Selection and prediction use the same inclusion probabilities for each dataset. I compared all 1,800,000 values individually. This check covers my own data and seeds. The fingerprints of the author’s simulations remain unknown.
 
-Sur les [144 premiers jeux](output/verification/prediction-144/table9_settings.csv), au jalon de 48 067 étapes, le [rapport global](output/verification/prediction-144/table9_estimates.csv) atteint 0,9590, avec un intervalle à 95 % de 0,9452 à 0,9707. Sept configurations sur 144 dépassent 1,05, avec un maximum de 1,0943. Le papier rapporte 0,946, zéro dépassement et un maximum de 1,039 après 80 000 étapes et 50 répétitions. Le bilan distingue ce jalon des évaluations à 80 000 étapes et indique le nombre de répétitions terminées.
+On the [first 144 datasets](output/verification/prediction-144/table9_settings.csv), at step 48,067, the [overall ratio](output/verification/prediction-144/table9_estimates.csv) was 0.9590 with a 95% interval of 0.9452 to 0.9707. Seven of the 144 settings exceeded 1.05, with a maximum of 1.0943. The paper reports 0.946, no exceedances and a maximum of 1.039 after 80,000 steps and 50 repetitions. The report distinguishes this checkpoint from the evaluations at 80,000 steps and gives the number of completed repetitions.
 
-## Tableaux 12 et 13 · Que nous apprennent les quatre jeux OpenML ?
+## Tables 12 and 13 · What do the four OpenML datasets tell us?
 
-Le tableau 12 garde les corrélations entre les variables de quatre jeux réels et simule la réponse à partir de variables choisies à l’avance. On connaît donc la bonne sélection pour chacun des 1 400 jeux. On peut mesurer la qualité du classement et la proportion de fausses découvertes.
+Table 12 preserves the correlations between predictors from four real datasets and simulates responses from variables chosen in advance. The true set of relevant variables is therefore known for all 1,400 datasets. This allows me to measure ranking quality and the false discovery proportion.
 
-Les [résultats du modèle standard](output/verification/openml-80000/README.md) donnent une AUPRC de 0,5658 contre 0,517 dans le tableau 12 et une part de fausses découvertes de 24,35 % contre 21 %. Sur les mêmes 1 400 jeux, le passage de 36 662 à 80 000 étapes augmente l’AUPRC de 0,0238 [0,0203 à 0,0273] et réduit la part de fausses découvertes de 2,58 points.
+The [standard model](output/verification/openml-80000/README.md) achieved 0.5658 AUPRC versus 0.517 in Table 12 and a false discovery proportion of 24.35% versus 21%. On the same 1,400 datasets, going from 36,662 to 80,000 steps increased AUPRC by 0.0238 [0.0203, 0.0273] and reduced the false discovery proportion by 2.58 percentage points.
 
-Le tableau 13 garde aussi les réponses réelles. On ajoute des copies de colonnes dont les lignes ont été permutées. On peut compter les copies retenues, mais on ignore quelles variables d’origine sont réellement utiles. Une sélection vide donne une part de copies égale à zéro. Un modèle très prudent peut donc afficher un bon résultat sur ce critère et manquer des variables utiles.
+Table 13 also retains the observed responses. I add copies of columns with their rows shuffled. I can count how many copies the model selects, but the truly relevant original variables are unknown. An empty selection has a copy proportion of zero. A conservative model may therefore score well on this criterion while missing useful variables.
 
-Chaque évaluation ci-dessous porte sur 350 découpages. Les quatre premières lignes réutilisent les mêmes découpages reconstruits.
+Each evaluation below covers 350 splits. The first four rows use the same reconstructed splits.
 
-| Modèle | Étapes | Sélections vides | Part moyenne des copies retenues dans la sélection | RMSE / TabPFN |
+| Model | Steps | Empty selections | Mean share of permuted copies among selected variables | RMSE / TabPFN |
 |---|---:|---:|---:|---:|
-| Standard adapté, graine 0 | 4 000 | 119 / 350 | 2,67 % | 1,3859 |
-| Grand réseau adapté | 6 000 | 112 / 350 | 2,93 % | 1,3421 |
-| Standard intermédiaire | 36 662 | 86 / 350 | 3,50 % | 1,2411 |
-| Standard final | 80 000 | 48 / 350 | 9,12 % | 1,2270 |
-| Standard de l’article | 80 000 | — | 11,6 % | 1,325 |
-| Grand réseau de l’article | 120 000 | — | 11,0 % | 1,299 |
+| Reduced standard, seed 0 | 4,000 | 119 / 350 | 2.67% | 1.3859 |
+| Reduced large network | 6,000 | 112 / 350 | 2.93% | 1.3421 |
+| Intermediate standard | 36,662 | 86 / 350 | 3.50% | 1.2411 |
+| Final standard | 80,000 | 48 / 350 | 9.12% | 1.2270 |
+| Paper, standard | 80,000 | — | 11.6% | 1.325 |
+| Paper, large | 120,000 | — | 11.0% | 1.299 |
 
-Le rapport de 1,2270 [1,1825 à 1,2738] correspond à une erreur de prédiction supérieure de 22,70 % à celle de TabPFN en moyenne géométrique. Le standard final obtient une erreur plus faible que TabPFN sur 66 découpages. Son rapport d’erreur est de 2,8164 sur Tecator et de 1,0065 sur Topo 2.1. Le calcul conserve les quatre sources. La sélection à 0,5 et la prédiction moyenne sur 64 tirages répondent à deux questions différentes.
+The ratio of 1.2270 [1.1825, 1.2738] corresponds to a prediction error 22.70% higher than TabPFN’s on a geometric mean basis. The final standard model had lower error than TabPFN on 66 splits. Its error ratio was 2.8164 on Tecator and 1.0065 on Topo 2.1. The calculation retains all four sources. Selecting variables at 0.5 and averaging predictions over 64 draws answer different questions.
 
-Le [contrôle des observations de test](scripts/response_identity.py) compare les empreintes des données d’apprentissage et de test avant de former les rapports d’erreur. Parmi les 350 résultats de TabPFN, 232 avaient déjà les deux empreintes. Les 118 autres ont été recalculés à huit composantes. Les erreurs sont identiques aux valeurs sauvegardées. Ces vérifications n’ajoutent aucun cas aux effectifs annoncés.
+The [test data check](scripts/response_identity.py) compares training and test fingerprints before computing error ratios. Of the 350 TabPFN results, 232 already had both fingerprints. I recomputed the other 118 with eight estimators. Their errors matched the saved values exactly. These checks do not add any cases to the reported counts.
 
-## Comment le modèle standard a-t-il été entraîné sur Colab ?
+## How did I train the standard model on Colab?
 
-La L4 a terminé le modèle standard de graine 0. Le [journal vérifié à l’étape 80 000](output/verification/colab-main-0-paper-80000.json) donne 1 885 314 paramètres. Le modèle apprend à partir de tableaux simulés à la volée. La branche de sélection compare les probabilités à la liste connue des variables utiles. La branche de prédiction observe les colonnes retenues et apprend à donner une forte probabilité aux réponses de test. L’entraînement combine ces deux erreurs à poids égal. Après les premiers 10 %, le réseau utilise aussi des sous-ensembles tirés selon ses propres probabilités.
+The standard model with seed 0 finished training on an L4. The [verified log at step 80,000](output/verification/colab-main-0-paper-80000.json) records 1,885,314 parameters. The model learns from tables simulated on the fly. The selection branch compares its probabilities with the known set of relevant variables. The prediction branch sees the selected columns and learns to assign high probability to the test responses. Training gives equal weight to the two losses. After the first 10% of training, the network also uses subsets drawn according to its own inclusion probabilities.
 
-Le calcul utilise AdamW, avec une montée du taux d’apprentissage pendant 1 600 étapes jusqu’à 0,0003 puis une décroissance en cosinus. Le plafond de variables passe de 50 à 200 puis à 500. Sur L4, cinq processus préparent les données en avance. Un lot volumineux peut être traité par morceaux avant une seule mise à jour des poids. Chaque reprise restaure aussi les informations accumulées par l’optimiseur.
+I used AdamW with a learning rate that increased to 0.0003 over 1,600 steps and then followed a cosine decay. The predictor cap increased from 50 to 200 and then 500. On the L4, five worker processes prepared the data in advance. Large batches could be processed in chunks before a single weight update. Each restart also restored the optimizer state.
 
-| Étapes incluses dans cet export | GPU | Précision mixte | Mises à jour |
+| Steps covered by this export | GPU | Mixed precision | Updates |
 |---|---|---|---:|
-| 1 à 36 662 | A100 | BF16 | 36 662 |
-| 36 663 à 48 067 | T4 | FP16 | 11 405 |
-| 48 068 à 80 000 | L4 | BF16 | 31 933 |
+| 1 to 36,662 | A100 | BF16 | 36,662 |
+| 36,663 to 48,067 | T4 | FP16 | 11,405 |
+| 48,068 to 80,000 | L4 | BF16 | 31,933 |
 
-Les [compteurs finaux](output/verification/stream_check.csv) confirment les 10 320 375 tableaux et les 27 999 116 703 cellules prévus par notre générateur. L’article mentionne une RTX 4090 et le BF16. Le changement de matériel et le passage au FP16 sur T4 peuvent modifier les arrondis et la trajectoire des poids. Les [mesures GPU par phase](output/verification/a100/production.csv) détaillent le temps d’entraînement.
+The [final counters](output/verification/stream_check.csv) confirm that the generator produced the planned 10,320,375 tables and 27,999,116,703 cells. The paper reports an RTX 4090 and BF16. Changing hardware and switching to FP16 on the T4 can affect rounding and the sequence of weight updates. The [GPU measurements by phase](output/verification/a100/production.csv) give the training times.
 
-Les [230 indicateurs centrés sur le standard](output/verification/standard_scope.csv) se répartissent sur 16 tableaux. Parmi eux, 174 peuvent être calculés sans méthode concurrente, 39 utilisent des comparaisons par paire et 17 demandent aussi l’ensemble des tests de la famille statistique pour la correction de Holm. Ces nombres incluent les indicateurs répétés d’un tableau à l’autre. Ils décrivent le périmètre des tests et ne mesurent aucun degré d’accord numérique.
+The [230 metrics centered on the standard model](output/verification/standard_scope.csv) span 16 tables. Of these, 174 can be computed without a competing method, 39 require paired comparisons and 17 also require the entire family of tests for the Holm adjustment. These counts include metrics repeated across tables. They describe the scope of the tests and say nothing about numerical agreement.
 
-## Les 20 tableaux du papier
+## The paper’s 20 tables
 
-Les effectifs ci-dessous sont les **cibles par modèle**, sauf mention contraire. Le [détail des tests](output/budget/jobs.csv) et la [couverture étendue](output/extended/coverage.csv) indiquent quels effectifs ont réellement été atteints. Des tableaux différents partagent les mêmes observations.
+Unless otherwise stated, the counts below are **targets per model**. The [test inventory](output/budget/jobs.csv) and [extended coverage](output/extended/coverage.csv) give the actual counts. Some tables use the same observations.
 
-| Tableaux | Question de l’article | Expérience reconstruite |
+| Tables | Research question | Reconstructed experiment |
 |---|---|---|
-| 1, 2, 15, 16 · figure 1 | Les variables utiles sont-elles mieux classées qu’avec les autres méthodes ? | 144 configurations × 50 simulations, soit 7 200 jeux. Classement, proportion de variables utiles retrouvées, proportion d’erreurs parmi les sélections et récupération exacte. Comparaisons sur les mêmes jeux, intervalles à 95 %, test de Wilcoxon et correction de Holm. Le tableau 2 reprend une partie du 15. |
-| 3 et 20 | Quel avantage reste-t-il avec 20 variables ? | 48 configurations × 50, soit 2 400 jeux, dont une comparaison avec LinearPFN. Pour TabPFN avec SHAP, l’article limite la comparaison à 960 jeux. |
-| 4 et 18 · figure 2 | Retrouve-t-on **toutes** les bonnes variables sans sélectionner les autres ? | Six scénarios, 100, 300 ou 800 lignes, trois dimensions, trois corrélations, deux rapports signal sur bruit et 30 répétitions, soit 9 720 jeux. Le tableau 4 résume des lignes du 18. |
-| 5 | Le mélange de simulations utilisé à l’entraînement est-il important ? | Réentraîner le standard sans la famille des interactions pures, sans le régime d’effets faibles et avec des effets principaux systématiques dans la famille des interactions par paires. Comparer les classements et la détection dans le scénario C. Plusieurs changements sont simultanés. |
-| 6 · figure 3 | Quelle fréquence d’interactions pures faut-il à l’entraînement pour les reconnaître ? | Poids de 0, 1, 3, 12 et 30 %. Une graine à 0 %, deux pour chaque autre poids. Pour chacun des neuf modèles, 6 nombres de lignes × 5 rapports signal sur bruit × 100 jeux, soit 3 000. Mesurer aussi le niveau d’information auquel la détection atteint 50 %. |
-| 7 | Les probabilités du réseau approchent-elles celles d’un calcul bayésien exact ? | 2 000 problèmes de processus gaussiens à 6 à 12 variables. Énumérer les sous-ensembles possibles, comparer les probabilités, les sélections au seuil de 0,5 et la qualité des distributions prédictives. |
-| 8 et 17 · figure 4 | Une probabilité annoncée de 70 % correspond-elle à environ 70 % de variables réellement utiles ? | 10 000 simulations tenues à l’écart de l’entraînement. Regrouper les probabilités en dix classes de même effectif, mesurer l’écart moyen pondéré (ECE), le plus grand écart et la calibration par sous-groupe. |
-| 9 | Que perd-on ou gagne-t-on en prédiction par rapport à TabPFN ? | Réutiliser les 144 configurations principales. Comparer les erreurs sur de nouvelles lignes, en utilisant 64 tirages de sous-ensembles, le seuil de 0,5 et les véritables variables. La comparaison par paire exige les mêmes données de test pour les deux méthodes. |
-| 10 · figure 5 | La procédure knockoff+ respecte-t-elle les seuils de 10 % et 20 % de fausses découvertes ? | 4 800 jeux avec deux constructions de témoins par jeu, covariance connue et covariance estimée. Mesurer le taux de fausses découvertes et la puissance. Les 20 contrôles d’échange de colonnes servent à vérifier l’implémentation. |
-| 11 | Les conclusions changent-elles avec l’initialisation ? | Comparer les trois entraînements standard indépendants sur les mêmes tests. Une seule graine en taille originale ne permet pas de retrouver leur écart-type. |
-| 12 | Les résultats tiennent-ils avec des variables réelles quand la vérité est connue ? | Superconductivité, criminalité aux États-Unis, Tecator et Topo 2.1. Simuler les réponses sur ces matrices. Sept combinaisons de source et taille × quatre scénarios × deux niveaux de bruit × 25, soit 1 400 jeux. |
-| 13 | Avec de vraies réponses, le réseau sélectionne-t-il des variables ajoutées sans information utile ? | Sur 350 partitions des mêmes quatre sources, ajouter des colonnes permutées. Mesurer leur part dans la sélection et l’erreur prédictive relative à TabPFN. On ignore quelles variables réelles sont causalement utiles. |
-| 14 | De quelles simulations le réseau apprend-il ? | Reconstituer la loi de génération, les dépendances, les effets utiles et le bruit. Cette table décrit des paramètres. Les contrôles de la distribution utilisent notamment 114 000 tâches. |
-| 19 | Quelle part de l’erreur dépasse le bruit irréductible ? | Sur les 9 720 jeux de récupération exacte, comparer les erreurs rapportées à l’écart-type du bruit. Utiliser les prédictions moyennées, les prédictions avec les véritables variables et les moindres carrés sur ces mêmes variables. |
-| Annexe C · figure 6 | Comment le seuil de détection change-t-il avec la fréquence d’une structure rare ? | Calcul bayésien exact sur un exemple simplifié. 35 configurations × 60 répétitions donnent 2 100 jeux, avec 304 structures candidates et sept poids. Cette expérience est indépendante du réseau. |
+| 1, 2, 15, 16 · Figure 1 | Does SelectPFN rank relevant variables higher than other methods do? | 144 settings × 50 simulations, giving 7,200 datasets. Measure ranking, recall, false discovery proportion and exact recovery. Compare methods on the same datasets using 95% intervals, the Wilcoxon test and the Holm adjustment. Table 2 repeats part of Table 15. |
+| 3 and 20 | How much of the advantage remains with 20 predictors? | 48 settings × 50 repetitions, giving 2,400 datasets, including a comparison with LinearPFN. The paper limits the TabPFN SHAP comparison to 960 datasets. |
+| 4 and 18 · Figure 2 | Does the model find **all** the relevant variables without selecting any others? | Six designs, 100, 300 or 800 rows, three predictor counts, three correlations, two signal-to-noise ratios and 30 repetitions, giving 9,720 datasets. Table 4 summarizes selected rows of Table 18. |
+| 5 | Does the training mixture matter? | Retrain the standard model without the pure interaction family or the weak-effect regime, always including main effects in the pairwise interaction family. Compare rankings and detection in design C. Several factors change together. |
+| 6 · Figure 3 | How often must pure interactions appear in training for the model to detect them? | Weights of 0%, 1%, 3%, 12% and 30%. One seed at 0%, two for each other weight. For each of the nine models, 6 sample sizes × 5 signal-to-noise ratios × 100 datasets, giving 3,000. Estimate the information level at which detection reaches 50%. |
+| 7 | How close are the network’s probabilities to exact Bayesian probabilities? | 2,000 Gaussian process tasks with 6 to 12 predictors. Enumerate possible subsets and compare inclusion probabilities, selections at the 0.5 threshold and predictive distributions. |
+| 8 and 17 · Figure 4 | When the model predicts 70%, are about 70% of those variables active? | 10,000 held-out simulations. Divide probabilities into ten equal-count bins and measure the weighted mean absolute gap (ECE), maximum gap and subgroup calibration. |
+| 9 | How does prediction compare with TabPFN? | Reuse the 144 main settings. Compare errors on new rows using 64 subset draws, the 0.5 threshold and the true variables. Paired comparisons require identical test data for both methods. |
+| 10 · Figure 5 | Does knockoff+ meet its 10% and 20% false discovery rate targets? | 4,800 datasets with two knockoff constructions each, using known and estimated covariance. Measure false discovery rate and power. Use 20 column swap checks to verify the implementation. |
+| 11 | Do the conclusions depend on initialization? | Compare three independent runs of the standard model on the same tests. A single seed at the paper’s scale cannot provide the across-seed standard deviation. |
+| 12 | Do the results hold for real predictors when the truth is known? | Simulate responses using the Superconductivity, US crime, Tecator and Topo 2.1 matrices. Seven source and sample size combinations × four designs × two noise levels × 25 repetitions give 1,400 datasets. |
+| 13 | With observed responses, does the model select added variables that carry no useful information? | Add permuted columns to 350 splits of the same four sources. Measure their share of the selection and prediction error relative to TabPFN. The original variables with a causal effect are unknown. |
+| 14 | Which simulations does the model learn from? | Reconstruct the data distribution, dependence structure, active effects and noise. This table specifies parameters. Distribution checks include 114,000 tasks. |
+| 19 | How much does prediction error exceed irreducible noise? | On the 9,720 exact recovery datasets, compare errors relative to the noise standard deviation. Use model-averaged predictions, predictions given the true active variables and least squares on those same variables. |
+| Appendix C · Figure 6 | How does the frequency of a rare structure affect its detection threshold? | Exact Bayesian calculation on a simplified example. The 35 settings × 60 repetitions give 2,100 datasets with 304 candidate structures and seven prior weights. This experiment runs independently of the network. |
 
-Les quatre scénarios principaux combinent une fonction de Friedman avec interactions (A), une somme non linéaire (B), des effets qui dépendent d’autres variables (C) et un réseau fixe (D). Pour le tableau 1, les 144 configurations viennent de 4 scénarios, 2 nombres de lignes (100 et 300), 3 nombres de variables (50, 200 et 500), 3 corrélations (0, 0,5 et 0,8) et 2 rapports signal sur bruit (1 et 5). Les scénarios linéaires à 5 et 10 variables utiles complètent le test de récupération exacte.
+The four main designs use a Friedman function with interactions (A), a nonlinear sum (B), effects that depend on other variables (C) and a fixed network (D). The 144 settings in Table 1 combine 4 designs, 2 sample sizes (100 and 300), 3 predictor counts (50, 200 and 500), 3 correlations (0, 0.5 and 0.8) and 2 signal-to-noise ratios (1 and 5). Linear designs with 5 and 10 relevant variables complete the exact recovery test.
 
-Les méthodes de comparaison comprennent notamment Lasso, Elastic Net, SCAD, MCP, BART, DART, GP-ARD, LassoNet et TabPFN. La comparaison par importance de permutation de TabPFN au tableau 1 porte sur 1 440 jeux dans l’article. Les petits essais de cette méthode à une seule composante restent signalés à part. Les variantes des méthodes et les choix d’implémentation figurent dans la [méthodologie](METHODOLOGY.md).
+The baselines include Lasso, Elastic Net, SCAD, MCP, BART, DART, GP-ARD, LassoNet and TabPFN. The paper’s TabPFN permutation importance comparison in Table 1 covers 1,440 datasets. I report the smaller trials with a single estimator separately. The [methodology](METHODOLOGY.md) describes the variants and implementation choices.
 
-## Un exemple qui montre la limite d’une version réduite
+## An example of what reduced training can tell us
 
-L’AUPRC mesure la qualité du classement des variables utiles. Une valeur plus élevée indique un meilleur classement. Pour le tableau 1, les poids ci-dessous ont tous été évalués sur les **mêmes 7 200 jeux reconstruits**. Ils ne correspondent pas forcément aux tirages privés de l’auteur.
+AUPRC measures how well the model ranks relevant variables. Higher scores indicate better rankings. For Table 1, I evaluated all my checkpoints below on the **same 7,200 reconstructed datasets**. The author’s private draws may differ.
 
-| Poids évalués | AUPRC | Interprétation |
+| Weights evaluated | AUPRC | Interpretation |
 |---|---:|---|
-| Standard réduit, graine 0, 4 000 étapes | 0,6123 | Expérience à faible budget |
-| Standard à lots d’origine, 48 067 étapes | 0,7845 | Jalon intermédiaire |
-| Même réseau, 51 039 étapes | 0,7871 | Mesure intermédiaire complémentaire |
-| [Standard final à lots d’origine](output/verification/main-80000/README.md), 80 000 étapes | 0,7975 | Entraînement et 7 200 cas terminés |
-| Standard publié, tableau 1 | 0,754 | Référence de l’article sur ses propres jeux |
+| Reduced standard, seed 0, 4,000 steps | 0.6123 | Reduced training schedule |
+| Standard with original batch target, 48,067 steps | 0.7845 | Intermediate checkpoint |
+| Same network, 51,039 steps | 0.7871 | Additional intermediate measurement |
+| [Final standard with original batch target](output/verification/main-80000/README.md), 80,000 steps | 0.7975 | Training and all 7,200 tests complete |
+| Published standard, Table 1 | 0.754 | Paper’s reference result on its own datasets |
 
-Le [détail par scénario](output/verification/panels/full_main_grid.csv) et la [comparaison entre les deux jalons](output/verification/interim-51039/paired.csv) montrent que les performances évoluent encore. On conserve les étapes finales prévues, même si une étape intermédiaire donne un chiffre plus proche de celui de l’article. La différence entre le standard réduit et le standard à lots d’origine combine les effets de la taille des lots, du calendrier, des données rencontrées et du matériel.
+The [breakdown by design](output/verification/panels/full_main_grid.csv) and [comparison of two checkpoints](output/verification/interim-51039/paired.csv) show that performance was still changing. I retained the planned final step even when an intermediate score was closer to the paper’s. The difference between the reduced standard model and the model trained with the original batch target combines the effects of batch size, schedule, training data and hardware.
 
-**Portée du résultat.** Le public dispose du [papier et de ses sources de composition](https://arxiv.org/abs/2610.21950). L’identifiant déterministe exact de chaque simulation et les poids fixes du scénario D ne sont pas fournis. Notre reconstruction fixe la graine 0 pour D et utilise 256 lignes de test synthétiques quand la taille est absente. La conformité d’un calendrier et le recalcul à l’identique de nos propres fichiers ne garantissent donc pas les valeurs publiées.
+**Scope of the result.** The [paper and its typesetting sources](https://arxiv.org/abs/2610.21950) are public. The exact deterministic identifier for each simulation and the fixed weights for design D are unavailable. I used seed 0 for D and 256 synthetic test rows when the test size was unspecified. Following the schedule and reproducing my own files byte for byte cannot guarantee agreement with the published results.

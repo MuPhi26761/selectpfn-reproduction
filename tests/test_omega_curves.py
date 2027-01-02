@@ -45,8 +45,8 @@ def test_a_positive_weight_with_one_seed_keeps_a_partial_curve(tmp_path):
         ]
     )
     guide = "\n".join(figure3_guide(tmp_path, spec))
-    assert "3 000 / 6 000" in guide and "5 415 / 12 000 | En attente" in guide
-    assert "40 000" in guide
+    assert "3,000 / 6,000" in guide and "5,415 / 12,000 | Pending" in guide
+    assert "40,000" in guide
     with (root / curves.FILE).open(newline="") as src:
         grid = list(csv.DictReader(src))
     grid[-1]["same_count"] = "True"

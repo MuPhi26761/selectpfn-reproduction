@@ -51,7 +51,7 @@ def test_reject_incompatible_inputs():
 
 def test_summary_retains_count_of_exact_batches_and_rejects_substitution():
     from scripts.a100_benchmark import PHASE2, PHASE3, STRESS
-    from scripts.a100_report import input_note
+    from scripts.a100_report import input_note, report_input_note
 
     unit = measure(np.zeros((1, 2), dtype=bool), np.zeros((1, 2), dtype=bool))
     rows = [
@@ -62,6 +62,8 @@ def test_summary_retains_count_of_exact_batches_and_rejects_substitution():
     data = dict(benchmark_sha256="fixed", tasks=len(rows), batches_detail=rows, summary=combine(rows))
     note = input_note(data, evidence)
     assert "40 tâches" in note and "coïncident pour les 80 variables" in note
+    report = report_input_note(data, evidence)
+    assert "40 simulated tasks" in report and "agree for all 80 variables" in report
     rows[-1]["step"] += 320
     with pytest.raises(ValueError, match="another schedule"):
         input_note(data, evidence)

@@ -1,4 +1,4 @@
-"""Build a short French reading guide from verified snapshot records."""
+"""Build the reproduction report from verified snapshot records."""
 
 from __future__ import annotations
 
@@ -14,27 +14,27 @@ from selectpfn.report import write_csv
 
 
 def num(x, precision=0):
-    return f"{float(x):,.{precision}f}".replace(",", " ").replace(".", ",")
+    return f"{float(x):,.{precision}f}"
 
 
 def training_guide(training, saved):
     """Keep the two main-0 schedules and the units of work distinct."""
     plan = {r["profile"]: r for r in training if r["model"] == "main-0"}
     lines = [
-        "## Entraînement principal et entraînements adaptés",
+        "## Main and reduced training runs",
         "",
-        "À chaque étape, le réseau analyse un lot de tableaux simulés. Il apprend à reconnaître les "
-        "variables utiles et à prédire la réponse sur de nouvelles lignes, puis ajuste ses poids une fois. "
-        "Le nombre de cellules d’un tableau est le produit du nombre de lignes par le nombre de variables. "
-        "Le nombre de tableaux par lot varie selon leur taille.",
+        "At each step, the network processes a batch of simulated tables. It learns to identify active "
+        "variables and predict the response for new rows, then updates its weights once. The number of "
+        "cells in a table is the number of rows times the number of predictors. The number of tables in a "
+        "batch depends on their size.",
         "",
-        "Les deux entraînements ci-dessous ont la même architecture et la même graine aléatoire. "
-        "Chacun possède ses propres poids et son propre compteur. Leurs étapes ne s’additionnent pas.",
+        "The two runs below use the same architecture and random seed. Each has its own weights and step "
+        "counter. I count their steps separately.",
         "",
-        "| Entraînement de `main-0` | Étapes vérifiées | Étapes prévues | Cellules visées par lot | Tableaux vus |",
+        "| Training run for `main-0` | Verified steps | Planned steps | Target cells per batch | Tables seen |",
         "|---|---:|---:|---:|---:|",
     ]
-    for profile, title in (("paper", "Principal"), ("budget", "Adapté")):
+    for profile, title in (("paper", "Main"), ("budget", "Reduced")):
         row = plan[profile]
         state = saved.get((profile, "main-0"))
         target = int(row["updates"])
@@ -50,13 +50,13 @@ def training_guide(training, saved):
     lines.extend(
         [
             "",
-            f"Sur l’ensemble du [plan d’entraînement](budget/training.csv), le modèle standard adapté "
-            f"traite environ {num(fraction, 2)} % des cellules du modèle principal. "
-            "Le temps de calcul dépend également des dimensions de chaque tableau.",
+            "Over the full [training schedule](budget/training.csv), the reduced standard model processes "
+            f"about {num(fraction, 2)}% as many cells as the main model. Runtime also depends on the "
+            "dimensions of each table.",
             "",
-            "Un entraînement est terminé lorsque les poids ont été vérifiés à la dernière étape prévue. "
-            "Une évaluation est terminée lorsque tous ses cas ont été mesurés. Un modèle peut avoir plusieurs "
-            "évaluations. La concordance des résultats avec l’article se mesure séparément.",
+            "I count a training run as complete once I have verified the weights at its final planned "
+            "step. An evaluation is complete once I have measured every case. A model can have several "
+            "evaluations. I assess agreement with the paper separately.",
             "",
         ]
     )
@@ -66,16 +66,16 @@ def training_guide(training, saved):
 def adapted_training(training, saved):
     """Count distinct training runs independently of seeds, test panels and saved milestones."""
     groups = [
-        ("Standard, graines 0, 1 et 2", [f"main-{i}" for i in range(3)]),
-        ("Grand réseau", ["large"]),
-        ("Modification du mélange de simulations", ["ablation"]),
+        ("Standard model, seeds 0, 1 and 2", [f"main-{i}" for i in range(3)]),
+        ("Large network", ["large"]),
+        ("Modified simulation mixture", ["ablation"]),
         (
-            "Fréquence des interactions, tableau 6",
+            "Interaction frequency, Table 6",
             [f"omega-{w:02d}-{s}" for w in (0, 1, 3, 12, 30) for s in range(2 if w else 1)],
         ),
-        ("Variables témoins, knockoff+", ["knockoff"]),
-        ("Processus gaussiens, réseau standard", ["gp"]),
-        ("Processus gaussiens, grand réseau", ["gp-large"]),
+        ("Knockoff+ controls", ["knockoff"]),
+        ("Gaussian processes, standard network", ["gp"]),
+        ("Gaussian processes, large network", ["gp-large"]),
     ]
     names = {m for _, models in groups for m in models}
     plan = {(r["profile"], r["model"]): r for r in training if r["profile"] in ("paper", "budget")}
@@ -85,15 +85,14 @@ def adapted_training(training, saved):
         raise ValueError("Missing or repeated training plan")
     lines = [
         "",
-        "### Que comptent les 17 entraînements adaptés ?",
+        "### What do the 17 reduced training runs cover?",
         "",
-        "Chaque ligne regroupe des modèles avec le même calendrier. Les deux dernières colonnes "
-        "indiquent les nombres d’étapes prévus par modèle. Pour les lots d’origine, le protocole "
-        "vise 350 000 cellules, au milieu de la plage de 300 000 à 400 000 de l’article. "
-        "La variante du mélange reprend la durée standard par hypothèse. Pour knockoff+, "
-        "le plan retient la borne haute de la plage de 50 000 à 60 000 étapes.",
+        "Each row groups models with the same schedule. The last two columns give planned steps per "
+        "model. The original batch target is 350,000 cells, halfway through the paper’s range of 300,000 "
+        "to 400,000. I assumed the mixture variant follows the standard schedule. For knockoff+, I used "
+        "the upper end of the range of 50,000 to 60,000 steps.",
         "",
-        "| Famille | Adaptés terminés | Étapes adaptées | Étapes de référence |",
+        "| Family | Reduced runs completed | Reduced steps | Reference steps |",
         "|---|---:|---:|---:|",
     ]
     for label, models in groups:
@@ -123,10 +122,9 @@ def adapted_training(training, saved):
     lines.extend(
         [
             "",
-            "Les deux évaluations du processus gaussien standard utilisent les poids enregistrés "
-            "à deux moments du même entraînement. Le modèle principal avec les lots de 350 000 cellules "
-            "et la série supplémentaire de 100 000 étapes en petits lots pour les processus gaussiens "
-            "sont suivis séparément.",
+            "The two standard Gaussian process evaluations use weights saved at two points in the same "
+            "run. I track the main model with batches of 350,000 cells and the additional 100,000-step "
+            "small-batch Gaussian process run separately.",
         ]
     )
     return lines
@@ -158,11 +156,10 @@ def extension_guide(jobs, coverage):
         return []
     return [
         "",
-        f"**{len(done)} des {len(plan)} évaluations** ont aussi atteint "
-        "l’[effectif de test de l’article](extended/coverage.csv) avec les mêmes poids adaptés. "
-        f"Elles représentent {num(total)} observations, dont {num(initial)} déjà comptées "
-        "dans les tests initiaux. Un cas testé sur deux modèles donne deux observations. "
-        "Les extensions ne demandent aucun nouvel entraînement.",
+        f"**{len(done)} of {len(plan)} evaluations** also reached the [paper’s test "
+        f"counts](extended/coverage.csv) using the same reduced model weights. They cover {num(total)} "
+        f"observations, including {num(initial)} already counted in the initial tests. One case evaluated "
+        "on two models counts as two observations. Extending the tests requires no additional training.",
     ]
 
 
@@ -175,11 +172,11 @@ def seed_table(comparisons):
     }
     results = []
     for metric, cases, title in (
-        ("auprc", 7200, "AUPRC globale"),
-        ("exact", 7200, "Récupération exacte"),
-        ("C", 1800, "AUPRC du scénario C"),
-        ("ece", 10000, "Erreur de calibration"),
-        ("exact_C800", 540, "Récupération exacte en C à 800 lignes"),
+        ("auprc", 7200, "Overall AUPRC"),
+        ("exact", 7200, "Exact recovery"),
+        ("C", 1800, "AUPRC on design C"),
+        ("ece", 10000, "Calibration error"),
+        ("exact_C800", 540, "Exact recovery on C at 800 rows"),
     ):
         models = [data.get((metric, f"main-{seed}", "estimate")) for seed in range(3)]
         if not all(r and r["measured"] and r["available"] == str(cases) for r in models):
@@ -201,25 +198,24 @@ def seed_table(comparisons):
             ):
                 raise ValueError(f"Inconsistent Table 11 {stat} at {metric}")
             ours.append(num(row["measured"], 5 if metric == "ece" else 4))
-            paper.append(row["published"].replace(".", ","))
+            paper.append(row["published"])
         results.append(f"| {title} | {num(cases)} | {' ± '.join(ours)} | {' ± '.join(paper)} |")
     if not results:
         return []
     return [
         "",
-        "### Quelle variation observe-t-on entre les trois entraînements standard ?",
+        "### How much do the three standard training runs vary?",
         "",
-        "Le [tableau 11](extended/comparison.csv) compare les graines 0, 1 et 2. "
-        "Chaque ligne ci-dessous dispose des effectifs de test de l’article pour les trois réseaux "
-        "adaptés. Les valeurs sont la moyenne des trois estimations et leur écart-type. "
-        "Une valeur publiée de 0,000 est arrondie.",
+        "[Table 11](extended/comparison.csv) compares seeds 0, 1 and 2. Each row below has the paper’s "
+        "test counts for all three reduced networks. I report the mean and standard deviation of the "
+        "three estimates. The published value of 0.000 reflects rounding.",
         "",
-        "| Mesure | Jeux par graine | Adapté · 4 000 étapes | Article · 80 000 étapes |",
+        "| Metric | Datasets per seed | Reduced · 4,000 steps | Paper · 80,000 steps |",
         "|---|---:|---:|---:|",
         *results,
         "",
-        "La graine 0 seule à 80 000 étapes permet d’évaluer le réseau de référence. "
-        "Il faut aussi les graines 1 et 2 à la même échelle pour mesurer la variabilité publiée.",
+        "Seed 0 alone at 80,000 steps lets me evaluate the reference network. Measuring the variability "
+        "reported in the paper also requires seeds 1 and 2 at the same scale.",
     ]
 
 
@@ -293,39 +289,35 @@ def calibration_sensitivity(out, job, values, evidence):
         raise ValueError("Final calibration results and sensitivity analysis disagree")
     return [
         "",
-        f"Sur les {num(summary['pairs'])} probabilités du modèle final, certaines sont identiques. "
-        "Si l’on change l’ordre des ex æquo à la frontière des classes, "
-        f"l’écart maximal sur l’ensemble peut atteindre {num(summary['max_over_ties'], 5)}. "
-        f"Dans {robust} des [10 groupes](verification/panels/final_calibration_strata.csv), "
-        "l’écart reste inférieur ou égal à 0,05 quel que soit cet ordre. "
-        "Le [calcul par classe](verification/panels/final_calibration_ties.csv) donne les bornes. "
-        "Un autre contrôle [fait varier le nombre de classes](verification/panels/final_calibration_bins.csv).",
+        f"Some of the final model’s {num(summary['pairs'])} probabilities are tied. Reordering ties at "
+        f"bin boundaries can raise the maximum overall gap to {num(summary['max_over_ties'], 5)}. In "
+        f"{robust} of the [10 strata](verification/panels/final_calibration_strata.csv), the gap stays at "
+        "or below 0.05 for any ordering. The [per-bin "
+        "calculations](verification/panels/final_calibration_ties.csv) give the bounds. A separate check "
+        "[varies the number of bins](verification/panels/final_calibration_bins.csv).",
         "",
-        "La [figure 4](verification/panels/final_reliability.csv) utilise dix intervalles de largeur 0,1. "
-        f"Ses points et barres d’erreur permettent de reconstituer {num(figure['paper_pairs'])} "
-        f"probabilités dont {num(figure['paper_positives'])} variables actives pour l’article. "
-        f"Nos 10 000 simulations contiennent {num(summary['pairs'])} probabilités "
-        f"dont {num(summary['positives'])} variables actives. "
-        "Les deux échantillons diffèrent donc malgré le même nombre de simulations. "
-        "Avec ce découpage, l’erreur moyenne pondérée atteint "
-        f"{num(figure['equal_width_ece'], 6)} ici et environ "
-        f"{num(figure['paper_equal_width_ece'], 6)} d’après la figure. "
-        "Ces deux valeurs dépendent du découpage et se lisent séparément de l’ECE du tableau 8.",
+        "[Figure 4](verification/panels/final_reliability.csv) uses ten bins of width 0.1. From its "
+        f"points and error bars, I reconstructed {num(figure['paper_pairs'])} probabilities for the "
+        f"paper, including {num(figure['paper_positives'])} active variables. My 10,000 simulations "
+        f"yielded {num(summary['pairs'])} probabilities, including {num(summary['positives'])} active "
+        "variables. The samples differ even with the same number of simulations. With these bins, the "
+        f"weighted mean error is {num(figure['equal_width_ece'], 6)} here and approximately "
+        f"{num(figure['paper_equal_width_ece'], 6)} in the figure. Both values depend on binning and "
+        "should be read separately from the ECE in Table 8.",
         "",
-        "Le [reste du tableau 17](verification/panels/final_calibration_latent.csv) décrit 16 groupes "
-        "définis à partir du simulateur. Les trois lignes correspondant à un signal nul, à la "
-        "famille nulle et à zéro variable active portent sur les mêmes cas. "
-        "Ces groupes sont exclus du décompte des 10 groupes observables.",
+        "The [remaining rows of Table 17](verification/panels/final_calibration_latent.csv) describe 16 "
+        "strata defined by the simulator. The rows for zero signal, the null family and zero active "
+        "variables cover the same cases. I exclude these strata from the count of 10 observable strata.",
     ]
 
 
 def calibration_table(out, manifest):
     """Read only the matched coverage and estimates of the current archive."""
     names = {
-        "output/budget/report": "Adapté",
-        "output/extended": "Adapté",
-        "output/interim": "Intermédiaire",
-        "output/report": "Principal",
+        "output/budget/report": "Reduced",
+        "output/extended": "Reduced",
+        "output/interim": "Intermediate",
+        "output/report": "Main",
     }
     data = {x["report"]: x["report_sha256"] for x in [manifest, *manifest["secondary"]]}
     results = []
@@ -353,22 +345,21 @@ def calibration_table(out, manifest):
         return []
     return [
         "",
-        "### Les probabilités annoncées correspondent-elles aux fréquences observées ?",
+        "### Do predicted probabilities match observed frequencies?",
         "",
-        "Les tableaux 8 et 17 regroupent les variables par probabilité prédite, en dix classes de "
-        "même effectif à une unité près. L’erreur de calibration (ECE) est la moyenne pondérée des "
-        "écarts absolus entre la probabilité annoncée et la fréquence observée. Le maximum indique "
-        "le plus grand de ces écarts. Une ECE de 0,01 représente un point de pourcentage.",
+        "Tables 8 and 17 group variables by predicted probability into ten bins whose counts differ by at "
+        "most one. Expected calibration error (ECE) is the weighted mean absolute difference between "
+        "predicted probability and observed frequency. The maximum is the largest such difference. An ECE "
+        "of 0.01 corresponds to one percentage point.",
         "",
-        "| Entraînement | Étapes | Cas | ECE | Maximum | AUPRC | Groupes à ±0,05 |",
+        "| Run | Steps | Cases | ECE | Maximum | AUPRC | Strata within ±0.05 |",
         "|---|---:|---:|---:|---:|---:|---:|",
         *results,
         "",
-        "La dernière colonne compte les groupes définis par le nombre de lignes, le nombre de "
-        "variables ou leur dépendance, où chaque classe a un écart inférieur ou égal à 0,05. "
-        "L’article donne une ECE de 0,0005 et une AUPRC de 0,691 pour le modèle standard final. "
-        "Ici, l’AUPRC classe ensemble les variables de tous les cas. Le tableau 1 calcule "
-        "l’AUPRC pour chaque cas puis en prend la moyenne.",
+        "The last column counts strata defined by row count, predictor count or dependence between "
+        "predictors in which the gap in every bin is at most 0.05. The paper reports an ECE of 0.0005 and "
+        "an AUPRC of 0.691 for the final standard model. Here, AUPRC ranks variables across all cases "
+        "together. Table 1 averages the AUPRC computed separately for each case.",
         *sensitivity,
     ]
 
@@ -416,18 +407,18 @@ def knockoff_context(rows, results, folder):
     n, positive, conditional, fdr = example
     return [
         "",
-        f"Avec 20 variables utiles, une covariance connue et un seuil de 10 %, le réseau sélectionne "
-        f"au moins une variable sur [{num(positive)} des {num(n)} jeux]({folder}/knockoff_selection_counts.csv) "
-        f"({num(100 * positive / n, 2)} %). Dans ces sélections non vides, la part moyenne de fausses "
-        f"découvertes atteint {num(100 * conditional, 2)} %. En incluant les jeux sans sélection, "
-        f"la FDR vaut {num(100 * fdr, 2)} %. La puissance tient également compte des jeux sans sélection.",
+        "With 20 active variables, known covariance and a 10% threshold, the network selects at least one "
+        f"variable on [{num(positive)} of {num(n)} datasets]({folder}/knockoff_selection_counts.csv) "
+        f"({num(100 * positive / n, 2)}%). Among these nonempty selections, the mean false discovery "
+        f"proportion is {num(100 * conditional, 2)}%. Including datasets with no selection gives an FDR "
+        f"of {num(100 * fdr, 2)}%. Power also includes datasets with no selection.",
     ]
 
 
 def knockoff_table(values, extended, out=None, manifest=None):
     """Compare FDR and power without pooling the two constructions on the same data."""
-    groups = [("small", 3200, "5 à 8"), ("big", 1600, "20")]
-    kinds = [("exact", "Exacte"), ("second", "Estimée")]
+    groups = [("small", 3200, "5 to 8"), ("big", 1600, "20")]
+    kinds = [("exact", "Exact"), ("second", "Estimated")]
     jobs = [
         (f"{group}-{kind}-knockoff", target, size, label, level)
         for group, target, size in groups
@@ -452,27 +443,27 @@ def knockoff_table(values, extended, out=None, manifest=None):
     scale = 1 if full else 10
     lines = [
         "",
-        "### Fausses découvertes et puissance avec knockoff+",
+        "### False discoveries and power with knockoff+",
         "",
-        "Le réseau du tableau 10 a reçu 3 000 mises à jour. L’article indique 50 000 à 60 000 étapes. "
-        f"Les deux constructions de variables témoins sont testées sur les mêmes {num(4800 // scale)} "
-        "jeux de données. La construction exacte utilise la covariance connue. La seconde l’estime.",
+        "The network for Table 10 received 3,000 updates. The paper specifies 50,000 to 60,000 steps. I "
+        f"tested both knockoff constructions on the same {num(4800 // scale)} datasets. The exact "
+        "construction uses the known covariance. The other estimates it.",
         "",
-        "La FDR est la moyenne des fractions de fausses découvertes, avec une fraction nulle pour les "
-        "sélections vides. La puissance mesure la fraction des variables utiles retrouvées. Au seuil de "
-        "10 %, la règle knockoff+ impose au moins dix sélections dès qu’elle en fait une. Avec au plus huit "
-        "variables utiles, toute sélection non vide contient donc des erreurs.",
+        "FDR is the mean false discovery proportion, with a value of zero for empty selections. Power "
+        "measures the fraction of active variables recovered. At a 10% threshold, knockoff+ must select "
+        "at least ten variables whenever it selects any. With at most eight active variables, every "
+        "nonempty selection therefore contains errors.",
         "",
-        "| Variables utiles | Construction | Cas | Seuil | FDR | Article | Puissance | Article |",
+        "| Active variables | Construction | Cases | Threshold | FDR | Paper | Power | Paper |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name, target, size, label, level in jobs:
-        cells = [size, label, num(target // scale), f"{level} %"]
+        cells = [size, label, num(target // scale), f"{level}%"]
         for metric in ("fdr_" + level, "power_" + level):
             row = chosen["10", name, metric]
             if row["published"] != values["10", name, metric]["published"]:
                 raise ValueError("Mismatched Table 10 target")
-            cells.extend((num(row["measured"], 4), row["published"].replace(".", ",")))
+            cells.extend((num(row["measured"], 4), row["published"]))
         lines.append("| " + " | ".join(cells) + " |")
     if manifest is not None:
         from scripts.knockoff_audit import MODEL_COUNTS
@@ -524,25 +515,25 @@ def large_comparison(snapshots):
         if not lo <= diff <= hi or not math.isclose(diff, base["large"] - base["main-0"], abs_tol=1e-12):
             raise ValueError("Inconsistent change with the larger model")
         data.append(
-            f"| [{num(n)}]({folder}/comparison.csv) | {num(base['main-0'], 4)} | {num(base['large'], 4)} | "
-            f"{num(diff, 4)} [{num(lo, 4)} à {num(hi, 4)}] |"
+            f"| [{num(n)}]({folder}/comparison.csv) | {num(base['main-0'], 4)} | {num(base['large'], 4)} "
+            f"| {num(diff, 4)} [{num(lo, 4)}, {num(hi, 4)}] |"
         )
     if not data:
         return []
     return [
         "",
-        "### Que gagne le grand modèle adapté sur les mêmes jeux ?",
+        "### How much does the large reduced model gain on the same datasets?",
         "",
-        "Le standard adapté utilise 4 000 étapes et le grand réseau 6 000. La différence d’AUPRC "
-        "compare deux entraînements qui diffèrent à la fois par leur architecture et leur durée. "
-        "Chaque jeu de test compte une fois dans l’intervalle apparié à 95 %.",
+        "The reduced standard model uses 4,000 steps and the large network uses 6,000. The AUPRC "
+        "difference compares runs that differ in both architecture and duration. Each test dataset counts "
+        "once in the paired 95% interval.",
         "",
-        "| Jeux communs | Standard | Grand réseau | Grand moins standard |",
+        "| Shared datasets | Standard | Large network | Large minus standard |",
         "|---:|---:|---:|---:|",
         *data,
-        "| Article · 7 200 | 0,754 | 0,771 | 0,017 [0,016 à 0,018] |",
+        "| Paper · 7,200 | 0.754 | 0.771 | 0.017 [0.016, 0.018] |",
         "",
-        "Les tableaux 2 et 15 reprennent le même contraste. Le papier utilise 80 000 et 120 000 étapes.",
+        "Tables 2 and 15 report the same contrast. The paper uses 80,000 and 120,000 steps.",
     ]
 
 
@@ -551,9 +542,9 @@ def final_change(initial, full, grid):
     titles = {
         "auprc": "AUPRC",
         "auroc": "AUROC",
-        "tpr": "Variables utiles retrouvées",
-        "fdp": "Part de fausses découvertes",
-        "exact": "Sélection exacte",
+        "tpr": "Recall",
+        "fdp": "False discovery proportion",
+        "exact": "Exact recovery",
     }
     initial = [
         row
@@ -605,32 +596,32 @@ def final_change(initial, full, grid):
     n = 7200 if full else 720
     records = {r["metric"]: r for r in (full or initial)}
     note = (
-        "Les 720 premiers cas sont inclus dans ces 7 200 jeux."
+        "These 7,200 datasets include the first 720 cases."
         if full
-        else "Ce premier échantillon couvre cinq des cinquante répétitions par configuration."
+        else "This initial sample covers five of the fifty repetitions per configuration."
     )
     lines = [
         "",
-        "### Que changent les 31 933 dernières mises à jour ?",
+        "### What changed over the final 31,933 updates?",
         "",
-        f"Les deux étapes du même entraînement sont évaluées sur les mêmes {num(n)} jeux. {note} "
-        "On soustrait la valeur à 48 067 étapes de la valeur finale. Une baisse est favorable "
-        "pour la part de fausses découvertes. Les quatre autres mesures s’améliorent quand elles augmentent.",
+        f"I evaluated both checkpoints from the same run on the same {num(n)} datasets. {note} I subtract "
+        "the value at 48,067 steps from the final value. A lower false discovery proportion is better. "
+        "Higher values are better for the other four metrics.",
         "",
-        "| Mesure | 48 067 étapes | 80 000 étapes | Écart apparié et intervalle à 95 % |",
+        "| Metric | 48,067 steps | 80,000 steps | Paired difference and 95% interval |",
         "|---|---:|---:|---:|",
     ]
     for metric, title in titles.items():
         r = records[metric]
         a, b, d, lo, hi = (num(r[k], 4) for k in ("baseline_value", "value", "estimate", "lo", "hi"))
-        lines.append(f"| {title} | {a} | {b} | {d} [{lo} à {hi}] |")
+        lines.append(f"| {title} | {a} | {b} | {d} [{lo}, {hi}] |")
     lines.extend(
         [
             "",
-            f"Les [intervalles appariés](verification/panels/{source}.csv) utilisent les mêmes jeux "
-            "dans les deux colonnes à chaque rééchantillonnage. Ils décrivent les écarts entre "
-            "ces deux jeux de poids sur les simulations reconstruites. La variabilité entre graines "
-            "d’entraînement reste à mesurer à cette échelle.",
+            f"The [paired intervals](verification/panels/{source}.csv) use the same datasets in both "
+            "columns for each resample. They describe the differences between these two sets of weights "
+            "on the reconstructed simulations. Variation across training seeds remains unmeasured at this "
+            "scale.",
         ]
     )
     return lines
@@ -691,17 +682,17 @@ def standard_findings(primary, jobs, standard, prediction_panels=None):
     }
     results, extra = [], []
     for table, method, metric, title, digits in (
-        ("1", "main-0", "auprc", "Classement des variables utiles · AUPRC", 4),
-        ("1", "main-0", "exact", "Sélection entièrement correcte", 4),
-        ("1", "main-0", "fdp", "Part de fausses découvertes", 4),
-        ("3", "main-0", "auprc", "Classement parmi 20 variables · AUPRC", 4),
-        ("6", "main-0", "t50_34", "Seuil de détection à 50 % pour la deuxième interaction", 1),
-        ("12", "main-0", "auprc", "OpenML avec réponse simulée · AUPRC", 4),
-        ("13", "main-0", "tab_ratio", "OpenML avec réponse observée · RMSE / TabPFN", 4),
-        ("8", "main-0", "ece", "Erreur de calibration moyenne", 5),
+        ("1", "main-0", "auprc", "Ranking of active variables · AUPRC", 4),
+        ("1", "main-0", "exact", "Exact recovery", 4),
+        ("1", "main-0", "fdp", "False discovery proportion", 4),
+        ("3", "main-0", "auprc", "Ranking among 20 variables · AUPRC", 4),
+        ("6", "main-0", "t50_34", "50% detection threshold for the second interaction", 1),
+        ("12", "main-0", "auprc", "OpenML with simulated responses · AUPRC", 4),
+        ("13", "main-0", "tab_ratio", "OpenML with observed responses · RMSE / TabPFN", 4),
+        ("8", "main-0", "ece", "Mean calibration error", 5),
         ("9", "main-0", "bma_tab", "Simulations · RMSE / TabPFN", 4),
-        ("11", "main-0", "exact_C800", "Sélection exacte dans le scénario C à 800 lignes", 4),
-        ("19", "C-800", "main-0_bma", "RMSE / bruit dans le scénario C à 800 lignes", 4),
+        ("11", "main-0", "exact_C800", "Exact recovery on design C at 800 rows", 4),
+        ("19", "C-800", "main-0_bma", "RMSE / noise on design C at 800 rows", 4),
     ):
         row = estimates[table, method, metric]
         if prediction_panels and table in prediction_panels:
@@ -718,50 +709,47 @@ def standard_findings(primary, jobs, standard, prediction_panels=None):
         if full != (row["status"] in ("match", "different")):
             raise ValueError("Inconsistent status of final comparison")
         val = row["measured"]
-        point = val.replace(".", ",") if val.startswith(("<", ">")) else num(val, digits)
+        point = val if val.startswith(("<", ">")) else num(val, digits)
         results.append(
             (
                 not full,
                 int(table),
                 f"| {table} | {title} | {num(n)} / {num(expected)} | "
-                f"{point} | {row['published'].replace('.', ',')} | {'Complet' if full else 'Partiel'} |",
+                f"{point} | {row['published']} | {'Complete' if full else 'Partial'} |",
             )
         )
     results.sort(key=lambda t: t[:2])
     supplement = []
     if extra:
         supplement = [
-            "Pour "
-            + ("les tableaux " if len(extra) > 1 else "le tableau ")
-            + " et ".join(extra)
-            + ", les mesures utilisent les plus grandes séries "
-            "appariées vérifiées. Ces extensions contiennent les premiers cas et restent distinctes "
-            "du total du rapport principal tant qu’elles sont partielles.",
+            "For "
+            + ("Tables " if len(extra) > 1 else "Table ")
+            + " and ".join(extra)
+            + ", I use the largest verified paired samples. These extensions include the initial cases "
+            "and remain separate from the main report total while coverage is incomplete.",
             "",
         ]
     return [
-        "## Résultats du modèle entraîné sur Colab",
+        "## Results for the model trained on Colab",
         "",
-        f"Le standard de graine 0 a terminé les **80 000 mises à jour**. Cette archive contient "
-        f"**{num(total)} évaluations sur 50 990** et **{done} séries complètes sur 9**. "
-        "Plusieurs tableaux réutilisent les mêmes jeux. Les petits entraînements sur le Mac "
-        "sont présentés séparément plus bas.",
+        "The standard model with seed 0 completed **80,000 updates**. This archive contains "
+        f"**{num(total)} of 50,990 evaluations** and **{done} of 9 complete series**. Several tables "
+        "reuse the same datasets. I describe the smaller runs on the Mac separately below.",
         "",
-        "| Tableau | Mesure | Cas inclus / prévus | Modèle final | Article | Test |",
+        "| Table | Metric | Cases included / planned | Final model | Paper | Coverage |",
         "|---:|---|---:|---:|---:|---|",
         *(text for _, _, text in results),
         "",
-        "Une AUPRC élevée indique un meilleur classement. Pour le rapport des erreurs de prédiction "
-        "RMSE / TabPFN, un résultat inférieur à 1 donne l’avantage à SelectPFN. "
-        "Les colonnes « Cas inclus / prévus » et « Test » concernent chaque mesure, "
-        "y compris le nombre de comparaisons possibles avec TabPFN.",
+        "A higher AUPRC indicates a better ranking. An RMSE / TabPFN ratio below 1 favors SelectPFN. The "
+        "“Cases included / planned” and “Coverage” columns refer to each metric, including the number of "
+        "comparisons possible with TabPFN.",
         "",
         *supplement,
-        f"Sur les **{len(complete)} indicateurs** du standard calculés avec les effectifs requis, "
-        f"**{len(same)}** concordent à la précision publiée, bornes d’intervalle comprises. "
-        f"Parmi ces concordances, **{tests}** portent sur des valeurs p. "
-        "Le [décompte par indicateur](verification/standard_scope.csv) conserve les répétitions "
-        "d’un tableau à l’autre. Une égalité après arrondi ne prouve pas l’identité des données.",
+        f"Of the **{len(complete)} metrics** for the standard model computed at the required sample "
+        f"sizes, **{len(same)}** agree at the published precision, including interval bounds. Of those "
+        f"matches, **{tests}** are p-values. The [count by metric](verification/standard_scope.csv) "
+        "includes results repeated across tables. Agreement after rounding does not establish that the "
+        "datasets are identical.",
         "",
     ]
 
@@ -769,11 +757,11 @@ def standard_findings(primary, jobs, standard, prediction_panels=None):
 def main_report(rows, grid, primary):
     """Compare one model at the latest complete test grid with the five published triples."""
     titles = dict(
-        auprc="Aire sous la courbe précision-rappel",
-        auroc="Aire sous la courbe ROC",
-        tpr="Part des variables utiles retrouvées",
-        fdp="Part de fausses découvertes",
-        exact="Récupération exacte",
+        auprc="Area under the precision–recall curve",
+        auroc="Area under the ROC curve",
+        tpr="Recall of active variables",
+        fdp="False discovery proportion",
+        exact="Exact recovery",
     )
     index = {
         (r["method"], r["metric"]): r
@@ -812,23 +800,23 @@ def main_report(rows, grid, primary):
         for r in primary
         if r["table"] == "1" and r["row"] == "main-0" and r["kind"] == "performance"
     }
-    stage = "final" if latest == 80000 else "intermédiaire"
+    stage = "final" if latest == 80000 else "intermediate"
     lines = [
         "",
-        f"### Tableau 1 · Modèle {stage} à {num(latest)} étapes",
+        f"### Table 1 · The {stage} model at {num(latest)} steps",
         "",
-        "Sur les 7 200 jeux de test, chaque estimation est suivie de son intervalle à 95 %. "
-        "L’écart est la mesure moins la valeur publiée. Une valeur plus faible est préférable "
-        "pour la part de fausses découvertes et plus élevée pour les quatre autres mesures.",
+        "Each estimate for the 7,200 test datasets is followed by its 95% interval. I compute the "
+        "difference by subtracting the published figure from my estimate. A lower false discovery "
+        "proportion is better. Higher values are better for the other four metrics.",
         "",
-        "| Mesure | Modèle Colab | Article · 80 000 étapes | Écart |",
+        "| Metric | Colab model | Paper · 80,000 steps | Difference |",
         "|---|---:|---:|---:|",
     ]
     for metric, title in titles.items():
         value = data[f"paper-{latest}", metric]
         stats = ("estimate", "lo", "hi")
         observed, lo, hi = (num(value[s], 4) for s in stats)
-        paper, a, b = (ref[metric, s]["published"].replace(".", ",") for s in stats)
+        paper, a, b = (ref[metric, s]["published"] for s in stats)
         for s in stats:
             r = ref[metric, s]
             if r["coverage"] == "complete" and (
@@ -839,13 +827,13 @@ def main_report(rows, grid, primary):
             ):
                 raise ValueError(f"Different primary Table 1 result for {metric}/{s}")
         delta = float(value["estimate"]) - float(ref[metric, "estimate"]["published"])
-        lines.append(f"| {title} | {observed} [{lo} à {hi}] | {paper} [{a} à {b}] | {num(delta, 4)} |")
+        lines.append(f"| {title} | {observed} [{lo}, {hi}] | {paper} [{a}, {b}] | {num(delta, 4)} |")
     lines.extend(
         [
             "",
-            "Les [intervalles par étape](verification/panels/main_intervals.csv) proviennent de 2 000 "
-            "rééchantillonnages de jeux entiers à poids fixes. Ils décrivent la variabilité sur les "
-            "jeux de test. L’incertitude entre entraînements demande plusieurs graines.",
+            "The [intervals by checkpoint](verification/panels/main_intervals.csv) come from 2,000 "
+            "resamples of whole datasets with the model weights held fixed. They describe variation "
+            "across test datasets. Measuring variation across training runs requires multiple seeds.",
         ]
     )
     return lines
@@ -853,7 +841,7 @@ def main_report(rows, grid, primary):
 
 def low_report(primary):
     """Table 3 at full training and test size, retaining the four reported designs."""
-    titles = dict(auprc="AUPRC", tpr="Variables utiles retrouvées", fdp="Part de fausses découvertes")
+    titles = dict(auprc="AUPRC", tpr="Recall", fdp="False discovery proportion")
     selected = [
         r for r in primary if r["table"] == "3" and r["row"] == "main-0" and r["kind"] == "performance"
     ]
@@ -877,13 +865,13 @@ def low_report(primary):
             raise ValueError("Inconsistent sample size or score for Table 3")
     lines = [
         "",
-        "### Tableau 3 · Sélection parmi 20 variables",
+        "### Table 3 · Selection among 20 predictors",
         "",
-        "Le standard de graine 0 à 80 000 étapes est évalué sur les 2 400 jeux reconstruits. "
-        "Les intervalles à 95 % portent sur les jeux de test à poids fixes. La dernière colonne "
-        "soustrait la valeur publiée de la valeur obtenue.",
+        "I evaluated the standard model with seed 0 at 80,000 steps on all 2,400 reconstructed datasets. "
+        "The 95% intervals capture variation across test datasets with the weights held fixed. The last "
+        "column subtracts the published value from my estimate.",
         "",
-        "| Mesure | Modèle Colab | Article | Écart |",
+        "| Metric | Colab model | Paper | Difference |",
         "|---|---:|---:|---:|",
     ]
     for m, label in titles.items():
@@ -893,7 +881,7 @@ def low_report(primary):
             raise ValueError("Invalid Table 3 interval")
         x, y = [[num(v, p) for v in group] for group, p in ((a, 4), (b, 3))]
         lines.append(
-            f"| {label} | {x[0]} [{x[1]} à {x[2]}] | {y[0]} [{y[1]} à {y[2]}] | {num(a[0] - b[0], 4)} |"
+            f"| {label} | {x[0]} [{x[1]}, {x[2]}] | {y[0]} [{y[1]}, {y[2]}] | {num(a[0] - b[0], 4)} |"
         )
     a = [float(entries[d, "estimate"]["measured"]) for d in "ABCD"]
     b = [float(entries[d, "estimate"]["published"]) for d in "ABCD"]
@@ -904,15 +892,15 @@ def low_report(primary):
         or abs(statistics.mean(b) - float(entries["auprc", "estimate"]["published"])) > 0.00100001
     ):
         raise ValueError("Design means do not reproduce the Table 3 average")
-    lines.extend(["", "| Scénario | Jeux | AUPRC obtenue | Article | Écart |", "|---|---:|---:|---:|---:|"])
+    lines.extend(["", "| Design | Datasets | My AUPRC | Paper | Difference |", "|---|---:|---:|---:|---:|"])
     for label, x, y in zip("ABCD", a, b, strict=True):
         lines.append(f"| {label} | 600 | {num(x, 4)} | {num(y, 3)} | {num(x - y, 4)} |")
     lines.extend(
         [
             "",
-            f"Chaque scénario pèse un quart du résultat. L’écart de D contribue donc pour "
-            f"{num((a[3] - b[3]) / 4, 4)} à l’écart global d’AUPRC, à l’arrondi près des valeurs publiées. "
-            "Cette décomposition décrit où se trouve l’écart. Elle ne suffit pas à en déterminer la cause.",
+            "Each design accounts for a quarter of the result. Design D therefore contributes "
+            f"{num((a[3] - b[3]) / 4, 4)} to the overall AUPRC difference, subject to rounding of the "
+            "published values. This breakdown locates the difference but cannot establish its cause.",
         ]
     )
     return lines
@@ -942,14 +930,13 @@ def shap_extension(primary):
     published = num(data["estimate"]["published"], 3)
     return [
         "",
-        "#### Tableau 20 · Répétitions supplémentaires avec SHAP",
+        "#### Table 20 · Additional repetitions with SHAP",
         "",
-        f"Sur les **{num(n)} jeux sur 960** disponibles, l’écart moyen d’AUPRC entre le modèle à "
-        f"80 000 étapes et TabPFN avec SHAP est de **{num(estimate, 4)}** "
-        f"[{num(lo, 4)} à {num(hi, 4)}]. Le tableau 20 donne {published}. "
-        f"Les {n // 48} répétitions des 48 configurations incluent les 48 jeux précédents. "
-        "Les [mesures des tableaux 3 et 20](report/comparison.csv) utilisent les huit composantes "
-        "de TabPFN et les mêmes simulations pour les deux méthodes.",
+        f"On the **{num(n)} of 960 datasets** available, the mean AUPRC difference between the model at "
+        f"80,000 steps and TabPFN with SHAP is **{num(estimate, 4)}** [{num(lo, 4)}, {num(hi, 4)}]. Table "
+        f"20 reports {published}. The {n // 48} repetitions of 48 configurations include the previous 48 "
+        "datasets. The [measurements for Tables 3 and 20](report/comparison.csv) use all eight TabPFN "
+        "estimators and the same simulations for both methods.",
     ]
 
 
@@ -960,31 +947,33 @@ def importance_comparisons(rows, primary, budget):
     labels = {"tab_perm": "Permutation", "tab_shap": "SHAP"}
     lines = [
         "",
-        "### Tableaux 15 et 20 · Que montre la première répétition face à TabPFN ?",
+        "### Tables 15 and 20 · How does SelectPFN compare with TabPFN on the first repetition?",
         "",
-        "Ici, TabPFN classe les variables. On compare les AUPRC de sélection sur les mêmes jeux "
-        "à 4 000 et à 80 000 étapes. Un écart positif favorise SelectPFN. Chaque ligne couvre une "
-        "répétition de toutes les configurations. Les deux lignes d’une méthode réutilisent les mêmes jeux.",
+        "Here TabPFN ranks the variables. I compare selection AUPRC on the same datasets at 4,000 and "
+        "80,000 steps. A positive difference favors SelectPFN. Each row covers one repetition of every "
+        "configuration. The two rows for each method use the same datasets.",
         "",
-        "| Méthode | Étapes | Jeux / prévus | AUPRC de SelectPFN | AUPRC de TabPFN | Écart et IC à 95 % | "
-        "Écart du papier | Victoires / égalités / défaites |",
+        "| Method | Steps | Datasets / planned | SelectPFN AUPRC | TabPFN AUPRC | Difference and 95% CI | "
+        "Paper difference | Wins / ties / losses |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r, published in summaries(rows, primary, budget):
         x, y, d, lo, hi = [num(r[k], 4) for k in ("selectpfn", "tabpfn", "estimate", "lo", "hi")]
         lines.append(
-            f"| {labels[r['method']]} | {num(r['step'])} | {num(r['cases'])} / {num(r['target'])} | "
-            f"{x} | {y} | {d} [{lo} à {hi}] | {num(published, 3)} | "
-            f"{r['wins']} / {r['ties']} / {r['losses']} |"
+            f"| {labels[r['method']]} | {num(r['step'])} | {num(r['cases'])} / {num(r['target'])} | {x} | "
+            f"{y} | {d} [{lo}, {hi}] | {num(published, 3)} | {r['wins']} / {r['ties']} / {r['losses']} |"
         )
-    return lines + [
-        "",
-        "La permutation utilise **une composante de TabPFN sur huit** et 144 jeux sur 1 440. "
-        "SHAP garde les huit composantes, avec 48 jeux sur 960. Les intervalles proviennent de "
-        "2 000 rééchantillonnages des paires de scores. Les [résultats par scénario]"
-        "(verification/panels/importance_pairs.csv) restent exploratoires. Les tests à effectif complet "
-        "et les corrections de Holm des deux tableaux restent à terminer.",
-    ] + shap_extension(primary)
+    return (
+        lines
+        + [
+            "",
+            "The permutation test uses **one of eight TabPFN estimators** on 144 of 1,440 datasets. SHAP uses "
+            "all eight on 48 of 960 datasets. The intervals come from 2,000 resamples of paired scores. The "
+            "[results by design](verification/panels/importance_pairs.csv) remain exploratory. The "
+            "full-sample tests and Holm corrections for both tables remain incomplete.",
+        ]
+        + shap_extension(primary)
+    )
 
 
 def permutation_comparisons(rows):
@@ -1004,15 +993,15 @@ def permutation_comparisons(rows):
         raise ValueError("Missing or repeated permutation comparisons")
     lines = [
         "",
-        "#### Tableau 15 · Effet du nombre de composantes de TabPFN",
+        "#### Table 15 · Effect of the number of TabPFN estimators",
         "",
-        "Chaque ligne couvre la première répétition des 48 configurations à nombre de variables fixé. "
-        "Les deux versions de TabPFN utilisent les mêmes jeux et les mêmes graines de permutation. "
-        "Les écarts d’AUPRC sont calculés par paire avec un intervalle à 95 %. "
-        "L’article regroupe les trois tailles sur dix répétitions, soit 1 440 jeux.",
+        "Each row covers the first repetition of the 48 configurations at a fixed number of predictors. "
+        "Both versions of TabPFN use the same datasets and permutation seeds. I report paired AUPRC "
+        "differences with 95% intervals. The paper pools three predictor counts over ten repetitions, for "
+        "a total of 1,440 datasets.",
         "",
-        "| Variables | Jeux | Standard à 80 000 étapes | TabPFN à 1 | TabPFN à 8 | Standard moins TabPFN à 8 "
-        "| TabPFN à 8 moins TabPFN à 1 |",
+        "| Predictors | Datasets | Standard at 80,000 steps | TabPFN with 1 | TabPFN with 8 | Standard "
+        "minus TabPFN with 8 | TabPFN with 8 minus TabPFN with 1 |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for p in ("50", "200", "500", "all"):
@@ -1022,7 +1011,7 @@ def permutation_comparisons(rows):
         a = data[p, "standard_minus_eight"]
         keys = ("standard", "single", "ensemble")
         x, y, z = (float(a[k]) for k in keys)
-        cells = ["Toutes" if p == "all" else p, str(n), num(x, 4), num(y, 4), num(z, 4)]
+        cells = ["All" if p == "all" else p, str(n), num(x, 4), num(y, 4), num(z, 4)]
         for r, diff in ((a, x - z), (data[p, "eight_minus_one"], z - y)):
             lo, d, hi = (float(r[k]) for k in ("lo", "estimate", "hi"))
             counts = [int(r[k]) for k in ("wins", "ties", "losses")]
@@ -1035,12 +1024,12 @@ def permutation_comparisons(rows):
                 or not math.isclose(diff, d, abs_tol=1e-12)
             ):
                 raise ValueError("Inconsistent permutation statistics")
-            cells.append(f"{num(d, 4)} [{num(lo, 4)} à {num(hi, 4)}]")
+            cells.append(f"{num(d, 4)} [{num(lo, 4)}, {num(hi, 4)}]")
         lines.append("| " + " | ".join(cells) + " |")
     return lines + [
         "",
-        "Ce [contrôle à huit composantes](verification/panels/permutation_ensemble.csv) reste partiel. "
-        "Il ne contribue pas au test de Holm du tableau 15.",
+        "This [eight-estimator check](verification/panels/permutation_ensemble.csv) covers only part of "
+        "the sample. I exclude it from the Holm correction in Table 15.",
     ]
 
 
@@ -1060,7 +1049,7 @@ def standard_comparisons(rows, primary, studies=("main", "low")):
         "gpard": "GP-ARD",
         "group": "Group-MCP",
         "lassonet": "LassoNet",
-        "sparse": "Réseau bayésien parcimonieux",
+        "sparse": "Sparse Bayesian network",
         "linear": "LinearPFN",
     }
     ref = {
@@ -1074,20 +1063,19 @@ def standard_comparisons(rows, primary, studies=("main", "low")):
         raise ValueError("Missing or repeated matched comparison")
     lines = [
         "",
-        "### Sur combien de jeux le modèle standard classe-t-il mieux les variables utiles ?",
+        "### On how many datasets does the standard model rank active variables better?",
         "",
-        "Chaque ligne compare le standard de graine 0 à une autre méthode sur les mêmes jeux. "
-        "Une victoire correspond à une AUPRC strictement supérieure. Les égalités sont comptées "
-        "séparément. L’écart moyen tient aussi compte de losses’ampleur de chaque gain ou perte. "
-        "Les intervalles à 95 % reposent sur 2 000 rééchantillonnages de paires entières.",
+        "Each row compares the standard model with seed 0 against another method on the same datasets. A "
+        "win requires a strictly higher AUPRC. I count ties separately. The mean difference also captures "
+        "the size of each gain or loss. The 95% intervals come from 2,000 resamples of whole pairs.",
     ]
     for study in studies:
         t, n = STUDIES[study], N[study]
         lines += [
             "",
-            f"**Tableau {t} · {num(n)} jeux par méthode**",
+            f"**Table {t} · {num(n)} datasets per method**",
             "",
-            "| Méthode | Victoires | Égalités | Défaites | Écart moyen et intervalle | Écart publié |",
+            "| Method | Wins | Ties | Losses | Mean difference and interval | Published difference |",
             "|---|---:|---:|---:|---:|---:|",
         ]
         for m in methods(study):
@@ -1123,19 +1111,19 @@ def standard_comparisons(rows, primary, studies=("main", "low")):
                     or float(item["measured"]) != float(r[source])
                 ):
                     raise ValueError(f"Paired scores disagree with the primary report at {t}/{m}/{source}")
-            published = ref[t, row, "delta", "estimate"]["published"].replace(".", ",")
+            published = ref[t, row, "delta", "estimate"]["published"]
             delta, lo, hi = (num(r[key], 4) for key in ("estimate", "lo", "hi"))
             lines.append(
-                f"| {labels[m]} | {num(wins)} | {num(ties)} | {num(losses)} | {delta} [{lo} à {hi}] | {published} |"
+                f"| {labels[m]} | {num(wins)} | {num(ties)} | {num(losses)} | {delta} [{lo}, {hi}] | {published} |"
             )
     lines += [
         "",
-        "Les [différences par méthode](verification/panels/standard_pairs.csv) incluent aussi la valeur "
-        "p bilatérale du test de Wilcoxon et son logarithme décimal, qui reste lisible quand la valeur "
-        "calculée est trop petite pour être représentée directement. Les corrections de Holm demandent "
-        "la famille complète. Les comparaisons avec TabPFN ont leurs propres effectifs et le grand "
-        "réseau nécessite un entraînement distinct. Les choix de réimplémentation peuvent influencer "
-        "les écarts, notamment pour Group-MCP et le réseau bayésien parcimonieux.",
+        "The [differences by method](verification/panels/standard_pairs.csv) include the two-sided "
+        "Wilcoxon p-value and its base-ten logarithm, which remains readable when the p-value is too "
+        "small to represent directly. Holm corrections require the full family. Comparisons with TabPFN "
+        "have their own sample sizes, and the large network requires a separate training run. "
+        "Implementation choices may affect the differences, particularly for Group-MCP and the sparse "
+        "Bayesian network.",
     ]
     return lines
 
@@ -1153,13 +1141,14 @@ def design_progress(rows, grid):
     abc, d, all_four = (values[k, g] for g in ("ABC", "D", "ABCD"))
     lines = [
         "",
-        "### Quelle part de l’écart d’AUPRC vient du scénario D ?",
+        "### How much of the AUPRC difference comes from design D?",
         "",
-        "Chacun des quatre scénarios pèse un quart de la moyenne. La colonne A, B et C regroupe les "
-        "5 400 cas des trois premiers scénarios. D comprend 1 800 cas. La contribution de D vaut le "
-        "quart de son écart à la figure 1 du papier. Les contributions s’additionnent avec leur signe.",
+        "Each of the four designs contributes a quarter of the mean. The A, B and C column pools the "
+        "5,400 cases from the first three designs. D covers 1,800 cases. Its contribution is a quarter of "
+        "the difference from the value for D in Figure 1 of the paper. I add the contributions with their "
+        "signs.",
         "",
-        "| Étapes | A, B et C | D | Ensemble | Écart global | Contribution de D |",
+        "| Steps | A, B and C | D | Overall | Overall difference | Contribution of D |",
         "|---:|---:|---:|---:|---:|---:|",
         f"| Figure 1 ≈ | {num(abc['figure_mean'], 4)} | {num(d['figure_mean'], 4)} "
         f"| {num(all_four['figure_mean'], 4)} | — | — |",
@@ -1174,13 +1163,15 @@ def design_progress(rows, grid):
     lines.extend(
         [
             "",
-            "La figure donne des lectures approximatives. En tenant compte des arrondis des tableaux, "
-            f"la contribution de D à {num(k)} étapes se situe entre {num(d['contribution_min'], 4)} "
-            f"et {num(d['contribution_max'], 4)}. Ces [bornes d’arrondi](verification/panels/main_designs.csv) "
-            "décrivent la précision du texte publié. Elles ne mesurent pas la variabilité statistique.",
+            "The figure gives approximate values. Allowing for rounding in the tables, the contribution "
+            f"of D at {num(k)} steps lies between {num(d['contribution_min'], 4)} and "
+            f"{num(d['contribution_max'], 4)}. These [rounding "
+            "bounds](verification/panels/main_designs.csv) describe the precision of the published "
+            "numbers. They do not measure statistical variation.",
             "",
-            "Les poids fixes du réseau qui génère les réponses de D sont inconnus. La décomposition "
-            "localise les écarts sans en établir la cause. Les quatre scénarios restent dans le résultat principal.",
+            "The fixed weights of the network that generates responses for D are unknown. This breakdown "
+            "locates the differences but cannot establish their cause. The main result includes all four "
+            "designs.",
         ]
     )
     return lines
@@ -1191,7 +1182,7 @@ def response_networks(summary, by_seed):
     from scripts.draw_panel import STEPS
 
     sizes = {"main": 72, "low": 24, "known": 28}
-    labels = {"main": "Principale", "low": "20 variables", "known": "Variables réelles"}
+    labels = {"main": "Main", "low": "20 variables", "known": "Real predictors"}
     values = {}
     for r in by_seed:
         step, study, seed = int(r["step"]), r["study"], int(r["seed"])
@@ -1212,14 +1203,14 @@ def response_networks(summary, by_seed):
         raise ValueError("Incomplete design D weight panel")
     lines = [
         "",
-        "### Que change le choix des poids du scénario D ?",
+        "### How sensitive is design D to the choice of weights?",
         "",
-        "Ce diagnostic reprend deux répétitions de chaque configuration de D. Pour chaque réseau "
-        "qui génère les réponses, les mêmes poids servent sur tous les jeux. Les variables, les "
-        "indices actifs, le bruit standardisé, le rapport signal sur bruit et le modèle SelectPFN "
-        "restent fixes à chaque étape. Seul le réseau générateur change.",
+        "This check uses two repetitions of each configuration of D. Each response generator uses the "
+        "same weights across all datasets. At each checkpoint, I hold the predictors, active indices, "
+        "standardized noise, signal-to-noise ratio and SelectPFN model fixed. Only the generator network "
+        "changes.",
         "",
-        "| Étapes | Étude | Jeux | AUPRC initiale | Moyenne des 64 autres tirages | Tirages au-dessus du premier |",
+        "| Steps | Study | Datasets | Original AUPRC | Mean of 64 other draws | Draws above the original |",
         "|---:|---|---:|---:|---:|---:|",
     ]
     for r in summary:
@@ -1245,10 +1236,10 @@ def response_networks(summary, by_seed):
     lines.extend(
         [
             "",
-            "Le [détail par tirage](verification/panels/design_D_by_weight.csv) et la "
-            "[dispersion](verification/panels/design_D_sensitivity.csv) mesurent la sensibilité à ce "
-            "choix. Pour toutes les comparaisons principales, on conserve le tirage initial de graine 0. "
-            "Aucun de ces tirages ne permet d’identifier les poids de l’auteur.",
+            "The [results by draw](verification/panels/design_D_by_weight.csv) and their "
+            "[spread](verification/panels/design_D_sensitivity.csv) measure sensitivity to this choice. I "
+            "keep the original draw with seed 0 for all main comparisons. None of these draws identifies "
+            "the author’s weights.",
         ]
     )
     return lines
@@ -1256,7 +1247,7 @@ def response_networks(summary, by_seed):
 
 def response_change(rows, by_seed):
     """Keep A, B and C fixed while comparing all predeclared generators of D."""
-    names = {"main": "Principale", "low": "20 variables", "known": "Variables réelles"}
+    names = {"main": "Main", "low": "20 variables", "known": "Real predictors"}
     sizes = {"main": 288, "low": 96, "known": 112}
     original = {(int(r["step"]), r["study"], int(r["seed"])): float(r["auprc"]) for r in by_seed}
     if len(original) != 390 or len(by_seed) != len(original):
@@ -1289,15 +1280,15 @@ def response_change(rows, by_seed):
         points[study][seed] = r
     lines = [
         "",
-        "### Le progrès du modèle dépend-il du réseau générateur de D ?",
+        "### Does the model’s improvement depend on the generator for D?",
         "",
-        "Pour chacune des deux premières répétitions de chaque configuration, les quatre scénarios "
-        "A, B, C et D ont le même poids. On garde les réponses de A, B et C et on remplace "
-        "le générateur de D. Chaque tirage est identique aux deux étapes. La dernière colonne "
-        "compte les tirages alternatifs pour lesquels l’AUPRC globale augmente entre les deux étapes.",
+        "The four designs A, B, C and D carry equal weight in each of the first two repetitions of every "
+        "configuration. I keep the responses for A, B and C and replace the generator for D. I use the "
+        "same draw at both checkpoints. The last column counts alternative draws for which overall AUPRC "
+        "increases between checkpoints.",
         "",
-        "| Étude | Jeux par tirage | 80 000 étapes, tirage initial | 80 000 étapes, moyenne des 64 autres | "
-        "Gain moyen depuis 36 662, autres tirages | Tirages en hausse |",
+        "| Study | Datasets per draw | 80,000 steps, original draw | 80,000 steps, mean of 64 other draws "
+        "| Mean gain since 36,662, other draws | Draws with a gain |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for study, label in names.items():
@@ -1314,9 +1305,9 @@ def response_change(rows, by_seed):
     lines.extend(
         [
             "",
-            "Ces [comparaisons par tirage](verification/panels/design_D_paired.csv) partagent les mêmes "
-            "données. Leur moyenne mesure la sensibilité au générateur sur ce sous-ensemble. "
-            "Le résultat du tableau 1 conserve ses 7 200 jeux et son générateur initial.",
+            "These [comparisons by draw](verification/panels/design_D_paired.csv) share the same data. "
+            "Their mean measures sensitivity to the generator on this subset. The Table 1 result retains "
+            "its 7,200 datasets and original generator.",
         ]
     )
     return lines
@@ -1330,15 +1321,15 @@ def recovery_draws(rows):
         raise ValueError("Incomplete design D sensitivity grid")
     lines = [
         "",
-        "#### Scénario D · Effet du réseau qui génère la réponse",
+        "#### Design D · Effect of the response generator",
         "",
-        "Les poids du réseau qui simule les réponses du scénario D ne sont pas publiés. "
-        "Nous avons conservé le modèle à 80 000 étapes, les colonnes, les variables actives et le "
-        "bruit standardisé. Seul le réseau qui génère la réponse change. Chaque tirage est commun "
-        "aux 36 jeux par taille, issus des deux premières répétitions.",
+        "The paper does not provide the network weights used to simulate responses for design D. I held "
+        "the model at 80,000 steps, the predictors, the active variables and the standardized noise "
+        "fixed. Only the response generator changed. Each draw applies to the same 36 datasets per sample "
+        "size from the first two repetitions.",
         "",
-        "| Lignes | Sélections exactes du tirage initial | Taux initial | Moyenne des 64 autres taux | "
-        "Étendue des autres taux |",
+        "| Rows | Exact recoveries with the original draw | Original rate | Mean of the 64 other rates | "
+        "Range of other rates |",
         "|---:|---:|---:|---:|---:|",
     ]
     for n in sizes:
@@ -1356,18 +1347,18 @@ def recovery_draws(rows):
         first, *others = counts
         lines.append(
             f"| {n} | {first} / 36 | {num(first / 36, 4)} | {num(statistics.mean(others) / 36, 4)} | "
-            f"{num(min(others) / 36, 4)} à {num(max(others) / 36, 4)} |"
+            f"{num(min(others) / 36, 4)} to {num(max(others) / 36, 4)} |"
         )
     lines.extend(
         [
             "",
-            "Les [65 tirages](verification/panels/design_D_recovery.csv) réutilisent les mêmes jeux. "
-            "La dispersion décrit la sensibilité à ce choix. Le tirage initial reste celui du résultat "
-            "principal sur 540 jeux par taille. "
+            "The [65 draws](verification/panels/design_D_recovery.csv) reuse the same datasets. The "
+            "spread measures sensitivity to this choice. The main result on 540 datasets per sample size "
+            "retains the original draw. "
             + (
-                "Les 36 jeux de 800 lignes ont été évalués séparément avec les mêmes 65 générateurs."
+                "I evaluated the 36 datasets with 800 rows separately using the same 65 generators."
                 if 800 in sizes
-                else "Ce contrôle ne couvre pas les jeux de 800 lignes."
+                else "This check excludes datasets with 800 rows."
             ),
         ]
     )
@@ -1423,22 +1414,22 @@ def recovery_final(rows, primary):
         raise ValueError("Inconsistent totals for the support grid")
     return [
         "",
-        "### Quelle différence observe-t-on sur les 9 720 mêmes jeux ?",
+        "### How do the models differ on the same 9,720 datasets?",
         "",
-        f"Le standard à 80 000 mises à jour retrouve exactement les variables utiles dans "
-        f"**{num(all_cases['exact'])} cas sur 9 720**, contre {num(all_cases['adapted_exact'])} "
-        "pour la graine 0 adaptée à 4 000 mises à jour. "
-        f"Le premier réussit seul dans {num(all_cases['gained'])} cas et le second dans "
-        f"{num(all_cases['lost'])} cas. La différence vaut {num(100 * float(all_cases['difference']), 2)} "
-        f"points de pourcentage [intervalle à 95 % de {num(100 * float(all_cases['lo']), 2)} à "
-        f"{num(100 * float(all_cases['hi']), 2)}]. La durée et la taille des lots changent ensemble.",
+        "At 80,000 updates, the standard model recovers the exact set of active variables in "
+        f"**{num(all_cases['exact'])} of 9,720 cases**, compared with {num(all_cases['adapted_exact'])} "
+        "for the reduced model with seed 0 at 4,000 updates. Only the former succeeds in "
+        f"{num(all_cases['gained'])} cases and only the latter in {num(all_cases['lost'])}. The "
+        f"difference is {num(100 * float(all_cases['difference']), 2)} percentage points [95% interval "
+        f"from {num(100 * float(all_cases['lo']), 2)} to {num(100 * float(all_cases['hi']), 2)}]. "
+        "Training duration and batch size change together.",
         "",
-        f"Sur les 540 jeux C à 800 lignes, le standard trouve la paire d’interaction dans "
-        f"{num(c['both'])} cas. Il retrouve les six variables utiles sans erreur dans "
-        f"**{num(c['exact'])} cas**, soit {num(int(c['exact']) / 540, 4)}. "
-        "L’article donne 0,244 pour la graine 0 du tableau 11. "
-        "Les [18 groupes des tableaux 4 et 18](verification/panels/standard_support.csv) "
-        "détaillent les oublis, les fausses sélections et l’effet des probabilités égales à 0,5.",
+        "On the 540 datasets for C with 800 rows, the standard model finds the interaction pair in "
+        f"{num(c['both'])} cases. It recovers all six active variables with no errors in "
+        f"**{num(c['exact'])} cases**, a rate of {num(int(c['exact']) / 540, 4)}. The paper reports 0.244 "
+        "for seed 0 in Table 11. The [18 groups in Tables 4 and "
+        "18](verification/panels/standard_support.csv) detail missed variables, false selections and the "
+        "effect of probabilities equal to 0.5.",
     ]
 
 
@@ -1469,19 +1460,19 @@ def recovery_progress(rows, values):
         raise ValueError("Incomplete Table 11 C-800 panel or inconsistent reference")
     lines = [
         "",
-        "### Le modèle retrouve-t-il les six variables utiles du scénario C à 800 lignes ?",
+        "### Does the model recover all six active variables on design C at 800 rows?",
         "",
-        "La sélection est exacte si les six variables utiles dépassent le seuil de 0,5 et si aucune "
-        "autre ne le dépasse. Ces mesures portent sur les [mêmes 90 jeux](verification/panels/checkpoint_estimates.csv) "
-        "à chaque étape, avec cinq répétitions dans chacune des 18 configurations. Les deux dernières "
-        "colonnes donnent les taux moyens d’oubli parmi les variables utiles et de sélection parmi les "
-        "variables inutiles.",
+        "Recovery is exact when all six active variables have probabilities above 0.5 and no other "
+        "variable exceeds that threshold. I used the [same 90 "
+        "datasets](verification/panels/checkpoint_estimates.csv) at every checkpoint, with five "
+        "repetitions for each of the 18 configurations. The last two columns give the mean fraction of "
+        "active variables missed and the mean fraction of inactive variables selected.",
         "",
-        "| Entraînement | Étapes | Sélections exactes | Taux exact | Oublis | Fausses sélections |",
+        "| Run | Steps | Exact recoveries | Exact recovery rate | Miss rate | False positive rate |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for step, part in sorted(data.items()):
-        title = "Adapté" if step == 4000 else "Principal"
+        title = "Reduced" if step == 4000 else "Main"
         lines.append(
             f"| {title} | {num(step)} | {round(90 * part['exact'])} / 90 | {num(part['exact'], 4)} "
             f"| {num(part['fnr'], 4)} | {num(part['fpr'], 5)} |"
@@ -1489,10 +1480,10 @@ def recovery_progress(rows, values):
     lines.extend(
         [
             "",
-            f"Pour la graine 0, le tableau 11 du papier donne {ref['published'].replace('.', ',')} sur "
-            "540 jeux après 80 000 étapes. Les [écarts appariés](verification/panels/checkpoint_pairs.csv) "
-            "portent sur les 90 jeux communs à nos mesures. Plusieurs étapes d’un même entraînement "
-            "ne constituent qu’une seule graine.",
+            f"For seed 0, Table 11 reports {ref['published']} on 540 datasets after "
+            "80,000 steps. The [paired differences](verification/panels/checkpoint_pairs.csv) cover the "
+            "90 datasets shared across my evaluations. Multiple checkpoints from the same run represent a "
+            "single seed.",
         ]
     )
     return lines
@@ -1522,24 +1513,24 @@ def interaction_progress(rows):
         raise ValueError("Both interaction settings and the adapted reference are required")
     lines = [
         "",
-        "### À quel moment le modèle standard détecte-t-il les interactions ?",
+        "### When does the standard model detect interactions?",
         "",
-        "Chaque colonne reprend les mêmes 20 jeux de données à toutes les étapes. Pour chaque jeu, on "
-        "compte les deux variables du terme sinusoïdal dont la probabilité d’inclusion dépasse 0,5. "
-        "Le dénominateur de 40 correspond à 20 paires. Chaque paire reste groupée dans le calcul des "
-        "[intervalles des écarts](verification/panels/checkpoint_pairs.csv).",
+        "Each column uses the same 20 datasets at every checkpoint. For each dataset, I count how many of "
+        "the two variables in the sinusoidal term have inclusion probabilities above 0.5. The denominator "
+        "of 40 represents 20 pairs. I keep both decisions together when computing the [intervals for "
+        "differences](verification/panels/checkpoint_pairs.csv).",
         "",
-        "| Entraînement | Étapes | 800 lignes, signal/bruit 5 | 1 000 lignes, signal/bruit 20 |",
+        "| Run | Steps | 800 rows, SNR 5 | 1,000 rows, SNR 20 |",
         "|---|---:|---:|---:|",
     ]
     for step, counts in sorted(data.items()):
-        title = "Adapté" if step == 4000 else "Principal"
+        title = "Reduced" if step == 4000 else "Main"
         lines.append(f"| {title} | {num(step)} | {counts[settings[0]]} / 40 | {counts[settings[1]]} / 40 |")
     lines.extend(
         [
             "",
-            "La première ligne vient d’un entraînement distinct. Les autres lignes suivent les poids "
-            "successifs du même réseau. L’article utilise 100 jeux par configuration.",
+            "The first row comes from a separate run. The other rows follow successive checkpoints of the "
+            "same network. The paper uses 100 datasets per configuration.",
         ]
     )
     return lines
@@ -1578,14 +1569,14 @@ def final_sweep(cells, primary):
                 raise ValueError("Inconsistent threshold estimate")
     lines = [
         "",
-        "### Tableau 6 · Détection des interactions par le standard à 80 000 étapes",
+        "### Table 6 · Interaction detection by the standard model at 80,000 steps",
         "",
-        "Cette ligne utilise 3 000 jeux reconstruits, soit 100 répétitions des 30 configurations. "
-        "Les 20 premières répétitions de chaque configuration font partie de ce total. On examine "
-        "ici les variables x₃ et x₄ du terme sinusoïdal. Le tableau distingue le nombre de jeux où "
-        "les deux variables sont retenues et la part de variables retrouvées parmi les 200 possibles.",
+        "This row covers 3,000 reconstructed datasets, with 100 repetitions of each of the 30 "
+        "configurations. The total includes the first 20 repetitions per configuration. Here I examine x₃ "
+        "and x₄ in the sinusoidal term. The table distinguishes the number of datasets where the model "
+        "selects both variables from the fraction of individual detections out of 200 possible.",
         "",
-        "| Lignes | Signal/bruit | Aucune | Une seule | Les deux | Détections | Taux | Article |",
+        "| Rows | SNR | Neither | One only | Both | Detections | Rate | Paper |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for n, snr in ((800, 5), (1000, 20)):
@@ -1597,7 +1588,7 @@ def final_sweep(cells, primary):
             raise ValueError("Different headline detection rate")
         lines.append(
             f"| {num(n)} | {snr} | {r['neither']} | {r['one']} | {r['both']} | "
-            f"{r['detected']} / 200 | {num(r['proportion'], 3)} | {row['published'].replace('.', ',')} |"
+            f"{r['detected']} / 200 | {num(r['proportion'], 3)} | {row['published']} |"
         )
     a = ref["auprc", "estimate"]
     if int(a["available"]) != 3000:
@@ -1610,15 +1601,14 @@ def final_sweep(cells, primary):
     product = ref["t50_12", "estimate"]
     lines += [
         "",
-        f"L’AUPRC moyenne est de **{num(a['measured'], 4)}** contre {num(a['published'], 3)} "
-        "dans l’article. Le seuil d’information auquel la probabilité ajustée de détection atteint "
-        f"50 % vaut **{t}** [{lo} à {hi}], contre {published[0]} [{published[1]} à {published[2]}]. "
-        "Chaque rééchantillonnage garde les deux variables du même jeu ensemble. "
-        f"Pour le produit x₁x₂, les seuils sont `{product['measured']}` dans nos calculs et "
-        f"`{product['published']}` dans l’article.",
+        f"Mean AUPRC is **{num(a['measured'], 4)}** here and {num(a['published'], 3)} in the paper. The "
+        f"information threshold at which the fitted detection probability reaches 50% is **{t}** [{lo}, "
+        f"{hi}], compared with {published[0]} [{published[1]}, {published[2]}]. Each resample keeps both "
+        "variables from a dataset together. For the product x₁x₂, the thresholds are "
+        f"`{product['measured']}` in my calculations and `{product['published']}` in the paper.",
         "",
-        "Les [effectifs par configuration](verification/panels/standard_sweep.csv) permettent de "
-        "retrouver chaque taux. Les variations du poids d’interaction ω demandent des entraînements distincts.",
+        "The [counts by configuration](verification/panels/standard_sweep.csv) let readers reconstruct "
+        "each rate. Changing the interaction weight ω requires separate training runs.",
     ]
     return lines
 
@@ -1629,18 +1619,17 @@ def interaction_check(rows, scores, names, n, where, steps=2000):
 
     total_hits, maximum = interaction_totals(rows, scores, names, n, steps)
     diagnostic = (
-        f"Aucune des deux variables d’interaction ne dépasse le seuil pour les modèles testés. "
-        f"La plus grande probabilité observée pour ces deux variables vaut {num(maximum, 4)}. "
+        "Neither interaction variable exceeds the threshold for any model tested. The largest observed "
+        f"probability for these two variables is {num(maximum, 4)}. "
         if not total_hits
         else ""
     )
     return [
         "",
-        "Sur les deux configurations du tableau 6, à 800 lignes et un rapport signal sur bruit de 5, "
-        "puis à 1 000 lignes avec un rapport de 20, chaque modèle utilise les mêmes "
-        f"{num(2 * n)} jeux de données. {diagnostic}"
-        f"Le [décompte par configuration]({where}/omega_conditions.csv) indique combien de jeux "
-        "conduisent à sélectionner zéro, une ou deux des variables après permutation des colonnes.",
+        f"Each model uses the same {num(2 * n)} datasets across two settings from Table 6, one "
+        "with 800 rows and a signal-to-noise ratio of 5, the other with 1,000 rows and a ratio of 20. "
+        f"{diagnostic}The [counts by configuration]({where}/omega_conditions.csv) show how many datasets "
+        "lead to zero, one or two selected variables after column permutation.",
     ]
 
 
@@ -1650,7 +1639,7 @@ def compact_thresholds(names, results):
 
     def format_point(value, precision):
         if value == "not reached":
-            return "non atteint"
+            return value
         if isinstance(value, str) and value.startswith("<"):
             return "&lt; " + value[1:]
         return num(value, precision)
@@ -1658,17 +1647,17 @@ def compact_thresholds(names, results):
     if (names[0], 40000, "34") not in results:
         lines = [
             "",
-            "#### Seuils de détection à 2 000 étapes",
+            "#### Detection thresholds at 2,000 steps",
             "",
-            "Chaque seuil indique la quantité d’information nécessaire pour atteindre 50 % de "
-            "détection sur la courbe ajustée. Un seuil plus bas correspond à une détection plus facile. "
-            "« Non atteint » situe le seuil au-dessus de la plage testée. Le signe « &lt; » le situe en dessous.",
+            "Each threshold gives the amount of information needed for the fitted curve to reach 50% "
+            "detection. A lower threshold means easier detection. “Not reached” places the threshold "
+            "above the tested range. The “&lt;” sign places it below.",
             "",
-            "| Poids | Graine | x₁, x₂ | Article | x₃, x₄ | Article |",
+            "| Weight | Seed | x₁, x₂ | Paper | x₃, x₄ | Paper |",
             "|---:|---:|---:|---:|---:|---:|",
         ]
         for name in names:
-            row = [f"{int(name[6:8])} %", name[-1]]
+            row = [f"{int(name[6:8])}%", name[-1]]
             for pair in ("12", "34"):
                 row.extend(
                     [
@@ -1679,19 +1668,19 @@ def compact_thresholds(names, results):
             lines.append("| " + " | ".join(row) + " |")
         return lines + [
             "",
-            "Le [détail des 30 configurations](extended/omega_sweep_counts.csv) permet de retrouver "
-            "ces seuils en comptant les deux décisions de chaque jeu ensemble.",
+            "The [breakdown of the 30 configurations](extended/omega_sweep_counts.csv) lets readers "
+            "reconstruct these thresholds by counting both decisions for a dataset together.",
         ]
 
     lines = [
         "",
-        "#### Quelle quantité d’information suffit pour détecter les interactions ?",
+        "#### How much information is needed to detect the interactions?",
         "",
-        "Le seuil correspond au niveau d’information où la courbe ajustée atteint 50 % de "
-        "détection. Un seuil plus bas indique une détection plus facile. On compare les deux "
-        "durées pour le produit de x₁ et x₂ et pour le terme sinusoïdal qui dépend de x₃ et x₄.",
+        "The threshold is the information level at which the fitted curve reaches 50% detection. A lower "
+        "threshold means easier detection. I compare both training durations for the product of x₁ and x₂ "
+        "and for the sinusoidal term involving x₃ and x₄.",
         "",
-        "| Poids | Graine | Paire | 2 000 étapes | 40 000 étapes et IC à 95 % | Article |",
+        "| Weight | Seed | Pair | 2,000 steps | 40,000 steps and 95% CI | Paper |",
         "|---:|---:|---|---:|---:|---:|",
     ]
     for name in names:
@@ -1700,17 +1689,15 @@ def compact_thresholds(names, results):
             point, lo, hi = results[name, 40000, pair]
             after = format_point(point, 1)
             if lo is not None and hi is not None:
-                after += f" [{num(lo, 1)} à {num(hi, 1)}]"
+                after += f" [{num(lo, 1)}, {num(hi, 1)}]"
             paper = format_point(results[name, "paper", pair], 0)
-            lines.append(f"| {int(name[6:8])} % | {name[-1]} | {label} | {before} | {after} | {paper} |")
+            lines.append(f"| {int(name[6:8])}% | {name[-1]} | {label} | {before} | {after} | {paper} |")
     return lines + [
         "",
-        "« Non atteint » signifie que le seuil dépasse la plage testée. Le signe « &lt; » "
-        "indique un seuil en dessous de la grille. Les effectifs à [2 000 étapes]"
-        "(extended/omega_sweep_counts.csv) et à [40 000 étapes](omega-compact/omega_sweep_counts.csv) "
-        "distinguent zéro, une ou deux variables "
-        "détectées dans chaque paire. Les intervalles reposent sur 2 000 rééchantillonnages "
-        "de jeux entiers, ce qui conserve les deux décisions ensemble.",
+        "“Not reached” means the threshold exceeds the tested range. The “&lt;” sign places it below the "
+        "grid. The counts at [2,000 steps](extended/omega_sweep_counts.csv) and [40,000 "
+        "steps](omega-compact/omega_sweep_counts.csv) distinguish zero, one or two variables detected in "
+        "each pair. The intervals use 2,000 resamples of whole datasets to keep both decisions together.",
     ]
 
 
@@ -1718,36 +1705,35 @@ def compact_effects(rows):
     """Distinguish changes of prior weight from changes of seed, at fixed duration."""
     if not rows:
         return []
-    labels = {"auprc": "AUPRC", "det_800": "Détection (800, 5)", "det_1000": "Détection (1 000, 20)"}
+    labels = {"auprc": "AUPRC", "det_800": "Detection (800, 5)", "det_1000": "Detection (1,000, 20)"}
     lines = [
         "",
-        "#### Effet observé sur les mêmes jeux à 40 000 étapes",
+        "#### Observed effects on the same datasets at 40,000 steps",
         "",
-        "Chaque ligne soustrait la première mesure de la seconde. À graine 0, on part du poids de 0 %. "
-        "Pour un changement de graine, le poids reste fixe. La colonne de droite compte les jeux où "
-        "la seconde mesure est plus élevée, identique ou plus faible.",
+        "Each row subtracts the first measurement from the second. For seed 0, I start at a weight of 0%. "
+        "When the seed changes, the weight stays fixed. The last column counts datasets where the second "
+        "measurement is higher, equal or lower.",
         "",
-        "| Changement | Même matériel et précision | Mesure | Écart et IC à 95 % | Écart dans l’article | Hausse / égalité / baisse |",
+        "| Change | Same hardware and precision | Metric | Difference and 95% CI | Paper difference | Higher / equal / lower |",
         "|---|---|---|---:|---:|---:|",
     ]
     for r in rows:
         name, metric = r["model"], r["metric"]
         weight = int(name[6:8])
-        change = f"0 → {weight} %" if name[-1] == "0" else f"Graine 0 → 1 à {weight} %"
-        hardware = "Oui" if r["same_hardware"] else "Non confirmé"
-        delta = f"{num(r['estimate'], 4)} [{num(r['lo'], 4)} à {num(r['hi'], 4)}]"
+        change = f"0 → {weight}%" if name[-1] == "0" else f"Seed 0 → 1 at {weight}%"
+        hardware = "Yes" if r["same_hardware"] else "Unconfirmed"
+        delta = f"{num(r['estimate'], 4)} [{num(r['lo'], 4)}, {num(r['hi'], 4)}]"
         counts = " / ".join(num(r[k]) for k in ("higher", "equal", "lower"))
         lines.append(
             f"| {change} | {hardware} | {labels[metric]} | {delta} | {num(r['article'], 3)} | {counts} |"
         )
     return lines + [
         "",
-        "Les [écarts appariés](omega-compact/omega_contrasts.csv) portent sur 3 000 jeux pour l’AUPRC "
-        "et 100 par condition pour la détection. Chaque jeu garde ses deux décisions sur x₃ et x₄. "
-        "Les intervalles individuels reposent sur 2 000 rééchantillonnages avec les réseaux fixés, "
-        "sans correction pour comparaisons multiples. Ils ne mesurent pas la variabilité entre entraînements. "
-        "Un changement de matériel peut aussi contribuer à l’écart. Les écarts de référence proviennent "
-        "des chiffres arrondis du tableau 6.",
+        "The [paired differences](omega-compact/omega_contrasts.csv) cover 3,000 datasets for AUPRC and "
+        "100 per condition for detection. Each dataset retains both decisions for x₃ and x₄. Individual "
+        "intervals use 2,000 resamples with the networks held fixed and no correction for multiple "
+        "comparisons. They do not measure variation across training runs. A change of hardware could also "
+        "contribute to the difference. The reference differences use the rounded values in Table 6.",
     ]
 
 
@@ -1761,29 +1747,29 @@ def comparison_compact(out, manifest):
     names, pairs, scores, conditions = results
     lines = [
         "",
-        "### Tableau 6 · Que change un entraînement de 40 000 étapes en petits lots ?",
+        "### Table 6 · What changes after 40,000 steps with small batches?",
         "",
-        f"**{len(names)} variantes sur 9** ont une comparaison complète. Chaque ligne utilise les "
-        "mêmes 3 000 jeux de test à 2 000 et à 40 000 étapes. Les deux réseaux ont été entraînés "
-        "séparément avec la même cible de 16 000 cellules. Les colonnes de détection concernent "
-        "les variables x₃ et x₄ pour les couples de taille d’échantillon et de rapport signal sur bruit indiqués.",
+        f"I have complete comparisons for **{len(names)} of 9 variants**. Each row uses the same 3,000 "
+        "test datasets at 2,000 and 40,000 steps. I trained the two networks separately with the same "
+        "target of 16,000 cells. The detection columns refer to x₃ and x₄ at the indicated sample sizes "
+        "and signal-to-noise ratios.",
         "",
-        "| Poids | Graine | Entraînement à 40 000 | AUPRC à 2 000 | AUPRC à 40 000 | Article | Variation et IC à 95 % | "
-        "Détection à 40 000 / article (800, 5) | Détection à 40 000 / article (1 000, 20) |",
+        "| Weight | Seed | Training at 40,000 | AUPRC at 2,000 | AUPRC at 40,000 | Paper | Change and 95% "
+        "CI | Detection at 40,000 / paper (800, 5) | Detection at 40,000 / paper (1,000, 20) |",
         "|---:|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name in names:
         hardware = {pairs[name, metric].get("training_40000", "") for metric in METRICS}
         if len(hardware) != 1:
             raise ValueError("Inconsistent training hardware for a Table 6 network")
-        cells = [f"{int(name[6:8])} %", name[-1], hardware.pop() or "—"]
+        cells = [f"{int(name[6:8])}%", name[-1], hardware.pop() or "—"]
         for metric in METRICS:
             trial = pairs[name, metric]
             row = scores["6", name, metric]
             a, b = float(trial["initial"]), float(trial["extended"])
-            published = row["published"].replace(".", ",")
+            published = row["published"]
             if metric == "auprc":
-                delta = f"{num(b - a, 4)} [{num(trial['lo'], 4)} à {num(trial['hi'], 4)}]"
+                delta = f"{num(b - a, 4)} [{num(trial['lo'], 4)}, {num(trial['hi'], 4)}]"
                 cells.extend([num(a, 4), num(b, 4), published, delta])
             else:
                 cells.append(f"{num(b, 3)} / {published}")
@@ -1792,13 +1778,12 @@ def comparison_compact(out, manifest):
     lines.extend(
         [
             "",
-            "Les [intervalles appariés](verification/panels/omega_training_pairs.csv) reposent sur 2 000 "
-            "rééchantillonnages des jeux de test. Ils mesurent l’incertitude pour ces poids précis. "
-            "Le calendrier d’apprentissage diffère entre les deux séries. Les colonnes de matériel et de "
-            "précision du fichier apparié permettent de repérer les changements de GPU. Si le matériel "
-            "change, on ne peut pas attribuer toute la variation à la durée. "
-            "La [comparaison avec l’article](compare/index.html#prior) et le "
-            "[rapport complet](omega-compact/index.html) détaillent les seuils de détection.",
+            "The [paired intervals](verification/panels/omega_training_pairs.csv) use 2,000 resamples of "
+            "the test datasets. They measure uncertainty for these specific weights. The learning rate "
+            "schedules differ between runs. The hardware and precision columns in the paired file "
+            "identify GPU changes. When the hardware changes, I cannot attribute the entire difference to "
+            "training duration. The [comparison with the paper](compare/index.html#prior) and the [full "
+            "report](omega-compact/index.html) give the detection thresholds.",
         ]
     )
     lines.extend(compact_effects(paired_results(out, manifest, names, pairs, scores)))
@@ -1819,34 +1804,33 @@ def figure3_guide(out, manifest):
         rows = verified(out, manifest, label, FILE)
         models = [r["model"] for r in verified(out, manifest, label, "omega_diagnostic.csv")]
         for point in summaries(rows, models, step):
-            same = "En attente" if point["equal"] is None else f"{point['equal']} / 20"
+            same = "Pending" if point["equal"] is None else f"{point['equal']} / 20"
             lines.append(
-                f"| {num(step)} | {point['weight']} % | {point['seeds']} / {point['required']} | "
-                f"{num(point['hits'])} / {num(point['slots'])} | "
-                f"{num(point['inferred_paper_hits'])} / {num(point['paper_slots'])} | {same} |"
+                f"| {num(step)} | {point['weight']}% | {point['seeds']} / {point['required']} | "
+                f"{num(point['hits'])} / {num(point['slots'])} | {num(point['inferred_paper_hits'])} / "
+                f"{num(point['paper_slots'])} | {same} |"
             )
-        links.append(f"[{num(step)} étapes]({label}/{FILE})")
+        links.append(f"[{num(step)} steps]({label}/{FILE})")
     if not lines:
         return []
     return [
         "",
-        "### Figure 3 · Détection sur toute la grille du scénario C",
+        "### Figure 3 · Detection across the full grid for design C",
         "",
-        "Le panneau de gauche regroupe les 30 configurations en 20 points selon le produit de la "
-        "taille d’échantillon et du rapport signal sur bruit. Chaque jeu fournit deux décisions, "
-        "une pour x₃ et une pour x₄. Les totaux ci-dessous réunissent tous les points de la courbe. "
-        "Les colonnes du tableau 6 se limitent à deux configurations.",
+        "The left panel groups the 30 configurations into 20 points by the product of sample size and "
+        "signal-to-noise ratio. Each dataset contributes two decisions, one for x₃ and one for x₄. The "
+        "totals below pool all points on the curve. The columns in Table 6 cover only two configurations.",
         "",
-        "| Étapes | Poids | Graines | Détections mesurées | Détections déduites du graphique | Points de même effectif détecté |",
+        "| Steps | Weight | Seeds | Observed detections | Detections inferred from the plot | Points with "
+        "matching detection counts |",
         "|---:|---:|---:|---:|---:|---:|",
         *lines,
         "",
-        "Les [effectifs de référence](../reference/figure3_counts.csv) sont reconstitués à partir "
-        "des ordonnées du graphique et du nombre de décisions. On compare les nombres de détections "
-        "uniquement quand toutes les graines prévues sont présentes. Un même nombre peut correspondre "
-        "à des jeux différents. Les mesures à "
-        + " et à ".join(links)
-        + " conservent les deux valeurs de l’indice d’information, celle du graphique et celle du calcul analytique.",
+        "I reconstructed the [reference counts](../reference/figure3_counts.csv) from the plotted rates "
+        "and the number of decisions. I compare detection counts only when all planned seeds are "
+        "available. Equal counts can come from different datasets. The measurements at "
+        + " and at ".join(links)
+        + " retain both values of the information index, one from the plot and one from the analytical calculation.",
     ]
 
 
@@ -1871,22 +1855,22 @@ def interaction_table(values, extended, out=None, manifest=None):
     chosen, n = (extended, 3000) if use_full else (values, 600)
     lines = [
         "",
-        "### Quelle est l’influence de la fréquence des interactions ?",
+        "### How does interaction frequency affect selection?",
         "",
-        "Les neuf modèles du tableau 6 sont entraînés pendant 2 000 étapes sur les 40 000 prévues "
-        "dans l’article. Le poids ω est la part des simulations consacrées aux interactions pures. "
-        "Les six autres familles conservent leurs proportions relatives.",
+        "I trained the nine models in Table 6 for 2,000 of the 40,000 steps specified in the paper. The "
+        "weight ω is the fraction of simulations devoted to pure interactions. The other six families "
+        "retain their relative proportions.",
         "",
-        f"L’AUPRC mesure le classement sur {num(n)} cas par modèle. La détection mesure la fraction moyenne "
-        f"des deux variables en interaction retenues au seuil de 0,5 sur les {num(n // 30)} cas "
-        "à 1 000 lignes avec un rapport signal sur bruit de 20. Elle vaut 0,5 quand une seule des deux "
-        "variables est retenue dans chaque cas.",
+        f"AUPRC measures ranking quality on {num(n)} cases per model. Detection is the mean fraction of "
+        f"the two interacting variables selected at a threshold of 0.5 across the {num(n // 30)} cases "
+        "with 1,000 rows and a signal-to-noise ratio of 20. It equals 0.5 when the model selects exactly "
+        "one of the two variables in each case.",
         "",
-        "| Poids ω | Graine | AUPRC | Article | Détection | Article |",
+        "| Weight ω | Seed | AUPRC | Paper | Detection | Paper |",
         "|---:|---:|---:|---:|---:|---:|",
     ]
     for (weight, seed), name in zip(jobs, labels, strict=True):
-        cells = [f"{weight} %", str(seed)]
+        cells = [f"{weight}%", str(seed)]
         for metric in metrics:
             row = chosen["6", name, metric]
             value = float(row["measured"])
@@ -1896,7 +1880,7 @@ def interaction_table(values, extended, out=None, manifest=None):
                 or row["published"] != values["6", name, metric]["published"]
             ):
                 raise ValueError(f"Inconsistent Table 6 result at {name}/{metric}")
-            cells.extend((num(value, 4), row["published"].replace(".", ",")))
+            cells.extend((num(value, 4), row["published"]))
         lines.append("| " + " | ".join(cells) + " |")
     where = "extended" if use_full else "budget/report"
     if manifest is not None:
@@ -1914,9 +1898,9 @@ def interaction_table(values, extended, out=None, manifest=None):
     lines.extend(
         [
             "",
-            f"Les [contrastes appariés]({where}/omega_contrasts.csv) comparent les poids à graine fixée "
-            "et les graines à poids fixé. Leur mesure de détection agrège les 30 configurations. "
-            "Le [tableau complet](" + where + "/comparison.csv) détaille les autres mesures de l’article.",
+            f"The [paired contrasts]({where}/omega_contrasts.csv) compare weights at a fixed seed and "
+            "seeds at a fixed weight. Their detection measure pools all 30 configurations. The [full "
+            "table](" + where + "/comparison.csv) lists the paper’s other metrics.",
         ]
     )
     return lines
@@ -1927,10 +1911,14 @@ def real_data(rows, values):
     available = {(r["study"], r["method"], r["metric"]): r for r in rows}
     details = []
     for study, table, measures in [
-        ("known", "12", [("auprc", "AUPRC"), ("fdp", "Part de fausses découvertes")]),
-        ("response", "13", [("null_share", "Part de variables ajoutées"), ("tab_ratio", "RMSE / TabPFN")]),
+        ("known", "12", [("auprc", "AUPRC"), ("fdp", "False discovery proportion")]),
+        (
+            "response",
+            "13",
+            [("null_share", "Share of added variables among selections"), ("tab_ratio", "RMSE / TabPFN")],
+        ),
     ]:
-        for method, label in [("main-0", "Standard"), ("large", "Grand")]:
+        for method, label in [("main-0", "Standard"), ("large", "Large")]:
             if not any((study, method, m) in available for m, _ in measures):
                 continue
             for metric, title in measures:
@@ -1944,26 +1932,26 @@ def real_data(rows, values):
                     raise ValueError(f"OpenML panel mismatch for {method}/{metric}")
                 details.append(
                     f"| {table} | {label} | {title} | {num(row['initial_cases'])} → {num(row['full_cases'])} | "
-                    f"{num(row['initial'], 4)} | {num(row['full'], 4)} | {initial['published'].replace('.', ',')} |"
+                    f"{num(row['initial'], 4)} | {num(row['full'], 4)} | {initial['published']} |"
                 )
     if not details:
         return []
     return [
         "",
-        "### Tests sur les données OpenML",
+        "### Evaluations on OpenML data",
         "",
-        "Le tableau 12 utilise des données réelles avec une réponse simulée et des variables actives connues. "
-        "Le tableau 13 conserve la réponse observée et ajoute des variables sans signal. "
-        "Chaque extension conserve les poids du modèle adapté et tous les cas du test initial.",
+        "Table 12 uses real predictors with simulated responses and known active variables. Table 13 "
+        "retains the observed responses and adds predictors with no signal. Each extension keeps the "
+        "reduced model’s weights and all initial test cases.",
         "",
-        "| Tableau | Modèle | Mesure | Nombre de cas | Test initial | Test complet | Article |",
+        "| Table | Model | Metric | Cases | Initial test | Full test | Paper |",
         "|---:|---|---|---:|---:|---:|---:|",
         *details,
         "",
-        "La RMSE est la racine de l’erreur quadratique moyenne. On calcule la moyenne géométrique "
-        "des rapports entre la RMSE de SelectPFN et celle de TabPFN sur chaque cas. "
-        "Au-dessus de 1, TabPFN prédit mieux. Les [mesures détaillées](verification/panels/extended_results.csv) "
-        "séparent les cas initiaux des cas supplémentaires.",
+        "RMSE is the root mean squared error. I take the geometric mean of the case-by-case ratios of "
+        "SelectPFN’s RMSE to TabPFN’s. A ratio above 1 favors TabPFN. The [detailed "
+        "results](verification/panels/extended_results.csv) distinguish the initial cases from the "
+        "additional ones.",
     ]
 
 
@@ -1973,9 +1961,9 @@ def openml_change(rows):
 
     titles = {
         "auprc": "AUPRC",
-        "fdp": "Part de fausses découvertes",
-        "null_share": "Part de copies retenues",
-        "rmse": "RMSE finale / intermédiaire",
+        "fdp": "False discovery proportion",
+        "null_share": "Share of permuted copies among selections",
+        "rmse": "Final / intermediate RMSE",
     }
     data = {(r["study"], r["source"], r["metric"]): r for r in rows}
     studies = {s for s, _, _ in data}
@@ -1988,14 +1976,14 @@ def openml_change(rows):
         raise ValueError("Check all four OpenML sources and the aggregate")
     lines = [
         "",
-        "### Que changent les dernières étapes sur OpenML ?",
+        "### What changed on OpenML over the last training steps?",
         "",
-        "Les mêmes données et découpages servent à évaluer les poids de la graine 0 à 36 662 et "
-        "80 000 étapes. La colonne « Variation » donne la valeur finale moins la valeur intermédiaire. "
-        "Pour la RMSE, elle donne le rapport des erreurs en moyenne géométrique. Un rapport inférieur "
-        "à 1 indique une erreur plus faible à la fin de l’entraînement.",
+        "I evaluated the weights for seed 0 at 36,662 and 80,000 steps on the same data and splits. The "
+        "“Change” column subtracts the intermediate value from the final one. For RMSE, it gives the "
+        "geometric mean of the error ratios. A ratio below 1 means the error was lower at the end of "
+        "training.",
         "",
-        "| Tableau | Mesure | Cas | Variation et intervalle à 95 % | Baisses | Égalités | Hausses |",
+        "| Table | Metric | Cases | Change and 95% interval | Decreases | Ties | Increases |",
         "|---:|---|---:|---:|---:|---:|---:|",
     ]
     for study, metrics in MEASURES.items():
@@ -2030,25 +2018,24 @@ def openml_change(rows):
                 raise ValueError("OpenML totals disagree")
             p, lo, hi = [num(all_cases[k], 4) for k in ("estimate", "lo", "hi")]
             lines.append(
-                f"| {table} | {titles[metric]} | {num(all_cases['cases'])} | {p} [{lo} à {hi}] | "
+                f"| {table} | {titles[metric]} | {num(all_cases['cases'])} | {p} [{lo}, {hi}] | "
                 f"{all_cases['decreases']} | {all_cases['ties']} | {all_cases['increases']} |"
             )
     return lines + [
         "",
-        "Les [variations par jeu](verification/panels/openml_changes.csv) utilisent 2 000 rééchantillonnages "
-        "appariés. Les intervalles décrivent ces découpages pour une seule trajectoire d’entraînement. "
-        "Une hausse de l’AUPRC améliore le classement. Une baisse de la part de copies peut aussi "
-        "refléter des sélections plus souvent vides.",
+        "The [changes by dataset](verification/panels/openml_changes.csv) use 2,000 paired resamples. The "
+        "intervals describe these splits for a single training run. Higher AUPRC means better ranking. A "
+        "lower share of permuted copies can also reflect more frequent empty selections.",
     ]
 
 
 def response_overview(rows, primary):
     """Verify that the source-specific results recover the full mean log ratio."""
     titles = {
-        4000: "Standard adapté",
-        6000: "Grand adapté",
-        36662: "Standard intermédiaire",
-        80000: "Standard final",
+        4000: "Reduced standard",
+        6000: "Reduced large",
+        36662: "Intermediate standard",
+        80000: "Final standard",
     }
     data = {(int(r["step"]), r["source"]): r for r in rows}
     sources = {"superconduct": 100, "tecator": 50, "topo_2_1": 100, "us_crime": 100}
@@ -2064,15 +2051,15 @@ def response_overview(rows, primary):
         raise ValueError("Different TabPFN replay source")
     lines = [
         "",
-        "### Tableau 13 · Sur quels jeux les prédictions sont-elles plus précises ?",
+        "### Table 13 · On which datasets are predictions more accurate?",
         "",
-        f"Chaque modèle est testé sur les mêmes 350 découpages de quatre jeux OpenML. "
-        f"Pour les {repeated.pop()} anciens résultats de TabPFN sans empreinte de test, une seconde "
-        "exécution a retrouvé les mêmes erreurs et permis de vérifier les observations réservées au test. "
-        "Chaque découpage est compté une seule fois. La prédiction est une moyenne sur 64 tirages. "
-        "La sélection au seuil de 0,5 peut être vide même si cette moyenne utilise plusieurs variables.",
+        f"I tested each model on the same 350 splits of four OpenML datasets. For the {repeated.pop()} "
+        "earlier TabPFN results without test fingerprints, a second evaluation reproduced the same errors "
+        "and let me verify the held-out observations. I count each split once. Each prediction averages "
+        "64 draws. Selection at a threshold of 0.5 can be empty even when this average uses several "
+        "predictors.",
         "",
-        "| Modèle | Étapes | RMSE inférieure à TabPFN | Sélection vide | RMSE / TabPFN et intervalle à 95 % |",
+        "| Model | Steps | Lower RMSE than TabPFN | Empty selection | RMSE / TabPFN and 95% interval |",
         "|---|---:|---:|---:|---:|",
     ]
     for step in steps:
@@ -2112,12 +2099,11 @@ def response_overview(rows, primary):
                     raise ValueError("Table 13 and the verified response samples differ")
         point, lo, hi = [num(total[s], 4) for s in ("estimate", "lo", "hi")]
         lines.append(
-            f"| {titles[step]} | {num(step)} | {total['lower_rmse']} / 350 | {total['empty']} / 350 | "
-            f"{point} [{lo} à {hi}] |"
+            f"| {titles[step]} | {num(step)} | {total['lower_rmse']} / 350 | {total['empty']} / 350 | {point} [{lo}, {hi}] |"
         )
     lines += [
         "",
-        "| Jeu de données | Découpages | " + " | ".join(f"{num(n)} étapes" for n in steps) + " |",
+        "| Dataset | Splits | " + " | ".join(f"{num(n)} steps" for n in steps) + " |",
         "|---|---:|" + "---:|" * len(steps),
     ]
     for name, n in sources.items():
@@ -2125,10 +2111,10 @@ def response_overview(rows, primary):
         lines.append(f"| {name} | {n} | {ratios} |")
     lines += [
         "",
-        "Les colonnes indiquent le rapport des erreurs pour chaque source. "
-        "Les [valeurs par jeu](verification/panels/response_pairs.csv) incluent les erreurs, le nombre de "
-        "variables retenues et les variables ajoutées par permutation. Les découpages d’une même source "
-        "se recoupent. Ces intervalles décrivent les découpages testés à poids fixes.",
+        "The columns give the error ratio for each source. The [dataset-level "
+        "results](verification/panels/response_pairs.csv) include errors, the number of selected "
+        "variables and the variables added by permutation. Splits from the same source overlap. The "
+        "intervals describe the tested splits with the weights held fixed.",
     ]
     return lines
 
@@ -2145,18 +2131,17 @@ def table9_panel(rows, pairs):
         raise ValueError("Mismatched Table 9 coverage")
     result = [
         "",
-        "### Tableau 9 · Prédiction par rapport à TabPFN",
+        "### Table 9 · Prediction relative to TabPFN",
         "",
-        "Dans chacune des 144 configurations, on divise l’erreur quadratique moyenne sous racine "
-        "(RMSE) de SelectPFN, moyennée sur les répétitions, par celle de TabPFN. La moyenne géométrique "
-        "de ces 144 rapports est inférieure à 1 si SelectPFN prédit mieux dans l’ensemble. Le calcul "
-        "utilise 64 tirages de sous-ensembles et huit composantes pour TabPFN. Le tableau indique "
-        "combien de configurations dépassent un rapport de 1,05, ainsi que le rapport maximal.",
+        "For each of the 144 configurations, I divide SelectPFN’s root mean squared error (RMSE), "
+        "averaged over repetitions, by TabPFN’s corresponding mean. A geometric mean below 1 across these "
+        "144 ratios favors SelectPFN overall. I use 64 subset draws and eight TabPFN estimators. The "
+        "table gives the number of configurations with a ratio above 1.05 and the largest ratio.",
         "",
-        "| Réseau | Étapes | Répétitions | Rapport et IC à 95 % | Au-dessus de 1,05 | Maximum |",
+        "| Network | Steps | Repetitions | Ratio and 95% CI | Above 1.05 | Maximum |",
         "|---|---:|---:|---:|---:|---:|",
-        "| Standard du papier | 80 000 | 50 | 0,946 [0,936 à 0,955] | 0 / 144 | 1,039 |",
-        "| Grand du papier | 120 000 | 50 | 0,950 [0,936 à 0,963] | 7 / 144 | 1,229 |",
+        "| Paper, standard | 80,000 | 50 | 0.946 [0.936, 0.955] | 0 / 144 | 1.039 |",
+        "| Paper, large | 120,000 | 50 | 0.950 [0.936, 0.963] | 7 / 144 | 1.229 |",
     ]
     for r in rows:
         model, step, reps = key(r)
@@ -2178,22 +2163,25 @@ def table9_panel(rows, pairs):
         ):
             raise ValueError("Unexpected Table 9 estimate")
         name = (
-            "Grand adapté" if model == "large" else "Standard adapté" if step == 4000 else "Lots d’origine"
+            "Reduced large"
+            if model == "large"
+            else "Reduced standard"
+            if step == 4000
+            else "Original batches"
         )
         result.append(
-            f"| {name} | {num(step)} | {reps} | {num(x, 4)} [{num(lo, 4)} à {num(hi, 4)}] | "
-            f"{count} / 144 | {num(worst, 4)} |"
+            f"| {name} | {num(step)} | {reps} | {num(x, 4)} [{num(lo, 4)}, {num(hi, 4)}] | {count} / 144 | {num(worst, 4)} |"
         )
     result.extend(
         [
             "",
-            "Chaque extension contient les répétitions précédentes. Les intervalles reposent sur 2 000 "
-            "rééchantillonnages des [144 configurations](verification/panels/table9_settings.csv). "
-            "Avec peu de répétitions, les moyennes par configuration et leur maximum sont plus variables. "
-            "Les [six mesures](verification/panels/table9_estimates.csv) comprennent aussi la comparaison "
-            "sur les vraies variables et le score CRPS de la distribution prédictive. Le "
-            "[diagnostic par jeu](verification/panels/tab_prediction_pairs.csv) fait séparément la moyenne "
-            "géométrique des rapports individuels sur les mêmes données.",
+            "Each extension includes the preceding repetitions. The intervals come from 2,000 resamples "
+            "of the [144 configurations](verification/panels/table9_settings.csv). With few repetitions, "
+            "the means by configuration and their maximum vary more. The [six "
+            "metrics](verification/panels/table9_estimates.csv) also cover the comparison using the true "
+            "active variables and the CRPS of the predictive distribution. The [per-dataset "
+            "diagnostic](verification/panels/tab_prediction_pairs.csv) separately takes the geometric "
+            "mean of individual ratios on the same data.",
         ]
     )
     return result
@@ -2236,29 +2224,28 @@ def table9_designs(rows, settings):
     reduced, standard = (checked[k] for k in keys)
     lines = [
         "",
-        "#### Dans quels scénarios SelectPFN prédit-il mieux que TabPFN ?",
+        "#### In which designs does SelectPFN predict better than TabPFN?",
         "",
-        f"Les deux réseaux de graine 0 utilisent les **{num(n * 144)} mêmes jeux** et les mêmes "
-        "prédictions de TabPFN. Pour chaque réseau, on compte les configurations où son erreur moyenne "
-        "est strictement inférieure à celle de TabPFN. Le rapport résume les erreurs relatives par "
-        "moyenne géométrique sur les configurations.",
+        f"Both networks with seed 0 use the **same {num(n * 144)} datasets** and the same TabPFN "
+        "predictions. For each network, I count the configurations where its mean error is strictly lower "
+        "than TabPFN’s. The ratio summarizes relative errors using the geometric mean across "
+        "configurations.",
         "",
-        "| Scénario | Jeux | Rapport à 4 000 étapes | Meilleur à 4 000 | "
-        "Rapport à 80 000 étapes | Meilleur à 80 000 |",
+        "| Design | Datasets | Ratio at 4,000 steps | Wins at 4,000 | Ratio at 80,000 steps | Wins at 80,000 |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for label in ("A", "B", "C", "D", "all"):
         a, b = reduced[label], standard[label]
-        name = "Ensemble" if label == "all" else label
+        name = "Overall" if label == "all" else label
         lines.append(
             f"| {name} | {num(a['cases'])} | {num(a['ratio'], 4)} | {a['lower']} / {a['settings']} | "
             f"{num(b['ratio'], 4)} | {b['lower']} / {b['settings']} |"
         )
     return lines + [
         "",
-        "Le modèle à 4 000 étapes utilise des lots réduits. L’autre suit le calendrier complet du "
-        "papier. La taille des lots, la durée de l’entraînement et le matériel changent ensemble. "
-        "Cette comparaison ne permet pas d’isoler l’effet de chacun.",
+        "The model at 4,000 steps uses smaller batches. The other follows the paper’s full schedule. "
+        "Batch size, training duration and hardware change together. I could not isolate their individual "
+        "effects.",
     ]
 
 
@@ -2266,7 +2253,11 @@ def prediction_training(rows):
     """Keep the direct comparison separate from the Table 9 TabPFN denominator."""
     from scripts.prediction_training import PAIRS, PER_REPEAT, REPS
 
-    labels = {80000: "Standard Colab · 80 000", 4000: "Standard adapté · 4 000", 6000: "Grand adapté · 6 000"}
+    labels = {
+        80000: "Colab standard · 80,000",
+        4000: "Reduced standard · 4,000",
+        6000: "Reduced large · 6,000",
+    }
     by_pair = {(int(r["first"]), int(r["second"])): r for r in rows}
     if set(by_pair) != set(PAIRS) or len(rows) != len(PAIRS):
         raise ValueError("Missing or repeated prediction comparison")
@@ -2274,7 +2265,7 @@ def prediction_training(rows):
     n = int(rows[0]["repeats"])
     m = n * PER_REPEAT
     data = []
-    for (a, b) in PAIRS:
+    for a, b in PAIRS:
         r = by_pair[a, b]
         for prefix, stage in (("first", a), ("second", b)):
             h = r[prefix + "_weights"]
@@ -2297,8 +2288,8 @@ def prediction_training(rows):
             raise ValueError("Invalid matched Table 9 estimates")
         ratios[a, b] = x
         data.append(
-            f"| {labels[a]} | {labels[b]} | {num(x, 4)} [{num(low, 4)} à {num(high, 4)}] | "
-            f"{wins} / {PER_REPEAT} | {num(cases)} / {num(m)} |"
+            f"| {labels[a]} | {labels[b]} | {num(x, 4)} [{num(low, 4)}, {num(high, 4)}] | {wins} / "
+            f"{PER_REPEAT} | {num(cases)} / {num(m)} |"
         )
     if len(set(weights.values())) != 3 or not math.isclose(
         ratios[80000, 6000] * ratios[6000, 4000], ratios[80000, 4000], rel_tol=1e-12
@@ -2306,22 +2297,21 @@ def prediction_training(rows):
         raise ValueError("Unmatched networks or ratios across the three training schedules")
     return [
         "",
-        "### Tableau 9 · Comparaison directe des trois entraînements",
+        "### Table 9 · Direct comparison of the three training runs",
         "",
-        f"Les trois réseaux ont prédit les réponses sur les **mêmes {num(m)} jeux**, soit {n} "
-        "répétitions des 144 configurations. Le rapport divise l’erreur de prédiction du premier "
-        "modèle par celle du second. Une valeur inférieure à 1 donne l’avantage au premier.",
+        f"The three networks predicted responses on the **same {num(m)} datasets**, covering {n} "
+        "repetitions of 144 configurations. I divide the prediction error of the first model by that of "
+        "the second. A ratio below 1 favors the first.",
         "",
-        "| Premier modèle et étapes | Second modèle et étapes | Rapport des RMSE et IC à 95 % | "
-        "Configurations gagnées | Jeux gagnés |",
+        "| First model and steps | Second model and steps | RMSE ratio and 95% CI | Configurations won | Datasets won |",
         "|---|---|---:|---:|---:|",
         *data,
         "",
-        "On calcule d’abord la moyenne des erreurs de chaque modèle dans une configuration, puis "
-        "la moyenne géométrique des 144 rapports. Les intervalles reposent sur 2 000 rééchantillonnages "
-        "des configurations. Les [comparaisons appariées](verification/panels/prediction_training.csv) "
-        "complètent celles avec TabPFN. La taille du réseau, la durée de l’entraînement et les volumes "
-        "simulés varient selon les essais. Ces résultats ne permettent pas d’isoler l’effet de la taille.",
+        "I first average each model’s errors within a configuration, then take the geometric mean of the "
+        "144 ratios. The intervals use 2,000 resamples of configurations. The [paired "
+        "comparisons](verification/panels/prediction_training.csv) complement the comparisons with "
+        "TabPFN. Network size, training duration and the amount of simulated data vary across runs. I "
+        "could not isolate the effect of network size.",
     ]
 
 
@@ -2368,10 +2358,10 @@ def prediction_without_tabpfn(extended, primary, paired):
                     for k, r in metrics.items()
                 ):
                     raise ValueError(f"Different standalone and paired Table 9 metrics for {model}")
-            name = "Standard" if model == "main-0" else "Grand réseau"
+            name = "Standard" if model == "main-0" else "Large network"
             folder = "extended" if adapted else "report"
             if adapted:
-                name += " adapté"
+                name += " (reduced)"
             mpm, crps = metrics["mpm_oracle"], metrics["crps"]
             completed.append(
                 f"| [{name}]({folder}/comparison.csv) | {num(steps)} | "
@@ -2382,19 +2372,19 @@ def prediction_without_tabpfn(extended, primary, paired):
         return []
     return [
         "",
-        "### Tableau 9 · Coût de la sélection et qualité de la distribution prédictive",
+        "### Table 9 · Cost of selection and quality of the predictive distribution",
         "",
-        "Ces deux mesures utilisent les **7 200 jeux** du test, soit 50 répétitions dans chacune des "
-        "144 configurations. Elles se calculent avec SelectPFN seul. Le nombre de répétitions communes "
-        "avec TabPFN figure dans la comparaison précédente.",
+        "These two metrics use all **7,200 test datasets**, with 50 repetitions for each of the 144 "
+        "configurations. I compute them using SelectPFN alone. The preceding comparison gives the number "
+        "of repetitions shared with TabPFN.",
         "",
-        "Le premier rapport compare l’erreur de prédiction avec les variables retenues au seuil de 0,5 "
-        "(MPM) à celle obtenue en donnant les vraies variables au même réseau. Un rapport de 1,10 "
-        "correspond à un surcroît d’erreur de 10 %. Le score CRPS compare la distribution prédite par "
-        "le mélange de 64 sous-ensembles à la réponse observée. Une valeur plus faible est préférable "
-        "pour les deux mesures.",
+        "The first ratio compares prediction error using variables selected at a threshold of 0.5 (MPM) "
+        "with the error of the same network given the true active variables. A ratio of 1.10 means a 10% "
+        "increase in error. The continuous ranked probability score (CRPS) compares the predictive "
+        "distribution from a mixture of 64 subsets with the observed response. Lower values are better "
+        "for both metrics.",
         "",
-        "| Réseau | Étapes | RMSE MPM / vraies variables | Article | CRPS | Article |",
+        "| Network | Steps | MPM RMSE / true-variable RMSE | Paper | CRPS | Paper |",
         "|---|---:|---:|---:|---:|---:|",
         *completed,
     ]
@@ -2412,30 +2402,32 @@ def prediction_panel(rows):
         if reps not in REPEATS or cases != 144 * reps or not (0 < lo <= hi < math.inf and 0 < x < math.inf):
             raise ValueError("Inconsistent paired prediction summary")
         name = (
-            "Grand adapté"
+            "Reduced large"
             if r["model"] == "large"
-            else "Standard adapté"
+            else "Reduced standard"
             if step == 4000
-            else "Lots d’origine"
+            else "Original batches"
         )
-        lines.append(f"| {name} | {num(step)} | {num(cases)} | {num(x, 4)} | {num(lo, 4)} à {num(hi, 4)} |")
+        lines.append(
+            f"| {name} | {num(step)} | {num(cases)} | {num(x, 4)} | {num(lo, 4)} to {num(hi, 4)} |"
+        )
     if not lines:
         return []
     return [
         "",
-        "### Prédiction sur données simulées",
+        "### Prediction on simulated data",
         "",
-        "Une valeur inférieure à 1 indique que SelectPFN prédit mieux que TabPFN en moyenne géométrique. "
-        "Chaque rapport compare les racines des erreurs quadratiques moyennes (RMSE) sur les mêmes observations. "
-        "SelectPFN utilise 64 tirages et TabPFN un ensemble de huit modèles.",
+        "A geometric mean ratio below 1 favors SelectPFN over TabPFN. Each ratio compares root mean "
+        "squared errors (RMSE) on the same observations. SelectPFN uses 64 draws and TabPFN uses an "
+        "ensemble of eight estimators.",
         "",
-        "| Modèle | Étapes | Cas | RMSE SelectPFN / TabPFN | Intervalle à 95 % |",
+        "| Model | Steps | Cases | SelectPFN / TabPFN RMSE | 95% interval |",
         "|---|---:|---:|---:|---:|",
         *lines,
         "",
-        "Les [comparaisons appariées](verification/panels/tab_prediction_pairs.csv) couvrent 144 configurations. "
-        "Chaque extension inclut les cas précédents. L’article utilise 50 répétitions par configuration. "
-        "Les intervalles reposent sur 2 000 rééchantillonnages des jeux de données à poids fixes.",
+        "The [paired comparisons](verification/panels/tab_prediction_pairs.csv) cover 144 configurations. "
+        "Each extension includes the previous cases. The paper uses 50 repetitions per configuration. The "
+        "intervals come from 2,000 resamples of the datasets with the weights held fixed.",
     ]
 
 
@@ -2450,14 +2442,13 @@ def support_guide(rows):
         largest[key] = max(largest.get(key, 0), int(r["replicates"]))
     lines = [
         "",
-        "### Prédiction sur les six scénarios du tableau 19",
+        "### Prediction on the six designs in Table 19",
         "",
-        "La référence par moindres carrés connaît les variables actives. Nous avons refait ses "
-        "9 720 ajustements et vérifié les erreurs enregistrées. Les comparaisons utilisent les mêmes "
-        "données d’entraînement et les mêmes 256 lignes de test par cas. Un rapport inférieur à 1 "
-        "indique une erreur de prédiction plus faible pour SelectPFN.",
+        "The least squares reference uses the true active variables. I repeated all 9,720 fits and "
+        "verified the recorded errors. The comparisons use the same training data and the same 256 test "
+        "rows per case. A ratio below 1 means lower prediction error for SelectPFN.",
         "",
-        "| Modèle | Étapes | Répétitions | Cas | RMSE SelectPFN / référence | Intervalle à 95 % |",
+        "| Model | Steps | Repetitions | Cases | SelectPFN / reference RMSE | 95% interval |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for r in data:
@@ -2470,24 +2461,24 @@ def support_guide(rows):
         ):
             raise ValueError("Check the matched Table 19 aggregate")
         kind = (
-            "Grand adapté"
+            "Reduced large"
             if model == "large"
-            else "Standard adapté"
+            else "Reduced standard"
             if step == "4000"
-            else "Lots d’origine"
+            else "Original batches"
         )
         lines.append(
             f"| {kind} | {num(step)} | {num(repeats)} | {num(r['cases'])} | {num(r['bma_vs_ols'], 4)} | "
-            f"{num(r['lo'], 4)} à {num(r['hi'], 4)} |"
+            f"{num(r['lo'], 4)} to {num(r['hi'], 4)} |"
         )
     lines.extend(
         [
             "",
-            "Cette synthèse complémentaire présente la moyenne géométrique des rapports et "
-            "un intervalle obtenu par 2 000 rééchantillonnages des cas appariés à poids fixes. "
-            "Le [détail par scénario et nombre de lignes](verification/panels/support_prediction_pairs.csv) "
-            "donne aussi les erreurs divisées par l’écart type du bruit, comme dans le tableau 19. "
-            "L’article prévoit 30 répétitions par configuration.",
+            "This supplementary summary gives the geometric mean of the ratios and an interval from 2,000 "
+            "resamples of paired cases with fixed weights. The [breakdown by design and row "
+            "count](verification/panels/support_prediction_pairs.csv) also reports errors divided by the "
+            "noise standard deviation, as in Table 19. The paper specifies 30 repetitions per "
+            "configuration.",
         ]
     )
     return lines
@@ -2530,32 +2521,30 @@ def support_training(rows, comparisons):
     c = by_group["all"]
     lines = [
         "",
-        "#### Que change l’entraînement principal à données de test identiques ?",
+        "#### How does the main training run affect results on identical test data?",
         "",
-        f"Les deux réseaux de graine 0 ont prédit les mêmes **{num(c['cases'])} cas** "
-        f"du tableau 19 ({reps} répétitions sur 30 par configuration). Le rapport divise l’erreur "
-        "du modèle à 80 000 étapes par celle du modèle adapté à 4 000 étapes. Un rapport inférieur "
-        "à 1 favorise le modèle à 80 000 étapes.",
+        f"Both networks with seed 0 made predictions on the same **{num(c['cases'])} cases** from Table "
+        f"19 ({reps} of 30 repetitions per configuration). I divide the error of the model at 80,000 "
+        "steps by that of the reduced model at 4,000 steps. A ratio below 1 favors the model at 80,000 "
+        "steps.",
         "",
-        "| Variables utilisées pour prédire | Rapport des RMSE | Intervalle à 95 % |",
+        "| Predictors used | RMSE ratio | 95% interval |",
         "|---|---:|---:|",
     ]
     for field, label in (
-        ("bma", "Chaque réseau combine 64 sélections tirées selon ses probabilités"),
-        ("known", "Les deux réseaux reçoivent les vraies variables actives"),
+        ("bma", "Each network averages over 64 subsets drawn using its inclusion probabilities"),
+        ("known", "Both networks receive the true active variables"),
     ):
         lines.append(
-            f"| {label} | {num(c[field], 4)} | {num(c[field + '_lo'], 4)} à {num(c[field + '_hi'], 4)} |"
+            f"| {label} | {num(c[field], 4)} | {num(c[field + '_lo'], 4)} to {num(c[field + '_hi'], 4)} |"
         )
     lines.extend(
         [
             "",
-            "La seconde ligne mesure l’écart qui subsiste quand les deux réseaux connaissent les "
-            "variables utiles. La taille des lots et la durée de l’entraînement changent ensemble. "
-            "Ces résultats ne permettent donc pas d’isoler l’effet de chacune. Les deux lignes "
-            "utilisent les mêmes 2 000 rééchantillonnages appariés. "
-            "Ce [contrôle complémentaire par scénario](verification/panels/support_prediction_training.csv) "
-            "ne compte aucune nouvelle simulation.",
+            "The second row measures the remaining difference when both networks know the active "
+            "variables. Batch size and training duration change together, so I could not isolate their "
+            "effects. Both rows use the same 2,000 paired resamples. This [additional check by "
+            "design](verification/panels/support_prediction_training.csv) adds no new simulations.",
         ]
     )
     return lines
@@ -2579,17 +2568,16 @@ def gp_progress(rows, pairs):
         data[key] = float(r["agreement"])
     lines = [
         "",
-        "Sur les 2 000 mêmes jeux, de combien varie l’accord exact ? Les écarts sont exprimés "
-        "en points de pourcentage. Les intervalles à 95 % proviennent d’un rééchantillonnage "
-        "des jeux par paires.",
+        "How much does exact agreement change on the same 2,000 datasets? I report differences in "
+        "percentage points. The 95% intervals come from resampling paired datasets.",
         "",
-        "| Comparaison | Étapes | Variation de l’accord | Intervalle à 95 % |",
+        "| Comparison | Steps | Change in agreement | 95% interval |",
         "|---|---:|---:|---:|",
     ]
     for left, right, label in [
-        (("compact", "gp-25k"), ("budget", "gp-25k"), "Deux entraînements"),
-        (("compact", "gp-100k"), ("budget", "gp-100k"), "Deux entraînements"),
-        (("compact", "gp-100k"), ("compact", "gp-25k"), "Même entraînement"),
+        (("compact", "gp-25k"), ("budget", "gp-25k"), "Two training runs"),
+        (("compact", "gp-100k"), ("budget", "gp-100k"), "Two training runs"),
+        (("compact", "gp-100k"), ("compact", "gp-25k"), "Same training run"),
     ]:
         if left not in data or right not in data:
             continue
@@ -2617,8 +2605,7 @@ def gp_progress(rows, pairs):
             raise ValueError("Paired GP agreement disagrees with the individual estimates")
         lines.append(
             f"| {label} | {num(plan[right])} → {num(plan[left])} | "
-            f"{'+' if diff > 0 else ''}{num(diff * 100, 2)} | "
-            f"[{num(lo * 100, 2)} à {num(hi * 100, 2)}] |"
+            f"{'+' if diff > 0 else ''}{num(diff * 100, 2)} | [{num(lo * 100, 2)}, {num(hi * 100, 2)}] |"
         )
     return lines if len(lines) > 5 else []
 
@@ -2627,11 +2614,11 @@ def gp_table(rows, measured):
     """Reconcile the five estimates of each long GP stage against the standalone report."""
     data = {(r["row"], r["metric"], r["statistic"]): r for r in measured if r["table"] == "7"}
     labels = {
-        "mae": "Erreur absolue des probabilités d’inclusion",
-        "agreement": "Accord sur l’ensemble de variables",
-        "unambiguous": "Accord hors des cas proches du seuil",
-        "randomized": "Accord de la référence aléatoire",
-        "nll_gap": "Surcroît de perte logarithmique",
+        "mae": "Absolute error in inclusion probabilities",
+        "agreement": "Agreement on the selected set",
+        "unambiguous": "Agreement away from the threshold",
+        "randomized": "Agreement of the random reference",
+        "nll_gap": "Excess log loss",
     }
     stages = {"gp-25k": 25000, "gp-100k": 100000}
     compact = [r for r in rows if r["profile"] == "compact" and int(r["task_count"]) == 2000]
@@ -2639,22 +2626,22 @@ def gp_table(rows, measured):
         raise ValueError("GP stages must start at 25,000 and follow one another")
     lines = [
         "",
-        "#### Tableau 7 · Réseau standard avec des lots de 16 000 cellules",
+        "#### Table 7 · Standard network with batches of 16,000 cells",
         "",
-        "Les étapes 25 000 et 100 000 correspondent à deux évaluations du même entraînement. "
+        "Steps 25,000 and 100,000 correspond to two evaluations of the same training run. "
         + (
-            "Seule la première évaluation est disponible."
+            "Only the first evaluation is available."
             if len(compact) == 1
-            else "Les deux évaluations sont disponibles."
+            else "Both evaluations are available."
         ),
         "",
-        "Les intervalles à 95 % portent sur les jeux de test. L’accord exige de retrouver exactement "
-        "l’ensemble des variables dont la probabilité d’inclusion dépasse 0,5 dans la référence exacte. "
-        "La mesure hors des cas proches du seuil garde les jeux où toutes les probabilités de référence "
-        "s’écartent d’au moins 0,1 de ce seuil. La référence aléatoire redistribue les erreurs observées "
-        "entre les variables et tire leurs signes au hasard.",
+        "The 95% intervals describe variation across test datasets. Agreement requires recovering exactly "
+        "the set of variables with inclusion probabilities above 0.5 in the exact reference. The measure "
+        "away from the threshold retains datasets where every reference probability is at least 0.1 from "
+        "that threshold. The random reference redistributes the observed errors across variables and "
+        "draws their signs at random.",
         "",
-        "| Étapes | Mesure | Jeux | Mesure et intervalle | Article |",
+        "| Steps | Metric | Datasets | Estimate and interval | Paper |",
         "|---:|---|---:|---:|---:|",
     ]
     for row in compact:
@@ -2678,18 +2665,18 @@ def gp_table(rows, measured):
                 lo, hi = [data[name, metric, k] for k in ("lo", "hi")]
                 if any(v["reduced"] != "True" or not v["measured"] for v in (lo, hi)):
                     raise ValueError("Missing or different GP interval")
-                value += f" [{num(lo['measured'], 4)} à {num(hi['measured'], 4)}]"
-                paper += f" [{num(lo['published'], 3)} à {num(hi['published'], 3)}]"
+                value += f" [{num(lo['measured'], 4)}, {num(hi['measured'], 4)}]"
+                paper += f" [{num(lo['published'], 3)}, {num(hi['published'], 3)}]"
             lines.append(f"| {num(row['step'])} | {label} | {num(n)} | {value} | {paper} |")
     counts = ("exact_cases", "missed_only", "extra_only", "both_errors")
     if any(field in row for field in counts for row in compact):
         lines += [
             "",
-            "Chaque jeu de test compte une seule fois. Un oubli désigne une variable retenue par la "
-            "référence exacte que le réseau écarte. Un ajout désigne le cas inverse. La référence "
-            "est la sélection calculée par énumération, qui peut différer des variables actives de la simulation.",
+            "Each test dataset counts once. A miss is a variable selected by the exact reference and "
+            "omitted by the network. An addition is the reverse. The reference is the set selected by "
+            "enumeration, which can differ from the active variables in the simulation.",
             "",
-            "| Étapes | Accord exact | Oublis seuls | Ajouts seuls | Oublis et ajouts | Total |",
+            "| Steps | Exact agreement | Misses only | Additions only | Both | Total |",
             "|---:|---:|---:|---:|---:|---:|",
         ]
         for row in compact:
@@ -2702,38 +2689,38 @@ def gp_table(rows, measured):
                 or not math.isclose(fields[0] / 2000, float(row["agreement"]), abs_tol=1e-12)
             ):
                 raise ValueError("GP set outcomes disagree with exact agreement")
-            lines.append(f"| {num(row['step'])} | " + " | ".join(map(num, fields)) + " | 2 000 |")
+            lines.append(f"| {num(row['step'])} | " + " | ".join(map(num, fields)) + " | 2,000 |")
     lines += [
         "",
-        "La [comparaison avec l’article](compare/index.html#gp) et le [rapport du tableau 7](gp-compact/index.html) "
-        "utilisent la même référence exacte que les "
-        "[comparaisons appariées entre calendriers](verification/panels/gp_schedule_pairs.csv). "
-        "Les lots réduits limitent le volume d’entraînement à chaque étape.",
+        "The [comparison with the paper](compare/index.html#gp) and the [Table 7 "
+        "report](gp-compact/index.html) use the same exact reference as the [paired comparisons between "
+        "schedules](verification/panels/gp_schedule_pairs.csv). Smaller batches limit the amount of "
+        "training data processed at each step.",
     ]
     return lines
 
 
 def budget_note(cloud):
-    status = " et une session en cours" if cloud.get("active_at_observation") else ""
-    stamp = datetime.fromisoformat(cloud["through"]).astimezone(timezone.utc).strftime("%d/%m/%Y à %H h %M")
+    status = " and one active session" if cloud.get("active_at_observation") else ""
+    stamp = datetime.fromisoformat(cloud["through"]).astimezone(timezone.utc).strftime("%Y-%m-%d at %H:%M")
     summary = (
-        f"Au relevé du {stamp} UTC, le journal comptait {cloud['released_sessions']} sessions libérées{status}. "
-        f"La durée des connexions et leurs tarifs donnent une consommation estimée de "
-        f"**{num(cloud['connected_time_units'], 2)} unités** sur les {num(cloud['cap'])} autorisées. "
+        f"As of {stamp} UTC, the log recorded {cloud['released_sessions']} released sessions{status}. "
+        f"Connection times and rates imply an estimated use of **{num(cloud['connected_time_units'], 2)} "
+        f"units** out of the {num(cloud['cap'])} authorized. "
     )
     if cloud.get("unreconciled_display"):
-        return summary + "L’écart avec le solde affiché reste à vérifier avant toute nouvelle dépense."
+        return summary + "The difference from the displayed balance needs checking before further spending."
     # A timeout can be visible on the balance even if its exact duration is unknown.
     if "remaining_before_reserve" in cloud:
         counted = cloud["cap"] - cloud["remaining_before_reserve"]
         if counted - cloud["connected_time_units"] >= 0.005:
             summary += (
-                f"Pour respecter le plafond, le calcul retient **{num(counted, 2)} unités** "
-                "en tenant aussi compte de la variation du solde disponible. "
+                f"To stay within the cap, I count **{num(counted, 2)} units** after also accounting for "
+                "the change in the available balance. "
             )
     return summary + (
-        f"Après une réserve de {num(cloud['reserve'])} unités, le [budget disponible](verification/a100/allowance.json) "
-        f"est estimé à {num(cloud['available_after_reserve'], 2)} unités."
+        f"After setting aside {num(cloud['reserve'])} units, I estimate the [available "
+        f"budget](verification/a100/allowance.json) at {num(cloud['available_after_reserve'], 2)} units."
     )
 
 
@@ -2749,18 +2736,18 @@ def training_notebooks(out, step):
     notes = []
     if step < 80000:
         notes.append(
-            f"3. Pour poursuivre le modèle principal à l’étape {num(step)} avec ses lots d’origine, "
-            f"la commande `python -m scripts.l4_fit notebook {step}` prépare un carnet inactif "
-            "à partir de la sauvegarde locale vérifiée."
+            f"3. To resume the main model at step {num(step)} with the original batches, run `python -m "
+            f"scripts.l4_fit notebook {step}` to prepare an inactive notebook from the verified local "
+            "checkpoint."
         )
     else:
         notes.append(
-            "3. L’entraînement du modèle standard est terminé. Les poids de l’étape 80 000 "
-            "servent aux évaluations finales."
+            "3. Training of the standard model is complete. The final evaluations use the weights at step "
+            "80,000."
         )
     notes[-1] += (
-        " Le [carnet à petits lots](colab/SelectPFN_Continue.ipynb) concerne la branche séparée "
-        "issue de l’étape 48 067. Les poids sont archivés séparément des mesures."
+        " The [small-batch notebook](colab/SelectPFN_Continue.ipynb) covers the separate branch that "
+        "started at step 48,067. I archive weights separately from measurements."
     )
     if (out / "colab/omega").is_dir():
         from scripts.build_omega import cell
@@ -2772,10 +2759,9 @@ def training_notebooks(out, step):
             if form["outputs"] or form["execution_count"] is not None or "".join(form["source"]) != source:
                 raise ValueError("Check the inactive Table 6 notebook")
             notes.append(
-                f"4. Le [carnet L4 du tableau 6]({book}) entraîne les variantes dans l’ordre "
-                "prévu avec le profil `compact`. Le nombre de modèles, la durée maximale et le "
-                "plafond commun à la session sont réglables avant le lancement. Déconnectez le GPU "
-                "après avoir récupéré les sauvegardes."
+                f"4. The [L4 notebook for Table 6]({book}) trains the variants in the planned order with "
+                "the `compact` profile. Before starting, set the number of models, maximum duration and "
+                "overall session cap. Disconnect the GPU after retrieving the checkpoints."
             )
     return notes
 
@@ -2824,19 +2810,19 @@ def build(out):
     write_csv(proof / "standard_scope.csv", standard)
     extended_coverage = read(out / "extended/coverage.csv") if "extended_results.csv" in files else []
     guide = [
-        "# SelectPFN · Bilan de la reproduction",
+        "# SelectPFN · Reproduction report",
         "",
-        f"Cette version correspond à l’archive de mesures `{manifest['archive_sha256'][:16]}…`. "
-        "Les chiffres ci-dessous concernent les résultats sauvegardés et vérifiés. "
-        "Un calcul encore en cours peut être plus avancé.",
+        f"This version corresponds to measurement archive `{manifest['archive_sha256'][:16]}…`. The "
+        "figures below cover saved and verified results. An ongoing run may have progressed further.",
         "",
-        "**Le rendu des 59 pages a été reproduit. Les résultats expérimentaux diffèrent encore.** "
-        "Le [contrôle du PDF](../reference/render_audit.json) compare le texte et les pixels à 144 ppp. "
-        "Le recalcul indépendant des tableaux et figures à partir des données sauvegardées a reproduit "
-        "les fichiers numériques de cette version à l’octet près.",
+        "**I reproduced the rendering of all 59 pages. The experimental results still differ.** The [PDF "
+        "check](../reference/render_audit.json) compares text and pixels at 144 dpi. Independently "
+        "recomputing the tables and figures from the saved data reproduced this version’s numerical files "
+        "byte for byte.",
         "",
-        "[Comparer les résultats](compare/index.html) · [Tableaux et figures en PDF](pdf/SelectPFN-comparison.pdf) "
-        "· [Tableau de bord](budget/index.html) · [Rapport de recherche](pdf/SelectPFN-independent.pdf)",
+        "[Compare results](compare/index.html) · [Tables and figures in "
+        "PDF](pdf/SelectPFN-comparison.pdf) · [Dashboard](budget/index.html) · [Research "
+        "report](pdf/SelectPFN-independent.pdf)",
         "",
         *standard_findings(
             primary_rows,
@@ -2851,30 +2837,29 @@ def build(out):
         *training_guide(training, saved),
         *scope_note(standard, jobs, len(primary)),
         *interval_note(standard, out / "report"),
-        "## Avancement du protocole adapté",
+        "## Progress on the reduced protocol",
         "",
-        "| Travail | Terminé | Prévu |",
+        "| Work | Completed | Planned |",
         "|---|---:|---:|",
-        f"| Entraînements | {count} | {len(plans)} |",
-        f"| Mises à jour des paramètres | {num(steps)} | {num(sum(int(r['updates']) for r in plans))} |",
-        f"| Évaluations des modèles | {neural['complete']} | {neural['jobs']} |",
-        f"| Cas mesurés pour ces modèles | {num(neural['observed'])} | {num(neural['planned'])} |",
-        f"| Comparaisons avec les autres méthodes | {other['complete']} | {other['jobs']} |",
-        f"| Cas mesurés pour les comparaisons | {num(other['observed'])} | {num(other['planned'])} |",
+        f"| Training runs | {count} | {len(plans)} |",
+        f"| Parameter updates | {num(steps)} | {num(sum(int(r['updates']) for r in plans))} |",
+        f"| Model evaluations | {neural['complete']} | {neural['jobs']} |",
+        f"| Cases evaluated for these models | {num(neural['observed'])} | {num(neural['planned'])} |",
+        f"| Comparisons with other methods | {other['complete']} | {other['jobs']} |",
+        f"| Cases evaluated for comparisons | {num(other['observed'])} | {num(other['planned'])} |",
         *extension_guide(read(panel / "panel_coverage.csv"), extended_coverage),
         "",
-        "Chaque entraînement adapté conserve les dimensions du réseau, les familles de simulations et les tailles maximales de tableaux. "
-        "Il utilise 5 % des mises à jour avec une cible de 16 000 cellules par lot au lieu de 350 000. "
-        "Le coût d’une mise à jour dépend des dimensions et du modèle.",
+        "Each reduced run retains the network dimensions, simulation families and maximum table sizes. It "
+        "uses 5% of the updates with a batch target of 16,000 cells compared with 350,000 in the main "
+        "run. The cost of an update depends on the table dimensions and the model.",
         *adapted_training(training, saved),
         "",
-        "## Résultats principaux",
+        "## Main results",
         "",
-        "L’AUPRC mesure la qualité du classement des variables pertinentes. Une valeur plus élevée est préférable. "
-        "Chaque colonne ci-dessous utilise les mêmes cas pour les méthodes présentées. "
-        "Les 720 premiers cas font partie des 7 200.",
+        "AUPRC measures how well the model ranks relevant variables. Higher values are better. Within "
+        "each column, all methods use the same cases. The first 720 cases are part of the 7,200.",
         "",
-        "| Modèle | Étapes | AUPRC sur 720 cas | AUPRC sur 7 200 cas |",
+        "| Model | Steps | AUPRC on 720 cases | AUPRC on 7,200 cases |",
         "|---|---:|---:|---:|",
     ]
     for name in ["main-0", "main-1", "main-2", "ablation", "large"] + sorted(
@@ -2882,7 +2867,7 @@ def build(out):
     ):
         if name in main:
             row = main[name]
-            title = "Lots d’origine" if name.startswith("paper-") else "Adapté · " + name
+            title = "Original batches" if name.startswith("paper-") else "Reduced · " + name
             guide.append(
                 f"| {title} | {num(row['step'])} | {num(row['initial'], 4)} | {num(row['full'], 4)} |"
             )
@@ -2893,22 +2878,23 @@ def build(out):
         guide.extend(
             [
                 "",
-                f"Pour les trois graines d’entraînement, la moyenne des modèles adaptés passe de **{num(averages[0], 4)}** "
-                f"à **{num(averages[1], 4)}** en étendant le test. La moyenne publiée au tableau 11 est de **0,750**. "
-                "L’augmentation du nombre de cas modifie peu la moyenne.",
+                "Across the three training seeds, the mean for the reduced models changes from "
+                f"**{num(averages[0], 4)}** to **{num(averages[1], 4)}** when I extend the test. Table 11 "
+                "reports a mean of **0.750**. Increasing the number of cases has little effect on the "
+                "mean.",
             ]
         )
     guide.extend(
         [
             "",
-            f"L’entraînement principal sur Colab avec les lots d’origine a été vérifié jusqu’à **{num(paper['step'])} "
-            "étapes sur 80 000**. Le tableau 1 indique 0,754 pour le modèle final. "
+            f"I verified the main Colab run with the original batches through **{num(paper['step'])} of "
+            "80,000 steps**. Table 1 reports 0.754 for the final model. "
             + (
-                "Les mesures intermédiaires ne permettent pas de conclure sur la valeur finale."
+                "Intermediate measurements cannot establish the final value."
                 if int(paper["step"]) < 80000
-                else f"Le modèle final obtient {num(main['paper-80000']['full'], 6)} sur les 7 200 cas."
+                else f"The final model scores {num(main['paper-80000']['full'], 6)} on the 7,200 cases."
                 if "paper-80000" in main
-                else "Le panel final de 7 200 cas reste à vérifier."
+                else "I have yet to verify the final set of 7,200 cases."
             ),
         ]
     )
@@ -2953,11 +2939,10 @@ def build(out):
         guide.extend(
             [
                 "",
-                "Le [suivi GPU](verification/a100/README.md) distingue les essais de vitesse de "
-                "l’entraînement du modèle principal. Le [carnet Colab](colab/gpu/SelectPFN_GPU.ipynb) "
-                "reprend les lots d’origine à 48 067 étapes sur G4, L4 ou T4. "
-                "La commande `python -m scripts.build_gpu` reconstruit son kit à partir du "
-                "[point de départ vérifié](colab/a100/SelectPFN-A100-48067.zip).",
+                "The [GPU report](verification/a100/README.md) distinguishes the speed trials from the "
+                "main training run. The [Colab notebook](colab/gpu/SelectPFN_GPU.ipynb) resumes with the "
+                "original batches at step 48,067 on a G4, L4 or T4. Run `python -m scripts.build_gpu` to "
+                "rebuild its kit from the [verified starting point](colab/a100/SelectPFN-A100-48067.zip).",
             ]
         )
         if (proof / "a100/index.html").is_file() and (proof / "a100/audit.json").is_file():
@@ -2966,16 +2951,17 @@ def build(out):
                 selection = audit["flow"]["selected"]
                 gain = float(selection["speedup"])
                 status = (
-                    f"Le débit a augmenté de **{num((gain - 1) * 100, 1)} %** "
-                    "sur les deux séries de validation réunies."
+                    f"Throughput increased by **{num((gain - 1) * 100, 1)}%** across the two validation "
+                    "windows combined."
                     if gain > 1
-                    else "Les critères de validation ont conduit à conserver le réglage de référence."
+                    else "The validation criteria led me to keep the reference settings."
                 )
                 guide.extend(
                     [
                         "",
-                        f"[Comparaison sur {audit['gpu']['name']}](verification/a100/index.html). {status} "
-                        "Ces mesures incluent la génération des données. Les essais ont utilisé des copies indépendantes.",
+                        f"[Comparison on {audit['gpu']['name']}](verification/a100/index.html). {status} "
+                        "These measurements include data generation. I used independent copies for the "
+                        "trials.",
                     ]
                 )
     transfer = proof / "continuation-transfer.json"
@@ -2984,17 +2970,18 @@ def build(out):
         guide.extend(
             [
                 "",
-                f"Une copie du modèle à l’étape 48 067 est passée à des lots de 16 000 cellules pour la suite. "
-                f"Cette [expérience distincte](verification/continuation-transfer.json) a atteint "
-                f"{num(saved_tail['step'])} étapes. Elle conserve l’état de l’optimiseur et le calendrier du taux d’apprentissage.",
+                "I switched a copy of the model at step 48,067 to batches of 16,000 cells. This [separate "
+                f"experiment](verification/continuation-transfer.json) reached {num(saved_tail['step'])} "
+                "steps. It retains the optimizer state and learning rate schedule.",
             ]
         )
     if "full_main_blocks.csv" in files:
         guide.extend(
             [
                 "",
-                "[Dix groupes indépendants de cas](verification/panels/full_main_blocks.csv) permettent de vérifier "
-                "la variabilité d’un test à cinq répétitions par configuration, à poids fixes.",
+                "[Ten independent groups of cases](verification/panels/full_main_blocks.csv) let me check "
+                "how much a test with five repetitions per configuration varies with the weights held "
+                "fixed.",
             ]
         )
     if "ablation_by_design.csv" in files:
@@ -3004,31 +2991,31 @@ def build(out):
         guide.extend(
             [
                 "",
-                "### Comment le changement du mélange d’entraînement affecte-t-il les résultats ?",
+                "### How does changing the training mixture affect the results?",
                 "",
-                f"Les deux modèles adaptés ont reçu {num(main['main-0']['step'])} mises à jour. "
-                "La variante du tableau 5 retire la famille d’interactions pures, redistribue les poids "
-                "et désactive le régime d’effets faibles ainsi que l’omission de certains effets principaux. "
-                "On soustrait son AUPRC à celle du modèle standard adapté "
-                "sur chaque jeu de données. Un écart positif favorise le modèle principal.",
+                f"Both reduced models received {num(main['main-0']['step'])} updates. The Table 5 variant "
+                "removes the pure interaction family, redistributes the weights and disables both the "
+                "weak-effect regime and the omission of some main effects. For each dataset, I subtract "
+                "the variant’s AUPRC from the reduced standard model’s AUPRC. A positive difference "
+                "favors the reduced standard model.",
                 "",
-                "| Scénario | Cas appariés | Principal | Variante | Écart | Intervalle à 95 % |",
+                "| Design | Paired cases | Standard | Variant | Difference | 95% interval |",
                 "|---|---:|---:|---:|---:|---:|",
             ]
         )
         for row in ablation:
-            name = "Ensemble" if row["group"] == "all" else row["group"]
+            name = "Overall" if row["group"] == "all" else row["group"]
             guide.append(
                 f"| {name} | {num(row['cases'])} | {num(row['value'], 4)} | "
-                f"{num(row['baseline_value'], 4)} | {num(row['estimate'], 4)} | "
-                f"[{num(row['lo'], 4)} à {num(row['hi'], 4)}] |"
+                f"{num(row['baseline_value'], 4)} | {num(row['estimate'], 4)} | [{num(row['lo'], 4)}, "
+                f"{num(row['hi'], 4)}] |"
             )
         guide.extend(
             [
                 "",
-                "L’article indique un écart de 0,026 sur l’ensemble et de 0,106 sur C. "
-                "Les [intervalles appariés](verification/panels/ablation_by_design.csv) reposent sur "
-                "2 000 rééchantillonnages des cas, à poids fixes. Ils ne mesurent pas la variation entre entraînements.",
+                "The paper reports a difference of 0.026 overall and 0.106 on C. The [paired "
+                "intervals](verification/panels/ablation_by_design.csv) use 2,000 resamples of the cases "
+                "with the weights held fixed. They do not measure variation across training runs.",
             ]
         )
     extended = {}
@@ -3103,19 +3090,19 @@ def build(out):
         guide.extend(
             [
                 "",
-                "### Processus gaussiens",
+                "### Gaussian processes",
                 "",
-                "Le tableau 7 compare les probabilités d’inclusion à une référence calculée par énumération. "
-                "L’erreur absolue moyenne doit être faible et l’accord sur l’ensemble des variables doit être élevé.",
+                "Table 7 compares inclusion probabilities with a reference calculated by enumeration. "
+                "Lower mean absolute error and higher agreement on the selected set are better.",
                 "",
-                "| Modèle adapté sur 500 cas | Étapes dans l’article | Erreur moyenne | Article | Accord | Article |",
+                "| Reduced model on 500 cases | Steps in the paper | Mean error | Paper | Agreement | Paper |",
                 "|---|---:|---:|---:|---:|---:|",
             ]
         )
         for name, title, paper_step in [
-            ("gp-25k", "Standard · 1 250 étapes", 25000),
-            ("gp-100k", "Standard · 5 000 étapes", 100000),
-            ("gp-large", "Grand · 4 000 étapes", 80000),
+            ("gp-25k", "Standard · 1,250 steps", 25000),
+            ("gp-100k", "Standard · 5,000 steps", 100000),
+            ("gp-large", "Large · 4,000 steps", 80000),
         ]:
             a, b = (values["7", name, m] for m in ("mae", "agreement"))
             if a["measured"] and b["measured"]:
@@ -3126,8 +3113,8 @@ def build(out):
         guide.extend(
             [
                 "",
-                "[Détail par durée d’entraînement](verification/panels/gp_schedules.csv). "
-                "Les premiers tests utilisent 500 cas. Les extensions à 2 000 cas sont présentées séparément.",
+                "[Results by training duration](verification/panels/gp_schedules.csv). The initial tests "
+                "use 500 cases. I report extensions to 2,000 cases separately.",
             ]
         )
         expanded = [
@@ -3139,15 +3126,15 @@ def build(out):
             guide.extend(
                 [
                     "",
-                    "Les résultats suivants portent sur les 2 000 cas du protocole de test. "
-                    "La cible d’entraînement reste fixée à 16 000 cellules par mise à jour.",
+                    "The following results cover all 2,000 cases in the test protocol. The training "
+                    "target remains 16,000 cells per update.",
                     "",
-                    "| Modèle | Étapes | Erreur moyenne | Accord | Accord si la référence sélectionne au moins une variable |",
+                    "| Model | Steps | Mean error | Agreement | Agreement when the reference selects at least one variable |",
                     "|---|---:|---:|---:|---:|",
                 ]
             )
             for row in expanded:
-                label = "Grand" if row["method"] == "gp-large" else "Standard"
+                label = "Large" if row["method"] == "gp-large" else "Standard"
                 guide.append(
                     f"| {label} | {num(row['step'])} | {num(row['mae'], 4)} | {num(row['agreement'], 4)} | "
                     f"{num(row['reference_nonempty_agreement'], 4)} |"
@@ -3163,34 +3150,36 @@ def build(out):
     guide.extend(
         [
             "",
-            "## Dans quelle mesure les chiffres coïncident-ils ?",
+            "## How closely do the numbers agree?",
             "",
-            f"- Le protocole adapté fournit **{reduced['observed']} des 848 estimations**. "
-            f"{reduced['meets_point']} respectent l’arrondi ou l’inégalité publiée. "
-            f"Sur les {reduced['observed_with_uncertainty']} estimations avec toutes les statistiques associées, "
-            f"{reduced['meets_with_uncertainty']} satisfont aussi ces comparaisons.",
-            f"- À l’échelle d’origine, **{complete['original_scale_match']} des {complete['original_scale']} estimations "
-            "entièrement comparables** concordent avec toutes leurs statistiques associées. "
-            "Ces résultats incluent des méthodes de référence. Les comptes des différents protocoles se recoupent.",
-            "- Les 848 estimations comptent les répétitions entre tableaux. Les effectifs sont suivis séparément. "
-            "Un accord après arrondi ne prouve pas une identité des valeurs avant arrondi.",
-            "- Les [sources publiques](verification/public_material.json) consultées ne fournissent ni les poids de l’auteur "
-            "ni la convention exacte de hachage des simulations. Le tirage des poids du réseau du scénario D reste inconnu. "
-            "Le texte et le tableau 20 donnent deux bornes différentes pour la même comparaison avec LinearPFN, 0,054 et 0,053.",
+            f"- The reduced protocol provides **{reduced['observed']} of 848 estimates**. Of these, "
+            f"{reduced['meets_point']} match the published rounding or inequality. Of the "
+            f"{reduced['observed_with_uncertainty']} estimates with all associated statistics available, "
+            f"{reduced['meets_with_uncertainty']} also match on those statistics.",
+            f"- At the original scale, **{complete['original_scale_match']} of "
+            f"{complete['original_scale']} fully comparable estimates** agree on all associated "
+            "statistics. These results include reference methods. Counts overlap across protocols.",
+            "- The 848 estimates include results repeated across tables. I track sample sizes separately. "
+            "Agreement after rounding does not establish exact agreement before rounding.",
+            "- The [public sources](verification/public_material.json) I consulted do not provide the "
+            "author’s weights or the exact simulation hashing convention. The draw of the network weights "
+            "for design D remains unknown. The text and Table 20 report different bounds for the same "
+            "comparison with LinearPFN, 0.054 and 0.053.",
             "",
-            "## Budget et reprise",
+            "## Budget and resuming work",
             "",
             budget_note(cloud),
             "",
-            "1. Pour recalculer les résultats sans entraînement, ouvrez [le notebook CPU](../SelectPFN_Replay.ipynb) "
-            "dans Colab avec le fichier **SelectPFN-records.zip** de la même version.",
-            "2. Pour reproduire le protocole adapté, utilisez [le notebook de budget](../SelectPFN_Budget.ipynb). "
-            "Vérifiez le tarif et le temps restant avant toute utilisation payante.",
+            "1. To recompute the results without training, open the [CPU "
+            "notebook](../SelectPFN_Replay.ipynb) in Colab with **SelectPFN-records.zip** from the same "
+            "release.",
+            "2. To reproduce the reduced protocol, use the [budget notebook](../SelectPFN_Budget.ipynb). "
+            "Check the rate and remaining time before using paid resources.",
             *training_notebooks(out, int(paper["step"])),
             "",
-            "## Couverture détaillée",
+            "## Detailed coverage",
             "",
-            "| Modèle | Mises à jour vérifiées | Objectif adapté |",
+            "| Model | Verified updates | Reduced target |",
             "|---|---:|---:|",
         ]
     )
@@ -3199,9 +3188,9 @@ def build(out):
     guide.extend(
         [
             "",
-            "Le [registre des évaluations](budget/report/panel_coverage.csv) indique les cas terminés et restants "
-            "pour chaque étude et chaque méthode. La [comparaison complète](compare/results.csv) conserve les résultats "
-            "sans arrondi, les effectifs et les absences de mesure.",
+            "The [evaluation ledger](budget/report/panel_coverage.csv) lists completed and outstanding "
+            "cases by study and method. The [full comparison](compare/results.csv) retains unrounded "
+            "results, sample sizes and missing measurements.",
         ]
     )
     (out / "BILAN.md").write_text("\n".join(guide) + "\n")

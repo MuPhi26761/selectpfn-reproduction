@@ -80,9 +80,7 @@ def scope(metrics, jobs):
 
 def interval_summary(rows, diagnostics):
     """Reconcile complete main-0 results with the paper's paired bounds, retaining repeated tables."""
-    completed = {
-        (int(r["table"]), r["row"], r["metric"]) for r in rows if r["result_complete"] is True
-    }
+    completed = {(int(r["table"]), r["row"], r["metric"]) for r in rows if r["result_complete"] is True}
     selected = {}
     for r in diagnostics:
         key = (int(r["table"]), r["row"], r["metric"])
@@ -124,33 +122,31 @@ def interval_note(rows, source):
     counts = interval_summary(rows, interval_diagnostics(source))
     if not counts["count"]:
         return []
-    lines = ["### Retrouve-t-on les mêmes écarts entre les méthodes ?", ""]
+    lines = ["### Do the differences between methods agree?", ""]
     if counts["pairs"]:
         lines += [
-            f"Sur les **{counts['pairs']} comparaisons d’AUPRC complètes** des tableaux 15 et 20 "
-            f"portant sur le modèle standard, **{counts['paired_positive']}** donnent un avantage "
-            "moyen à SelectPFN dans les deux études. Les intervalles se recoupent dans "
-            f"{counts['paired_overlap']} cas et restent séparés dans {counts['paired_separate']} cas, "
-            "en tenant compte de la précision des chiffres publiés. Cette lecture précède la "
-            "correction de Holm sur la famille complète.",
+            f"Of the **{counts['pairs']} complete paired AUPRC comparisons** for the standard model in "
+            f"Tables 15 and 20, **{counts['paired_positive']}** favor SelectPFN on average in both "
+            "studies. Allowing for the precision of the published figures, the intervals overlap in "
+            f"{counts['paired_overlap']} cases and are disjoint in {counts['paired_separate']}. These "
+            "comparisons precede the Holm correction across the full family.",
             "",
         ]
     lines += [
-        f"Au total, **{counts['count']} indicateurs complets du standard** comportent une estimation "
-        "et deux bornes numériques. Le tableau compte chaque ligne publiée, y compris les résultats "
-        "repris dans plusieurs tableaux. Les simulations ont été régénérées indépendamment.",
+        f"In total, **{counts['count']} complete metrics for the standard model** have a point estimate "
+        "and two numerical bounds. I count each published row, including results repeated across tables. "
+        "I regenerated the simulations independently.",
         "",
-        "| Comparaison des intervalles | Nombre |",
+        "| Interval comparison | Count |",
         "|---|---:|",
-        f"| Recouvrement certain malgré l’arrondi | {counts['overlap']} |",
-        f"| Intervalles séparés malgré l’arrondi | {counts['disjoint']} |",
-        f"| Conclusion sensible à l’arrondi | {counts['rounding']} |",
+        f"| Overlap regardless of rounding | {counts['overlap']} |",
+        f"| Disjoint regardless of rounding | {counts['disjoint']} |",
+        f"| Conclusion depends on rounding | {counts['rounding']} |",
         "",
-        f"À la précision publiée, {counts['points']} estimations ponctuelles concordent parmi ces "
-        f"{counts['count']} indicateurs. Le nombre de concordances incluant aussi les deux bornes "
-        f"est de **{counts['triples']}**. Le [détail des intervalles](verification/interval_diagnostics.csv) "
-        "couvre toutes les méthodes. Le recouvrement reste descriptif et ne constitue pas un test "
-        "d’équivalence entre les études.",
+        f"At the paper’s precision, {counts['points']} of these {counts['count']} point estimates agree. "
+        f"In **{counts['triples']}** cases, both bounds also agree. The [interval "
+        "details](verification/interval_diagnostics.csv) cover all methods. Overlap is descriptive and "
+        "cannot establish equivalence between the studies.",
         "",
     ]
     return lines
@@ -172,59 +168,58 @@ def note(rows, jobs, metrics):
         }
     )
     finished = len(primary) == 9 and all(r["status"] == "complete" for r in primary)
-    verb = "totalisent" if finished else "prévoient"
+    verb = "cover" if finished else "call for"
     if finished:
         remaining = [r for r in rows if not r["result_complete"]]
         missing = Counter(r["requirement"] for r in remaining)
         details = []
         if missing["paired"]:
             details.append(
-                f"{missing['paired']} indicateurs dépendent encore de comparaisons "
-                "avec une méthode de référence sur tous les cas."
+                f"{missing['paired']} metrics still depend on comparisons with a reference method across "
+                "all cases."
             )
         if missing["family"]:
             details.append(
-                f"{missing['family']} valeurs corrigées par la méthode de Holm demandent "
-                "l’ensemble des tests de leur famille, y compris ceux du grand réseau."
+                f"{missing['family']} Holm-adjusted values require every test in their family, including "
+                "those for the large network."
             )
         if missing["standard"]:
-            details.append(f"{missing['standard']} mesures directes restent à vérifier.")
+            details.append(f"{missing['standard']} direct measurements still need verification.")
         status = (
-            f"Les neuf séries du modèle sont terminées. Sur les **{complete} indicateurs** calculés aux "
-            f"effectifs de référence, **{matched}** concordent à la précision publiée, incertitude comprise."
+            f"All nine evaluation series for this model are complete. Of the **{complete} metrics** "
+            f"computed at the reference sample sizes, **{matched}** agree at the published precision, "
+            "including uncertainty."
         )
         if remaining:
-            status += f" Il reste **{len(remaining)} indicateurs** à compléter. " + " ".join(details)
+            status += f" **{len(remaining)} metrics** remain incomplete. " + " ".join(details)
     else:
         status = (
-            f"Avec les références déjà disponibles, {direct + paired} indicateurs peuvent être étudiés "
-            "dès que les évaluations correspondantes du standard sont complètes. "
-            f"Le rapport principal en contient actuellement **{complete}** à l’échelle de référence, "
-            f"dont **{matched}** concordent à la précision affichée, incertitude comprise."
+            f"With the available references, I can examine {direct + paired} metrics once the "
+            "corresponding evaluations of the standard model are complete. The main report currently "
+            f"includes **{complete}** at the reference sample sizes, of which **{matched}** agree at the "
+            "displayed precision, including uncertainty."
         )
     if controls:
-        status += " Les comparaisons incomplètes concernent " + ", ".join(f"`{m}`" for m in controls) + "."
+        status += " The incomplete comparisons involve " + ", ".join(f"`{m}`" for m in controls) + "."
     return [
         "",
-        "## Quelle partie des tableaux dépend du modèle standard de graine 0 ?",
+        "## Which table entries depend on the standard model with seed 0?",
         "",
-        f"Les {len(primary)} séries de tests de ce modèle {verb} {queries:,} évaluations en comptant ".replace(
-            ",", " "
-        )
-        + "séparément la sélection et la prédiction sur des jeux communs. "
-        f"Le [détail par indicateur](verification/standard_scope.csv) recense **{len(rows)} indicateurs "
-        f"répartis sur {len({r['table'] for r in rows})} tableaux** où le modèle standard est le sujet principal. "
-        f"Les {metrics} indicateurs de l’article incluent des répétitions entre tableaux. "
-        "Chaque estimation est regroupée avec son intervalle ou son erreur standard éventuels. "
-        "Les effectifs et les paramètres du tableau 14 sont exclus.",
+        f"The {len(primary)} test series for this model {verb} {queries:,} evaluations, counting "
+        "selection and prediction on shared datasets separately. The [breakdown by "
+        f"metric](verification/standard_scope.csv) lists **{len(rows)} metrics across "
+        f"{len({r['table'] for r in rows})} tables** that focus on the standard model. The paper’s "
+        f"{metrics} metrics include results repeated across tables. I group each estimate with its "
+        "interval or standard error where available. I exclude sample counts and the parameters in "
+        "Table 14.",
         "",
-        "| Données nécessaires en plus des poids finaux et de leurs tests | Indicateurs |",
+        "| Additional data needed beyond the final weights and their evaluations | Metrics |",
         "|---|---:|",
-        f"| Aucune méthode concurrente | {direct} |",
-        f"| Comparaison dont la méthode de référence a tous ses cas | {paired} |",
-        f"| Comparaison dont la méthode de référence a encore des cas manquants | {pending} |",
-        f"| Correction de Holm sur toute la famille, y compris le grand réseau | {family} |",
+        f"| No comparison method needed | {direct} |",
+        f"| Comparison with all reference cases available | {paired} |",
+        f"| Comparison with missing reference cases | {pending} |",
+        f"| Holm correction across the full family, including the large network | {family} |",
         "",
-        status + " Les essais réduits et les mesures intermédiaires sont exclus de ce décompte.",
+        status + " I exclude reduced runs and intermediate measurements from this count.",
         "",
     ]

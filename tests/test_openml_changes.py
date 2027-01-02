@@ -71,7 +71,7 @@ def test_readable_openml_checks_sources_and_aggregate():
                     hi=point,
                 )
             )
-    assert "RMSE finale / intermédiaire" in "\n".join(openml_change(rows))
+    assert "Final / intermediate RMSE" in "\n".join(openml_change(rows))
     with pytest.raises(ValueError):
         openml_change(rows[:-1])
     rows[-1].update(decreases="1", ties="99")

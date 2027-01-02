@@ -93,13 +93,13 @@ def test_standard_focal_rows_and_grouped_endpoints():
         ("family", False): 17,
     }
     assert len({(r["table"], r["row"], r["metric"]) for r in items}) == 230
-    assert "205 indicateurs" in "\n".join(note(items, default_jobs(), 848))
+    assert "205 metrics" in "\n".join(note(items, default_jobs(), 848))
     for row in items:
         row["result_complete"] = row["reference_complete"]
     finished = [dict(method="main-0", status="complete", expected=10) for _ in range(9)]
     lines = "\n".join(note(items, finished, 848))
-    assert "25 indicateurs" in lines and "8 indicateurs dépendent" in lines
-    assert "17 valeurs corrigées" in lines and "dès que" not in lines
+    assert "25 metrics" in lines and "8 metrics still depend" in lines
+    assert "17 Holm-adjusted values" in lines and "once the corresponding" not in lines
 
 
 def test_standard_compares_like_with_like():

@@ -93,8 +93,8 @@ def test_permutation_width_freeze_uses_complete_paired_strata(tmp_path, widths):
     report_rows = read(out / pp.TABLE)
     assert all(float(r["estimate"]) == 0.125 and r["wins"] == r["cases"] for r in report_rows)
     content = "\n".join(permutation_comparisons(report_rows))
-    assert "50 | 48 | 0,7500 | 0,5000 | 0,6250 | 0,1250" in content
-    assert ("Toutes | 144" in content) == (len(widths) == 3)
+    assert "50 | 48 | 0.7500 | 0.5000 | 0.6250 | 0.1250" in content
+    assert ("All | 144" in content) == (len(widths) == 3)
     for invalid in (
         report_rows[1:],
         report_rows + [report_rows[0]],
@@ -219,7 +219,7 @@ def test_balanced_pairs_stay_partial_and_keep_raw_ranks(tmp_path):
     full, small = report(rows, 80000), report(rows, 4000)
     full[0].update(available="1", measured="-0.5")
     prose = "\n".join(importance_comparisons(rows, full, small))
-    assert "144 / 1 440" in prose and "48 / 960" in prose and "0,2500" in prose
+    assert "144 / 1,440" in prose and "48 / 960" in prose and "0.2500" in prose
     with pytest.raises(ValueError):
         ip.summaries(rows[:-1], full, small)
     with pytest.raises(ValueError):

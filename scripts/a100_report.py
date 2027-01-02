@@ -1,4 +1,4 @@
-"""Produce a French reading guide from the verified measurements of this experiment."""
+"""Build the GPU benchmark report from verified measurements."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts import a100_audit, a100_benchmark, a100_recovery
 
+# Keep the separate HTML dashboard in its original locale.
 NAMES = {
     "auto": "PyTorch automatique",
     "cache": "Conservation de davantage d’activations",
@@ -34,6 +35,31 @@ def percent(value, d=1):
     return num(100 * value, d) + " %"
 
 
+REPORT_NAMES = {
+    "auto": "Automatic PyTorch settings",
+    "cache": "Retain more activations",
+    "flash": "FlashAttention without a mask",
+    "efficient_short": "Memory-efficient attention for sequences of length ≤ 64",
+    "native_ln": "LayerNorm without automatic promotion",
+    "wide": "Microbatch cap of 520,000 cells",
+    "no_slice": "Skip one context copy",
+    "compiled_mlp": "Compile the MLP",
+}
+
+
+def report_name(code, device="A100"):
+    label = " + ".join(REPORT_NAMES[key] for key in code.split("+"))
+    return label.replace("520,000", "225,000") if device == "T4" else label
+
+
+def report_num(x, d=0):
+    return f"{x:,.{d}f}"
+
+
+def report_percent(value, d=1):
+    return report_num(100 * value, d) + "%"
+
+
 def pool(trials, selection):
     chosen = [x for x in trials if all(x[k] == selection[k] for k in ("variant", "workers", "prefetch"))]
     if not chosen or len({x["stop"] for x in chosen}) != len(chosen):
@@ -55,8 +81,8 @@ def pool(trials, selection):
     )
 
 
-def input_note(data, evidence):
-    """Summarise component differences, retaining the original bitwise test."""
+def _input_summary(data, evidence):
+    """Verify the paired inputs before rendering either report."""
     from scripts.input_parity import combine
 
     rows = data["batches_detail"]
@@ -77,6 +103,11 @@ def input_note(data, evidence):
     stats = data["summary"]
     lab = stats["labels"]
     masks = sum(stats[k]["values_differ"] for k in ("forced_mask", "sample_flag", "uniform_1", "uniform_2"))
+    return stats, lab, masks
+
+
+def input_note(data, evidence):
+    stats, lab, masks = _input_summary(data, evidence)
     details = []
     for k, label in (("features", "variables explicatives"), ("responses", "réponses")):
         r = stats[k]
@@ -103,182 +134,222 @@ def input_note(data, evidence):
     )
 
 
+def report_input_note(data, evidence):
+    stats, lab, masks = _input_summary(data, evidence)
+    details = []
+    for k, label in (("features", "predictors"), ("responses", "responses")):
+        r = stats[k]
+        if r["bits_differ"] == 0:
+            details.append(f"All {report_num(r['size'])} values for the {label} match byte for byte.")
+            continue
+        peak = f"{r['max_abs']:.3g}"
+        details.append(
+            f"For the {label}, {report_num(r['values_differ'])} of {report_num(r['size'])} values differ. The largest "
+            f"absolute difference is {peak}."
+        )
+    labels = (
+        f"Relevance labels agree for all {report_num(lab['size'])} variables."
+        if not lab["values_differ"]
+        else f"Relevance labels differ for {report_num(lab['values_differ'])} of {report_num(lab['size'])} variables."
+    )
+    subsets = (
+        "The forced masks and subset draws agree."
+        if not masks
+        else f"The forced masks and subset draws differ in {report_num(masks)} entries."
+    )
+    return " ".join(
+        [
+            f"I compared the Mac and Colab inputs for {report_num(data['tasks'])} simulated tasks.",
+            labels,
+            subsets,
+            *details,
+        ]
+    )
+
+
 def render(evidence, inputs, budget, schedule, completed, parity=None):
     sections = []
     add = sections.append
     target = a100_recovery.device(evidence["gpu"]) if evidence else "GPU"
     probe, validation = a100_recovery.filenames(target)
-    precision = "FP16 avec ajustement de l’échelle des gradients" if target == "T4" else "BF16"
-    add(f"# SelectPFN sur {target}")
+    precision = "FP16 with gradient scaling" if target == "T4" else "BF16"
+    add(f"# SelectPFN on {target}")
     if not evidence:
-        add("**Mesures GPU en attente.** Aucune accélération n’est encore établie pour cette reprise.")
+        add("**GPU measurements pending.** I have not yet measured a speedup for this restart.")
     elif "flow" not in evidence:
-        add(
-            "**Comparaison des opérations terminée.** La validation avec le chargement des données reste à faire."
-        )
+        add("**Operation benchmarks complete.** Validation with data loading is still pending.")
     else:
         pick = evidence["flow"]["selected"]
         gain = pick["speedup"]
         if gain > 1:
             add(
-                f"**Gain de débit de {percent(gain - 1)}** sur les deux fenêtres de validation réunies. "
-                f"Cela correspond à {percent(1 - 1 / gain)} de temps en moins pour le même nombre de mises à jour sur ces fenêtres."
+                f"**Throughput increased by {report_percent(gain - 1)}** across the two validation windows "
+                "combined. This reduced the time for the same number of updates in those windows by "
+                f"{report_percent(1 - 1 / gain)}."
             )
         else:
             add(
-                "**Réglage de référence conservé.** Aucune autre configuration testée n’a rempli tous les critères de vitesse et de fidélité de bout en bout."
+                "**I kept the reference settings.** None of the other configurations met all the "
+                "end-to-end speed and numerical criteria."
             )
         add(
-            f"Le réglage retenu pour le modèle principal associe « {name(pick['variant'], target)} » à {pick['workers']} processus de chargement "
-            f"et jusqu’à {pick['prefetch']} lots préparés à l’avance par processus."
+            f"For the main model, I selected “{report_name(pick['variant'], target)}” with {pick['workers']} "
+            f"data loading workers and up to {pick['prefetch']} prefetched batches per worker."
         )
-    add("## Protocole et mesures de contrôle")
+    add("## Protocol and checks")
     add(
-        "Le modèle principal repart de la sauvegarde vérifiée à 48 067 étapes, avec l’état d’AdamW et sa courbe de taux d’apprentissage. "
-        f"La référence emploie PyTorch, la précision mixte {precision}, AdamW fusionné, cinq processus et deux lots anticipés par processus. "
-        "Le modèle a six couches et une largeur de 128. Il vise 350 000 cellules par mise à jour, avec le tirage des tables en ligne, "
-        "le sous-échantillonnage du modèle et l’écrêtage du gradient à 1. "
-        "La limite de découpage en micro-lots change uniquement la répartition du calcul d’une mise à jour. "
-        "Le plan suit la section sur l’entraînement de [SelectPFN, version 1](https://arxiv.org/abs/2610.21950v1)."
+        "I resumed the main model from the verified checkpoint at 48,067 steps, including the AdamW state "
+        f"and learning rate schedule. The reference uses PyTorch, {precision} mixed precision, fused "
+        "AdamW, five workers and two prefetched batches per worker. The model has six layers and a width "
+        "of 128. It targets 350,000 cells per update, with online table generation, model subsampling and "
+        "gradient clipping at 1. The microbatch cap changes only how the work within an update is split. "
+        "I followed the training section of [SelectPFN, version 1](https://arxiv.org/abs/2610.21950v1)."
     )
     add(
-        "Les étapes 1 à 36 662 ont utilisé une A100 en BF16, puis les étapes 36 663 à 48 067 un T4 en FP16. "
-        "Les essais temporaires repartent du même point et sont écartés de la trajectoire. "
-        "Le modèle à lots réduits de 16 000 cellules reste une expérience distincte."
+        "Steps 1 to 36,662 used an A100 with BF16. Steps 36,663 to 48,067 used a T4 with FP16. I started "
+        "each benchmark from the same checkpoint and discarded the trial updates. The model with batches "
+        "of 16,000 cells is a separate experiment."
     )
     add(
-        f"Les {num(len(inputs))} lots appariés représentent {num(sum(r['dimensions'][0] for r in inputs.values()))} tâches "
-        f"et {num(sum(r['cells'] for r in inputs.values()))} cellules. "
-        "Deux passages chronométrés en ordre inverse portent chacun sur 12 lots de la deuxième phase et 24 de la troisième. "
-        "Douze vérifications numériques indépendantes incluent quatre cas de grande dimension. "
-        "Seuils sur les différences absolues des pertes de sélection et de prédiction ≤ 0,001 et 0,005. "
-        "Écarts relatifs maximaux de 2,5 % sur les gradients et 5 % sur la mise à jour, sans changement de masque."
+        f"The {report_num(len(inputs))} paired batches contain "
+        f"{report_num(sum(r['dimensions'][0] for r in inputs.values()))} tasks and "
+        f"{report_num(sum(r['cells'] for r in inputs.values()))} cells. Each of two timed passes in opposite "
+        "orders used 12 batches from the second phase and 24 from the third. Twelve independent numerical "
+        "checks included four high-dimensional cases. The maximum absolute differences allowed for the "
+        "selection and prediction losses were 0.001 and 0.005, respectively. Relative differences could "
+        "reach at most 2.5% for gradients and 5% for the update, with no mask changes."
     )
     if target == "T4":
         add(
-            "La limite de référence sur T4 est de 147 000 cellules par micro-lot. "
-            "La variante élargie en vise 225 000. La mise à jour d’AdamW intervient après l’accumulation de tous les gradients du lot."
+            "On the T4, the reference cap is 147,000 cells per microbatch. The larger variant targets "
+            "225,000. AdamW updates the weights after all gradients for the batch have accumulated."
         )
     else:
         add(
-            "Au plafond de 380 000 cellules, le découpage en plusieurs micro-lots concerne "
-            "[983 des 31 933 mises à jour restantes](partitions.json), soit 3,08 %. Avant les essais, "
-            "le choix des lots a été ajusté sur les seules dimensions pour inclure un tel découpage "
-            "sur 36 lots chronométrés et deux sur quatre cas de grande dimension. Ces quelques cas "
-            "permettent de vérifier le code mais limitent la précision du gain attribuable au seul découpage."
+            "At a cap of 380,000 cells, [983 of the remaining 31,933 updates](partitions.json) require "
+            "multiple microbatches, or 3.08%. Before the trials, I used table dimensions alone to select "
+            "batches that included one such split among 36 timed batches and two among four "
+            "high-dimensional cases. These few cases let me check the code but limit the precision of the "
+            "estimated gain from splitting alone."
         )
     if evidence:
         gpu = evidence["gpu"]
         repeat = evidence["reference_repeat"]
         add(
-            f"GPU {gpu['name']} de {num(gpu['memory_gb'], 1)} Go. PyTorch {gpu['torch']}, CUDA {gpu['cuda']}. "
-            f"Le contrôle répété du réglage de référence {'satisfait' if repeat['accepted'] else 'dépasse'} les seuils numériques. "
-            f"Les variantes partagent {evidence['paired_input_hashes']} empreintes de lots sur cette machine. "
-            f"La régénération sur le Mac en retrouve {evidence['local_byte_matches']} à l’octet près. "
-            "Les empreintes portent uniquement sur les données générées pour cette reproduction."
+            f"The {gpu['name']} GPU has {report_num(gpu['memory_gb'], 1)} GB of memory. I used PyTorch "
+            f"{gpu['torch']} and CUDA {gpu['cuda']}. The repeated reference check "
+            f"{'meets' if repeat['accepted'] else 'exceeds'} the numerical thresholds. The variants "
+            f"share {evidence['paired_input_hashes']} batch hashes on this machine. Regenerating the "
+            f"inputs on the Mac reproduced {evidence['local_byte_matches']} batches byte for byte. The "
+            "hashes cover only data generated for this reproduction."
         )
         if parity:
-            add(input_note(parity, evidence) + " [Détail par lot et par composante](input-parity.json)")
-        add("## Temps de calcul des mises à jour")
+            add(
+                report_input_note(parity, evidence) + " [Details by batch and component](input-parity.json)"
+            )
+        add("## Time per update")
         add(
-            "Le chronométrage couvre le transfert des tenseurs, les deux passes du modèle, les gradients et AdamW. "
-            "Il exclut la création des tâches sur CPU. Le débit relatif vaut le temps de référence divisé par le temps de la variante, pour les mêmes lots. "
-            "Les bornes à 95 % proviennent de 5 000 rééchantillonnages appariés des 36 lots, en gardant ensemble les deux passages. "
-            "Elles ne mesurent pas la variabilité entre machines."
+            "I timed tensor transfers, the forward and backward passes, gradient computation and AdamW. I "
+            "excluded CPU task generation. Relative throughput is the reference time divided by the "
+            "variant time for the same batches. The 95% bounds come from 5,000 paired bootstrap resamples "
+            "of the 36 batches, keeping the two passes together. They do not measure variation across "
+            "machines."
         )
         table = [
-            "| Variante | Étapes/h | Débit relatif | Bornes à 95 % | Pic en Go | Masques modifiés¹ | Critères numériques |",
+            "| Variant | Steps/h | Relative throughput | 95% bounds | Peak GB | Mask changes¹ | Numerical criteria met |",
             "|---|---:|---:|---:|---:|---:|---|",
         ]
         for r in evidence["rows"]:
-            label = name(r["option"], target)
+            label = report_name(r["option"], target)
             if r["status"] != "checked":
-                table.append(f"| {label} | — | — | — | — | — | Essai incomplet |")
+                table.append(f"| {label} | — | — | — | — | — | Incomplete trial |")
                 continue
             table.append(
-                f"| {label} | {num(r['rate'])} | ×{num(r['speedup'], 3)} | {num(r['low'], 3)} – {num(r['high'], 3)} | "
-                f"{num(r['peak_gb'], 2)} | {num(r['mask_changes'])} | {'Oui' if r['eligible'] else 'Non'} |"
+                f"| {label} | {report_num(r['rate'])} | ×{report_num(r['speedup'], 3)} | {report_num(r['low'], 3)} – {report_num(r['high'], 3)} | "
+                f"{report_num(r['peak_gb'], 2)} | {report_num(r['mask_changes'])} | {'Yes' if r['eligible'] else 'No'} |"
             )
         add("\n".join(table))
         add(
-            "¹ Nombre maximal de décisions différentes pour un même lot par rapport à la référence. "
-            "La sélection exige aussi un gain global d’au moins 3 %, un gain sur chacun des passages, "
-            "aucune baisse en troisième phase, au plus 5 % de baisse en deuxième phase et un pic inférieur à 90 % de la mémoire du GPU. "
-            f"La variante retenue pour la validation est « {name(evidence['candidate'], target)} »."
+            "¹ Maximum number of decisions per batch that differ from the reference. Selection also "
+            "requires an overall gain of at least 3%, a gain on each pass, no slowdown in the third "
+            "phase, at most a 5% slowdown in the second phase and peak usage below 90% of GPU memory. I "
+            f"selected “{report_name(evidence['candidate'], target)}” for validation."
         )
         if "flow" in evidence:
-            add("## Entraînement avec le chargement des données")
+            add("## Training with data loading")
             add(
-                "Les deux fenêtres utilisent 48 et 64 mises à jour après 13 étapes d’amorçage chacune. "
-                "Elles partent de copies du même modèle à l’étape 48 067. "
-                "Les compteurs, les taux d’apprentissage et la chronologie des lots sont contrôlés. "
-                "L’adoption d’un changement exige au moins 2,5 % de gain global et un gain dans les deux fenêtres. "
-                "Les écarts des pertes doivent rester sous 0,002 et 0,01 et la distance finale aux poids de référence "
-                "doit rester inférieure ou égale à 8 % de la distance parcourue par la référence."
+                "The two windows measured 48 and 64 updates, each after 13 warm-up steps. Both started "
+                "from copies of the same model at step 48,067. I checked the counters, learning rates and "
+                "batch order. Adopting a change requires an overall gain of at least 2.5% and a gain in "
+                "both windows. Loss differences must stay below 0.002 and 0.01. The final distance from "
+                "the reference weights must be at most 8% of the distance the reference weights traveled."
             )
             flow = evidence["flow"]
             keys = ("variant", "workers", "prefetch")
             choices = list(dict.fromkeys(tuple(t[k] for k in keys) for t in flow["trials"]))
             table = [
-                "| Variante | Processus | Anticipation | Étapes/h | Attente des données | Écart relatif des poids | Fenêtres validées |",
+                "| Variant | Workers | Prefetch per worker | Steps/h | Time waiting for data | Relative "
+                "weight difference | Both windows passed |",
                 "|---|---:|---:|---:|---:|---:|---|",
             ]
             for condition in choices:
                 selection = dict(zip(keys, condition, strict=True))
                 stats = pool(flow["trials"], selection)
-                label = name(selection["variant"], target)
+                label = report_name(selection["variant"], target)
                 if all(pick[k] == v for k, v in selection.items()):
                     label = f"**{label}**"
                 table.append(
-                    f"| {label} | {condition[1]} | {condition[2]} | {num(stats['steps_h'])} | "
-                    f"{percent(stats['wait'])} | {percent(stats['delta'], 3)} | "
-                    f"{'Oui' if stats['n'] == 2 and stats['passed'] else 'Non'} |"
+                    f"| {label} | {condition[1]} | {condition[2]} | {report_num(stats['steps_h'])} | "
+                    f"{report_percent(stats['wait'])} | {report_percent(stats['delta'], 3)} | "
+                    f"{'Yes' if stats['n'] == 2 and stats['passed'] else 'No'} |"
                 )
             add("\n".join(table))
             add(
-                "Ces mesures de bout en bout concernent la deuxième phase. Le coût par étape peut changer à partir de la 53 335ᵉ, "
-                "où les tables peuvent avoir jusqu’à 500 colonnes. Les calculs sur des lots isolés de troisième phase ne remplacent pas la mesure sur la trajectoire."
+                "These end-to-end measurements cover the second phase. The cost per step may change from "
+                "step 53,335, when tables can have up to 500 columns. Isolated third-phase batches cannot "
+                "establish throughput over the training run."
             )
-    add("## Avancement vérifié et budget")
+    add("## Verified progress and budget")
     last = completed["last"]
     left = schedule[80000]
     add(
-        f"**{num(last['step'])} / 80 000 étapes** vérifiées dans l’export, soit {num(last['tasks'])} tâches et {num(last['cells'])} cellules. "
-        f"Le calendrier déterministe prévoit {num(left['predicted_tasks'])} tâches et {num(left['predicted_cells'])} cellules au terme des 80 000 étapes. "
-        "Les projections sont issues des seules dimensions des tables."
+        f"I verified **{report_num(last['step'])} / 80,000 steps** in the export, covering {report_num(last['tasks'])} "
+        f"tasks and {report_num(last['cells'])} cells. The deterministic schedule projects "
+        f"{report_num(left['predicted_tasks'])} tasks and {report_num(left['predicted_cells'])} cells by the end of "
+        "80,000 steps. These projections use only table dimensions."
     )
     if last["step"] > 48067:
         duration = last["seconds"] - float(schedule[48067]["seconds"])
         n = last["step"] - 48067
         add(
-            f"Les {num(n)} nouvelles étapes exportées ont pris {num(duration / 3600, 2)} h d’entraînement mesuré, "
-            f"soit {num(n * 3600 / duration)} étapes/h en incluant les attentes de chargement. "
-            "Le temps de connexion supplémentaire est comptabilisé dans le suivi des unités."
+            f"The {report_num(n)} additional steps in the export took {report_num(duration / 3600, 2)} hours of "
+            f"measured training time, or {report_num(n * 3600 / duration)} steps/h including data loading "
+            "delays. The compute unit ledger also accounts for time connected outside training."
         )
     add(
-        f"À la date de la lecture du {budget['through'][:10]} à {budget['through'][11:19]} UTC, "
-        f"le solde estimé sous le plafond cumulé de {num(budget['cap'])} unités était de {num(budget['remaining_before_reserve'], 2)} unités. "
-        f"Après la réserve de {num(budget['reserve'])} unités, cela laisse {num(budget['available_after_reserve'], 2)} unités. "
-        "Le suivi prend la plus prudente des estimations issues de la durée de connexion et des variations du solde corrigées du changement d’abonnement."
+        f"On {budget['through'][:10]} at {budget['through'][11:19]} UTC, I estimated that "
+        f"{report_num(budget['remaining_before_reserve'], 2)} units remained under the cumulative cap of "
+        f"{report_num(budget['cap'])} units. Setting aside a reserve of {report_num(budget['reserve'])} units left "
+        f"{report_num(budget['available_after_reserve'], 2)} units available. I used the more conservative of "
+        "two estimates, one based on connection time and the other on balance changes adjusted for the "
+        "subscription change."
     )
-    add("## Fichiers de contrôle")
+    add("## Verification files")
     links = [
-        "[Lots régénérés](../a100-local-inputs.json)",
-        "[Calendrier](../stream_check.csv)",
+        "[Regenerated batches](../a100-local-inputs.json)",
+        "[Schedule](../stream_check.csv)",
         "[Budget](allowance.json)",
     ]
     if evidence:
         links.extend(
             [
-                "[Temps et écarts](measures.csv)",
-                "[Analyse](audit.json)",
-                f"[Mesures brutes]({probe})",
+                "[Timings and differences](measures.csv)",
+                "[Analysis](audit.json)",
+                f"[Raw measurements]({probe})",
             ]
         )
         if "flow" in evidence:
-            links.extend(
-                ["[Validation des réglages](pipeline.csv)", f"[Journaux des essais]({validation})"]
-            )
+            links.extend(["[Configuration validation](pipeline.csv)", f"[Trial logs]({validation})"])
     add(" · ".join(links))
     return "\n\n".join(sections) + "\n"
 

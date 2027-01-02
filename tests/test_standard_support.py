@@ -107,7 +107,7 @@ def test_guide_joins_all_67_estimates_and_rejects_a_mixed_grid():
                 if key != "fpr" and n != 100 and design in ("C", "D", "L10"):
                     points.append(dict(row, table="4"))
     assert len(points) == 67
-    assert "9 720" in recovery_final(cells, points)[1]
+    assert "9,720" in recovery_final(cells, points)[1]
     with pytest.raises(ValueError, match="groups"):
         recovery_final(cells[:18], points)
     with pytest.raises(ValueError, match="totals"):

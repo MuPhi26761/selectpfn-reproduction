@@ -68,7 +68,7 @@ def test_training_replay_averages_repeats_before_dividing(tmp_path, monkeypatch,
     np.testing.assert_allclose([float(r["estimate"]) for r in rows], [2 / 3, 1, 2 / 3])
     assert [int(r["setting_wins"]) for r in rows] == [144, 0, 144]
     assert [int(r["case_wins"]) for r in rows] == [144 * n, 72 * n, 72 * n]
-    assert "0,6667" in "\n".join(prediction_training(rows))
+    assert "0.6667" in "\n".join(prediction_training(rows))
     with pytest.raises(ValueError, match="ratios"):
         prediction_training(rows[:2] + [dict(rows[-1], estimate="0.8")])
     with pytest.raises(ValueError, match="identities"):

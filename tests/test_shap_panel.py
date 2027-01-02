@@ -163,7 +163,7 @@ def test_bilan_keeps_the_first_repeat_separate():
     for r in rows:
         r["available"] = 96
     prose = "\n".join(shap_extension(rows))
-    assert "96 jeux sur 960" in prose and "0,0510" in prose and "2 répétitions" in prose
+    assert "96 of 960 datasets" in prose and "0.0510" in prose and "2 repetitions" in prose
     with pytest.raises(ValueError, match="interval"):
         shap_extension(rows[:2])
     with pytest.raises(ValueError, match="balanced"):

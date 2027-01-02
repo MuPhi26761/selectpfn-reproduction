@@ -113,39 +113,35 @@ def study_rows(study, measured, targets):
 
 def report(rows):
     labels = {
-        "forced_match": "Même affichage",
-        "forced_difference": "Affichage différent",
-        "undetermined": "Indéterminé",
-        "raw_missing": "Test incomplet",
+        "forced_match": "Same display",
+        "forced_difference": "Different display",
+        "undetermined": "Undetermined",
+        "raw_missing": "Incomplete test",
     }
     counts = {k: sum(row["display"] == k for row in rows) for k in labels}
     lines = [
-        "# Que peut-on établir sur les corrections de Holm ?",
+        "# What can the Holm bounds establish?",
         "",
-        "Les tableaux 15 et 20 appliquent la correction de Holm à 27 et 8 comparaisons. "
-        "Pour le standard à 80 000 étapes, nous disposons de douze tests complets sur "
-        "[7 200 jeux](../main-80000/standard_pairs.csv) et de trois tests complets sur "
-        "[2 400 jeux](../low-80000/standard_pairs.csv). Les autres tests restent libres "
-        "de prendre n’importe quelle valeur entre 0 et 1.",
+        "Tables 15 and 20 apply Holm’s correction to 27 and 8 comparisons, respectively. For the standard "
+        "model at 80,000 steps, I have twelve complete tests on [7,200 "
+        "datasets](../main-80000/standard_pairs.csv) and three on [2,400 "
+        "datasets](../low-80000/standard_pairs.csv). I allow the remaining p-values to take any value "
+        "between 0 and 1.",
         "",
-        f"Les bornes imposent **{counts['forced_match']} affichages identiques** et "
-        f"**{counts['forced_difference']} différents** de ceux de l’article. "
-        f"Pour {counts['raw_missing']} comparaisons, le test brut est incomplet. "
-        "Les familles restent ouvertes. Ces déductions ne comptent pas dans le nombre "
-        "de résultats expérimentaux entièrement reproduits.",
+        f"The bounds guarantee that **{counts['forced_match']} displayed results match** the paper and "
+        f"**{counts['forced_difference']} differ**. The unadjusted tests are incomplete for "
+        f"{counts['raw_missing']} comparisons. Both families remain incomplete. I exclude these "
+        "deductions from the count of fully reproduced experimental results.",
         "",
-        "Les bornes sont exprimées en logarithmes décimaux. Une borne supérieure de −310 "
-        "signifie que la probabilité ajustée ne peut pas dépasser 10⁻³¹⁰. "
-        "L’arrondi montré ici intervient après la comparaison aux seuils publiés.",
+        "The bounds are on a base-ten logarithmic scale. An upper bound of −310 means that the adjusted "
+        "p-value cannot exceed 10⁻³¹⁰. I round the bounds only after comparing them with the published "
+        "thresholds.",
         "",
-        "| Tableau | Comparaison du standard avec | Article | Borne basse | Borne haute | Conclusion |",
+        "| Table | Standard model versus | Paper | Lower bound | Upper bound | Conclusion |",
         "|---:|---|---:|---:|---:|---|",
     ]
     for r in rows:
-        low, high = [
-            "—" if r[k] == "" else f"{r[k]:.2f}".replace(".", ",")
-            for k in ("log10_holm_lower", "log10_holm_upper")
-        ]
+        low, high = ["—" if r[k] == "" else f"{r[k]:.2f}" for k in ("log10_holm_lower", "log10_holm_upper")]
         lines.append(
             f"| {r['table']} | {r['row'].split('-vs-')[-1]} | `{r['published_holm']}` | "
             f"{low} | {high} | {labels[r['display']]} |"
@@ -154,18 +150,17 @@ def report(rows):
         lines
         + [
             "",
-            "## Calcul des bornes",
+            "## How I computed the bounds",
             "",
-            "Pour une famille de taille *m*, on trie les *k* probabilités brutes connues dans l’ordre croissant. "
-            "Pour la valeur de rang *i*, en commençant à 1, le multiplicateur est compris entre "
-            "*k − i + 1* et *m − i + 1*. On prend le maximum cumulé de chaque série de produits, plafonné à 1. "
-            "Un test inconnu placé avant une valeur connue ne peut excéder le produit de cette prochaine "
-            "valeur par son multiplicateur maximal. Les deux extrêmes correspondent à toutes les valeurs "
-            "inconnues fixées à 0 ou à 1.",
+            "For a family of size *m*, I sort the *k* known unadjusted p-values in ascending order. For "
+            "rank *i*, starting at 1, the multiplier lies between *k − i + 1* and *m − i + 1*. I take the "
+            "cumulative maximum of each sequence of products, capped at 1. An unknown p-value preceding a "
+            "known one cannot exceed the product of that next known value and its largest possible "
+            "multiplier. Setting all unknown p-values to 0 or all to 1 gives the two extremes.",
             "",
-            "La [table numérique](bounds.csv) conserve les logarithmes avant arrondi, y compris pour les "
-            "très petites probabilités que le calcul en double précision écrit comme zéro. "
-            "La commande `python -m scripts.standard_bounds` refait cette vérification sans entraînement.",
+            "The [numerical results](bounds.csv) retain the logarithms before rounding, even for p-values "
+            "so small that double precision represents them as zero. Run `python -m "
+            "scripts.standard_bounds` to repeat this check without training.",
             "",
         ]
     )

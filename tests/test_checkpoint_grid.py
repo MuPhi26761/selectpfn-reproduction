@@ -49,7 +49,7 @@ def test_main_designs_use_all_four_equal_cells_and_separate_figure_precision(tmp
     out = tmp_path / "main_designs.csv"
     write_csv(out, report)
     table = rows(out)
-    assert "| 80 000 | 0,7800 | 0,8000 | 0,7850 |" in "\n".join(design_progress(table, grid))
+    assert "| 80,000 | 0.7800 | 0.8000 | 0.7850 |" in "\n".join(design_progress(table, grid))
     with pytest.raises(ValueError, match="Inconsistent"):
         design_progress(table[:-1], grid)
     for bad in [dict(full_cases=720), dict(origin="interim"), dict(full=0.75), dict(full=np.nan)]:

@@ -216,7 +216,7 @@ def test_pooled_table9_uses_ratio_of_means_before_geometric_average():
     assert pooled != pytest.approx(expected)
     row = {k: str(v) for k, v in summary.items()}
     paired = dict(row, group="all", measure="bma_tab", estimate=pooled)
-    assert any("0,8824" in line for line in table9_panel([row], [paired]))
+    assert any("0.8824" in line for line in table9_panel([row], [paired]))
     with pytest.raises(ValueError, match="Unexpected Table 9"):
         table9_panel([dict(row, complete="True")], [paired])
     with pytest.raises(ValueError, match="Both methods"):

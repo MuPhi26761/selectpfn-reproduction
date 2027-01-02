@@ -60,8 +60,8 @@ def test_table9_schedules_compare_only_common_repeats_and_check_grid_identity():
             )
     assert not table9_designs(totals[:2], cells[:288])
     report = "\n".join(table9_designs(totals, cells[::-1]))
-    assert "| Ensemble | 720 | 2,0000 | 0 / 144 | 1,0000 | 72 / 144 |" in report
-    assert "| A | 180 | 2,0000 | 0 / 36 | 0,5000 | 36 / 36 |" in report
+    assert "| Overall | 720 | 2.0000 | 0 / 144 | 1.0000 | 72 / 144 |" in report
+    assert "| A | 180 | 2.0000 | 0 / 36 | 0.5000 | 36 / 36 |" in report
     with pytest.raises(ValueError):
         table9_designs(totals, cells[:-1])
     with pytest.raises(ValueError):

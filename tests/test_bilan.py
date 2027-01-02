@@ -90,9 +90,9 @@ def test_final_summary_separates_partial_tests_and_counts_probability_matches():
                 )
             )
     text = "\n".join(standard_findings(rows, jobs, standard))
-    assert "9 séries complètes sur 9" in text
-    assert "144 / 7 200 | 0,5000 | 0,5 | Partiel" in text
-    assert "**2** concordent" in text and "**1** portent sur des valeurs p" in text
+    assert "9 of 9 complete series" in text
+    assert "144 / 7,200 | 0.5000 | 0.5 | Partial" in text
+    assert "**2** agree" in text and "**1** are p-values" in text
     rows[0]["status"] = "partial"
     with pytest.raises(ValueError, match="status"):
         standard_findings(rows, jobs, standard)
@@ -124,7 +124,7 @@ def test_low_report_requires_all_four_designs_and_full_test_size():
                 )
             )
     text = " ".join(low_report(rows))
-    assert "2 400 jeux" in text and "| D | 600" in text
+    assert "2,400 reconstructed datasets" in text and "| D | 600" in text
     for wrong in ("missing", "partial", "reduced"):
         assert not low_report([dict(r, coverage=wrong) for r in rows])
     for bad in (
@@ -190,10 +190,10 @@ def test_final_change_uses_only_completed_paired_samples():
     before = [r for r in grid if r["method"] == "paper-48067"]
     assert not final_change([], [], before)
     sample = " ".join(final_change(initial, [], before))
-    assert "720 jeux" in sample and "0,0200" in sample and "checkpoint_pairs.csv" in sample
+    assert "720 datasets" in sample and "0.0200" in sample and "checkpoint_pairs.csv" in sample
     result = " ".join(final_change(initial, full, grid))
-    assert "7 200 jeux" in result and "0,0400" in result and "full_main_contrasts.csv" in result
-    assert "0,0200" not in result
+    assert "7,200 datasets" in result and "0.0400" in result and "full_main_contrasts.csv" in result
+    assert "0.0200" not in result
     for data in ((initial, full, before), (initial, [], grid), ([], [], grid), ([], full, grid)):
         with pytest.raises(ValueError):
             final_change(*data)
@@ -233,7 +233,7 @@ def test_extended_counts_use_only_paired_trained_results():
     jobs = [job, dict(job, method="main-1"), dict(job, role="control", method="lasso")]
     data = [row, dict(row, method="main-1", records="2400"), dict(row, method="lasso")]
     text = " ".join(extension_guide(jobs, data))
-    assert "1 des 2" in text and "7 200 observations" in text and "dont 720" in text
+    assert "1 of 2" in text and "7,200 observations" in text and "including 720" in text
     for bad in ([row, row], [dict(row, sha256="b" * 64)], [dict(row, step="80000")]):
         with pytest.raises(ValueError):
             extension_guide(jobs, bad)
@@ -255,7 +255,7 @@ def calibration_rows():
 
 
 def test_calibration_reconciles_ten_observable_groups_with_pooled_report():
-    assert calibration_row(calibration_rows(), "main-0", 10000) == "0,01000 | 0,03000 | 0,6510 | 9 / 10"
+    assert calibration_row(calibration_rows(), "main-0", 10000) == "0.01000 | 0.03000 | 0.6510 | 9 / 10"
 
 
 @pytest.mark.parametrize(
@@ -306,11 +306,11 @@ def test_openml_results_are_scoped_to_completed_extensions():
     assert not real_data([], values)
     data = real_data(rows, values)
     assert sum(line.startswith("| 1") for line in data) == 8
-    assert sum("280 → 1 400" in line for line in data) == 4
+    assert sum("280 → 1,400" in line for line in data) == 4
     assert sum("70 → 350" in line for line in data) == 4
     small = real_data(rows[:2], values)
-    assert not any("| Grand |" in line for line in small)
-    assert sum("| 0,5000 | 0,5400 | 0,514 |" in line for line in small) == 2
+    assert not any("| Large |" in line for line in small)
+    assert sum("| 0.5000 | 0.5400 | 0.514 |" in line for line in small) == 2
 
 
 @pytest.mark.parametrize("key", ["initial_cases", "full_cases", "initial"])
@@ -336,14 +336,14 @@ def test_live_budget_separates_held_reserve_and_available():
     t = budget_note(obs)
     assert all(
         s in t
-        for s in ["02 h 42 UTC", "14 sessions libérées et une session en cours", "63,06", "150", "78,94"]
+        for s in ["02:42 UTC", "14 released sessions and one active session", "63.06", "150", "78.94"]
     )
-    assert "en cours" not in budget_note(dict(obs, active_at_observation=False))
-    assert "78,94" not in budget_note(dict(obs, unreconciled_display=True))
+    assert "active session" not in budget_note(dict(obs, active_at_observation=False))
+    assert "78.94" not in budget_note(dict(obs, unreconciled_display=True))
     changed = dict(obs, remaining_before_reserve=84.7, available_after_reserve=76.7)
-    assert "65,30 unités" in budget_note(changed) and "76,70 unités" in budget_note(changed)
-    assert "65,30" not in budget_note(dict(changed, unreconciled_display=True))
-    assert "variation du solde" not in budget_note(dict(obs, remaining_before_reserve=86.9427))
+    assert "65.30 units" in budget_note(changed) and "76.70 units" in budget_note(changed)
+    assert "65.30" not in budget_note(dict(changed, unreconciled_display=True))
+    assert "change in the available balance" not in budget_note(dict(obs, remaining_before_reserve=86.9427))
 
 
 def test_paired_prediction_report():
@@ -361,7 +361,7 @@ def test_paired_prediction_report():
         hi=0.99,
     )
     assert not prediction_panel([dict(row, group="A")])
-    assert any("0,9700" in line for line in prediction_panel([row]))
+    assert any("0.9700" in line for line in prediction_panel([row]))
     with pytest.raises(ValueError):
         prediction_panel([dict(row, cases=145)])
     with pytest.raises(ValueError):
@@ -387,8 +387,8 @@ def test_standalone_prediction_measures_keep_all_repeats_even_with_a_shorter_con
     primary = [dict(x, coverage="complete", reduced="False", measured="1.21") for x in extended]
     paired = dict(model="main-0", step="4000", cases="720", replicates="5", mpm_oracle="1.3", crps="1.4")
     text = "\n".join(prediction_without_tabpfn(extended, primary, [paired]))
-    assert "7 200 jeux" in text and "1,1330" in text and "1,4500" in text
-    assert "4 000" in text and "80 000" in text and text.count("1,2100") == 2
+    assert "7,200 test datasets" in text and "1.1330" in text and "1.4500" in text
+    assert "4,000" in text and "80,000" in text and text.count("1.2100") == 2
     assert not prediction_without_tabpfn([], [dict(r, coverage="partial") for r in primary], [paired])
     complete = dict(paired, cases="7200", replicates="50", mpm_oracle="1.133", crps="1.45")
     assert prediction_without_tabpfn(extended, [], [complete])
@@ -413,11 +413,11 @@ def test_training_guide_distinguishes_the_same_model_in_two_plans():
         ("budget", "main-0"): dict(step="4000", steps="4000", tasks="24332", complete="True"),
     }
     doc = "\n".join(training_guide(plan, saved))
-    assert "| Principal | 53 330 | 80 000 | 350 000 | 7 777 339 |" in doc
-    assert "| Adapté | 4 000 | 4 000 | 16 000 | 24 332 |" in doc
-    assert "0,39 %" in doc
-    assert "57 330" not in doc
-    assert "| Adapté | — |" in "\n".join(training_guide(plan, {}))
+    assert "| Main | 53,330 | 80,000 | 350,000 | 7,777,339 |" in doc
+    assert "| Reduced | 4,000 | 4,000 | 16,000 | 24,332 |" in doc
+    assert "0.39%" in doc
+    assert "57,330" not in doc
+    assert "| Reduced | — |" in "\n".join(training_guide(plan, {}))
     saved["paper", "main-0"]["complete"] = "True"
     with pytest.raises(ValueError, match="Inconsistent"):
         training_guide(plan, saved)
@@ -442,11 +442,11 @@ def test_sweep_uses_one_common_panel_and_the_right_cell_denominator():
     initial, expanded = panel(600), panel(3000)
     assert interaction_table({}, expanded) == []
     table = "\n".join(interaction_table(initial, expanded))
-    assert "3 000 cas" in table and "100 cas" in table and table.count("0,6100") == 18
+    assert "3,000 cases" in table and "100 cases" in table and table.count("0.6100") == 18
     key = "6", "omega-30-1", "det_1000"
     expanded[key]["available"] = "99"
     table = "\n".join(interaction_table(initial, expanded))
-    assert "600 cas" in table and "20 cas" in table and table.count("0,6000") == 18
+    assert "600 cases" in table and "20 cases" in table and table.count("0.6000") == 18
     initial[key]["expected"] = "3000"
     with pytest.raises(ValueError, match="Inconsistent Table 6"):
         interaction_table(initial, expanded)
@@ -470,7 +470,7 @@ def test_large_and_standard_use_the_same_interval_in_tables_two_and_fifteen():
     initial, expanded = make(720), make(7200)
     trials = [(720, "budget/report", initial), (7200, "extended", expanded)]
     assert large_comparison([]) == []
-    assert "\n".join(large_comparison(trials)).count("0,0300 [0,0200 à 0,0400]") == 2
+    assert "\n".join(large_comparison(trials)).count("0.0300 [0.0200, 0.0400]") == 2
     expanded[1]["available"] = "7100"
     assert "extended/comparison.csv" not in "\n".join(large_comparison(trials))
     initial[-1]["measured"] = "0.041"
@@ -509,7 +509,7 @@ def test_table_one_final_results_are_consistent_with_grid_and_primary_ledger():
         for k in metrics
         for s, v in stats.items()
     ]
-    assert "Modèle final à 80 000 étapes" in "\n".join(main_report(rows, grid, paper))
+    assert "final model at 80,000 steps" in "\n".join(main_report(rows, grid, paper))
     with pytest.raises(ValueError, match="Incomplete"):
         main_report(rows[1:], grid, paper)
     with pytest.raises(ValueError, match="Inconsistent"):
@@ -534,8 +534,8 @@ def test_table11_uses_matched_support_counts_with_a_separate_published_denominat
     ]
     assert recovery_progress([], {}) == []
     txt = "\n".join(recovery_progress(rows, ref))
-    assert "| Principal | 48 067 | 24 / 90 | 0,2667 | 0,2500 | 0,00500 |" in txt
-    assert "0,244 sur 540 jeux" in txt
+    assert "| Main | 48,067 | 24 / 90 | 0.2667 | 0.2500 | 0.00500 |" in txt
+    assert "0.244 on 540 datasets" in txt
     with pytest.raises(ValueError, match="Incomplete"):
         recovery_progress(rows[:-1], ref)
     with pytest.raises(ValueError, match="Invalid"):
@@ -554,7 +554,7 @@ def test_paired_detection_counts_keep_datasets_as_the_unit_of_observation():
         for group in ("n=800,snr=5", "n=1000,snr=20")
     ]
     assert interaction_progress([]) == []
-    assert "| Principal | 36 662 | 39 / 40 | 39 / 40 |" in interaction_progress(rows)
+    assert "| Main | 36,662 | 39 / 40 | 39 / 40 |" in interaction_progress(rows)
     with pytest.raises(ValueError, match="Both interaction"):
         interaction_progress(rows[:-1])
     with pytest.raises(ValueError, match="Invalid paired"):
@@ -590,7 +590,7 @@ def test_conditional_false_discoveries_include_empty_selections_only_in_fdr():
                         available=r["n"], measured=r[field]
                     )
     story = " ".join(knockoff_context(rows, estimates, "extended"))
-    assert "30 des 200" in story and "20,00 %" in story and "3,00 %" in story
+    assert "30 of 200" in story and "20.00%" in story and "3.00%" in story
     with pytest.raises(ValueError, match="Incomplete"):
         knockoff_context(rows[:-1], estimates, "extended")
     for bad in (dict(nonempty="31"), dict(mean_fdp_conditional="0.03"), dict(power="0.09")):
@@ -614,9 +614,9 @@ def test_knockoff_table_pairs_constructions_without_double_counting():
     initial, expanded = make(10), make(1)
     assert knockoff_table({}, {}) == []
     doc = "\n".join(knockoff_table(initial, expanded))
-    assert "4 800 jeux" in doc and doc.count(" | 3 200 | ") == 4 and doc.count(" | 1 600 | ") == 4
+    assert "4,800 datasets" in doc and doc.count(" | 3,200 | ") == 4 and doc.count(" | 1,600 | ") == 4
     expanded.popitem()
-    assert "480 jeux" in "\n".join(knockoff_table(initial, expanded))
+    assert "480 datasets" in "\n".join(knockoff_table(initial, expanded))
     initial["10", "small-exact-knockoff", "power_10"]["measured"] = "-1"
     with pytest.raises(ValueError, match="Table 10"):
         knockoff_table(initial, expanded)
@@ -635,9 +635,9 @@ def test_budget_overview_counts_the_two_gp_snapshots_only_once():
             saved[p, model] = dict(step=k, steps=k, complete="True")
     saved["budget", "large"].update(step=2000, complete="False")
     text = "\n".join(adapted_training(training, saved))
-    assert "Grand réseau | 0 / 1 | 6 000 | 120 000 |" in text
-    assert "réseau standard | 1 / 1 | 5 000 | 100 000 |" in text
-    assert "tableau 6 | 9 / 9 | 2 000 | 40 000 |" in text
+    assert "Large network | 0 / 1 | 6,000 | 120,000 |" in text
+    assert "standard network | 1 / 1 | 5,000 | 100,000 |" in text
+    assert "Table 6 | 9 / 9 | 2,000 | 40,000 |" in text
     with pytest.raises(ValueError, match="training plan"):
         adapted_training(training + training[-1:], saved)
     with pytest.raises(ValueError, match="training plan"):
@@ -677,7 +677,8 @@ def test_interaction_diagnostic_uses_both_snr_levels_and_the_same_fit():
     def check(data):
         return "\n".join(interaction_check(data, ref, ["omega-30-0"], 100, "extended"))
 
-    assert "0,2800" in check(rows)
+    assert "200 datasets across two settings" in check(rows)
+    assert "0.2800" in check(rows)
     assert "extended/omega_conditions.csv" in check(rows)
     with pytest.raises(ValueError, match="condition"):
         check(rows[:1])
@@ -708,7 +709,7 @@ def test_seed_table_requires_complete_equal_grids_and_sample_sd():
 
     rows = [item(f"main-{seed}", v) for seed, v in enumerate([0.5, 0.6, 0.7])]
     rows += [item("mean", 0.6, "21600"), item("mean", 0.1, "21600", "sd")]
-    assert "0,6000 ± 0,1000 | 0,750 ± 0,003" in "\n".join(seed_table(rows))
+    assert "0.6000 ± 0.1000 | 0.750 ± 0.003" in "\n".join(seed_table(rows))
     assert seed_table(rows[1:]) == []
     assert seed_table([dict(rows[0], available="720"), *rows[1:]]) == []
     for key in ("measured", "coverage", "expected"):
@@ -748,13 +749,13 @@ def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
                     dict(cell, statistic=stat, measured=str(value), published=str(value + 0.05))
                 )
     text = "\n".join(gp_table([row], observations))
-    assert "25 000" in text and "1 740" in text and "0,5200 [0,5100 à 0,5300]" in text
-    assert "Seule la première évaluation est disponible" in text
+    assert "25,000" in text and "1,740" in text and "0.5200 [0.5100, 0.5300]" in text
+    assert "Only the first evaluation is available" in text
     second = [dict(cell, row="gp-100k") for cell in observations]
     complete = gp_table([row, dict(row, step=100000, method="gp-100k")], observations + second)
-    assert "Les deux évaluations sont disponibles" in "\n".join(complete)
+    assert "Both evaluations are available" in "\n".join(complete)
     counted = dict(row, exact_cases=1040, missed_only=500, extra_only=400, both_errors=60)
-    assert "25 000 | 1 040 | 500 | 400 | 60 | 2 000" in "\n".join(gp_table([counted], observations))
+    assert "25,000 | 1,040 | 500 | 400 | 60 | 2,000" in "\n".join(gp_table([counted], observations))
     for wrong in (
         dict(row, missed_only=1),
         dict(counted, extra_only=401),
@@ -763,7 +764,7 @@ def test_long_gp_estimates_require_all_matched_cases_and_same_metrics():
     ):
         with pytest.raises(ValueError, match="GP set outcomes"):
             gp_table([wrong], observations)
-    assert "0,0800 | 0,130" in text
+    assert "0.0800 | 0.130" in text
     for data in [
         [row, row],
         [dict(row, step="1250")],
@@ -816,10 +817,10 @@ def test_gp_progress_keeps_training_pairs_and_case_counts_distinct():
     pairs = [first, pair(d, b), pair(d, c), dict(first, grid=500, cases=500)]
     assert gp_progress([a, b], pairs) == []
     initial = "\n".join(gp_progress([a, b, c], pairs))
-    assert "1 250 → 25 000 | +39,95 | [37,95 à 41,95]" in initial and "100 000" not in initial
+    assert "1,250 → 25,000 | +39.95 | [37.95, 41.95]" in initial and "100,000" not in initial
     complete = "\n".join(gp_progress([a, b, c, d], pairs))
-    assert "Même entraînement | 25 000 → 100 000 | -3,85" in complete
-    assert "Deux entraînements | 5 000 → 100 000 | +15,00" in complete
+    assert "Same training run | 25,000 → 100,000 | -3.85" in complete
+    assert "Two training runs | 5,000 → 100,000 | +15.00" in complete
     for bad in (
         [],
         [first, first],
@@ -840,9 +841,9 @@ def test_training_guide_uses_final_weights_after_training(tmp_path):
     from scripts.bilan import training_notebooks
 
     text = " ".join(training_notebooks(tmp_path, 56789))
-    assert "l4_fit notebook 56789" in text and "branche séparée" in text
+    assert "l4_fit notebook 56789" in text and "separate branch" in text
     text = " ".join(training_notebooks(tmp_path, 80000))
-    assert "80 000" in text and "l4_fit" not in text
+    assert "80,000" in text and "l4_fit" not in text
 
 
 def test_reject_panel_that_changed_after_replay(tmp_path):

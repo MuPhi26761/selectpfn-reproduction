@@ -1,42 +1,42 @@
-# SelectPFN · Résultats du modèle standard de graine 0
+# SelectPFN · Results for the standard model with seed 0
 
-Cet extrait couvre une ligne du tableau 3 et trois comparaisons du tableau 20. Il compare les données indépendantes de la reproduction et les valeurs publiées. Les 50 répétitions de chacune des 48 configurations ont été vérifiées.
+This summary covers one row from Table 3 and three comparisons from Table 20. I compare results from my independent simulations with the published values. I verified all 50 repetitions for each of the 48 configurations.
 
-### Tableau 3 · Sélection parmi 20 variables
+### Table 3 · Selection among 20 predictors
 
-Le standard de graine 0 à 80 000 étapes est évalué sur les 2 400 jeux reconstruits. Les intervalles à 95 % portent sur les jeux de test à poids fixes. La dernière colonne soustrait la valeur publiée de la valeur obtenue.
+I evaluated the standard model with seed 0 at 80,000 steps on all 2,400 reconstructed datasets. The 95% intervals capture variation across test datasets with the weights held fixed. The last column subtracts the published value from my estimate.
 
-| Mesure | Modèle Colab | Article | Écart |
+| Metric | Colab model | Paper | Difference |
 |---|---:|---:|---:|
-| AUPRC | 0,9329 [0,9287 à 0,9371] | 0,916 [0,911 à 0,920] | 0,0169 |
-| Variables utiles retrouvées | 0,8145 [0,8061 à 0,8233] | 0,756 [0,747 à 0,766] | 0,0585 |
-| Part de fausses découvertes | 0,0770 [0,0715 à 0,0827] | 0,070 [0,065 à 0,075] | 0,0070 |
+| AUPRC | 0.9329 [0.9287, 0.9371] | 0.916 [0.911, 0.920] | 0.0169 |
+| Recall | 0.8145 [0.8061, 0.8233] | 0.756 [0.747, 0.766] | 0.0585 |
+| False discovery proportion | 0.0770 [0.0715, 0.0827] | 0.070 [0.065, 0.075] | 0.0070 |
 
-| Scénario | Jeux | AUPRC obtenue | Article | Écart |
+| Design | Datasets | My AUPRC | Paper | Difference |
 |---|---:|---:|---:|---:|
-| A | 600 | 0,9469 | 0,956 | -0,0091 |
-| B | 600 | 0,9400 | 0,934 | 0,0060 |
-| C | 600 | 0,9047 | 0,892 | 0,0127 |
-| D | 600 | 0,9399 | 0,881 | 0,0589 |
+| A | 600 | 0.9469 | 0.956 | -0.0091 |
+| B | 600 | 0.9400 | 0.934 | 0.0060 |
+| C | 600 | 0.9047 | 0.892 | 0.0127 |
+| D | 600 | 0.9399 | 0.881 | 0.0589 |
 
-Chaque scénario pèse un quart du résultat. L’écart de D contribue donc pour 0,0147 à l’écart global d’AUPRC, à l’arrondi près des valeurs publiées. Cette décomposition décrit où se trouve l’écart. Elle ne suffit pas à en déterminer la cause.
+Each design accounts for a quarter of the result. Design D therefore contributes 0.0147 to the overall AUPRC difference, subject to rounding of the published values. This breakdown locates the difference but cannot establish its cause.
 
-Les [valeurs non arrondies](comparison.csv) proviennent des poids du [modèle final](../colab-main-0-paper-80000.json). Les simulations reposent sur les [choix de reconstruction](../../../EXPERIENCES.md). L’article ne donne ni l’algorithme exact de génération des graines par jeu ni les poids du réseau du scénario D.
+The [unrounded results](comparison.csv) use the weights of the [final model](../colab-main-0-paper-80000.json). The simulations reflect my [reconstruction choices](../../../EXPERIENCES.md). The paper does not give the exact algorithm for generating per-dataset seeds or the network weights for design D.
 
-### Sur combien de jeux le modèle standard classe-t-il mieux les variables utiles ?
+### On how many datasets does the standard model rank active variables better?
 
-Chaque ligne compare le standard de graine 0 à une autre méthode sur les mêmes jeux. Une victoire correspond à une AUPRC strictement supérieure. Les égalités sont comptées séparément. L’écart moyen tient aussi compte de losses’ampleur de chaque gain ou perte. Les intervalles à 95 % reposent sur 2 000 rééchantillonnages de paires entières.
+Each row compares the standard model with seed 0 against another method on the same datasets. A win requires a strictly higher AUPRC. I count ties separately. The mean difference also captures the size of each gain or loss. The 95% intervals come from 2,000 resamples of whole pairs.
 
-**Tableau 20 · 2 400 jeux par méthode**
+**Table 20 · 2,400 datasets per method**
 
-| Méthode | Victoires | Égalités | Défaites | Écart moyen et intervalle | Écart publié |
+| Method | Wins | Ties | Losses | Mean difference and interval | Published difference |
 |---|---:|---:|---:|---:|---:|
-| LinearPFN | 1 401 | 570 | 429 | 0,0503 [0,0466 à 0,0540] | 0,050 |
-| DART | 1 771 | 534 | 95 | 0,1774 [0,1704 à 0,1847] | 0,173 |
-| Lasso | 1 947 | 268 | 185 | 0,2180 [0,2097 à 0,2258] | 0,197 |
+| LinearPFN | 1,401 | 570 | 429 | 0.0503 [0.0466, 0.0540] | 0.050 |
+| DART | 1,771 | 534 | 95 | 0.1774 [0.1704, 0.1847] | 0.173 |
+| Lasso | 1,947 | 268 | 185 | 0.2180 [0.2097, 0.2258] | 0.197 |
 
-Les [différences par méthode](standard_pairs.csv) incluent aussi la valeur p bilatérale du test de Wilcoxon et son logarithme décimal, qui reste lisible quand la valeur calculée est trop petite pour être représentée directement. Les corrections de Holm demandent la famille complète. Les comparaisons avec TabPFN ont leurs propres effectifs et le grand réseau nécessite un entraînement distinct. Les choix de réimplémentation peuvent influencer les écarts, notamment pour Group-MCP et le réseau bayésien parcimonieux.
+The [differences by method](standard_pairs.csv) include the two-sided Wilcoxon p-value and its base-ten logarithm, which remains readable when the p-value is too small to represent directly. Holm corrections require the full family. Comparisons with TabPFN have their own sample sizes, and the large network requires a separate training run. Implementation choices may affect the differences, particularly for Group-MCP and the sparse Bayesian network.
 
-**La différence avec LinearPFN s’arrondit à +0,050**, comme dans l’article. Notre intervalle à 95 % s’arrondit à [0,047 à 0,054], contre [0,046 à 0,054] dans l’article. Les deux méthodes obtiennent des AUPRC plus élevées sur nos simulations que dans le papier. Leur écart est proche. Les [résultats détaillés du tableau 20](table20.csv) distinguent la moyenne, les bornes et le test de Wilcoxon.
+**The difference from LinearPFN rounds to +0.050**, as in the paper. My 95% interval rounds to [0.047, 0.054], compared with [0.046, 0.054] in the paper. Both methods have higher AUPRC in my simulations than in the paper. The difference between them is similar. The [detailed results for Table 20](table20.csv) distinguish the mean, the interval bounds and the Wilcoxon test.
 
-Chaque comparaison vérifie les identifiants des 2 400 jeux et leurs empreintes numériques. Pour Lasso, une paire de signatures diffère du fait de l’arrondi à la dixième décimale. Le contrôle a reconstruit les deux empreintes et vérifié la proximité avec la limite d’arrondi. Le [protocole](../../../METHODOLOGY.md) décrit les contrôles entre machines.
+For each comparison, I checked the identifiers and fingerprints of all 2,400 datasets. One pair of Lasso signatures differs because of rounding at the tenth decimal place. I reconstructed both fingerprints and verified how close the value was to the rounding boundary. The [protocol](../../../METHODOLOGY.md) describes the checks across machines.

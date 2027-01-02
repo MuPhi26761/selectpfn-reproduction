@@ -97,7 +97,7 @@ def test_table_19_strata_share_the_paired_ratio():
         list(sp.summarize(matrix[:-1], cases[:-1], "x", 50))
 
 
-def test_french_table_uses_the_largest_completed_prefix_and_one_rep():
+def test_markdown_table_uses_the_largest_completed_prefix_and_one_rep():
     from scripts.bilan import support_guide
 
     common = dict(
@@ -105,7 +105,7 @@ def test_french_table_uses_the_largest_completed_prefix_and_one_rep():
     )
     sample = [dict(common, cases=324 * k, replicates=k) for k in (1, 5, 10)]
     text = "\n".join(support_guide(sample))
-    assert "324 | 1,2000" in text and "3 240 | 1,2000" in text and "1 620" not in text
+    assert "324 | 1.2000" in text and "3,240 | 1.2000" in text and "1,620" not in text
     with pytest.raises(ValueError):
         support_guide([dict(sample[-1], cases=1000)])
     with pytest.raises(ValueError):
@@ -138,7 +138,7 @@ def test_paired_training_compares_the_same_cases_and_reconciles_both_reports():
         for r in sp.summarize(values, cases, str(k), 60)
     ]
     text = "\n".join(support_training(rows, comparisons))
-    assert "1 620" in text and "0,6000" in text and "0,8000" in text
+    assert "1,620" in text and "0.6000" in text and "0.8000" in text
     for bad in [dict(standard=HASH), dict(known=0.7), dict(relative=1.0), dict(cases=323)]:
         with pytest.raises(ValueError):
             support_training(rows, [dict(comparisons[0], **bad), *comparisons[1:]])
