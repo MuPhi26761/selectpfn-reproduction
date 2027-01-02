@@ -89,7 +89,3 @@ I use 2,000 bootstrap samples and keep paired observations together.
 The [technical appendix](docs/technical/methodology.md) gives the distributions, baseline settings and numerical checks.
 The [worked examples](docs/technical/theory.md) cover the loss, selection threshold and knockoff signs.
 The [experiment guide](EXPERIENCES.md) explains how I interpret the comparisons.
-
-## AI use
-
-I used OpenAI Codex to help implement the methods, run experiments, check results, investigate discrepancies and write the documentation.

@@ -1,7 +1,9 @@
 # SelectPFN — independent reproduction (arXiv:2610.21950)
 
-I built a [working prototype](selectpfn/model.py#L165) of [SelectPFN](https://arxiv.org/abs/2610.21950v1) that ranks variables by their probability of inclusion and predicts from selected subsets.
-I [trained](selectpfn/train.py#L307) the standard model once at the paper’s scale (Full) and used smaller batches for my prototype and other variants (Reduced).
+[SelectPFN](https://arxiv.org/abs/2610.21950v1) is a neural network that selects useful columns in a table and uses them to predict an outcome for new rows. I [implemented the model](selectpfn/model.py#L165) in PyTorch, [trained it from scratch](selectpfn/train.py#L307) and compared it with other methods on simulated and real data.
+
+My **prototype** (Reduced) used 4,000 steps, a target of 16,000 input cells per batch and 24,332 simulated training tasks. I trained the standard model (Full) at the paper’s scale with the same architecture, 80,000 steps, a target of 350,000 input cells per batch and 10,320,375 tasks.
+
 **On the main test, my prototype ranked variables better on average than all 12 baselines with complete results, but rarely selected the exact set.**
 
 ## 1. Key results
@@ -148,8 +150,20 @@ I tested each interaction weight in Table 6 on the same 3,000 datasets. I includ
 
 ## 5. Repository map
 
-- [Implementation and methodology](METHODOLOGY.md)
-- [Experiments and interpretation](EXPERIENCES.md)
-- [Training and evaluation coverage](CHECKPOINT.md)
-- [Reproduction guide](docs/REPRODUCTION_LOG.md) and [Colab notebooks](docs/notebooks/)
-- [Detailed results](output/BILAN.md) and [numerical sources](docs/NUMBERS.md)
+To check the code without training, start at the repository root in a virtual environment with Python 3.11 or later. After installation, both checks run offline on a CPU.
+
+```sh
+python -m pip install -e '.[test]'
+python -m pytest -q tests/test_model.py tests/test_gap_analysis.py
+python -m scripts.gap_analysis --out tmp/gap-replay
+```
+
+In `tmp/gap-replay/integration.csv`, filter on `designs=ABCD`. The `exact_cases` column should show 60 for `prototype` and 1,762 for `main`.
+
+- [selectpfn/](selectpfn/) · PyTorch model, data generators, training and evaluation. I explain the design in [METHODOLOGY.md](METHODOLOGY.md).
+- [tests/](tests/) · Checks for the model, simulations and reported statistics.
+- [scripts/](scripts/) · Tools to run experiments, compare results and redraw the figures.
+- [reference/](reference/) · Paper source archive and values I extracted from the tables and plots.
+- [output/](output/) · [Measurements](output/compare/results.csv), verification reports and [results summary](output/BILAN.md). I list the completed runs in [CHECKPOINT.md](CHECKPOINT.md).
+- [analysis/](analysis/) · Data behind the [discrepancy checks](analysis/gaps/README.md) I discuss in [EXPERIENCES.md](EXPERIENCES.md).
+- [docs/](docs/) · [Reproduction guide](docs/REPRODUCTION_LOG.md), [Colab notebooks](docs/notebooks/), figures and technical notes.
