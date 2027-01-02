@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "ca1a8ae7cd7fdd634e93d19d745532a31bd2ce0037b3d84f42300fb9ab43d95d",
+  "additional_omega_01_0_sha256": "886bfb3475fa55f80556123c570018e997492c0afdda895ea925b2488d098874",
+  "final_model": "b6a128ec38985f3d",
+  "prototype": "f9b6ca40fa7e5799",
+  "sweep_models": {
+    "omega-00-0": "70d2c01742198004",
+    "omega-01-0": "4d141c3d9a6ea26b",
+    "omega-30-0": "89641312d2f7d1be"
+  },
+  "tables": {
+    "calibration_scores.csv": "9653e392759d11d0aae380cb7e24f600b620be5b039490442f4a0c9d11db6619",
+    "generator_hits.csv": "f9b92781ee2bb5258794d087711932550d83802859f5ba7c67a65a7131958c3d",
+    "gp_tasks.csv": "89280a813cc5f8b1cdde8151039b359fa581041c705327201e7cd1819cf0a2e0",
+    "rank_blocks.csv": "fac5bcae1a8455832a560c653821aa2bfaf478322c8677f256b40f1512fe85f2",
+    "sweep_cases.csv": "d417b6438a16bca8514e3a7584b942b9d43c89020d4b2e33a3a71ec83e462040"
+  }
+}
