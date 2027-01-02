@@ -9,7 +9,7 @@ import nbformat as nb
 
 from scripts.build_notebook import payload
 
-TARGET = Path("SelectPFN_Budget.ipynb")
+TARGET = Path("docs/notebooks/SelectPFN_Budget.ipynb")
 
 INTRO = """# SelectPFN · training on a limited Colab budget
 **Independent study of [Bin Luo, arXiv 2610.21950v1](https://arxiv.org/abs/2610.21950v1)**
@@ -143,7 +143,7 @@ def build(target=None):
     target = Path(target) if target is not None else TARGET
     if target.suffix != ".ipynb":
         raise ValueError("Choose a notebook with an .ipynb suffix")
-    b = nb.read("SelectPFN_Studies.ipynb", as_version=4)
+    b = nb.read("docs/notebooks/archive/SelectPFN_Studies.ipynb", as_version=4)
     # The preview needs no paid accelerator. Select a GPU explicitly for training.
     b.metadata.pop("accelerator", None)
     b.metadata.colab.name = target.name

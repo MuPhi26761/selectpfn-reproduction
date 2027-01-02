@@ -29,7 +29,7 @@ def main():
             pass
         else:
             raise ValueError("Unverified notebook accepted")
-        shutil.copyfile("SelectPFN_Budget.ipynb", book)
+        shutil.copyfile("docs/notebooks/SelectPFN_Budget.ipynb", book)
         setup = "".join(json.loads(book.read_bytes())["cells"][4]["source"])
         source_id = re.search(r'DIGEST = "([a-f0-9]{64})"', setup)[1][:12]
         target = folder / "budget-validation" / ("selectpfn-src-" + source_id) / "data"

@@ -71,7 +71,7 @@ def budget(minutes, rate, ceiling, elapsed, gpu="A100"):
     return left
 
 
-def build(snapshot, expected, dest, source=ROOT / "SelectPFN_Budget.ipynb"):
+def build(snapshot, expected, dest, source=ROOT / "docs/notebooks/SelectPFN_Budget.ipynb"):
     from scripts.check_studies import restore
 
     if (

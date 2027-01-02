@@ -42,7 +42,7 @@ def generate(
         raise ValueError("Expected a list of CPU worker counts")
     if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.zip", archive.name):
         raise ValueError("Use a simple filename")
-    book = Path("SelectPFN_Studies.ipynb")
+    book = Path("docs/notebooks/archive/SelectPFN_Studies.ipynb")
     cells = json.loads(book.read_bytes())["cells"]
     sources = {}
     for i in (1, 3, 4, 6, 7):

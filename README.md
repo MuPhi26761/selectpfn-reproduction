@@ -148,8 +148,8 @@ I tested each interaction weight in Table 6 on the same 3,000 datasets. I includ
 
 ## 5. Repository map
 
-- Redraw with `python scripts/readme_figures.py` or follow the [reproduction log](docs/REPRODUCTION_LOG.md#replay-the-released-measurements-offline) to replay saved results.
-- [Results](output/BILAN.md) and [sources for each number](docs/NUMBERS.md)
-- [Implementation choices and assumptions](METHODOLOGY.md)
-- [Experiment guide](EXPERIENCES.md)
-- [Training and evaluation status](CHECKPOINT.md)
+- [Implementation and methodology](METHODOLOGY.md)
+- [Experiments and interpretation](EXPERIENCES.md)
+- [Training and evaluation coverage](CHECKPOINT.md)
+- [Reproduction guide](docs/REPRODUCTION_LOG.md) and [Colab notebooks](docs/notebooks/)
+- [Detailed results](output/BILAN.md) and [numerical sources](docs/NUMBERS.md)

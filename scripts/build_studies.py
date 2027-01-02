@@ -8,7 +8,7 @@ import nbformat as nb
 
 
 def build():
-    base = nb.read("SelectPFN_Colab.ipynb", as_version=4)
+    base = nb.read("docs/notebooks/SelectPFN_Colab.ipynb", as_version=4)
     cells = []
 
     def md(s):
@@ -183,7 +183,7 @@ def build():
     book = nb.v4.new_notebook(cells=cells, metadata=base.metadata)
     book.metadata.colab.name = "SelectPFN_Studies.ipynb"
     nb.validate(book)
-    nb.write(book, "SelectPFN_Studies.ipynb")
+    nb.write(book, "docs/notebooks/archive/SelectPFN_Studies.ipynb")
     print("Companion notebook", len(cells), "cells")
 
 

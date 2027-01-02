@@ -15,14 +15,47 @@ ROOT_FILES = (
     "CHECKPOINT.md",
     "EXPERIENCES.md",
     "METHODOLOGY.md",
-    "THEORY.md",
+    "docs/NUMBERS.md",
+    "docs/REPRODUCTION_LOG.md",
+    "docs/technical/methodology.md",
+    "docs/technical/theory.md",
+    "analysis/gaps/README.md",
+    "analysis/gaps/calibration.csv",
+    "analysis/gaps/controls.csv",
+    "analysis/gaps/coverage.csv",
+    "analysis/gaps/generator_associations.csv",
+    "analysis/gaps/generator_features.csv",
+    "analysis/gaps/generator_summary.csv",
+    "analysis/gaps/gp_errors.csv",
+    "analysis/gaps/inputs/calibration_scores.csv",
+    "analysis/gaps/inputs/generator_hits.csv",
+    "analysis/gaps/inputs/gp_tasks.csv",
+    "analysis/gaps/inputs/manifest.json",
+    "analysis/gaps/inputs/rank_blocks.csv",
+    "analysis/gaps/inputs/sweep_cases.csv",
+    "analysis/gaps/integration.csv",
+    "analysis/gaps/interactions.csv",
+    "analysis/gaps/knockoffs.csv",
+    "analysis/gaps/localization.csv",
+    "analysis/gaps/prediction.csv",
+    "analysis/gaps/real_prediction.csv",
+    "analysis/gaps/support.csv",
+    "analysis/gaps/support_groups.csv",
+    "analysis/gaps/training.csv",
+    "analysis/gaps/visibility.csv",
+    "docs/figures/01-prototype.png",
+    "docs/figures/02-advantages.png",
+    "docs/figures/03-designs.png",
+    "docs/figures/04-interactions.png",
+    "docs/figures/05-prediction.png",
+    "docs/figures/06-generator.png",
     "pyproject.toml",
-    "r-environment.yml",
-    "requirements-lock.txt",
-    "SelectPFN_Colab.ipynb",
-    "SelectPFN_Studies.ipynb",
-    "SelectPFN_GP.ipynb",
-    "SelectPFN_Budget.ipynb",
+    "docs/environment/r-environment.yml",
+    "docs/environment/requirements-lock.txt",
+    "docs/notebooks/SelectPFN_Colab.ipynb",
+    "docs/notebooks/archive/SelectPFN_Studies.ipynb",
+    "docs/notebooks/archive/SelectPFN_GP.ipynb",
+    "docs/notebooks/SelectPFN_Budget.ipynb",
     "output/colab/restore_cell.py",
 )
 SOURCES = {".py", ".cpp", ".R", ".cjs"}
@@ -49,7 +82,7 @@ def project():
         yield BASE / name
     if (OUT / "BILAN.md").is_file():
         yield OUT / "BILAN.md"
-    replay = BASE / "SelectPFN_Replay.ipynb"
+    replay = BASE / "docs/notebooks/archive/SelectPFN_Replay.ipynb"
     if replay.exists():
         import json
 

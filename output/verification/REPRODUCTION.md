@@ -26,7 +26,7 @@ The [breakdown by table and training schedule](precision_by_schedule.csv) separa
 
 ## Reproduction under the compute limit
 
-The [budget notebook](../../SelectPFN_Budget.ipynb) keeps the original model dimensions, seeds, priors and maximum task sizes. Each run uses 5% of the updates and targets 16,000 feature cells per update. The case IDs were fixed before scoring. The [job ledger](../budget/report/panel_coverage.csv) records the evaluated subset, trained weights and arithmetic precision.
+The [budget notebook](../../docs/notebooks/SelectPFN_Budget.ipynb) keeps the original model dimensions, seeds, priors and maximum task sizes. Each run uses 5% of the updates and targets 16,000 feature cells per update. The case IDs were fixed before scoring. The [job ledger](../budget/report/panel_coverage.csv) records the evaluated subset, trained weights and arithmetic precision.
 
 | Adapted panel | Finished jobs | Planned jobs | Recorded cases | Planned cases |
 |---|---:|---:|---:|---:|

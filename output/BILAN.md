@@ -697,8 +697,8 @@ How much does exact agreement change on the same 2,000 datasets? I report differ
 
 As of 2026-12-29 at 07:05 UTC, the log recorded 19 released sessions. Connection times and rates imply an estimated use of **99.14 units** out of the 150 authorized. To stay within the cap, I count **99.77 units** after also accounting for the change in the available balance. After setting aside 8 units, I estimate the [available budget](verification/a100/allowance.json) at 42.23 units.
 
-1. To recompute the results without training, open the [CPU notebook](../SelectPFN_Replay.ipynb) in Colab with **SelectPFN-records.zip** from the same release.
-2. To reproduce the reduced protocol, use the [budget notebook](../SelectPFN_Budget.ipynb). Check the rate and remaining time before using paid resources.
+1. To recompute the results without training, open the [CPU notebook](../docs/notebooks/archive/SelectPFN_Replay.ipynb) in Colab with **SelectPFN-records.zip** from the same release.
+2. To reproduce the reduced protocol, use the [budget notebook](../docs/notebooks/SelectPFN_Budget.ipynb). Check the rate and remaining time before using paid resources.
 3. Training of the standard model is complete. The final evaluations use the weights at step 80,000. The [small-batch notebook](colab/SelectPFN_Continue.ipynb) covers the separate branch that started at step 48,067. I archive weights separately from measurements.
 4. The [L4 notebook for Table 6](colab/omega/SelectPFN-omega-L4-30ba695c1062.ipynb) trains the variants in the planned order with the `compact` profile. Before starting, set the number of models, maximum duration and overall session cap. Disconnect the GPU after retrieving the checkpoints.
 

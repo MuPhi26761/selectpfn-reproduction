@@ -81,7 +81,13 @@ def payload():
         )
     )
     files.extend(sorted(Path("tests").glob("test_*.py")))
-    files.extend([Path("METHODOLOGY.md"), Path("THEORY.md"), Path("reference/implied_auprc.csv")])
+    files.extend(
+        [
+            Path("docs/technical/methodology.md"),
+            Path("docs/technical/theory.md"),
+            Path("reference/implied_auprc.csv"),
+        ]
+    )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         for p in files:
@@ -419,7 +425,7 @@ def build():
     for c in cells:
         if c.cell_type == "code":
             compile(c.source, "<cell>", "exec")
-    nb.write(book, "SelectPFN_Colab.ipynb")
+    nb.write(book, "docs/notebooks/SelectPFN_Colab.ipynb")
     print("Notebook", len(cells), "cells with", count, "embedded files, digest", digest)
 
 

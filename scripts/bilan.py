@@ -3171,9 +3171,9 @@ def build(out):
             budget_note(cloud),
             "",
             "1. To recompute the results without training, open the [CPU "
-            "notebook](../SelectPFN_Replay.ipynb) in Colab with **SelectPFN-records.zip** from the same "
+            "notebook](../docs/notebooks/archive/SelectPFN_Replay.ipynb) in Colab with **SelectPFN-records.zip** from the same "
             "release.",
-            "2. To reproduce the reduced protocol, use the [budget notebook](../SelectPFN_Budget.ipynb). "
+            "2. To reproduce the reduced protocol, use the [budget notebook](../docs/notebooks/SelectPFN_Budget.ipynb). "
             "Check the rate and remaining time before using paid resources.",
             *training_notebooks(out, int(paper["step"])),
             "",

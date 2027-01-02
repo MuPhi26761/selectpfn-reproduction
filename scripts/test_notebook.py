@@ -32,7 +32,7 @@ def main():
     output.mkdir(exist_ok=True, parents=True)
     stats = []
     for rep in range(2):
-        book = nbformat.read("SelectPFN_Colab.ipynb", as_version=4)
+        book = nbformat.read("docs/notebooks/SelectPFN_Colab.ipynb", as_version=4)
         nbformat.validate(book)
         client = NotebookClient(
             book, timeout=400, kernel_name="python3", resources={"metadata": {"path": str(root)}}
@@ -70,7 +70,7 @@ def main():
                 profile="check",
                 passes=2,
                 unchanged=True,
-                notebook_sha256=digest(Path("SelectPFN_Colab.ipynb")),
+                notebook_sha256=digest(Path("docs/notebooks/SelectPFN_Colab.ipynb")),
                 **stats[0],
             ),
             indent=2,

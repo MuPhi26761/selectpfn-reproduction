@@ -5,7 +5,7 @@ import nbformat as nb
 
 from scripts.test_studies import configured
 
-TARGET = Path("SelectPFN_GP.ipynb")
+TARGET = Path("docs/notebooks/archive/SelectPFN_GP.ipynb")
 
 
 def build():

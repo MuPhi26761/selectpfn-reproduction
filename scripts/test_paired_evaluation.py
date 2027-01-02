@@ -20,7 +20,7 @@ def run(source):
     with tempfile.TemporaryDirectory(dir="tmp") as parent:
         folder = Path(parent).resolve()
         nb = folder / "SelectPFN_Budget.ipynb"
-        shutil.copyfile("SelectPFN_Budget.ipynb", nb)
+        shutil.copyfile("docs/notebooks/SelectPFN_Budget.ipynb", nb)
         setup = "".join(json.loads(nb.read_bytes())["cells"][4]["source"])
         source_id = re.search(r'DIGEST = "([a-f0-9]{64})"', setup)[1][:12]
         target = folder / "paper-evaluation" / ("selectpfn-src-" + source_id) / "data"

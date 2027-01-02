@@ -2,7 +2,7 @@
 
 These calculations accompany Sections 3 and 4 and Appendix B. They are separate examples chosen to make individual claims verifiable by enumeration or one-dimensional integration. The paper's six figures and twenty tables never use these examples. An example can detect a mistake in an implementation or illustrate why an assumption matters. It cannot establish a theorem in general.
 
-Recreate the [numerical evidence](output/verification/theory.json) with `python scripts/theory_checks.py`. Per-checkpoint diagnostics are in [output/verification/paper](output/verification/paper).
+Recreate the [numerical evidence](../../output/verification/theory.json) with `python scripts/theory_checks.py`. Per-checkpoint diagnostics are in [output/verification/paper](../../output/verification/paper).
 
 ## 1. Conditional prediction and binary log loss
 
@@ -45,7 +45,7 @@ The script `scripts/held_invariance.py` examines saved model parameters. It chan
 
 Take a fair sign X and a unit-variance Gaussian response with mean X. The prior has two functions, zero and cX, with mass ω on cX. Let L = log(1/ω). For 0 < c < 2 the reduction in squared error over the null is λ = 1 − (1 − c)². With n observations the log likelihood ratio is exactly Gaussian with mean nλ/2 and variance nc². A posterior probability greater than one half requires the log likelihood ratio to exceed log((1 − ω)/ω).
 
-The continuous 50% point is therefore 2 log((1 − ω)/ω) / λ. The first integer sample size is its ceiling. The script checks the detection probability at both neighboring integers for six log masses at each of c = 1, 0.5 and 1.75. The limiting slope is 2/λ. This finite prior illustrates the constant in the detection result. For the actual 304-structure example see [the independent reconstruction of Figure 6](output/report/figures/figure-6.svg) and the [published-figure refit](reference/figure6_refit.json). Its finite grid does not establish an asymptotic limit.
+The continuous 50% point is therefore 2 log((1 − ω)/ω) / λ. The first integer sample size is its ceiling. The script checks the detection probability at both neighboring integers for six log masses at each of c = 1, 0.5 and 1.75. The limiting slope is 2/λ. This finite prior illustrates the constant in the detection result. For the actual 304-structure example see [the independent reconstruction of Figure 6](../../output/report/figures/figure-6.svg) and the [published-figure refit](../../reference/figure6_refit.json). Its finite grid does not establish an asymptotic limit.
 
 ## 5. Average loss and a fixed truth
 
@@ -83,7 +83,7 @@ These inequalities hold sample by sample after averaging over a small-support gr
 
 In the reconstructed record `knockoff/A/300/100/0.5/1/161/exact` the Lasso coefficient difference gives $t=0.044881813274129025$, $N(t)=0$ and $R(t)=10$. There are five active variables. Three are selected, along with seven inactive variables. The ratio used to choose the threshold is $1/10$, realized power is $3/5$, and the realized FDP is $7/10$. The FDR guarantee constrains the expectation across datasets. An individual high FDP is consistent with that guarantee.
 
-`scripts/knockoff_audit.py` reconstructs the decisions at both levels by removing tied absolute scores in order, compares them with the saved false discovery proportions and power, and records the [case examples](output/verification/knockoff_examples.json) and [frequency breakdown](output/verification/knockoff_counts.csv). The examples use the first lexicographic case among the smallest nonempty discovery sets in each block. This rule affects presentation only.
+`scripts/knockoff_audit.py` reconstructs the decisions at both levels by removing tied absolute scores in order, compares them with the saved false discovery proportions and power, and records the [case examples](../../output/verification/knockoff_examples.json) and [frequency breakdown](../../output/verification/knockoff_counts.csv). The examples use the first lexicographic case among the smallest nonempty discovery sets in each block. This rule affects presentation only.
 
 ## Design C and the meaning of marginal association
 

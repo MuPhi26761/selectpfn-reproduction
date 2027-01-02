@@ -11,7 +11,7 @@ from scripts.test_studies import digest, execute
 
 
 def test_notebook():
-    book_file = Path("SelectPFN_GP.ipynb")
+    book_file = Path("docs/notebooks/archive/SelectPFN_GP.ipynb")
     os.environ.pop("PYTHONPATH", None)
     scratch = Path("tmp/notebook-tests").resolve()
     scratch.mkdir(parents=True, exist_ok=True)

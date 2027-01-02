@@ -13,7 +13,7 @@ import nbformat
 
 from scripts.test_studies import digest, execute
 
-BOOK = Path("SelectPFN_Budget.ipynb")
+BOOK = Path("docs/notebooks/SelectPFN_Budget.ipynb")
 
 
 def configured(**changes):

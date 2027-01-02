@@ -16,7 +16,7 @@ from nbclient import NotebookClient
 
 from scripts.check_runs import audit
 
-NOTEBOOK = Path("SelectPFN_Studies.ipynb")
+NOTEBOOK = Path("docs/notebooks/archive/SelectPFN_Studies.ipynb")
 
 
 def digest(path):

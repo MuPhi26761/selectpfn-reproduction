@@ -277,7 +277,7 @@ def build():
 <div class="eyebrow">SelectPFN &nbsp; / &nbsp; Independent study &nbsp; / &nbsp; arXiv 2610.21950v1</div>
 <h1>Reproduction under a compute limit</h1>
 <p>The adapted runs keep the original architectures, training seeds and range of dataset sizes. Smaller batches and fewer updates change how much each model learns.</p>
-<nav><a href="../../SelectPFN_Budget.ipynb" download>Download Colab notebook</a>
+<nav><a href="../../docs/notebooks/SelectPFN_Budget.ipynb" download>Download Colab notebook</a>
 <a href="../compare/index.html">Compare schedules</a><a href="report/index.html">Adapted tables</a><a href="../report/index.html">Original schedules</a><a href="../pdf/SelectPFN-independent.pdf">Research report</a></nav></div></header>
 <main><div class="grid">{online("Training schedules", finished, 17, f"{updates:,} verified updates out of 52,000")}
 {online("Neural evaluations", m["observed"], m["planned"], f"{m['complete']} of {m['jobs']} jobs complete")}

@@ -19,7 +19,7 @@ import nbformat as nb
 
 from scripts.package import BASE, OUT, STAMP, checksum
 
-TARGET = BASE / "SelectPFN_Replay.ipynb"
+TARGET = BASE / "docs/notebooks/archive/SelectPFN_Replay.ipynb"
 EXPECTED = OUT / "SelectPFN-records.zip"
 PROOF = OUT / "verification"
 HEADER = """# SelectPFN · Recalculate the results on CPU

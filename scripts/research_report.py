@@ -552,7 +552,7 @@ def identities(r):
     r.start(
         "14   /   Sections 3 and 4 and Appendix B",
         "Numerical checks of the theory",
-        "The following calculations test implications of the mathematical arguments in finite examples. They remain separate from the paper's experimental results. Full definitions and derivations are in THEORY.md.",
+        "The following calculations test implications of the mathematical arguments in finite examples. They remain separate from the paper's experimental results. Full definitions and derivations are in docs/technical/theory.md.",
     )
     r.heading("Prediction from the selected inputs")
     r.para(
@@ -1093,7 +1093,7 @@ def toy(r):
         f"The independent t50 / (-log mass) ratio fell from {metrics['ratio'][0]:.2f} to {metrics['ratio'][-1]:.2f}. The corresponding source values were {digitized['ratio'][0]:.2f} and {digitized['ratio'][-1]:.2f}. The initial mass is 0.0193275 and each subsequent mass divides it by five."
     )
     r.note(
-        "The printed grid bounds leave the intermediate sample sizes, noise levels and seed encoding open. The new simulation used the fixed choices documented in METHODOLOGY.md."
+        "The printed grid bounds leave the intermediate sample sizes, noise levels and seed encoding open. The new simulation used the fixed choices documented in docs/technical/methodology.md."
     )
 
 
@@ -2189,7 +2189,7 @@ def c_moments(r):
     )
     r.box(
         "Implication for the paper",
-        "The independent sweep still tests detection of variables without a linear association. The correlated support grid includes placements with a nonzero linear association. Neither conclusion changes any measured detection rate. THEORY.md gives the derivation and the noise correction.",
+        "The independent sweep still tests detection of variables without a linear association. The correlated support grid includes placements with a nonzero linear association. Neither conclusion changes any measured detection rate. docs/technical/theory.md gives the derivation and the noise correction.",
     )
 
 
